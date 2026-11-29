@@ -608,6 +608,22 @@
           renderOther(a, a.currency || currency);
           return;
         }
+        // X143 (2026-11-29): a check the search ration refused (5xx) is answered by the Bright Data fallback, which follows a
+        // list of hotels to the one asked only when it has the town (worker bdLive, bd:live:pick; on 11/29 6 of 12 lookups
+        // came back as lists and 0 were picked). The site never sent the town, so on a refusal it asks once more with the
+        // town as loc: the text after the last comma the visitor typed, or the hotel page's own town. Normal checks unchanged.
+        if (r.status >= 500 && !p.get('loc')) {
+          var cm = hotel.lastIndexOf(','), townTyped = cm > 0 ? hotel.slice(cm + 1).trim() : '';
+          var town = /^[^\d@\/]{2,40}$/.test(townTyped) ? townTyped : (arrivalCity && hotel.indexOf(arrivalName) === 0 ? arrivalCity : '');
+          if (town) {
+            p.set('loc', town);
+            try {
+              var r3 = await fetch(API + '/compare?' + p.toString());
+              var a3 = await r3.json();
+              if (r3.ok && a3 && !a3.error && !a3.none && a3.consensus != null) { r = r3; a = a3; stay.pt = ''; }
+            } catch (e) { /* keep the first answer */ }
+          }
+        }
         if (!a || a.error || a.none || a.consensus == null) {
           if (r.status >= 500) {
             $('stayMsg').textContent = 'We could not get prices just now. Try again in a few minutes, or search this stay on a booking site below.';

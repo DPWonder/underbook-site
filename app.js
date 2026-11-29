@@ -96,10 +96,11 @@ document.addEventListener('click', (e) => {
 // category only (sessionStorage ub_lr, the same key and rule as the hotel pages). Crawlers send nothing (UB_IS_BOT), and
 // the worker files crawler user agents under site:bot.
 const UB_EVENT_URL = 'https://underbook-backend.underbook.workers.dev/event';
-const ubSiteEvent = (ev) => {
+const ubSiteEvent = (ev, pg) => {
   if (UB_IS_BOT) return;
   try {
-    const body = JSON.stringify({ ev });
+    // pg: only beside ai_landing_page:<key> (2026-11-29, ubAiPg below), the short name of this page of ours.
+    const body = JSON.stringify(pg ? { ev, pg } : { ev });
     if (!(navigator.sendBeacon && navigator.sendBeacon(UB_EVENT_URL, body))) fetch(UB_EVENT_URL, { method: 'POST', body, keepalive: true }).catch(() => {});
   } catch { /* measurement never blocks the page */ }
 };
@@ -191,7 +192,17 @@ const ubAiPage = (path) => {
     return 'other';
   } catch { return 'other'; }
 };
-{ const ai = ubAiLanding(); if (ai) { ubSiteEvent(`ai_landing:${ai}`); ubSiteEvent(`ai_landing_page:${ubAiPage(location.pathname)}`); } }
+// Which page of ours, by its name (2026-11-29, the worker's aiLandSample): with the kind, pg, this page's own path as a
+// short name (home, help-price-alerts, hotels.wichita), from location.pathname only: never the query, the tags, the full
+// address or the referrer. A name that is not one of our plain page paths is not sent.
+const ubAiPg = (path) => {
+  try {
+    const p = String(path || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    const n = p === '/' || p === '/index' ? 'home' : p.slice(1).replace(/\//g, '.');
+    return /^[a-z0-9][a-z0-9.-]{0,79}$/.test(n) && !n.includes('..') ? n : '';
+  } catch { return ''; }
+};
+{ const ai = ubAiLanding(); if (ai) { ubSiteEvent(`ai_landing:${ai}`); ubSiteEvent(`ai_landing_page:${ubAiPage(location.pathname)}`, ubAiPg(location.pathname)); } }
 
 // Where this visit came from, for the web checker's count of checks by source (2026-10-26, docs/ATTRIBUTION_2026-10-26.md).
 // One word from a fixed list (the worker's WEB_LANDS), worked out from a page's own campaign tags (utm_source, utm_medium)

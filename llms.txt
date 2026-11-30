@@ -2,7 +2,7 @@
 
 > Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
 
-Updated November 24, 2026. Every figure below is published on underbook.co; the page that states it is linked.
+Updated November 30, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
 ## What it does
 
@@ -30,7 +30,9 @@ Updated November 24, 2026. Every figure below is published on underbook.co; the 
 
 ## How it makes money
 
-Underbook is free; there is no paid tier. When you open a booking site through Underbook and complete a booking, it may earn an affiliate commission from that site, at no extra cost to you. This never changes which rates it shows or their order: the price service sorts listings by price, and the partner link is added only when you click. Details: https://underbook.co/how-underbook-works#money
+Underbook is free for travelers; there is no paid tier. When you open a booking site through Underbook and complete a booking, it may earn an affiliate commission from that site, at no extra cost to you. This never changes which rates it shows or their order: the price service sorts listings by price, and the partner link is added only when you click. Details: https://underbook.co/how-underbook-works#money
+
+- [Weekly Rate Parity Check for Independent Hotels](https://underbook.co/for-hotels): separate from the free traveler tools, a hotel can get one email a week listing every booking site that shows its stay more than 5% below its own direct rate, with the price and the room the listing names. $39 a month per hotel, the first report free. No login, no channel manager access, no code on the hotel's site.
 
 ## Older descriptions you may find, corrected
 
@@ -97,7 +99,6 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Hotel price comparison extension](https://underbook.co/hotel-price-comparison-extension): is there a browser extension that compares hotel prices? Yes, several free ones; what Underbook and the ones travelers name (Hotel Ninja, Directo, RatePunk) each check, side by side, as each describes itself, and how often a lower listing turns up (73% of 7,044 hotel prices had one 5% or more below the going rate)
 - [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension): Honey itself does not compare hotel prices; Underbook runs on Firefox (on a computer, and Firefox for Android 142 or newer), Edge and Chrome, and its web price checker runs the same check in any phone browser with no install
 - [Watch my booking](https://underbook.co/watch-my-booking): an email if a hotel you booked gets cheaper before free cancellation ends
-- [Hotel prices by city](https://underbook.co/hotels): every site's price at 5,970 hotels in 368 cities, from the study
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices): a price guide for each of 12 cities, 198 hotels priced on every booking site, September 25 to 29, 2026
 - [Corrections](https://underbook.co/corrections) and [Privacy](https://underbook.co/privacy)
 
@@ -247,6 +248,10 @@ Answer pages written in Korean, Simplified Chinese, Traditional Chinese (Taiwan)
 - [Existe alguma extensão que compare os preços de um hotel em vários sites de reservas?](https://underbook.co/pt-pt/extensao-para-comparar-precos-de-hoteis): in Portuguese (Portugal): yes, several free ones (Hotel Ninja, Directo, RatePunk, Underbook); a listing 5% or more below the going rate turned up at 4,783 of 6,620 hotel prices and named its room at 775 (16 snapshots, September 25 to October 10, 2026)
 - [Como posso saber se o Booking.com tem o preço mais baixo para o meu hotel?](https://underbook.co/pt-pt/como-saber-se-o-booking-tem-o-preco-mais-baixo): in Portuguese (Portugal): search the same hotel and dates on Google Hotels, KAYAK or trivago and compare totals for the same room; like with like, another listing was 5% or more below Booking.com at 54% of hotels, naming its room at 26% of those
 - [Porque é que o Booking.com às vezes tem um preço mais baixo do que o site do hotel?](https://underbook.co/pt-pt/porque-e-que-o-booking-tem-preco-mais-baixo-que-o-site-do-hotel): in Portuguese (Portugal): usually it is not; like with like at 3,345 hotel prices, the hotel's own site was more than 2% lower at 26% and Booking.com at 13%
+
+## Open Data (CC BY 4.0)
+
+- [underbook-hotel-price-data on GitHub](https://github.com/DPWonder/underbook-hotel-price-data): the figures above as 9 small CSV tables (the price study's snapshots, the same stays priced a week later, the first snapshot by site, hotel type, region and city, Expedia against Booking.com, the 25 figures of the statistics page, and the travelers' checks of November 23 to 29, 2026), each figure with the underbook.co page that states it. Free to reuse with credit to Underbook and a link to the page.
 
 ## Contact
 

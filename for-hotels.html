@@ -15,6 +15,46 @@
 
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
+  <!-- 2026-11-30 (outside review TODAY.md fix 1): what this page sells, and the two questions shown on it, word for word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Underbook Weekly Hotel Rate Parity Check",
+    "serviceType": "Hotel rate parity monitoring",
+    "url": "https://underbook.co/for-hotels",
+    "description": "For independent hotels: one email a week listing every booking site that shows your stay more than 5% below your own direct rate, with the price and the room it names. No login, no channel manager access, no code on your site.",
+    "areaServed": "US",
+    "audience": { "@type": "BusinessAudience", "audienceType": "Independent hotels" },
+    "provider": { "@type": "Organization", "name": "Underbook", "url": "https://underbook.co", "email": "hi@underbook.co" },
+    "offers": {
+      "@type": "Offer",
+      "price": "39",
+      "priceCurrency": "USD",
+      "description": "Per hotel, per month. The first report is free.",
+      "url": "https://underbook.co/for-hotels#first-report"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can an independent hotel check whether Agoda or Super.com undercut its direct rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Search your hotel on Google Hotels for one date, open each site it lists, and compare the price with taxes and fees against your own site's price for the same stay. Doing that for every site and every date takes hours. The weekly report does it for your next four weekends, or the dates you pick, and marks each site more than 5% below your own direct rate." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Underbook's rate parity check cost?",
+        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. A paid report stops whenever you reply \"stop\"." }
+      }
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="/assets/site.css" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -105,6 +145,19 @@
     </p>
   </section>
 
+  <!-- ───────── TWO QUESTIONS (2026-11-30, outside review TODAY.md fix 1; the same words are in the FAQPage block in the head) ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Two questions hotels ask</h2>
+    <h3 class="font-semibold mb-2">How can an independent hotel check whether Agoda or Super.com undercut its direct rate?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Search your hotel on Google Hotels for one date, open each site it lists, and compare the price with taxes and fees against your own site's price for the same stay. Doing that for every site and every date takes hours. The weekly report does it for your next four weekends, or the dates you pick, and marks each site more than 5% below your own direct rate.
+    </p>
+    <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. A paid report stops whenever you reply "stop".
+    </p>
+  </section>
+
   <!-- ───────── WHO WE ARE ───────── -->
   <section class="px-6 pb-20 max-w-2xl mx-auto">
     <h2 class="text-xl font-bold mb-3 tracking-tight">Who is behind this</h2>
@@ -130,5 +183,24 @@
       </div>
     </div>
   </footer>
+  <script>
+    // forhotels_view: a person opened this page, once per tab; forhotels_view_mail: the visit came from a link in one of
+    // our letters (?o=). Event names only, daily totals (see /privacy). Never from a browser that says it is automated.
+    (function () {
+      try {
+        var n = navigator;
+        if (n.webdriver || sessionStorage.getItem('ub_fh_v')) return;
+        sessionStorage.setItem('ub_fh_v', '1');
+        var U = 'https://underbook-backend.underbook.workers.dev/event';
+        var evs = ['forhotels_view'];
+        if (/[?&]o=/.test(location.search)) evs.push('forhotels_view_mail');
+        evs.forEach(function (ev) {
+          var body = JSON.stringify({ ev: ev }), sent = false;
+          try { sent = !!(n.sendBeacon && n.sendBeacon(U, body)); } catch (x) {}
+          if (!sent) { try { fetch(U, { method: 'POST', body: body, keepalive: true }); } catch (x) {} }
+        });
+      } catch (x) {}
+    })();
+  </script>
 </body>
 </html>

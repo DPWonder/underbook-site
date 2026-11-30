@@ -57,6 +57,15 @@
 
   <link rel="stylesheet" href="/assets/site.css" />
   <link rel="stylesheet" href="/styles.css" />
+  <!-- 2026-11-30 (outside review LOOK.md change 1): on a wide screen the request form sits beside the headline, in the
+       first screen, instead of 3,000px down a single column. On a phone the form follows the hero. -->
+  <style>
+    .fh-hero { max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; display: grid; gap: 2.5rem; }
+    .fh-form { scroll-margin-top: 5rem; }
+    @media (min-width: 900px) {
+      .fh-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; padding-top: 4.5rem; }
+    }
+  </style>
 </head>
 <body class="font-sans bg-stone-50 text-ink antialiased">
   <!-- X136 (2026-11-26, the owner; GROWTH.md "Does the money add up"): travelers' presses cannot earn enough, so the
@@ -83,7 +92,8 @@
   <main id="main">
 
   <!-- ───────── HERO ───────── -->
-  <section class="px-6 pt-16 md:pt-24 pb-12 max-w-2xl mx-auto">
+  <section class="fh-hero">
+   <div>
     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">For independent hotels</p>
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
       Is another site selling your rooms for less than you are?
@@ -101,6 +111,25 @@
     <p class="text-lg text-slate-600 leading-relaxed">
       A guest who sees that lower price books there instead of with you, or asks you to match it at the desk. Checking every site for every date by hand takes hours, so most of it goes unseen.
     </p>
+   </div>
+
+   <!-- ───────── THE FIRST REPORT: the request form (was its own section further down; moved 2026-11-30, LOOK.md) ───────── -->
+   <div id="first-report" class="fh-form">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">Get the first report free</h2>
+    <p class="text-slate-600 leading-relaxed mb-5">
+      Tell us your hotel and where to send it. The first report comes from hi@underbook.co within two working days, and there is nothing to pay until you have read it.
+    </p>
+    <div data-ub-ask="for-hotels" data-q="Your hotel's name, its town, and the email for the report"
+         data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
+         data-btn="Send me the free report"
+         data-small="We use these words only to send your report and to write to you about it ("
+         data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
+         hidden></div>
+    <script src="/ask.js?v=20261130c" defer></script>
+    <p class="text-sm text-slate-500 mt-5 leading-relaxed">
+      Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
+    </p>
+   </div>
   </section>
 
   <!-- ───────── ONE MEASURED EXAMPLE ───────── -->
@@ -174,23 +203,6 @@
         <li><strong>Nothing to install or connect.</strong> No login, no channel manager access, no code on your site. We check the public prices a guest sees.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- ───────── PRICE AND THE FIRST REPORT ───────── -->
-  <section id="first-report" class="px-6 py-16 max-w-2xl mx-auto">
-    <h2 class="text-2xl font-bold mb-4 tracking-tight">$39 a month per hotel. The first report is free.</h2>
-    <p class="text-slate-600 leading-relaxed mb-8">
-      Tell us your hotel and where to send it. The first report comes from hi@underbook.co within two working days. You decide after you have read it, and there is nothing to pay until you do. To get it every Monday after that, reply "yes" and we send a card payment link for $39 a month. A paid report stops whenever you reply "stop".
-    </p>
-    <div data-ub-ask="for-hotels" data-q="Your hotel's name, its town, and the email for the report"
-         data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
-         data-small="We use these words only to send your report and to write to you about it ("
-         data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
-         hidden></div>
-    <script src="/ask.js?v=20261130b" defer></script>
-    <p class="text-sm text-slate-500 mt-6 leading-relaxed">
-      Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
-    </p>
   </section>
 
   <!-- ───────── TWO QUESTIONS (2026-11-30, outside review TODAY.md fix 1; the same words are in the FAQPage block in the head) ───────── -->

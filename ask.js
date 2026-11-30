@@ -44,6 +44,8 @@
     var ph = host.getAttribute('data-ph') || 'One line is plenty';
     var smallText = host.getAttribute('data-small') || 'No email needed. We keep only the words you send, and we read every one (';
     var thanks = host.getAttribute('data-thanks') || 'Thank you. We read every line, and this one goes to the person who decides what to change.';
+    // data-btn (2026-11-30, outside review LOOK.md, /for-hotels): the button's words; "Send" when not given.
+    var btnText = (host.getAttribute('data-btn') || 'Send').slice(0, 40);
     var fields = (host.getAttribute('data-fields') || '').split('|').map(function (f) { return f.trim(); }).filter(Boolean).slice(0, 4);
     if (!TEST && store('ub_ask_' + id)) return;
 
@@ -65,7 +67,7 @@
       b.setAttribute('aria-label', f);
       return b;
     });
-    var btn = el('button', 'padding:10px 18px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:600;font-size:16px;cursor:pointer;', 'Send');
+    var btn = el('button', 'padding:10px 18px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:600;font-size:16px;cursor:pointer;', btnText);
     btn.type = 'submit';
     var small = el('p', 'margin:8px 0 0;font-size:12px;color:#64748b;');
     small.appendChild(document.createTextNode(smallText));

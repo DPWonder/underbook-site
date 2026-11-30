@@ -981,6 +981,11 @@ if (ubPhoneEls.length) {
     COPY.home = '<strong class="text-ink">Checking the other hotels on your list?</strong> The free Underbook extension for Chrome, Edge or Firefox runs this check by itself on each hotel page you open there. On your computer, open {get}.';
     COPY.result = '<strong class="text-ink">Checking the other hotels on your list?</strong> On a computer, the free Underbook extension for Chrome, Edge or Firefox runs this check by itself on each hotel page you open with your dates. There, open {get}.';
   }
+  // X145 (2026-11-30, the operator's one question): about half of the 95 ChatGPT arrivals in 11/23 to 11/29 opened the
+  // homepage on a phone (home_view_phone 50), where the extension cannot be added, and "Send the link to myself" was
+  // pressed 0 times ever. The phone card (home and result, English pages, not Safari on a Mac) also offers one email with
+  // the /get link to the address typed (worker /remind-link: no list, the address never stored, once a month per address).
+  const remindOk = (place) => !ubMacSafari && (place === 'home' || place === 'result') && (document.documentElement.lang || 'en').toLowerCase().startsWith('en');
   const ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   let started = false, done = false;
   const sent = () => { if (!done) { done = true; ubSiteEvent('phone_link_done'); } };
@@ -1009,9 +1014,30 @@ if (ubPhoneEls.length) {
       + '<span data-ub-phone-msg class="text-sm text-stone-500" role="status" aria-live="polite"></span></div>'
       + `<div data-ub-phone-copy class="hidden mt-2"><label for="${id}" class="block text-xs text-stone-500 mb-1">${ubMacSafari ? "Link to open in that browser" : "Link to open on your computer"}</label>`
       + `<input id="${id}" type="text" readonly class="w-full min-w-0 px-3 py-2 rounded-lg border border-stone-500 bg-stone-50 text-base" /></div>`
+      + (remindOk(place) ? `<form data-ub-remind class="mt-4" novalidate><label for="${id}-em" class="block text-sm text-slate-700 mb-1.5"><strong class="text-ink">Or email me the link</strong> for my computer</label>`
+        + `<div class="flex gap-2"><input id="${id}-em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" class="flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-stone-300 bg-white text-base" />`
+        + '<button type="submit" class="shrink-0 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">Email me</button></div>'
+        + '<p data-ub-remind-msg class="text-xs text-stone-500 mt-1.5" role="status" aria-live="polite">One email with the link. No list, nothing else.</p></form>' : '')
       + (ios && place !== 'get' ? '</div>' : '')
       + (ios && place === 'get' ? `<div class="mt-4 pt-4 border-t border-stone-200">${ios}</div>` : '');
     el.setAttribute('data-ub-ready', '1');
+    const rf = el.querySelector('[data-ub-remind]');
+    if (rf) {
+      const rmsg = rf.querySelector('[data-ub-remind-msg]'), rbtn = rf.querySelector('button');
+      rf.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!e.isTrusted || rbtn.disabled) return;
+        const email = String(rf.elements.email.value || '').trim();
+        if (!/^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"().]{2,}$/.test(email)) { rmsg.textContent = 'Type the email address you open on your computer.'; return; }
+        rbtn.disabled = true; rmsg.textContent = 'Sending...';
+        try {
+          const r = await fetch('https://underbook-backend.underbook.workers.dev/remind-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, place }) });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok) { rmsg.textContent = j.repeat ? 'We already sent the link to that address. Look for an email from Underbook.' : 'Sent. Open the email on your computer and add Underbook there.'; rf.elements.email.value = ''; }
+          else { rmsg.textContent = (j && j.error) || 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
+        } catch { rmsg.textContent = 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
+      });
+    }
     const msg = el.querySelector('[data-ub-phone-msg]'), box = el.querySelector('[data-ub-phone-copy]'), field = box.querySelector('input');
     field.value = url;
     field.addEventListener('copy', sent);

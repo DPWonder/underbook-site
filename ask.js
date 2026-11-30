@@ -19,6 +19,10 @@
  * page draws it at the moment it means, with window.ubAsk('<page id>'), which returns the box or null (same rules as above:
  * not on a translated page, not for an automated browser, not once this browser has answered there). The checker uses it
  * right under a result that shows a lower price, the step where most people stop.
+ *
+ * 2026-11-30 (outside review NORTHSTAR.md, /for-hotels: "one unstructured text box"): data-fields="A|B|C" (at most 4)
+ * draws one box per field instead of the one line; each must have 2 characters or more, a field named with "email" is
+ * an email box, and what is sent is still the one text field, "A: ... | B: ... | C: ...", up to 300 characters.
  */
 (function () {
   var URL = 'https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words';
@@ -40,6 +44,7 @@
     var ph = host.getAttribute('data-ph') || 'One line is plenty';
     var smallText = host.getAttribute('data-small') || 'No email needed. We keep only the words you send, and we read every one (';
     var thanks = host.getAttribute('data-thanks') || 'Thank you. We read every line, and this one goes to the person who decides what to change.';
+    var fields = (host.getAttribute('data-fields') || '').split('|').map(function (f) { return f.trim(); }).filter(Boolean).slice(0, 4);
     if (!TEST && store('ub_ask_' + id)) return;
 
     var box = el('div', 'border:1px solid #e7e5e4;background:#fff;border-radius:16px;padding:16px 20px;max-width:42rem;margin:0 auto;');
@@ -51,6 +56,15 @@
     input.autocomplete = 'off';
     input.placeholder = ph;
     input.setAttribute('aria-label', q);
+    var boxes = fields.map(function (f) {
+      var b = el('input', 'flex:1 1 100%;min-width:0;padding:10px 12px;border:1px solid #78716c;border-radius:12px;font-size:16px;');
+      b.type = /email/i.test(f) ? 'email' : 'text';
+      b.maxLength = 100;
+      b.autocomplete = /email/i.test(f) ? 'email' : 'off';
+      b.placeholder = f;
+      b.setAttribute('aria-label', f);
+      return b;
+    });
     var btn = el('button', 'padding:10px 18px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:600;font-size:16px;cursor:pointer;', 'Send');
     btn.type = 'submit';
     var small = el('p', 'margin:8px 0 0;font-size:12px;color:#64748b;');
@@ -62,7 +76,7 @@
     var msg = el('p', 'margin:8px 0 0;font-size:14px;color:#047857;');
     msg.setAttribute('role', 'status');
     msg.setAttribute('aria-live', 'polite');
-    form.appendChild(input);
+    if (boxes.length) { for (var bi = 0; bi < boxes.length; bi++) form.appendChild(boxes[bi]); } else form.appendChild(input);
     form.appendChild(btn);
     box.appendChild(p);
     box.appendChild(form);
@@ -75,6 +89,15 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = (input.value || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (boxes.length) {
+        var parts = [];
+        for (var fi = 0; fi < boxes.length; fi++) {
+          var v = (boxes[fi].value || '').replace(/\s+/g, ' ').trim();
+          if (v.length < 2) { boxes[fi].focus(); return; }
+          parts.push(fields[fi] + ': ' + v);
+        }
+        text = parts.join(' | ').slice(0, 300);
+      }
       if (text.length < 2) { input.focus(); return; }
       if (busy) return;
       busy = true;

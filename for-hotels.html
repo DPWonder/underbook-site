@@ -49,7 +49,7 @@
       {
         "@type": "Question",
         "name": "What does Underbook's rate parity check cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. A paid report stops whenever you reply \"stop\"." }
+        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. A paid report stops whenever you reply \"stop\"." }
       }
     ]
   }
@@ -88,6 +88,13 @@
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
       Is another site selling your rooms for less than you are?
     </h1>
+    <!-- 2026-11-30 (outside review NORTHSTAR.md: the price, a sample and the form were all below the first screen):
+         the price and the two ways forward sit right under the headline, in the first screen on a phone. -->
+    <p class="text-lg font-semibold text-ink mb-4">$39 a month per hotel. The first report is free, and there is nothing to pay until you have read it.</p>
+    <div class="flex flex-wrap items-center gap-3 mb-8">
+      <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
+      <a href="#sample-report" class="inline-block px-5 py-3 rounded-xl border border-stone-200 bg-white font-semibold text-ink">See a sample report</a>
+    </div>
     <p class="text-lg text-slate-600 leading-relaxed mb-4">
       In September 2026 we priced 1,142 independent hotels across the United States on every booking site Google Hotels lists. 686 of them had their own site in that list, and at 439 of those (64%), at least one other site showed the same stay more than 5% below the hotel's own price, taxes included. The site most often lowest was Super.com.
     </p>
@@ -115,6 +122,47 @@
     </div>
   </section>
 
+  <!-- ───────── A SAMPLE REPORT (2026-11-30, outside review NORTHSTAR.md: "no sample report"). The prices are the ones
+       measured for the example above (data/dispersion/r15_cities/properties.jsonl, Saratoga Casino Hotel's sites list,
+       a night with taxes and fees); "trivago DEALS" is shown as trivago. No listing there named a room. ───────── -->
+  <section id="sample-report" class="px-6 pb-12 max-w-2xl mx-auto">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">A sample report: the hotel above, one stay</p>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        This is what the Monday email lists for one stay, filled in with the prices we measured for this hotel. A real report has one of these for each of your next four weekends, or the dates you pick.
+      </p>
+      <p class="text-sm text-slate-700 leading-relaxed mb-2"><strong>Your own site: $213 a night</strong>, taxes and fees included. <strong>18 sites showed the same stay more than 5% below it:</strong></p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead><tr class="border-b border-stone-200 text-slate-500"><th class="py-2 font-medium">Site</th><th class="py-2 font-medium text-right">A night</th><th class="py-2 font-medium text-right">Below your price</th></tr></thead>
+          <tbody>
+          <tr class="border-b border-stone-200"><td class="py-2">Super.com</td><td class="py-2 text-right">$143</td><td class="py-2 text-right">33%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Vio.com</td><td class="py-2 text-right">$148</td><td class="py-2 text-right">31%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">goseek.com</td><td class="py-2 text-right">$148</td><td class="py-2 text-right">31%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Etrip.net</td><td class="py-2 text-right">$148</td><td class="py-2 text-right">31%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Traveluro</td><td class="py-2 text-right">$148</td><td class="py-2 text-right">31%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">trivago</td><td class="py-2 text-right">$150</td><td class="py-2 text-right">30%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Billabook.com</td><td class="py-2 text-right">$152</td><td class="py-2 text-right">29%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Kiwi.com</td><td class="py-2 text-right">$153</td><td class="py-2 text-right">28%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Hotels In America</td><td class="py-2 text-right">$156</td><td class="py-2 text-right">27%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">KAYAK.com</td><td class="py-2 text-right">$160</td><td class="py-2 text-right">25%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Hotelscombined.com</td><td class="py-2 text-right">$160</td><td class="py-2 text-right">25%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Qantas Hotels</td><td class="py-2 text-right">$183</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Expedia.com</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Hotels.com</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Travelocity.com</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">Orbitz.com</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">CheapTickets.com</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          <tr class="border-b border-stone-200"><td class="py-2">müv AI</td><td class="py-2 text-right">$184</td><td class="py-2 text-right">14%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mt-4">None of these 18 sites named the room it priced, so a guest could not tell whether it was the same room.</p>
+      <p class="text-sm text-slate-600 leading-relaxed mt-2">At or above your price: Hotel prive $216, Booking.com $227, Priceline $227 and Hotel Booking Zone $227.</p>
+      <p class="text-sm text-slate-600 leading-relaxed mt-2">Changed since last week: in a weekly report, the sites that started or stopped showing a price more than 5% below yours. This sample is a single check, so it has no last week.</p>
+    </div>
+  </section>
+
   <!-- ───────── WHAT THE REPORT HOLDS ───────── -->
   <section class="px-6 py-16 bg-white border-y border-stone-200">
     <div class="max-w-2xl mx-auto">
@@ -132,14 +180,14 @@
   <section id="first-report" class="px-6 py-16 max-w-2xl mx-auto">
     <h2 class="text-2xl font-bold mb-4 tracking-tight">$39 a month per hotel. The first report is free.</h2>
     <p class="text-slate-600 leading-relaxed mb-8">
-      Tell us your hotel and where to send it. The first report comes from hi@underbook.co within two working days. You decide after you have read it, and there is nothing to pay until you do. A paid report stops whenever you reply "stop".
+      Tell us your hotel and where to send it. The first report comes from hi@underbook.co within two working days. You decide after you have read it, and there is nothing to pay until you do. To get it every Monday after that, reply "yes" and we send a card payment link for $39 a month. A paid report stops whenever you reply "stop".
     </p>
     <div data-ub-ask="for-hotels" data-q="Your hotel's name, its town, and the email for the report"
-         data-ph="Hotel name, town, email"
+         data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
          data-small="We use these words only to send your report and to write to you about it ("
          data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
          hidden></div>
-    <script src="/ask.js?v=20261126b" defer></script>
+    <script src="/ask.js?v=20261130b" defer></script>
     <p class="text-sm text-slate-500 mt-6 leading-relaxed">
       Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
     </p>
@@ -154,7 +202,7 @@
     </p>
     <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
     <p class="text-slate-600 leading-relaxed">
-      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. A paid report stops whenever you reply "stop".
+      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. A paid report stops whenever you reply "stop".
     </p>
   </section>
 

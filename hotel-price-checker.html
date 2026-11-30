@@ -255,7 +255,11 @@
          and this page is where website visitors run a check. /ask.js draws the question and its box under the result and the
          watch form; hidden until then. Sends only the typed words, this page's id, the language and the time. -->
     <section class="mt-8" data-ub-ask="hotel-price-checker" data-q="Did the check answer what you wanted to know? If not, tell us in one line what was missing." data-ph="What was missing" hidden></section>
-    <script src="/ask.js?v=20261126a" defer></script>
+    <!-- 2026-11-30 (the owner chat, on the operator's suggestion): the step where most people stop is a lower price shown and
+         not opened (637 of 664 in the add-on's week to 11/29). This box waits (data-ub-ask-wait) until a result shows a lower
+         price, then sits at the foot of that result, under the list of sites; see "One line where a lower price is shown" in the script below. -->
+    <div class="mt-4" data-ub-ask="checker-lower" data-ub-ask-wait data-q="If you would not book the lower price above, what is stopping you?" data-ph="What is stopping you" hidden></div>
+    <script src="/ask.js?v=20261130a" defer></script>
 
     <section class="mt-10 space-y-4 text-slate-700">
       <h2 class="text-xl font-bold text-ink">How the check works</h2>
@@ -1773,6 +1777,30 @@
       noneShow = function (st) { uqNone(st); uqAfter('none'); };
     }
     // ---- end one question ----
+
+    // ---- One line where a lower price is shown (2026-11-30, the owner chat, on the operator's suggestion) ----
+    // After a priced result that shows a lower price (X20's shared.lower, set by sharePush), /ask.js draws one question with
+    // a one-line box at the foot of the result, under the list of sites (#howFree), where someone who read the list and did
+    // not open the lower price ends up. It sits below every block the result's tests place (the offer, the share row, the
+    // phone cards, the one-tap question), so none of them moves. Once per browser (ask.js keeps ub_ask_checker-lower after a send); English pages only and
+    // never for an automated browser (ask.js's rules). Counted: web_ask_lower_shown, once per page view, only {"ev": name}.
+    // Written apart from the pieces scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
+    var lowAskSent = false;
+    if (document.querySelector('[data-ub-ask="checker-lower"]')) {
+      var lowRender = render;
+      render = function (a, cur) {
+        lowRender(a, cur);
+        try {
+          var host = document.querySelector('[data-ub-ask="checker-lower"]');
+          if (!host || !(shared && shared.lower) || !window.ubAsk || !window.ubAsk('checker-lower')) { if (host) host.hidden = true; return; }
+          var at = $('howFree') || $('receipt') || $('sites');
+          at.parentNode.insertBefore(host, at.nextSibling);
+          host.hidden = false;
+          if (!lowAskSent && !isAuto) { lowAskSent = true; wev('web_ask_lower_shown'); }
+        } catch (x) { /* the result stands without it */ }
+      };
+    }
+    // ---- end one line where a lower price is shown ----
 
     // X141 (2026-11-28, docs/owners/web-checks.md B25): the phone card on a no-price result. On a phone or tablet the card
     // (#phoneLink: the App Store line on an iPhone or iPad, the link to open on a computer elsewhere) sat inside #result,

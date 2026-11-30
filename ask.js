@@ -14,6 +14,11 @@
  * Not drawn: on a translated page (i18n.js language other than English; the question is English only for now), for a
  * browser that says it is automated (navigator.webdriver), or once this browser has sent an answer on that page.
  * ?ubask=test draws it anyway and files the line under "test:<page id>" so our own checks never count as strangers.
+ *
+ * 2026-11-30 (the owner chat, on the operator's suggestion): a box marked data-ub-ask-wait is not drawn on page load. The
+ * page draws it at the moment it means, with window.ubAsk('<page id>'), which returns the box or null (same rules as above:
+ * not on a translated page, not for an automated browser, not once this browser has answered there). The checker uses it
+ * right under a result that shows a lower price, the step where most people stop.
  */
 (function () {
   var URL = 'https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words';
@@ -103,12 +108,27 @@
     });
   }
 
-  function start() {
-    if (navigator.webdriver && !TEST) return;
-    if (window.UBI18N && UBI18N.lang && UBI18N.lang !== 'en' && !TEST) return;
-    var hosts = document.querySelectorAll('[data-ub-ask]');
-    for (var i = 0; i < hosts.length; i++) { try { draw(hosts[i]); } catch (x) {} }
+  function allowed() {
+    if (navigator.webdriver && !TEST) return false;
+    if (window.UBI18N && UBI18N.lang && UBI18N.lang !== 'en' && !TEST) return false;
+    return true;
   }
+
+  function start() {
+    if (!allowed()) return;
+    var hosts = document.querySelectorAll('[data-ub-ask]');
+    for (var i = 0; i < hosts.length; i++) { if (!hosts[i].hasAttribute('data-ub-ask-wait')) { try { draw(hosts[i]); } catch (x) {} } }
+  }
+
+  window.ubAsk = function (id) {
+    try {
+      if (!allowed()) return null;
+      var host = document.querySelector('[data-ub-ask="' + String(id).replace(/[^a-z0-9-]/gi, '') + '"]');
+      if (!host) return null;
+      if (!host.firstChild) draw(host);
+      return host.firstChild ? host : null;
+    } catch (x) { return null; }
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -985,7 +985,9 @@ if (ubPhoneEls.length) {
   // homepage on a phone (home_view_phone 50), where the extension cannot be added, and "Send the link to myself" was
   // pressed 0 times ever. The phone card (home and result, English pages, not Safari on a Mac) also offers one email with
   // the /get link to the address typed (worker /remind-link: no list, the address never stored, once a month per address).
-  const remindOk = (place) => !ubMacSafari && (place === 'home' || place === 'result') && (document.documentElement.lang || 'en').toLowerCase().startsWith('en');
+  // 2026-11-30 (owner chat; checker-e2e L11 in 11 languages): the email form's words are English only, and on the checker
+  // translated by i18n.js <html lang> is still "en" when this runs, so the test is ubEnglishPage (i18n.js's language first).
+  const remindOk = (place) => !ubMacSafari && (place === 'home' || place === 'result') && ubEnglishPage;
   const ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   let started = false, done = false;
   const sent = () => { if (!done) { done = true; ubSiteEvent('phone_link_done'); } };

@@ -395,28 +395,14 @@
         </div>
       </div>
 
-      <!-- right: what the extension shows on a hotel page (illustrative preview; computers only) -->
-      <div class="ub-desk-only relative">
-        <span class="absolute -top-3 left-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500 bg-stone-50 px-2">Preview</span>
-        <div class="rounded-2xl border border-stone-200 bg-white shadow-xl shadow-stone-200/60 p-5">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="inline-block w-5 h-5 rounded bg-ink text-white grid place-items-center text-[11px] font-extrabold" aria-hidden="true">U</span>
-            <span class="text-sm font-semibold">Underbook checked 8 other sites</span>
-          </div>
-          <div class="flex items-center justify-between text-sm py-2 border-b border-stone-100">
-            <span class="text-slate-500">You're viewing · Booking.com</span>
-            <span class="font-semibold text-slate-700">$318/nt</span>
-          </div>
-          <div class="flex items-center justify-between text-sm py-2.5">
-            <span class="text-slate-700">We found · Vio.com</span>
-            <span class="font-bold text-emerald-700">$272/nt &nbsp;−$46</span>
-          </div>
-          <div class="my-3">
-            <span class="text-xs font-medium px-2 py-1 rounded-md bg-amber-50 text-amber-800">⚠ Vio.com doesn't name the room. Check it before you book.</span>
-          </div>
-          <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=home&amp;utm_campaign=card" target="_blank" rel="noopener" data-cta="preview" class="ub-install block text-center w-full bg-ink text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-ink/90 transition">Add the Chrome extension, free</a>
-        </div>
-      </div>
+      <!-- right: a real capture of the card, computers only (2026-11-30, outside review LOOK.md change 2: the drawn
+           "Preview" box and its made-up figures are gone). Source: data/ios/2026-11-13/store-0572/mac/01-booking-denver-lower-0.5.72.png,
+           the shipped card on the live Booking.com page with a saved Google Hotels answer of 2026-10-12 (saved-answers.json). -->
+      <figure class="ub-desk-only">
+        <img src="/assets/images/card-booking-denver-900.webp" srcset="/assets/images/card-booking-denver-900.webp 900w, /assets/images/card-booking-denver-1500.webp 1500w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="708" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-stone-200 shadow-xl shadow-stone-200/60" alt="The Underbook card on Booking.com's page for Sonesta Denver Downtown: Booking.com about $135 a night all-in, Vio.com $104 a night all-in, and a note that Vio.com does not name the room" />
+        <figcaption class="text-xs text-slate-500 mt-3 leading-relaxed">A real capture, not a drawing: the card on Booking.com's page for Sonesta Denver Downtown, Dec 9 to 13, 2 adults. Prices as Google Hotels listed them on Oct 12, 2026; captured Nov 13, 2026.</figcaption>
+        <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=home&amp;utm_campaign=card" target="_blank" rel="noopener" data-cta="preview" class="ub-install mt-4 block text-center w-full bg-ink text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-ink/90 transition">Add the Chrome extension, free</a>
+      </figure>
     </div>
 
   </section>

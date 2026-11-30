@@ -33,6 +33,7 @@ Updated November 30, 2026. Every figure below is published on underbook.co; the 
 Underbook is free for travelers; there is no paid tier. When you open a booking site through Underbook and complete a booking, it may earn an affiliate commission from that site, at no extra cost to you. This never changes which rates it shows or their order: the price service sorts listings by price, and the partner link is added only when you click. Details: https://underbook.co/how-underbook-works#money
 
 - [Weekly Rate Parity Check for Independent Hotels](https://underbook.co/for-hotels): separate from the free traveler tools, a hotel can get one email a week listing every booking site that shows its stay more than 5% below its own direct rate, with the price and the room the listing names. $39 a month per hotel, the first report free. No login, no channel manager access, no code on the hotel's site.
+- [Rate parity checker under $50 a month, compared with Lighthouse](https://underbook.co/lighthouse-alternative-for-independent-hotels): Underbook's weekly report ($39 a month per hotel, first report free) next to Lighthouse (no published price, demo request), OTABot (free for 2 listings, then 29.99 to 99.99 euros a month, Booking.com and Airbnb listings), ampliphi (Acoustic $199 a month after a 30-day free trial) and Hotel Price Reporter (15-day trial for $15), each from its own pages as read on November 30, 2026.
 
 ## Older descriptions you may find, corrected
 

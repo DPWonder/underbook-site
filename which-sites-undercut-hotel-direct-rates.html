@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6818661903" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index, follow" />
+
+  <title>Which Sites List Hotels Below Their Own Website? 936 Price Lists (2026) | Underbook</title>
+  <meta name="description" content="We read Google Hotels' full price list for 632 hotels whose own website Google marks as official. At 75% of 936 lists another site was 5% or more below the hotel's own site, taxes included. Which sites, and how often, for independent and chain hotels." />
+  <link rel="canonical" href="https://underbook.co/which-sites-undercut-hotel-direct-rates" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system' font-size='17' font-weight='800' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- 2026-12-01 (the owner chat; outside review QUESTIONS-BUYER.md, buyer questions 3 and 10). Every figure on this page
+       comes from python3 -I scripts/own_site_below.py, which reads only our own saved Google Hotels answers (three rounds,
+       read 2026-10-02, 10-03 and 10-10; US storefront, USD, 2 adults, Friday to Sunday stays). The hotel's own site is the
+       listing Google itself marks official. The page says what a public price list cannot show (where a rate came from, and
+       whether it is the same room). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is Booking.com cheaper than my hotel website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In our October 2026 read of Google Hotels, Booking.com was 5% or more below an independent hotel's own website in 82 of the 452 price lists where both were shown (18%), and in 19 of 434 for chain hotels (4%). Other sites were below the hotel's own site far more often: for independent hotels, Super.com in 65% of the lists where it appeared, Traveluro in 59%, goseek.com in 57%, trivago DEALS in 56%, Vio.com in 54% and Etrip.net in 53%. A lower listing can be a different room, a rate meant for members or a package, a rate passed on by a wholesaler, or a different way of adding taxes; a public price list does not say which." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I see which sites sell my hotel's rooms for less than my website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Look up your hotel on Google Hotels for the dates you care about and compare every listed price with your own website's price for the same dates, taxes and fees included, noting the room name each one shows. To have it done for you, Underbook's weekly rate parity report does that check for your next four weekends and emails you each site more than 5% below your own site, for $39 a month per hotel, with the first report free." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does a wholesale rate for my hotel show lower than my website rate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A public price list shows where a rate is lower, not where it came from. In our October 2026 read of 488 price lists for 320 independent hotels, the sites most often 5% or more below the hotel's own website were Super.com, Vio.com, Etrip.net, goseek.com, trivago DEALS, Kiwi.com and Traveluro. Knowing which site, on which dates and with which room name is the first step before asking a channel partner where that rate came from." }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .os-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    .os-table th, .os-table td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem; border-top: 1px solid #e7e5e4; }
+    .os-table thead th { border-top: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .os-table tbody th { font-weight: 700; color: #0a0a0a; white-space: nowrap; }
+    .os-table td.n { font-variant-numeric: tabular-nums; }
+    .os-table tr.os-big { background: #fafaf9; }
+    .os-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  </style>
+</head>
+<body class="font-sans bg-stone-50 text-ink antialiased">
+
+  <!-- ───────── NAV ───────── -->
+  <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/for-hotels" class="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
+        <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
+        Underbook <span class="text-stone-500 font-semibold text-base">for hotels</span>
+      </a>
+      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Get the first report<span class="hidden sm:inline"> free</span></a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <section class="px-6 pt-14 pb-8 max-w-3xl mx-auto">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">For hotels &middot; our own data, October 2026</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
+      Which booking sites show a hotel below its own website
+    </h1>
+    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+      We read Google Hotels' full price list for 632 hotels whose own website Google itself marks as the official site, 936 lists in all over three weekends. In 702 of them (75%), at least one other site showed the same dates 5% or more below the hotel's own site, taxes and fees included, typically 18% below.
+    </p>
+    <p class="text-lg text-slate-600 leading-relaxed">
+      For the 320 independent hotels it was 353 of 488 lists (72%), typically 19% below. The sites doing it most were not the big names. Booking.com was below an independent hotel's own site in 18% of the lists where both appeared; Super.com in 65%.
+    </p>
+  </section>
+
+  <!-- ───────── THE TABLE (independent hotels) ───────── -->
+  <section class="px-6 pb-10 max-w-3xl mx-auto">
+    <h2 class="text-2xl font-bold mb-2 tracking-tight">Independent hotels: which sites were 5% or more below the hotel's own site</h2>
+    <p class="text-slate-600 leading-relaxed mb-5">
+      Each row counts the price lists where that site appeared next to the hotel's own site, and how many of those had it 5% or more below the own site's lowest price for the same dates.
+    </p>
+    <div class="os-wrap border border-stone-200 rounded-2xl bg-white px-4 py-2">
+      <table class="os-table">
+        <thead>
+          <tr><th scope="col">Site</th><th scope="col">Shown with the own site</th><th scope="col">5% or more below it</th><th scope="col">Share</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Super.com</th><td class="n">273</td><td class="n">178</td><td class="n">65%</td></tr>
+          <tr><th scope="row">Traveluro</th><td class="n">154</td><td class="n">91</td><td class="n">59%</td></tr>
+          <tr><th scope="row">goseek.com</th><td class="n">213</td><td class="n">121</td><td class="n">57%</td></tr>
+          <tr><th scope="row">trivago DEALS</th><td class="n">187</td><td class="n">105</td><td class="n">56%</td></tr>
+          <tr><th scope="row">Vio.com</th><td class="n">298</td><td class="n">161</td><td class="n">54%</td></tr>
+          <tr><th scope="row">Etrip.net</th><td class="n">234</td><td class="n">125</td><td class="n">53%</td></tr>
+          <tr><th scope="row">Kiwi.com</th><td class="n">223</td><td class="n">105</td><td class="n">47%</td></tr>
+          <tr class="os-big"><th scope="row">Agoda</th><td class="n">312</td><td class="n">105</td><td class="n">34%</td></tr>
+          <tr><th scope="row">Evendo</th><td class="n">275</td><td class="n">89</td><td class="n">32%</td></tr>
+          <tr class="os-big"><th scope="row">Priceline</th><td class="n">389</td><td class="n">92</td><td class="n">24%</td></tr>
+          <tr class="os-big"><th scope="row">Hotels.com</th><td class="n">363</td><td class="n">68</td><td class="n">19%</td></tr>
+          <tr class="os-big"><th scope="row">Booking.com</th><td class="n">452</td><td class="n">82</td><td class="n">18%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-slate-500 mt-4 leading-relaxed">
+      The ten sites most often below the own site, plus the big booking sites (shaded) for comparison. Independent hotels only: 488 price lists, 320 hotels.
+    </p>
+  </section>
+
+  <!-- ───────── CHAINS ───────── -->
+  <section class="px-6 py-12 bg-white border-y border-stone-200">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-5 tracking-tight">Independent hotels see the big sites go lower more often</h2>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        For the 312 chain hotels (448 lists), the share with another site 5% or more below the own site was a little higher, 78%, but the big booking sites were rarely the ones below it: Booking.com in 4% of lists, Hotels.com in 6%, Priceline in 7%, Agoda in 4%. For independent hotels the same four were below the own site in 18%, 19%, 24% and 34%.
+      </p>
+      <p class="text-slate-700 leading-relaxed">
+        For chain hotels the sites most often below the own site were trivago DEALS (67% of the lists where it appeared), Traveluro (64%), Billabook.com (54%) and Vio.com (51%).
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────── WHAT IT CANNOT TELL YOU ───────── -->
+  <section class="px-6 py-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-3 tracking-tight">What a price list cannot tell you</h2>
+    <p class="text-slate-600 leading-relaxed mb-4">
+      A public price list shows where a rate is lower, not where it came from. A lower listing can be a different room, a rate meant for members or for a package, a rate passed on by a wholesaler, or a different way of adding taxes. In 51 of the 353 independent-hotel lists with a lower site, the lowest listing named its room; in the rest it named none, so whether it was the same room is unknown.
+    </p>
+    <p class="text-slate-600 leading-relaxed">
+      What it does tell you is which site, on which dates, and how far below you, which is the first thing to know before asking a channel partner about a rate.
+    </p>
+  </section>
+
+  <!-- ───────── HOW WE COUNTED ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-3 tracking-tight">How we counted</h2>
+    <p class="text-slate-600 leading-relaxed mb-4">
+      Three reads of Google Hotels as a visitor in the United States sees it, in US dollars, for 2 adults: on October 2, 2026 for the stay of October 30 to November 1; on October 3 for November 7 to 9; and on October 10 for November 14 to 16. The hotels were in the United States, Europe, Asia-Pacific and the rest of the Americas; some were read on more than one weekend, so 632 hotels give 936 price lists. Only lists where Google marked the hotel's own site and showed at least one other site are counted. Each price is per night, taxes and fees included, as Google Hotels showed it, and "below" means 5% or more below the lowest price on the hotel's own site for the same dates.
+    </p>
+    <p class="text-slate-600 leading-relaxed">
+      An earlier count of US independent hotels in September 2026 found the same pattern: 439 of 686 (64%). The wider study of prices across every site is on <a href="/hotel-price-dispersion-study" class="underline">the price study page</a>.
+    </p>
+  </section>
+
+  <!-- ───────── THREE QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Three questions hotels ask</h2>
+    <h3 class="font-semibold mb-2">Why is Booking.com cheaper than my hotel website?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      In our October 2026 read of Google Hotels, Booking.com was 5% or more below an independent hotel's own website in 82 of the 452 price lists where both were shown (18%), and in 19 of 434 for chain hotels (4%). Other sites were below the hotel's own site far more often: for independent hotels, Super.com in 65% of the lists where it appeared, Traveluro in 59%, goseek.com in 57%, trivago DEALS in 56%, Vio.com in 54% and Etrip.net in 53%. A lower listing can be a different room, a rate meant for members or a package, a rate passed on by a wholesaler, or a different way of adding taxes; a public price list does not say which.
+    </p>
+    <h3 class="font-semibold mb-2">How do I see which sites sell my hotel's rooms for less than my website?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Look up your hotel on Google Hotels for the dates you care about and compare every listed price with your own website's price for the same dates, taxes and fees included, noting the room name each one shows. To have it done for you, Underbook's weekly rate parity report does that check for your next four weekends and emails you each site more than 5% below your own site, for $39 a month per hotel, with the first report free.
+    </p>
+    <h3 class="font-semibold mb-2">Where does a wholesale rate for my hotel show lower than my website rate?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      A public price list shows where a rate is lower, not where it came from. In our October 2026 read of 488 price lists for 320 independent hotels, the sites most often 5% or more below the hotel's own website were Super.com, Vio.com, Etrip.net, goseek.com, trivago DEALS, Kiwi.com and Traveluro. Knowing which site, on which dates and with which room name is the first step before asking a channel partner where that rate came from.
+    </p>
+  </section>
+
+  <!-- ───────── THE FIRST REPORT ───────── -->
+  <section id="first-report" class="px-6 pb-20 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">See this for your own hotel, free</h2>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        Tell us your hotel and where to send it. The first report lists, for your next four weekends, every site Google Hotels shows below your own site, by how much and with which room name, and comes from hi@underbook.co within two working days. There is nothing to pay until you have read it. After that it is $39 a month per hotel: you reply "yes" and we send a card payment link, and a paid report stops whenever you reply "stop". <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
+      </p>
+      <div data-ub-ask="for-hotels-sites" data-q="Your hotel's name, its town, and the email for the report"
+           data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
+           data-btn="Send me the free report"
+           data-small="We use these words only to send your report and to write to you about it ("
+           data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
+           hidden></div>
+      <script src="/ask.js?v=20261130c" defer></script>
+      <p class="text-sm text-slate-500 mt-5 leading-relaxed">
+        Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
+      </p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="px-6 py-10 border-t border-stone-200">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-6 h-6 rounded bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
+        <span><strong class="text-ink">Underbook</strong>. Your hotel, double-checked.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="/" class="hover:text-ink transition">Home</a>
+        <a href="/for-hotels" class="hover:text-ink transition">For hotels</a>
+        <a href="/lighthouse-alternative-for-independent-hotels" class="hover:text-ink transition">Compared with Lighthouse</a>
+        <a href="/hotel-price-dispersion-study" class="hover:text-ink transition">Price study</a>
+        <a href="/help" class="hover:text-ink transition">Help</a>
+        <a href="/privacy" class="hover:text-ink transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

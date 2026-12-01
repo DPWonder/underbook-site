@@ -67,6 +67,13 @@
       b.setAttribute('aria-label', f);
       return b;
     });
+    // ?hotel= (2026-12-01, Lighthouse teardown play 1): the checker's line for the hotel itself hands over the hotel it
+    // checked, so a field whose name starts with "Hotel" starts filled with it (the visitor can change it). Nothing is sent
+    // until the visitor presses the button, the same as before.
+    try {
+      var hq = (new URLSearchParams(location.search).get('hotel') || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+      if (hq) for (var hi = 0; hi < boxes.length; hi++) { if (/^hotel/i.test(fields[hi]) && !boxes[hi].value) boxes[hi].value = hq; }
+    } catch (x) {}
     var btn = el('button', 'padding:10px 18px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:600;font-size:16px;cursor:pointer;', btnText);
     btn.type = 'submit';
     var small = el('p', 'margin:8px 0 0;font-size:12px;color:#64748b;');

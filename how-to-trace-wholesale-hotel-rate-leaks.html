@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6818661903" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index, follow" />
+  <title>How to Trace Wholesale Hotel Rate Leaks on Google Hotels | Underbook</title>
+  <meta name="description" content="A site below your direct rate on Google Hotels? Check it is the same stay, find who supplied it with a refundable test booking, then act. October 2026 figures." />
+  <link rel="canonical" href="https://underbook.co/how-to-trace-wholesale-hotel-rate-leaks" />
+  <meta property="og:title" content="How to Trace Wholesale Hotel Rate Leaks on Google Hotels" />
+  <meta property="og:description" content="A site below your direct rate on Google Hotels? Check it is the same stay, find who supplied it with a refundable test booking, then act. October 2026 figures." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://underbook.co/how-to-trace-wholesale-hotel-rate-leaks" />
+  <meta property="og:image" content="https://underbook.co/assets/images/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system' font-size='17' font-weight='800' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <!-- 2026-12-01 (helper draft for the owner, from the Lighthouse teardown of 12/01). Goes one step past
+       /how-to-do-hotel-rate-parity-testing step 3: how a hotel traces a lower rate to the company that supplied it.
+       Every figure is from our own live pages, read 2026-12-01: /which-sites-undercut-hotel-direct-rates (our stored Google
+       Hotels answers read 2026-10-02, 10-03 and 10-10) and /hotel-price-dispersion-study (the September 22, 2026 snapshot);
+       the report's terms are those on /for-hotels. Steps 2 to 4 are general method, never a fact about a named company.
+       Each sentence and its source: _work/underbook/teardown_lh_1201/drafts/wholesale-FACTS.md. One site in the October
+       table is left out of the list on purpose, because its name holds a word this page does not use (see the FACTS file). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Trace Wholesale Hotel Rate Leaks on Google Hotels",
+    "description": "A site below your direct rate on Google Hotels? Check it is the same stay, find who supplied it with a refundable test booking, then act. October 2026 figures.",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Organization",
+      "name": "Underbook"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Underbook"
+    },
+    "mainEntityOfPage": "https://underbook.co/how-to-trace-wholesale-hotel-rate-leaks",
+    "isBasedOn": [
+      "https://underbook.co/which-sites-undercut-hotel-direct-rates",
+      "https://underbook.co/hotel-price-dispersion-study",
+      "https://underbook.co/how-to-do-hotel-rate-parity-testing"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is my hotel cheaper on Super.com than on my own website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A public price list cannot say why; it shows only that the price is lower. In our October 2026 read of Google Hotels, Super.com was 5% or more below an independent hotel's own website in 178 of the 273 price lists where both appeared (65%). A lower listing can be a different room, a member or package rate, a rate passed on by a wholesaler, or a different way of adding taxes. Check first that it is the same stay; then a refundable test booking shows which company holds the booking." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find out which wholesaler a lower rate for my hotel came from?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Make a refundable test booking on the lower site, read the confirmation and any voucher for the name of the company that holds the booking or issues the voucher, and see which channel and rate code it arrives under at your hotel. Look that name up against the wholesalers and bed banks you, your channel manager or your contracts send rates to, then cancel inside the free cancellation window." }
+      },
+      {
+        "@type": "Question",
+        "name": "What can a hotel do when a wholesale rate shows below its direct price?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tell the wholesaler or the site, with the stay dates, the price shown and your own price for the same stay; check what your contract says about selling the rate to the public; give each wholesaler its own rate code so the next one can be traced; and look up the same dates again a week later. Underbook's weekly rate parity report shows which sites are more than 5% below your own site for your next four weekends, for $39 a month per hotel, with the first report free." }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="font-sans bg-stone-50 text-ink antialiased">
+  <!-- ───────── NAV ───────── -->
+  <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/for-hotels" class="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
+        <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
+        Underbook <span class="text-stone-500 font-semibold text-base">for hotels</span>
+      </a>
+      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Get the first report<span class="hidden sm:inline"> free</span></a>
+    </div>
+  </nav>
+  <main id="main">
+  <section class="px-6 pt-14 pb-8 max-w-3xl mx-auto">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">For hotels &middot; tracing a lower rate to its source</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
+      How to trace a wholesale rate leak on Google Hotels, in four steps
+    </h1>
+    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+      When a site such as Super.com, Traveluro or goseek.com shows your rooms below your own website on Google Hotels, the price list tells you where the rate is lower, not where it came from. To trace it: write down which sites and dates show the lower price, check that it is really the same stay, make a refundable test booking to see which company holds it, then tell that company with the dates and prices and look again a week later.
+    </p>
+    <p class="text-lg text-slate-600 leading-relaxed">
+      It is worth the time: in our October 2026 read of Google Hotels, another site was 5% or more below an independent hotel's own website in 353 of 488 price lists (72%), typically 19% below, taxes and fees included. This guide goes one step past <a href="/how-to-do-hotel-rate-parity-testing" class="underline">hotel rate parity testing, step by step</a>, which shows how to find those sites. Here is how to find where one of their rates came from.
+    </p>
+  </section>
+
+  <!-- ───────── THE FIRST REPORT, NEAR THE TOP (same source tag as the box at the end; ask.js draws both) ───────── -->
+  <section id="first-report" class="px-6 pb-10 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <h2 class="text-xl font-bold mb-3 tracking-tight">Have step 1 done for you each week</h2>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        Underbook's weekly report lists, for your next four weekends, every site Google Hotels shows below your own site, by how much and with which room name. It is $39 a month per hotel. The first report is free, comes from hi@underbook.co within two working days, and there is nothing to pay until you have read it. <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
+      </p>
+      <div data-ub-ask="for-hotels-leaks" data-q="Your hotel's name, its town, and the email for the report"
+           data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
+           data-btn="Send me the free report"
+           data-small="We use these words only to send your report and to write to you about it ("
+           data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
+           hidden></div>
+    </div>
+  </section>
+
+  <!-- ───────── STEP 1 ───────── -->
+  <section class="px-6 pb-10 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">1. Write down which sites show the lower price, and on which dates</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      Start from what the public list shows. Search your hotel on Google Hotels for the dates you care about, open the full list of prices, and for each site below your own, write down five things:
+    </p>
+    <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-2 mb-4">
+      <li>the stay dates and the number of guests;</li>
+      <li>its price, with taxes and fees;</li>
+      <li>your own website's price for the same stay;</li>
+      <li>the room name it shows, or that it shows none;</li>
+      <li>the day you looked.</li>
+    </ul>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      Look at more than one date. A gap that shows on many dates is the one to trace first. The check by hand is step 2 of <a href="/how-to-do-hotel-rate-parity-testing" class="underline">our rate parity testing guide</a>.
+    </p>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      In our October 2026 read of 488 price lists for 320 independent hotels, the three sites named above were among those most often 5% or more below the hotel's own site, in this share of the lists where each appeared:
+    </p>
+    <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-1 mb-4">
+      <li>Super.com: 178 of 273 (65%)</li>
+      <li>Traveluro: 91 of 154 (59%)</li>
+      <li>goseek.com: 121 of 213 (57%)</li>
+      <li>Booking.com, for comparison: 82 of 452 (18%)</li>
+    </ul>
+    <p class="text-slate-700 leading-relaxed">
+      Others in the same read: Vio.com 161 of 298 (54%), Etrip.net 125 of 234 (53%) and Kiwi.com 105 of 223 (47%). The full table, with chain hotels, is on <a href="/which-sites-undercut-hotel-direct-rates" class="underline">which booking sites show a hotel below its own website</a>.
+    </p>
+  </section>
+
+  <!-- ───────── STEP 2 ───────── -->
+  <section class="px-6 py-12 bg-white border-y border-stone-200">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">2. Check that it is really the same stay</h2>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        A lower price is only your rate showing up somewhere else if it is the same stay. Open the lower site for the same dates and compare it with your own website's offer, line by line:
+      </p>
+      <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-2 mb-4">
+        <li><strong>The room.</strong> The same room name and bed type, or one that is clearly the same room.</li>
+        <li><strong>The board.</strong> Room only against room only, or breakfast included on both sides.</li>
+        <li><strong>The cancellation terms.</strong> A prepaid, non-refundable rate is not the same offer as a free-cancellation one.</li>
+        <li><strong>The guests and nights.</strong> The same number of adults and the same nights.</li>
+        <li><strong>Taxes and fees.</strong> The total with taxes and fees on both sides, counted the same way. Some sites add them only at the last step.</li>
+        <li><strong>Who can book it.</strong> A price shown only to signed-in members, or only with a flight or a package, is a different kind of rate.</li>
+      </ul>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        Many lower listings do not say which room they are. In our October 2026 read, the lowest listing named its room in only 51 of the 353 independent-hotel lists with a lower site. In the September 22, 2026 snapshot of <a href="/hotel-price-dispersion-study" class="underline">our price study</a>, Super.com was the lowest-priced listing at 116 hotels and named a room at 0 of them. When the list names no room, the lower site's own page, or the test booking in step 3, is where you find out.
+      </p>
+      <p class="text-slate-700 leading-relaxed">
+        If the room, the board or the terms differ, compare the lower price with your own price for that same room and those same terms before you treat it as a leak.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────── STEP 3 ───────── -->
+  <section class="px-6 py-12 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">3. Find out which company supplied the rate</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      The price list cannot tell you where a rate came from. A booking can tell you more. This is the step that turns a lower price into a company name you can write to.
+    </p>
+    <ol class="list-decimal pl-6 text-slate-700 leading-relaxed space-y-2 mb-4">
+      <li><strong>Make a test booking on the lower site,</strong> for a rate with free cancellation, on dates far enough ahead that the free window is still open. Tell your front desk the name it is under, so it is not counted as a real guest.</li>
+      <li><strong>Read the confirmation and any voucher in full,</strong> small print included. Look for the name of the company that holds the booking, takes the payment or issues the voucher. It is not always the site you booked on.</li>
+      <li><strong>Watch for the booking to arrive at your hotel.</strong> If it comes in through your channel manager or property system, the channel and the rate code it arrives under show which of your connections it came through.</li>
+      <li><strong>Look the name up against your own list:</strong> the wholesalers and bed banks you, your channel manager or your contracts send rates to. If it is not one you work with directly, ask the partners you do send rates to whether they pass rates on to it.</li>
+      <li><strong>Cancel inside the free cancellation window,</strong> and keep the cancellation email.</li>
+    </ol>
+    <p class="text-slate-700 leading-relaxed">
+      If the lower rate is prepaid and non-refundable, do not book it to test. Go as far as the last page before payment, and read what it says about who provides the booking and on what terms.
+    </p>
+  </section>
+
+  <!-- ───────── STEP 4 ───────── -->
+  <section class="px-6 py-12 bg-white border-y border-stone-200">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">4. What the hotel can do about it</h2>
+      <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-3">
+        <li><strong>Tell the company, with the facts.</strong> Write to the wholesaler or the site with the stay dates, the price shown and where, your own price for the same stay, the day you looked and a screenshot of the price list. Keep it to what you saw.</li>
+        <li><strong>Read your contract.</strong> Check what your contract with that wholesaler says about selling the rate to the public on its own.</li>
+        <li><strong>Give each wholesaler its own rate code.</strong> The next time a lower rate shows up, the rate code on the test booking tells you whose it was, without a second hunt.</li>
+        <li><strong>Look again a week later.</strong> Check the same dates, and the next ones, a week after you wrote. Note whether the gap is gone, smaller or the same, next to the day you wrote and the answer you got.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── WHAT A LIST CAN AND CANNOT TELL YOU ───────── -->
+  <section class="px-6 py-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-3 tracking-tight">What a price list shows, and what it does not</h2>
+    <p class="text-slate-600 leading-relaxed">
+      A public price list shows where a rate is lower, not where it came from. A lower listing can be a rate passed on by a wholesaler, a member or package rate, a different room, or a different way of adding taxes. The list tells you which site, on which dates and how far below you, which is what you need before steps 2 to 4. It cannot tell you who supplied the rate, and a lower price on its own is not proof that anyone broke a contract.
+    </p>
+  </section>
+
+  <!-- ───────── STEP 1 EVERY WEEK ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">Step 1 every week, by email</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      Underbook's weekly rate parity report does step 1 for your next four weekends, or the dates you pick: one email every Monday with each site more than 5% below your own direct rate, its price, the room name it shows (or that it shows none), how far below you it is, and which sites started or stopped since last week. It reads the public prices a guest sees: no login, no channel manager access, no code on your site. Steps 2 to 4 stay with you, because only a booking and your own contracts can say where a rate came from. It is $39 a month per hotel, and the first report is free.
+    </p>
+    <p class="text-slate-700 leading-relaxed">
+      <a href="/for-hotels" class="underline">How the weekly report works</a> &middot; <a href="/for-hotels#sample-report" class="underline">See a sample report</a> &middot; <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How it compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>
+    </p>
+  </section>
+
+  <!-- ───────── THREE QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Three questions hotels ask</h2>
+    <h3 class="font-semibold mb-2">Why is my hotel cheaper on Super.com than on my own website?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      A public price list cannot say why; it shows only that the price is lower. In our October 2026 read of Google Hotels, Super.com was 5% or more below an independent hotel's own website in 178 of the 273 price lists where both appeared (65%). A lower listing can be a different room, a member or package rate, a rate passed on by a wholesaler, or a different way of adding taxes. Check first that it is the same stay; then a refundable test booking shows which company holds the booking.
+    </p>
+    <h3 class="font-semibold mb-2">How do I find out which wholesaler a lower rate for my hotel came from?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Make a refundable test booking on the lower site, read the confirmation and any voucher for the name of the company that holds the booking or issues the voucher, and see which channel and rate code it arrives under at your hotel. Look that name up against the wholesalers and bed banks you, your channel manager or your contracts send rates to, then cancel inside the free cancellation window.
+    </p>
+    <h3 class="font-semibold mb-2">What can a hotel do when a wholesale rate shows below its direct price?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      Tell the wholesaler or the site, with the stay dates, the price shown and your own price for the same stay; check what your contract says about selling the rate to the public; give each wholesaler its own rate code so the next one can be traced; and look up the same dates again a week later. Underbook's weekly rate parity report shows which sites are more than 5% below your own site for your next four weekends, for $39 a month per hotel, with the first report free.
+    </p>
+  </section>
+
+  <!-- ───────── THE FIRST REPORT, AT THE END ───────── -->
+  <section id="first-report-end" class="px-6 pb-20 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">Get the first report for your hotel, free</h2>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        Tell us your hotel and where to send it. The first report lists, for your next four weekends, every site Google Hotels shows below your own site, by how much and with which room name, and comes from hi@underbook.co within two working days. There is nothing to pay until you have read it. After that it is $39 a month per hotel: you reply "yes" and we send a card payment link, and a paid report stops whenever you reply "stop". <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
+      </p>
+      <div data-ub-ask="for-hotels-leaks" data-q="Your hotel's name, its town, and the email for the report"
+           data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
+           data-btn="Send me the free report"
+           data-small="We use these words only to send your report and to write to you about it ("
+           data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
+           hidden></div>
+      <!-- Loaded once for the page: ask.js draws every [data-ub-ask] box, so a second script tag would draw each box twice. -->
+      <script src="/ask.js?v=20261130c" defer></script>
+      <p class="text-sm text-slate-500 mt-5 leading-relaxed">
+        Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
+      </p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="px-6 py-10 border-t border-stone-200">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-6 h-6 rounded bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
+        <span><strong class="text-ink">Underbook</strong>. Your hotel, double-checked.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="/" class="hover:text-ink transition">Home</a>
+        <a href="/for-hotels" class="hover:text-ink transition">For hotels</a>
+        <a href="/lighthouse-alternative-for-independent-hotels" class="hover:text-ink transition">Compared with Lighthouse</a>
+        <a href="/how-to-do-hotel-rate-parity-testing" class="hover:text-ink transition">Rate parity testing</a>
+        <a href="/hotel-price-dispersion-study" class="hover:text-ink transition">Price study</a>
+        <a href="/help" class="hover:text-ink transition">Help</a>
+        <a href="/privacy" class="hover:text-ink transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

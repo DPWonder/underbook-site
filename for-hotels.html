@@ -49,7 +49,7 @@
       {
         "@type": "Question",
         "name": "What does Underbook's rate parity check cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. A paid report stops whenever you reply \"stop\"." }
+        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
       }
     ]
   }
@@ -148,6 +148,9 @@
       <p class="text-sm text-slate-600 leading-relaxed">
         18 of the other 22 sites showed the stay below the hotel's own price. The lowest listing named no room, so a guest could not tell whether it was the same room. Prices are a night with taxes and fees. The full method is in our <a href="/hotel-price-dispersion-study" class="underline">price study</a>.
       </p>
+      <p class="text-sm text-slate-700 leading-relaxed mt-3">
+        That is a $70 gap on one night. A month of the weekly report is $39.
+      </p>
     </div>
   </section>
 
@@ -214,10 +217,10 @@
     </p>
     <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
     <p class="text-slate-600 leading-relaxed">
-      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. A paid report stops whenever you reply "stop".
+      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply "stop".
     </p>
     <p class="text-slate-600 leading-relaxed mt-4">
-      <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How this compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>, from their own published prices. To do it yourself: <a href="/how-to-do-hotel-rate-parity-testing" class="underline">hotel rate parity testing, step by step</a>.
+      <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How this compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>, from their own published prices, and <a href="/rategain-alternative-for-independent-hotels" class="underline">with RateGain</a>. To do it yourself: <a href="/how-to-do-hotel-rate-parity-testing" class="underline">hotel rate parity testing, step by step</a>, then <a href="/how-to-trace-wholesale-hotel-rate-leaks" class="underline">how to trace a wholesale rate leak</a>.
     </p>
   </section>
 
@@ -259,6 +262,8 @@
         var U = 'https://underbook-backend.underbook.workers.dev/event';
         var evs = ['forhotels_view'];
         if (/[?&]o=/.test(location.search)) evs.push('forhotels_view_mail');
+        // forhotels_view_checker (2026-12-01): the visit came from the line for the hotel itself under a checker result.
+        if (/[?&]from=checker\b/.test(location.search)) evs.push('forhotels_view_checker');
         evs.forEach(function (ev) {
           var body = JSON.stringify({ ev: ev }), sent = false;
           try { sent = !!(n.sendBeacon && n.sendBeacon(U, body)); } catch (x) {}

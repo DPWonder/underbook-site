@@ -1052,8 +1052,14 @@
           '<div class="text-right shrink-0"><p class="font-bold">' + fmt(all, cur) + '</p>' +
           rowOpen(link, s.source, all, cur) + '</div></li>';
       }).join('');
+      // For the hotel itself (2026-12-01, Lighthouse teardown play 1: its free tool starts with "find your hotel"; ours had
+      // no way from a result to /for-hotels). On a result that shows a lower site, English pages only, one quiet line at the
+      // end of the list: the person who runs this hotel can get this list every Monday. ?from=checker counts the visit
+      // (forhotels_view_checker) and ?hotel= fills the form's hotel box. Part of the list, so each new result redraws it.
+      var forHotel = (verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER') && (!window.UBI18N || UBI18N.lang === 'en') ?
+        '<p class="text-sm text-slate-700 mt-3 pt-3 border-t border-stone-100"><strong class="text-ink">Run this hotel?</strong> Get this list for your own hotel by email every Monday, for your next four weekends. <a href="/for-hotels?from=checker&amp;hotel=' + encodeURIComponent(String(stay.hotel || '').slice(0, 100)) + '" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">The first report is free</a>, then $39 a month.</p>' : '';
       $('sites').innerHTML = nearBlock + '<p class="text-sm font-semibold mb-1">' + (a.feesUnverified ? T('Listed price per night, by site (fees may be missing)') : T('All-in price per night, by site')) + '</p><ul class="list-none">' + rows + '</ul>' +
-        (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '');
+        (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '') + forHotel;
       $('receipt').textContent = receiptText(nSites, cur);
       allInNote(!a.feesUnverified);
       // Share this check (2026-10-01): bound to the stay this result is for, so editing the form before checking again

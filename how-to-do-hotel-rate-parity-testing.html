@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6818661903" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="robots" content="index, follow" />
+  <title>Hotel Rate Parity Testing, Step by Step | Underbook</title>
+  <meta name="description" content="How to test rate parity for one hotel: compare like for like, check Google Hotels weekly for free, look at wholesale sites first. Our October 2026 figures." />
+  <link rel="canonical" href="https://underbook.co/how-to-do-hotel-rate-parity-testing" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system' font-size='17' font-weight='800' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <!-- 2026-12-01 (traffic owner; outside review TODAY.md 12/01 fix 2, buyer questions Q4 and Q8, typed phrases "hotel rate
+       parity testing" and "rate parity monitoring" from our own Google autocomplete read of 12/01). Every figure is from
+       /which-sites-undercut-hotel-direct-rates (python3 -I scripts/own_site_below.py, our saved Google Hotels answers read
+       2026-10-02, 10-03 and 10-10); the report's terms are those on /for-hotels. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I do hotel rate parity testing for my own hotel?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Search your hotel on Google Hotels for one date, open the full price list, and compare every site's price with your own website's price for the same stay, taxes and fees included. Count a site only when the room and the cancellation terms match yours. Repeat it each week for the dates you care about." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a simple way to do rate parity monitoring for one hotel?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Check Google Hotels by hand once a week, or have it done: Underbook's weekly rate parity report checks your next four weekends and emails you each site more than 5% below your own site, for $39 a month per hotel, with the first report free." }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="font-sans bg-stone-50 text-ink antialiased">
+  <!-- ───────── NAV ───────── -->
+  <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/for-hotels" class="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
+        <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
+        Underbook <span class="text-stone-500 font-semibold text-base">for hotels</span>
+      </a>
+      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Get the first report<span class="hidden sm:inline"> free</span></a>
+    </div>
+  </nav>
+  <main id="main">
+  <section class="px-6 pt-14 pb-8 max-w-3xl mx-auto">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">For hotels &middot; rate parity testing, step by step</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
+      Hotel rate parity testing for one hotel, in four steps
+    </h1>
+    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+      Rate parity testing means checking whether booking sites show your stay below your own website's price for the same dates. For one hotel it needs no software: Google Hotels already lists most of the sites selling your rooms, next to your own site.
+    </p>
+    <p class="text-lg text-slate-600 leading-relaxed">
+      It is worth doing. In our own October 2026 read of Google Hotels, another site was 5% or more below an independent hotel's own website in 353 of 488 price lists (72%), typically 19% below, taxes and fees included (<a href="/which-sites-undercut-hotel-direct-rates" class="underline">the full count</a>).
+    </p>
+  </section>
+
+  <!-- ───────── STEP 1 ───────── -->
+  <section class="px-6 pb-10 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">1. Compare like for like</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      A lower price only counts when it is the same stay. Before you call a rate a parity break, check three things against your own website's offer:
+    </p>
+    <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-2 mb-4">
+      <li><strong>The room.</strong> The same room name, or one that is clearly the same room. A lower price on a different room type is not a break.</li>
+      <li><strong>Taxes and fees.</strong> Compare the total with taxes and fees on both sides. Some sites add them only at the last step.</li>
+      <li><strong>The terms.</strong> The same cancellation terms. A prepaid, non-refundable rate is not the same offer as a free-cancellation one.</li>
+    </ul>
+    <p class="text-slate-700 leading-relaxed">
+      Many listings do not say which room they are. In our October read, the lowest listing named its room in only 51 of the 353 independent-hotel lists with a lower site; in the rest, whether it was the same room is unknown until you open the site.
+    </p>
+  </section>
+
+  <!-- ───────── STEP 2 ───────── -->
+  <section class="px-6 py-12 bg-white border-y border-stone-200">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">2. Check by hand on Google Hotels, once a week, for free</h2>
+      <ol class="list-decimal pl-6 text-slate-700 leading-relaxed space-y-2 mb-4">
+        <li>Search your hotel on Google Hotels for one date you care about, such as the next weekend, for 2 adults.</li>
+        <li>Open the full list of prices and find your own site in it.</li>
+        <li>Note every site more than 5% below your own site, its price and the room name it shows.</li>
+        <li>Open the lowest ones and check step 1: the room, the total with taxes, the terms.</li>
+        <li>Write down the date, the site and the gap, so next week you can see whether it came back.</li>
+      </ol>
+      <p class="text-slate-700 leading-relaxed">
+        For one date this is a short check. Doing it for every site and every date takes hours.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────── STEP 3 ───────── -->
+  <section class="px-6 py-12 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">3. Look first at the sites that leak wholesale rates</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      The sites most often below a hotel's own website are usually not the big names. For the 320 independent hotels in our October 2026 read (488 price lists), these were 5% or more below the hotel's own site in this share of the lists where they appeared:
+    </p>
+    <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-1 mb-4">
+      <li>Super.com: 178 of 273 (65%)</li>
+      <li>Traveluro: 91 of 154 (59%)</li>
+      <li>goseek.com: 121 of 213 (57%)</li>
+      <li>trivago DEALS: 105 of 187 (56%)</li>
+      <li>Vio.com: 161 of 298 (54%)</li>
+      <li>Booking.com, for comparison: 82 of 452 (18%)</li>
+    </ul>
+    <p class="text-slate-700 leading-relaxed">
+      A public price list shows where a rate is lower, not where it came from. A lower listing can be a rate passed on by a wholesaler, a member or package rate, a different room, or a different way of adding taxes. What the list does tell you is which site, on which dates and how far below you, which is the first thing to know before asking a channel partner about a rate. The full table, with chain hotels, is on <a href="/which-sites-undercut-hotel-direct-rates" class="underline">which booking sites show a hotel below its own website</a>.
+    </p>
+  </section>
+
+  <!-- ───────── STEP 4 ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-2xl font-bold mb-3 tracking-tight">4. Rate parity monitoring every week, by email</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">
+      If you want the check done for you, Underbook's weekly rate parity report does steps 2 and 3 for your next four weekends, or the dates you pick, and emails you each site more than 5% below your own site, with the price and the room the listing names. It is $39 a month per hotel, and the first report is free. No login, no channel manager access, no code on your site.
+    </p>
+    <p class="text-slate-700 leading-relaxed">
+      <a href="/for-hotels" class="underline">How the weekly report works</a> &middot; <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How it compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>
+    </p>
+  </section>
+
+  <!-- ───────── TWO QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <section class="px-6 pb-12 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Two questions hotels ask</h2>
+    <h3 class="font-semibold mb-2">How do I do hotel rate parity testing for my own hotel?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Search your hotel on Google Hotels for one date, open the full price list, and compare every site's price with your own website's price for the same stay, taxes and fees included. Count a site only when the room and the cancellation terms match yours. Repeat it each week for the dates you care about.
+    </p>
+    <h3 class="font-semibold mb-2">What is a simple way to do rate parity monitoring for one hotel?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      Check Google Hotels by hand once a week, or have it done: Underbook's weekly rate parity report checks your next four weekends and emails you each site more than 5% below your own site, for $39 a month per hotel, with the first report free.
+    </p>
+  </section>
+
+  <!-- ───────── THE FIRST REPORT ───────── -->
+  <section id="first-report" class="px-6 pb-20 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <h2 class="text-2xl font-bold mb-3 tracking-tight">Get the first report for your hotel, free</h2>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        Tell us your hotel and where to send it. The first report lists, for your next four weekends, every site Google Hotels shows below your own site, by how much and with which room name, and comes from hi@underbook.co within two working days. There is nothing to pay until you have read it. After that it is $39 a month per hotel: you reply "yes" and we send a card payment link, and a paid report stops whenever you reply "stop". <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
+      </p>
+      <div data-ub-ask="for-hotels-testing" data-q="Your hotel's name, its town, and the email for the report"
+           data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"
+           data-btn="Send me the free report"
+           data-small="We use these words only to send your report and to write to you about it."
+           data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
+           hidden></div>
+      <script src="/ask.js?v=20261130c" defer></script>
+      <p class="text-sm text-slate-500 mt-5 leading-relaxed">
+        Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
+      </p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="px-6 py-10 border-t border-stone-200">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-6 h-6 rounded bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
+        <span><strong class="text-ink">Underbook</strong>. Your hotel, double-checked.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="/" class="hover:text-ink transition">Home</a>
+        <a href="/for-hotels" class="hover:text-ink transition">For hotels</a>
+        <a href="/lighthouse-alternative-for-independent-hotels" class="hover:text-ink transition">Compared with Lighthouse</a>
+        <a href="/hotel-price-dispersion-study" class="hover:text-ink transition">Price study</a>
+        <a href="/help" class="hover:text-ink transition">Help</a>
+        <a href="/privacy" class="hover:text-ink transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

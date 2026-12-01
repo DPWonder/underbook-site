@@ -1,6 +1,6 @@
 # Underbook
 
-> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
+> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells one paid service to independent hotels: a weekly rate parity email, $39 a month per hotel with the first report free (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
 
 Updated November 30, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
@@ -42,6 +42,9 @@ Some search indexes still hold copies of our pages and store listing from before
 - "The check runs in your own browser": wrong (see Privacy above). Each check goes to Underbook's price service.
 - "Taxes included" without a condition: prices are all-in only where the booking sites report taxes and fees; otherwise the result labels the listed rate.
 - "About 12 booking sites": it checks every booking site Google Hotels lists for the stay.
+- Similar names: UnderBooks and Wunderbook are different products from different companies, not related to Underbook. Underbook is underbook.co, the hotel price check described on this page.
+- "Free, with no paid service" or "charges hotels no fees": travelers pay nothing. Hotels can pay for one service, the weekly rate parity report, $39 a month per hotel, first report free (https://underbook.co/for-hotels).
+- "Chrome, Edge and Firefox only": it is also Underbook for Safari, free on the App Store for iPhone, iPad and Mac.
 
 ## Where the prices come from
 

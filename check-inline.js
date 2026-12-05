@@ -428,6 +428,7 @@
         T('Open {site} at {price} a night', ov) + '</a>' +
         '<p class="text-xs text-stone-500 mt-1.5 text-center">' + (verdict === 'PARITY' ? T('The lowest listed price. Check the room and the final total on {site} before you book.', ov) : T('Check the room and the final total on {site} before you book.', ov)) + '</p>' : '';
       var tieBlock = '', nearBlock = '';
+      var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
         var adLk = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(String(u || '')); };
@@ -440,7 +441,7 @@
           var bkHtml = (bkTie
               ? '<p id="ub-tie-note" class="text-sm text-slate-600 mt-3 text-center">Booking.com lists the same price, ' + fmt(cheapAll, cur) + ' a night' + allTxt + '.</p>'
               : '<p id="ub-tie-note" data-near="1" class="text-sm text-slate-600 text-center">Booking.com lists ' + fmt(bkP, cur) + ' a night' + allTxt + ', ' + fmt(Math.round(bkP) - Math.round(cheapAll), cur) + ' more than ' + esc(c.source) + '.</p>') +
-            '<a id="ub-tie-open" href="' + esc(bkLink) + '" target="_blank" rel="noopener sponsored" data-site="Booking.com" class="block text-center mt-2' + (bkTie ? '' : ' mb-4') + ' bg-white text-ink font-bold px-5 py-3 rounded-xl text-base border border-stone-300 hover:border-ink transition">Open Booking.com at ' + fmt(bkTie ? cheapAll : bkP, cur) + '&nbsp;a&nbsp;night</a>';
+            '<a id="ub-tie-open" href="' + esc(bkLink) + '" target="_blank" rel="noopener sponsored" data-site="Booking.com" class="block text-center mt-2' + (bkTie || bkUp ? '' : ' mb-4') + ' bg-white text-ink font-bold px-5 py-3 rounded-xl text-base border border-stone-300 hover:border-ink transition">Open Booking.com at ' + fmt(bkTie ? cheapAll : bkP, cur) + '&nbsp;a&nbsp;night</a>';
           if (bkLink) { if (bkTie) tieBlock = bkHtml; else nearBlock = bkHtml; }
         }
       }
@@ -472,8 +473,11 @@
           '<div class="text-right shrink-0"><p class="font-bold">' + fmt(all, cur) + '</p>' +
           rowOpen(link, s.source, all, cur) + '</div></li>';
       }).join('');
+      var forHotel = (verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER') && (!window.UBI18N || UBI18N.lang === 'en') ?
+        '<p class="text-sm text-slate-700 mt-3 pt-3 border-t border-stone-100"><strong class="text-ink">Run this hotel?</strong> Get this list for your own hotel by email every Monday, for your next four weekends. <a href="/for-hotels?from=checker&amp;hotel=' + encodeURIComponent(String(stay.hotel || '').slice(0, 100)) + '" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">The first report is free</a>, then $39 a month.</p>' : '';
+      if (bkUp) { bkBox.innerHTML = nearBlock; bkBox.classList.toggle('hidden', !nearBlock); nearBlock = ''; }
       $('sites').innerHTML = nearBlock + '<p class="text-sm font-semibold mb-1">' + (a.feesUnverified ? T('Listed price per night, by site (fees may be missing)') : T('All-in price per night, by site')) + '</p><ul class="list-none">' + rows + '</ul>' +
-        (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '');
+        (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '') + forHotel;
       $('receipt').textContent = receiptText(nSites, cur);
       allInNote(!a.feesUnverified);
       var lowerV = verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER';
@@ -507,6 +511,7 @@
     }
     function renderOther(a, cur) {
       listPlace(true);
+      var bkBox = $('bkNear'); if (bkBox) { bkBox.innerHTML = ''; bkBox.classList.add('hidden'); } // X152: no Booking.com line here
       var rows = sitesDedup(a.otherCountry).filter(function (s) { return s.country; }).sort(byShown);
       var nSites = a.sourceCount || rows.length;
       var where = a.pointOfSale ? countryName(a.pointOfSale) : T('another country');
@@ -608,10 +613,6 @@
           renderOther(a, a.currency || currency);
           return;
         }
-        // X143 (2026-11-29): a check the search ration refused (5xx) is answered by the Bright Data fallback, which follows a
-        // list of hotels to the one asked only when it has the town (worker bdLive, bd:live:pick; on 11/29 6 of 12 lookups
-        // came back as lists and 0 were picked). The site never sent the town, so on a refusal it asks once more with the
-        // town as loc: the text after the last comma the visitor typed, or the hotel page's own town. Normal checks unchanged.
         if (r.status >= 500 && !p.get('loc')) {
           var cm = hotel.lastIndexOf(','), townTyped = cm > 0 ? hotel.slice(cm + 1).trim() : '';
           var town = /^[^\d@\/]{2,40}$/.test(townTyped) ? townTyped : (arrivalCity && hotel.indexOf(arrivalName) === 0 ? arrivalCity : '');

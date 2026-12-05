@@ -162,6 +162,12 @@
             <p class="text-xs text-stone-500 mt-2">It sends the hotel name, its town, your dates and party size to our price service (<a href="/privacy" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-ink">privacy</a>).</p>
           </div>
         </div>
+        <!-- X152 (2026-12-05, docs/EXPERIMENTS.md): X132's "Booking.com lists X, Y more than Z" line and its button, moved up
+             from the top of the site list (under the share row, "Already booked" and the phone card, below the first screen) to
+             here: directly under the install offer on a computer (X17's offer stays the first block under Open) and directly
+             under the answer on a phone, where the offer is not drawn. Filled by render() with each result, emptied by
+             renderOther(); the guide pages' check box has no such block and keeps it at the top of its site list. -->
+        <div id="bkNear" class="hidden mt-4"></div>
         <!-- One question (2026-11-13, docs/USER_QUESTIONS.md): the week's one-tap question to the people who run a check, once
              per visitor, English pages only. Empty and hidden here; the script (the "One question" block) fills it after the
              first result and moves it with each result: on a result with prices directly under the install offer above (or,
@@ -1000,6 +1006,9 @@
       // so and opens it, through /go like every row. English page only (the sentence has no translations; the partner link
       // is for visitors outside the EU and the UK, decided by /go as for every press). No new counter: /stats aff reads it.
       var tieBlock = '', nearBlock = '';
+      // X152 (2026-12-05): the near case goes in #bkNear, under the install offer (on a phone, under the answer); where there
+      // is no such block in the page (the guide pages' box: $ gives a spare, unattached div) it stays at the top of the list.
+      var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
         var adLk = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(String(u || '')); };
@@ -1011,11 +1020,12 @@
         if (bkRow && bkRow.link && !adLk(bkRow.link) && (bkRow.allIn == null) === (c.allIn == null) && (bkTie || bkNear)) {
           var bkLink = goHref(bkRow.link, bkRow.source);
           var allTxt = c.allIn != null && !a.feesUnverified ? ', all in' : '';
-          // The near case sits at the top of the site list, under the install offer (X17 keeps that offer within 60px of Open).
+          // The near case: in #bkNear (X152), or at the top of the site list where the page has none. X17 keeps the install
+          // offer the first block under Open (within 60px), so neither is drawn between them.
           var bkHtml = (bkTie
               ? '<p id="ub-tie-note" class="text-sm text-slate-600 mt-3 text-center">Booking.com lists the same price, ' + fmt(cheapAll, cur) + ' a night' + allTxt + '.</p>'
               : '<p id="ub-tie-note" data-near="1" class="text-sm text-slate-600 text-center">Booking.com lists ' + fmt(bkP, cur) + ' a night' + allTxt + ', ' + fmt(Math.round(bkP) - Math.round(cheapAll), cur) + ' more than ' + esc(c.source) + '.</p>') +
-            '<a id="ub-tie-open" href="' + esc(bkLink) + '" target="_blank" rel="noopener sponsored" data-site="Booking.com" class="block text-center mt-2' + (bkTie ? '' : ' mb-4') + ' bg-white text-ink font-bold px-5 py-3 rounded-xl text-base border border-stone-300 hover:border-ink transition">Open Booking.com at ' + fmt(bkTie ? cheapAll : bkP, cur) + '&nbsp;a&nbsp;night</a>';
+            '<a id="ub-tie-open" href="' + esc(bkLink) + '" target="_blank" rel="noopener sponsored" data-site="Booking.com" class="block text-center mt-2' + (bkTie || bkUp ? '' : ' mb-4') + ' bg-white text-ink font-bold px-5 py-3 rounded-xl text-base border border-stone-300 hover:border-ink transition">Open Booking.com at ' + fmt(bkTie ? cheapAll : bkP, cur) + '&nbsp;a&nbsp;night</a>';
           if (bkLink) { if (bkTie) tieBlock = bkHtml; else nearBlock = bkHtml; }
         }
       }
@@ -1058,6 +1068,7 @@
       // (forhotels_view_checker) and ?hotel= fills the form's hotel box. Part of the list, so each new result redraws it.
       var forHotel = (verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER') && (!window.UBI18N || UBI18N.lang === 'en') ?
         '<p class="text-sm text-slate-700 mt-3 pt-3 border-t border-stone-100"><strong class="text-ink">Run this hotel?</strong> Get this list for your own hotel by email every Monday, for your next four weekends. <a href="/for-hotels?from=checker&amp;hotel=' + encodeURIComponent(String(stay.hotel || '').slice(0, 100)) + '" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">The first report is free</a>, then $39 a month.</p>' : '';
+      if (bkUp) { bkBox.innerHTML = nearBlock; bkBox.classList.toggle('hidden', !nearBlock); nearBlock = ''; }
       $('sites').innerHTML = nearBlock + '<p class="text-sm font-semibold mb-1">' + (a.feesUnverified ? T('Listed price per night, by site (fees may be missing)') : T('All-in price per night, by site')) + '</p><ul class="list-none">' + rows + '</ul>' +
         (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '') + forHotel;
       $('receipt').textContent = receiptText(nSites, cur);
@@ -1113,6 +1124,7 @@
     // keeps its note.
     function renderOther(a, cur) {
       listPlace(true);
+      var bkBox = $('bkNear'); if (bkBox) { bkBox.innerHTML = ''; bkBox.classList.add('hidden'); } // X152: no Booking.com line here
       var rows = sitesDedup(a.otherCountry).filter(function (s) { return s.country; }).sort(byShown);
       var nSites = a.sourceCount || rows.length;
       var where = a.pointOfSale ? countryName(a.pointOfSale) : T('another country');
@@ -1767,6 +1779,9 @@
         var off = ic && ic.isConnected && ic.getClientRects().length ? ic : kind === 'other' ? $('sites') : $('verdict');
         // X95: an iPhone's App Store card drawn directly under the answer stays there; the question goes under it.
         if (off === $('verdict') && pl && pl.previousElementSibling === off && pl.getClientRects().length) off = pl;
+        // X152: the Booking.com line under the offer (or the answer) stays with it; the question goes under that line.
+        var bkq = $('bkNear');
+        if (kind !== 'other' && bkq && bkq.getClientRects().length && (off === ic || off === $('verdict') || off === pl)) off = bkq;
         off.parentNode.insertBefore(uqBox, off.nextSibling);
       }
       uqBox.classList.remove('hidden');

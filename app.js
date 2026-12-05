@@ -1035,7 +1035,22 @@ if (ubPhoneEls.length) {
         try {
           const r = await fetch('https://underbook-backend.underbook.workers.dev/remind-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, place }) });
           const j = await r.json().catch(() => ({}));
-          if (r.ok) { rmsg.textContent = j.repeat ? 'We already sent the link to that address. Look for an email from Underbook.' : 'Sent. Open the email on your computer and add Underbook there.'; rf.elements.email.value = ''; }
+          if (r.ok) { rmsg.textContent = j.repeat ? 'We already sent the link to that address. Look for an email from Underbook.' : 'Sent. Open the email on your computer and add Underbook there.'; rf.elements.email.value = '';
+            // 2026-12-05 (web-checks; list line "asked, right under the Sent line"): the home-phone box heard 0 strangers in
+            // 7 days, so its own fail rule asks the same question here, at the moment the visitor has just acted. Filed as
+            // page remind-home / remind-result (ask.js, words_read.py); on home the box under the card hides, so it is asked once.
+            try {
+              const aid = 'remind-' + place;
+              if (!rf.parentNode.querySelector('[data-ub-ask="' + aid + '"]')) {
+                const ah = document.createElement('div');
+                ah.className = 'mt-4'; ah.setAttribute('data-ub-ask', aid); ah.setAttribute('data-ub-ask-wait', '');
+                ah.setAttribute('data-q', 'What were you hoping to find here? One line helps us fix this page.');
+                ah.setAttribute('data-ph', 'What you hoped to find');
+                rf.after(ah);
+                if (window.ubAsk && window.ubAsk(aid)) { const hp = document.querySelector('[data-ub-ask="home-phone"]'); if (hp && place === 'home') hp.hidden = true; }
+              }
+            } catch {}
+          }
           else { rmsg.textContent = (j && j.error) || 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
         } catch { rmsg.textContent = 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
       });

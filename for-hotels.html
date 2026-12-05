@@ -48,6 +48,11 @@
       },
       {
         "@type": "Question",
+        "name": "Is Booking.com or Expedia cheaper than my hotel website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Less often than other sites. In our October 2026 read of Google Hotels for 320 independent hotels, Booking.com was 5% or more below the hotel's own website in 82 of the 452 price lists where both appeared (18%); Super.com was in 65%. At least one site was 5% or more below the hotel's own site in 353 of 488 lists (72%). Expedia.com depends on the hotel: in the measured example on this page it was 14% below. The weekly report names the sites below your price, date by date." }
+      },
+      {
+        "@type": "Question",
         "name": "What does Underbook's rate parity check cost?",
         "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
       }
@@ -108,6 +113,13 @@
     <p class="text-lg text-slate-600 leading-relaxed mb-4">
       In September 2026 we priced 1,142 independent hotels across the United States on every booking site Google Hotels lists. 686 of them had their own site in that list, and at 439 of those (64%), at least one other site showed the same stay more than 5% below the hotel's own price, taxes included. The site most often lowest was Super.com (<a href="/which-sites-undercut-hotel-direct-rates" class="underline">which sites, and how often</a>).
     </p>
+    <!-- 2026-12-05 (web-checks; outside review fix 2, the dated December figure promised for 12/01): the morning hotel checks
+         of 12/01 (~/Products/_work/underbook/hotels6/snap_1201/1..10.txt, scripts/hotel_snapshot.py, Google Hotels US view,
+         a night with taxes and fees): 10 hotels priced; 3 gave no own-site price (2 not in the list, 1 refused while checks
+         were paused); of the 7 with one, 6 had another site more than 5% below (Station House Inn did not). No hotel named. -->
+    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+      This month too: on the morning of December 1, 2026 we priced 10 independent US hotels for Friday December 11 to Sunday December 13, 2 adults. 7 had their own site in Google's list, and at 6 of those 7, another site showed the same stay more than 5% below the hotel's own price.
+    </p>
     <p class="text-lg text-slate-600 leading-relaxed">
       A guest who sees that lower price books there instead of with you, or asks you to match it at the desk. Checking every site for every date by hand takes hours, so most of it goes unseen.
     </p>
@@ -163,6 +175,13 @@
       <p class="text-slate-700 leading-relaxed mb-4">
         This is what the Monday email lists for one stay, filled in with the prices we measured for this hotel. A real report has one of these for each of your next four weekends, or the dates you pick.
       </p>
+      <!-- 2026-12-05 (web-checks; outside review fix 2): framed as the email the hotel receives. Sender as scripts/outreach_send.py
+           FROM; subject as docs/HOTEL_PAY_KIT.md "What the hotel gets". -->
+      <div class="text-sm text-slate-700 border border-stone-200 rounded-xl bg-stone-50 px-4 py-3 mb-4 leading-relaxed">
+        <p><span class="text-slate-500">From:</span> Underbook &lt;hi@underbook.co&gt;</p>
+        <p><span class="text-slate-500">Subject:</span> Your rate parity report: [your hotel], the next four weekends</p>
+        <p><span class="text-slate-500">Sent:</span> every Monday, before 9 AM your time</p>
+      </div>
       <p class="text-sm text-slate-700 leading-relaxed mb-2"><strong>Your own site: $213 a night</strong>, taxes and fees included. <strong>18 sites showed the same stay more than 5% below it:</strong></p>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
@@ -208,12 +227,16 @@
     </div>
   </section>
 
-  <!-- ───────── TWO QUESTIONS (2026-11-30, outside review TODAY.md fix 1; the same words are in the FAQPage block in the head) ───────── -->
+  <!-- ───────── THREE QUESTIONS (2026-12-05: the Booking.com or Expedia question added, outside review fix 2; first two 2026-11-30, outside review TODAY.md fix 1; the same words are in the FAQPage block in the head) ───────── -->
   <section class="px-6 pb-12 max-w-2xl mx-auto">
-    <h2 class="text-xl font-bold mb-4 tracking-tight">Two questions hotels ask</h2>
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Three questions hotels ask</h2>
     <h3 class="font-semibold mb-2">How can an independent hotel check whether Agoda or Super.com undercut its direct rate?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
       Search your hotel on Google Hotels for one date, open each site it lists, and compare the price with taxes and fees against your own site's price for the same stay. Doing that for every site and every date takes hours. The weekly report does it for your next four weekends, or the dates you pick, and marks each site more than 5% below your own direct rate.
+    </p>
+    <h3 class="font-semibold mb-2">Is Booking.com or Expedia cheaper than my hotel website?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Less often than other sites. In our October 2026 read of Google Hotels for 320 independent hotels, Booking.com was 5% or more below the hotel's own website in 82 of the 452 price lists where both appeared (18%); Super.com was in 65%. At least one site was 5% or more below the hotel's own site in 353 of 488 lists (72%). Expedia.com depends on the hotel: in the measured example on this page it was 14% below. The weekly report names the sites below your price, date by date. <a href="/which-sites-undercut-hotel-direct-rates" class="underline">Which sites undercut hotel direct rates, and how often</a>.
     </p>
     <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
     <p class="text-slate-600 leading-relaxed">

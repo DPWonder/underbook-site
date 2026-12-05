@@ -173,6 +173,7 @@
         "sameAs": ["https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid", "https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd", "https://addons.mozilla.org/firefox/addon/underbook/", "https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903"],
         "makesOffer": {
           "@type": "Offer",
+          "availability": "https://schema.org/InStock",
           "price": "39",
           "priceCurrency": "USD",
           "url": "https://underbook.co/for-hotels",
@@ -198,7 +199,7 @@
         "description": "Underbook for Safari on iPhone, iPad and Mac: on the hotel page you are viewing in Safari, shows whether another booking site lists the same stay for less and whether the room names match.",
         "installUrl": "https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903",
         "url": "https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
         "publisher": { "@id": "https://underbook.co/#organization" }
       },
       {
@@ -221,7 +222,7 @@
           "No account, and it never sees your payment details"
         ],
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
         "publisher": { "@id": "https://underbook.co/#organization" }
       },
       {
@@ -233,7 +234,7 @@
         "operatingSystem": "Any (web browser)",
         "description": "Checks every booking site Google Hotels lists for a hotel and dates, shows each price all-in when the sites report taxes and fees, and says whether the cheaper listing names the same room.",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
         "publisher": { "@id": "https://underbook.co/#organization" }
       }
     ]
@@ -679,6 +680,18 @@
     </div>
     <!-- 2026-12-01 (outside review AEO audit: assistants answered "What is Underbook?" with UnderBooks and Wunderbook): what Underbook is, in the JSON-LD's own words. -->
     <p class="max-w-6xl mx-auto mt-6 text-xs text-slate-500 text-center md:text-left">Underbook (underbook.co) makes a free hotel price check for travelers and a weekly rate parity report for independent hotels, $39 a month per hotel. It is not UnderBooks or Wunderbook, which are different products from different companies.</p>
+    <!-- 2026-12-05 (the owner): the five hotel-side guides, linked from the page Google shows most; before this they were
+         linked only from each other and /guides, and Google crawled all five on Dec 1 and indexed none. -->
+    <nav aria-labelledby="ub-hotel-guides-h" class="max-w-6xl mx-auto mt-6">
+      <p id="ub-hotel-guides-h" class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">For hotels</p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-500">
+        <li><a href="/how-to-do-hotel-rate-parity-testing" class="hover:text-ink transition">Rate parity testing, step by step</a></li>
+        <li><a href="/which-sites-undercut-hotel-direct-rates" class="hover:text-ink transition">Which sites undercut hotel direct rates</a></li>
+        <li><a href="/how-to-trace-wholesale-hotel-rate-leaks" class="hover:text-ink transition">Tracing wholesale rate leaks</a></li>
+        <li><a href="/lighthouse-alternative-for-independent-hotels" class="hover:text-ink transition">Rate parity tools compared</a></li>
+        <li><a href="/rategain-alternative-for-independent-hotels" class="hover:text-ink transition">RateGain alternative for one hotel</a></li>
+      </ul>
+    </nav>
     <!-- lang-switch:start: scripts/lang_landing.py -->
     <nav aria-labelledby="ub-langs-h" class="max-w-6xl mx-auto mt-8 pt-8 border-t border-stone-200">
       <p id="ub-langs-h" class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">Underbook in other languages</p>

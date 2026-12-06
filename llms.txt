@@ -86,7 +86,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Do lower hotel prices hold on the booking site?](https://underbook.co/do-lower-hotel-prices-hold)
 - [Google Hotels vs the booking site total](https://underbook.co/google-hotels-price-accuracy-study)
 - [Hotel price statistics 2026](https://underbook.co/hotel-price-statistics)
-- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 5, 2026, checks of November 28, 2026 to December 4, 2026: at 285 of 402 checks that got prices (71%), another site listed the stay 5% or more below the going rate, and at 11 of those the room name matched. Counts only; no hotel, price or traveler is named.
+- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 6, 2026, checks of November 29, 2026 to December 5, 2026: at 302 of 430 checks that got prices (70%), another site listed the stay 5% or more below the going rate, and at 12 of those the room name matched. Counts only; no hotel, price or traveler is named.
 - [Is it cheaper to book Marriott direct or on Expedia, and Hilton, Hyatt or IHG direct?](https://underbook.co/marriott-hilton-hyatt-ihg-direct-vs-booking-com)
 
 ## Key pages
@@ -206,6 +206,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Warum ist der Preis bei Booking.com manchmal niedriger als auf der Website des Hotels?](https://underbook.co/de/warum-ist-booking-niedriger-als-die-hotelwebsite)
 - [Existe-t-il une extension qui compare les prix d'un hôtel sur plusieurs sites de réservation ?](https://underbook.co/fr/extension-pour-comparer-les-prix-des-hotels)
 - [Comment savoir si Booking.com a le prix le plus bas pour mon hôtel ?](https://underbook.co/fr/comment-savoir-si-booking-a-le-prix-le-plus-bas)
+- [Comment être alerté si le prix de mon hôtel baisse après ma réservation ?](https://underbook.co/fr/alerte-baisse-de-prix-hotel-apres-reservation)
 - [Pourquoi Booking.com affiche-t-il parfois un prix plus bas que le site de l'hôtel ?](https://underbook.co/fr/pourquoi-booking-est-plus-bas-que-le-site-de-l-hotel)
 - [Esiste un'estensione che confronta i prezzi di un hotel su più siti di prenotazione?](https://underbook.co/it/estensione-per-confrontare-i-prezzi-degli-hotel)
 - [Come faccio a sapere se Booking.com ha il prezzo più basso per il mio hotel?](https://underbook.co/it/come-sapere-se-booking-ha-il-prezzo-piu-basso)

@@ -363,6 +363,12 @@
             <button type="submit" class="block w-full mt-3 text-center bg-accent text-ink font-bold text-lg py-3.5 rounded-lg hover:bg-accent/90 transition">Check today&#39;s prices</button>
           </form>
           <p class="text-xs text-slate-500 mt-2">Free, no install, works on your phone. The extension is for Chrome, Edge and Firefox on a computer, and Firefox on Android.</p>
+          <!-- One tap from the phone crowd (2026-12-07, web-checks owner, list line "one tap on the homepage"): the "home-phone"
+               box sat under the phone card, below the first screen, and drew 0 answers in 7 days while 31 of 52 assistant
+               landings reached this page, mostly phones. It now sits right under the check form, and answers in one tap
+               (data-chips in /ask.js: "tap: <answer>", the line stays for own words). English only, phones and tablets only,
+               filed as page "home-phone"; read with scripts/words_read.py. -->
+          <div data-ub-ask="home-phone" class="mt-4" data-q="What brought you here today? One tap is enough." data-chips="A hotel I am about to book|A hotel I already booked|Just looking around|Something else" data-ph="Or say it in your own words" hidden></div>
           <!-- The dates start as the checker's own defaults (21 and 23 days ahead; it labels them "Sample dates" only on a
                visit from a hotel or city page or a shared link);
                check-out follows check-in and keeps the stay's length, as on the hotel pages (scripts/hotel_pages.py PAGE_JS).
@@ -405,11 +411,6 @@
           <div data-ub-phone="home" class="mt-6 border border-stone-200 bg-stone-50 rounded-xl p-4">
             <p class="text-sm text-slate-700"><strong class="text-ink">Booking on a computer too?</strong> The free Underbook extension for Chrome, Edge or Firefox runs this check by itself on the hotel pages you open there. On your computer, open <strong class="text-ink whitespace-nowrap">underbook.co/get</strong>.</p>
           </div>
-          <!-- One line from the phone crowd (2026-12-01 01:2xZ, the owner chat): 47 of 50 phone visitors from ChatGPT in the
-               week to 11/29 left this page with no way on, and the "home" box below sits under the footer, where none of them
-               reach. The same /ask.js box, phones and tablets only (.ub-hh-only), English only, filed as page "home-phone";
-               read with scripts/words_read.py. -->
-          <div data-ub-ask="home-phone" class="mt-4" data-q="What were you hoping to find here? One line helps us fix this page." data-ph="What you hoped to find" hidden></div>
         </div>
       </div>
 
@@ -642,7 +643,7 @@
   <!-- One line in their words (2026-11-26, the owner; docs/USER_QUESTIONS.md): /ask.js draws the question and its box
        here, English only; hidden until then. Sends only the typed words, this page's id, the language and the time. -->
   <section class="px-6 pb-16" data-ub-ask="home" data-q="Not adding Underbook today? One line on why would help us most." hidden></section>
-  <script src="/ask.js?v=20261126a" defer></script>
+  <script src="/ask.js?v=20261207a" defer></script>
 
 <!-- hotel-hubs:start -->
   <section class="px-6 pb-20 max-w-5xl mx-auto">

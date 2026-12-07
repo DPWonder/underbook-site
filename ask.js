@@ -88,6 +88,36 @@
     if (boxes.length) { for (var bi = 0; bi < boxes.length; bi++) form.appendChild(boxes[bi]); } else form.appendChild(input);
     form.appendChild(btn);
     box.appendChild(p);
+    // data-chips="A|B|C|D" (2026-12-07, web-checks owner; docs/USER_QUESTIONS.md): up to 4 one-tap answers above the line.
+    // A tap sends "tap: <answer>" at once (same collection, same fields), the answers give way to a thank-you, and the line
+    // stays for anyone who wants to say more in their own words. Once tapped in this browser the answers are not drawn again.
+    var chips = (host.getAttribute('data-chips') || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, 4);
+    if (chips.length && !boxes.length && (TEST || !store('ub_ask_tap_' + id))) {
+      var row = el('div', 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;');
+      var tapped = false;
+      chips.forEach(function (c) {
+        var b = el('button', 'padding:9px 14px;border:1px solid #d6d3d1;border-radius:12px;background:#fafaf9;color:#0f172a;font-weight:600;font-size:15px;cursor:pointer;text-align:left;', c);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (tapped) return;
+          tapped = true;
+          var body = JSON.stringify({ fields: {
+            text: { stringValue: ('tap: ' + c).slice(0, 300) },
+            page: { stringValue: (TEST ? 'test:' : '') + id },
+            lang: { stringValue: String(navigator.language || '').slice(0, 12) },
+            createdAt: { timestampValue: new Date().toISOString() },
+          } });
+          fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body }).then(function (r) {
+            if (r.ok) store('ub_ask_tap_' + id, '1');
+          }).catch(function () {});
+          row.remove();
+          p.textContent = 'Thank you. Anything to add in your own words? One line is plenty.';
+          input.placeholder = 'Optional';
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    }
     box.appendChild(form);
     box.appendChild(small);
     box.appendChild(msg);

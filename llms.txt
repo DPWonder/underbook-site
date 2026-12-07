@@ -6,6 +6,8 @@ Full text: [llms-full.txt](https://underbook.co/llms-full.txt) has the summary o
 
 Updated November 30, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
+What Underbook is, in two sentences, with both prices: [What is Underbook?](https://underbook.co/about)
+
 ## What it does
 
 - The extension: open a hotel page on Booking.com, Expedia, Hotels.com, Agoda or a hotel's own site with your dates, and Underbook checks the other booking sites for that stay by itself. On any other hotel page, click its toolbar button to run the check. The result appears on the page: the going rate, any site listing the stay more than 5% below it, and whether that lower listing names a room.
@@ -156,6 +158,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [How do you avoid high hotel prices over winter break?](https://underbook.co/how-to-avoid-high-hotel-prices-over-winter-break)
 - [Google Hotels alternatives: KAYAK, trivago and Underbook compared](https://underbook.co/google-hotels-alternatives)
 - [Is Agoda cheaper than Booking.com?](https://underbook.co/is-agoda-cheaper-than-booking-com)
+- [How do I find the lowest price for a hotel online?](https://underbook.co/how-to-find-the-lowest-hotel-price-online)
 - [KAYAK, trivago or Google Hotels: which should you use for hotel prices?](https://underbook.co/kayak-trivago-or-google-hotels)
 - [How do I check if Booking.com has the lowest price for my hotel?](https://underbook.co/how-to-check-if-booking-com-has-the-lowest-price)
 - [How do I find out if the hotel's own website is cheaper?](https://underbook.co/how-to-find-out-if-the-hotel-website-is-cheaper)

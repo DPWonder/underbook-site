@@ -37,7 +37,7 @@ What Underbook is, in two sentences, with both prices: [What is Underbook?](http
 Underbook is free for travelers; there is no paid tier for travelers (its one paid service is for hotels, below). When you open a booking site through Underbook and complete a booking, it may earn an affiliate commission from that site, at no extra cost to you. This never changes which rates it shows or their order: the price service sorts listings by price, and the partner link is added only when you click. Details: https://underbook.co/how-underbook-works#money
 
 - [Weekly Rate Parity Check for Independent Hotels](https://underbook.co/for-hotels): separate from the free traveler tools, a hotel can get one email a week listing every booking site that shows its stay more than 5% below its own direct rate, with the price and the room the listing names. $39 a month per hotel, the first report free. No login, no channel manager access, no code on the hotel's site.
-- [Rate parity checker under $50 a month, compared with Lighthouse](https://underbook.co/lighthouse-alternative-for-independent-hotels): Underbook's weekly report ($39 a month per hotel, first report free) next to Lighthouse (no published price, demo request), OTABot (free for 2 listings, then 29.99 to 99.99 euros a month, Booking.com and Airbnb listings), ampliphi (Acoustic $199 a month after a 30-day free trial) and Hotel Price Reporter (15-day trial for $15), each from its own pages as read on November 30, 2026.
+- [Rate parity checker under $50 a month, compared with Lighthouse](https://underbook.co/lighthouse-alternative-for-independent-hotels)
 - [Which booking sites show a hotel below its own website](https://underbook.co/which-sites-undercut-hotel-direct-rates): Underbook's own count from Google Hotels, October 2026 (936 price lists, 632 hotels, the own site as Google marks it, taxes included). Another site was 5% or more below the hotel's own site in 75% of lists (72% for independent hotels, typically 19% below). For independent hotels: Super.com 65% of the lists where it appeared, Traveluro 59%, goseek.com 57%, trivago DEALS 56%, Vio.com 54%, Booking.com 18% (4% for chain hotels).
 - [Hotel rate parity testing, step by step](https://underbook.co/how-to-do-hotel-rate-parity-testing)
 - [How to trace a wholesale hotel rate leak on Google Hotels](https://underbook.co/how-to-trace-wholesale-hotel-rate-leaks)
@@ -159,6 +159,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Google Hotels alternatives: KAYAK, trivago and Underbook compared](https://underbook.co/google-hotels-alternatives)
 - [Is Agoda cheaper than Booking.com?](https://underbook.co/is-agoda-cheaper-than-booking-com)
 - [How do I find the lowest price for a hotel online?](https://underbook.co/how-to-find-the-lowest-hotel-price-online)
+- [How do I track a hotel price across multiple booking sites?](https://underbook.co/how-to-track-a-hotel-price-across-booking-sites)
 - [KAYAK, trivago or Google Hotels: which should you use for hotel prices?](https://underbook.co/kayak-trivago-or-google-hotels)
 - [How do I check if Booking.com has the lowest price for my hotel?](https://underbook.co/how-to-check-if-booking-com-has-the-lowest-price)
 - [How do I find out if the hotel's own website is cheaper?](https://underbook.co/how-to-find-out-if-the-hotel-website-is-cheaper)

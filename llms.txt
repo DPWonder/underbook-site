@@ -88,7 +88,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Do lower hotel prices hold on the booking site?](https://underbook.co/do-lower-hotel-prices-hold)
 - [Google Hotels vs the booking site total](https://underbook.co/google-hotels-price-accuracy-study)
 - [Hotel price statistics 2026](https://underbook.co/hotel-price-statistics)
-- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 7, 2026, checks of November 30, 2026 to December 6, 2026: at 307 of 422 checks that got prices (73%), another site listed the stay 5% or more below the going rate, and at 21 of those the room name matched. Counts only; no hotel, price or traveler is named.
+- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 8, 2026, checks of December 1, 2026 to December 7, 2026: at 252 of 356 checks that got prices (71%), another site listed the stay 5% or more below the going rate, and at 30 of those the room name matched. Counts only; no hotel, price or traveler is named.
 - [Is it cheaper to book Marriott direct or on Expedia, and Hilton, Hyatt or IHG direct?](https://underbook.co/marriott-hilton-hyatt-ihg-direct-vs-booking-com)
 
 ## Key pages

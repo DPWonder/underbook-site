@@ -82,6 +82,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is there a free hotel price drop alert after booking a refundable room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Booked a refundable room? Type the hotel, your dates and the all-in price you paid per night into the free checker, tick “I already booked this stay”, and Underbook checks the booking sites Google Hotels lists for that hotel once a day until your free-cancellation date (or check-in), with no account, only an email. If a listed rate is at least 5% lower than what you paid, and at least $5 a night lower, on two daily checks in a row, it sends you one email so you can rebook and cancel the old booking, plus a reminder before free cancellation ends if you gave that date."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can I set a price drop alert for a hotel?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -165,6 +173,15 @@
     <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6">
       Hotel price drop alerts<br /><span class="text-emerald-600">for the room you already booked.</span>
     </h1>
+
+    <!-- Outside review 12/08 fix 2: dated opening answer for "free hotel price drop alert after booking a refundable room",
+         every fact read in backend/cloudflare/worker.js (booked watch: DROP_PCT 0.05, BOOKED_FLOOR USD 5, DROP_CONFIRM_RUNS 2,
+         until cancelBy or check-in, one alert, remind7/remind1) and the checker's "I already booked this stay" box. -->
+    <div id="after-booking" class="bg-white border border-stone-200 rounded-xl p-5 mb-8 max-w-2xl">
+      <h2 class="text-lg font-bold mb-2">Free price drop alert after booking a refundable room</h2>
+      <p class="text-slate-700 leading-relaxed mb-2">Booked a refundable room? Type the hotel, your dates and the all-in price you paid per night into the free checker, tick “I already booked this stay”, and Underbook checks the booking sites Google Hotels lists for that hotel once a day until your free-cancellation date (or check-in), with no account, only an email. If a listed rate is at least 5% lower than what you paid, and at least $5 a night lower, on two daily checks in a row, it sends you one email so you can rebook and cancel the old booking, plus a reminder before free cancellation ends if you gave that date.</p>
+      <p class="text-xs text-slate-500 mb-0">Last checked December 8, 2026 · <a href="/hotel-price-checker?booked=1" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Watch the room you booked</a></p>
+    </div>
     <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl">
       Think CamelCamelCamel, but for hotels. Type a hotel and your dates into the free checker, and Underbook checks that hotel's rate for your dates once a day, then emails you when it <strong class="text-ink">drops</strong> at least 5% on two daily checks in a row. The checker also shows <strong class="text-ink">other booking sites</strong> for the same dates, so you can see if one already lists it for less, and the alert email links the lowest-priced site it found. Free, no account.
     </p>

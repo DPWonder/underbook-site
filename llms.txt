@@ -194,6 +194,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [¿Bajan los precios de los hoteles cuando se acerca la fecha?](https://underbook.co/es/bajan-los-precios-de-los-hoteles-cerca-de-la-fecha)
 - [¿Cómo encontrar el precio más bajo de un hotel en internet?](https://underbook.co/es/como-encontrar-el-precio-mas-bajo-de-un-hotel)
 - [¿Funcionan las alertas de precios de hoteles?](https://underbook.co/es/funcionan-las-alertas-de-precios-de-hoteles)
+- [¿Cómo recibir un aviso si el precio de mi hotel baja después de reservar?](https://underbook.co/es/alerta-bajada-de-precio-hotel-despues-de-reservar)
 - [O Booking.com é confiável?](https://underbook.co/pt-br/o-booking-com-e-confiavel)
 - [Por que o Booking.com tem preço mais baixo que o site do hotel?](https://underbook.co/pt-br/por-que-o-booking-tem-preco-mais-baixo-que-o-site-do-hotel)
 - [O trivago é seguro?](https://underbook.co/pt-br/o-trivago-e-seguro)

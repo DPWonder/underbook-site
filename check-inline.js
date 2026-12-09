@@ -134,7 +134,7 @@
     var pl = $('phoneLink');
     function phoneShown(top) {
       if (!pl) return;
-      var up = !!top && !!pl.querySelector('[data-ub-appstore]'), at = up ? $('verdict') : $('bookedJump');
+      var up = !!top && (!!pl.querySelector('[data-ub-appstore]') || pl.hasAttribute('data-ub-android')), at = up ? $('verdict') : $('bookedJump');
       if (at && at.parentNode && pl.previousElementSibling !== at) at.parentNode.insertBefore(pl, at.nextSibling);
       if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
     }

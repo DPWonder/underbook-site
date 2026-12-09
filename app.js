@@ -1006,10 +1006,18 @@ if (ubPhoneEls.length) {
       : ubAppStore === 'ios' && place === 'get' ? COPY.getIOS : COPY[place];
     if (!copy) return;
     const url = linkFor(place), id = `ub-phone-url-${i}`;
+    // 2026-12-09 (D3, android-up-1209, docs/EXPERIMENTS.md): phones ran 44 of 105 web checks in 12/02 to 12/08, and on an
+    // Android phone the result's card began below the first screen and led with Firefox for Android, a browser most of them
+    // do not use. On the checker's result (place 'result') an X76 card now leads with "Send the link to myself" and keeps
+    // the Firefox for Android line, same words and link, as the second choice at its end; data-ub-android tells the
+    // checker's script to draw it directly under the answer, as X95 does for the App Store card. The homepage card, the
+    // /get note and Firefox for Android 142+ (whose first line installs on this phone) are unchanged.
+    const andLast = ubAndroidOther && place === 'result';
+    const andLine = (cls) => `<p class="text-sm text-slate-700${cls}"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Get it from Firefox Add-ons</a></p>`;
     const ios = ubAppStore === 'ios' ? appLine(place) : '';
     el.innerHTML = (ios && place !== 'get' ? `${ios}<div class="mt-4 pt-4 border-t border-stone-200">` : '')
       + (ubFxAndroid ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs the same check on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Add it from Firefox Add-ons</a></p>` : '')
-      + (ubAndroidOther ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Get it from Firefox Add-ons</a></p>` : '')
+      + (ubAndroidOther && !andLast ? andLine(' mb-3') : '')
       + `<p class="text-sm text-slate-700">${copy.replace('{get}', '<strong class="text-ink whitespace-nowrap">underbook.co/get</strong>')}</p>`
       + '<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">'
       + `<button type="button" data-ub-phone-send class="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white hover:border-ink transition">${ICON} ${ubMacSafari ? 'Copy the link' : 'Send the link to myself'}</button>`
@@ -1020,8 +1028,10 @@ if (ubPhoneEls.length) {
         + `<div class="flex gap-2"><input id="${id}-em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" class="flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-stone-300 bg-white text-base" />`
         + '<button type="submit" class="shrink-0 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">Email me</button></div>'
         + '<p data-ub-remind-msg class="text-xs text-stone-500 mt-1.5" role="status" aria-live="polite">One email with the link. No list, nothing else.</p></form>' : '')
+      + (andLast ? `<div class="mt-4 pt-4 border-t border-stone-200">${andLine('')}</div>` : '')
       + (ios && place !== 'get' ? '</div>' : '')
       + (ios && place === 'get' ? `<div class="mt-4 pt-4 border-t border-stone-200">${ios}</div>` : '');
+    if (andLast) el.setAttribute('data-ub-android', '1');
     el.setAttribute('data-ub-ready', '1');
     const rf = el.querySelector('[data-ub-remind]');
     if (rf) {

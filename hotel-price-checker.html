@@ -527,15 +527,17 @@
     // X95 (2026-11-17, docs/EXPERIMENTS.md): on a result with prices (top), a card that holds the App Store line (iPhone
     // and iPad: the only install a phone visitor there has) is drawn directly under the answer and its Open button, where
     // a computer's offer sits, above the question, the share line and "Already booked"; it ended 868px to 952px into the
-    // result on an iPhone, below the first screen. Every other card (Android, X76), and a result priced for another
-    // country (the list sits under the answer there), keeps the place in the markup, under "Already booked".
+    // result on an iPhone, below the first screen. Every other card, and a result priced for another country (the list
+    // sits under the answer there), keeps the place in the markup, under "Already booked". 2026-12-09 (D3,
+    // android-up-1209): an Android card that leads with "Send the link to myself" (app.js sets data-ub-android on the
+    // result's X76 card) is drawn under the answer too; it began just below the first screen at 412x915.
     // 2026-11-17 (inline-x95-1117): the guide pages' check box runs this same function (check-inline.js) and has no
     // "Already booked" (its $('bookedJump') is a detached spare): there the card stays where the box's markup puts it,
     // which on a phone is already directly under the answer. Without at.parentNode an Android card or any phone's
     // other-country result stopped the box's answer ("Something went wrong"). On this page bookedJump is always there.
     function phoneShown(top) {
       if (!pl) return;
-      var up = !!top && !!pl.querySelector('[data-ub-appstore]'), at = up ? $('verdict') : $('bookedJump');
+      var up = !!top && (!!pl.querySelector('[data-ub-appstore]') || pl.hasAttribute('data-ub-android')), at = up ? $('verdict') : $('bookedJump');
       if (at && at.parentNode && pl.previousElementSibling !== at) at.parentNode.insertBefore(pl, at.nextSibling);
       if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
     }

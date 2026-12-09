@@ -81,10 +81,8 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 
 - [Hotel price study: 17 snapshots, 7,044 hotel prices in 368 cities](https://underbook.co/hotel-price-dispersion-study)
 - [Hotel prices on October 10, 2026](https://underbook.co/hotel-prices-this-week)
-- [Thanksgiving week hotel prices, 2026](https://underbook.co/thanksgiving-hotel-prices-2026)
 - [Christmas and New Year hotel prices, 2026](https://underbook.co/christmas-new-year-hotel-prices-2026)
 - [Holiday hotel prices 2026, other sites against Booking.com](https://underbook.co/holiday-hotel-prices-2026)
-- [Black Friday and Cyber Monday hotel sale prices, 2026](https://underbook.co/black-friday-hotel-prices-2026)
 - [Do lower hotel prices hold on the booking site?](https://underbook.co/do-lower-hotel-prices-hold)
 - [Google Hotels vs the booking site total](https://underbook.co/google-hotels-price-accuracy-study)
 - [Hotel price statistics 2026](https://underbook.co/hotel-price-statistics)

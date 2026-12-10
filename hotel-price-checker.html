@@ -762,10 +762,13 @@
     // listing after it (/travel/.../clk); in the saved answers 502 of 1,638 that list Booking.com. The row keeps the first
     // entry's price, room and labels and opens the free listing's link: the same site and price, and a press on it can go
     // out through the partner link (the worker never wraps an ad click). adLink keeps the ad link for the Open button.
+    // 12/10: the worker sends every link inside its own /go?u=<link>, so both tests read the link inside (`inner`); reading
+    // the outer link, as first built, no entry ever matched on the live site (X105's walk fed it bare Google links).
     function sitesDedup(sources) {
       var seen = {}, out = [];
-      var ad = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(String(u || '')); };
-      var free = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/travel\/(?:[a-z]+\/)*clk\?/.test(String(u || '')); };
+      var inner = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (!m) return u; try { return new URLSearchParams(m[1]).get('u') || ''; } catch (x) { return ''; } };
+      var ad = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(inner(u)); };
+      var free = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/travel\/(?:[a-z]+\/)*clk\?/.test(inner(u)); };
       (sources || []).forEach(function (s) {
         if (!s || !s.source) return; var k = s.source.toLowerCase();
         if (seen.hasOwnProperty(k)) {

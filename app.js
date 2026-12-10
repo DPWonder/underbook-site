@@ -256,22 +256,10 @@ async function logEvent(type) {
   catch (err) { console.warn('[underbook] event log failed', err); }
 }
 
-// Who loads the site 3,000 times a day (2026-12-10): since 12/09 about 150 page_view an hour, all "direct", while the
-// worker's own page events read about 20 a day, so the loads never reach the worker. Each page_view also sends one
-// beacon to the worker's /event with the first part of this page's path (?pv=hotels, ?pv=de, ?pv=home). The worker
-// ignores the name (not in EV_OK: no count, no KV write, 204); the owner reads the request's network, country and browser
-// live with `wrangler tail` and keeps only the totals, never an address. Remove once the machine is named.
-const ubPvProbe = () => {
-  if (UB_IS_BOT) return;
-  try {
-    const u = UB_EVENT_URL + '?pv=' + encodeURIComponent((location.pathname.split('/')[1] || 'home').slice(0, 40));
-    if (!(navigator.sendBeacon && navigator.sendBeacon(u, '{"ev":"pv"}'))) fetch(u, { method: 'POST', body: '{"ev":"pv"}', keepalive: true }).catch(() => {});
-  } catch { /* measurement never blocks the page */ }
-};
 // CARE: one page_view per session (de-duped) so refreshes don't inflate the funnel
 try {
-  if (!sessionStorage.getItem('ub_viewed')) { sessionStorage.setItem('ub_viewed', '1'); logEvent('page_view'); ubPvProbe(); }
-} catch { logEvent('page_view'); ubPvProbe(); }
+  if (!sessionStorage.getItem('ub_viewed')) { sessionStorage.setItem('ub_viewed', '1'); logEvent('page_view'); }
+} catch { logEvent('page_view'); }
 
 // ---- email waitlist (carries source) ----
 function bindForm(form, msgId) {

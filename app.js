@@ -257,9 +257,15 @@ async function logEvent(type) {
 }
 
 // CARE: one page_view per session (de-duped) so refreshes don't inflate the funnel
+// 2026-12-10: a machine on home connections in 15 countries walks an old list of the /hotels/ pages retired in 386c94f2d
+// (each answers 404.html, which loads this file), about one a minute straight from nowhere (no referrer, no tag; ~2,500
+// rows a day, named by a wrangler tail of a probe beacon). The meter already leaves direct arrivals out, so those rows
+// only spent Firestore writes and the readers' quota. A direct arrival on a /hotels/ URL writes no page_view now; every
+// other row is unchanged. Undo: delete UB_SKIP_PV.
+const UB_SKIP_PV = SOURCE === 'direct' && /^\/hotels\//.test(location.pathname);
 try {
-  if (!sessionStorage.getItem('ub_viewed')) { sessionStorage.setItem('ub_viewed', '1'); logEvent('page_view'); }
-} catch { logEvent('page_view'); }
+  if (!sessionStorage.getItem('ub_viewed')) { sessionStorage.setItem('ub_viewed', '1'); if (!UB_SKIP_PV) logEvent('page_view'); }
+} catch { if (!UB_SKIP_PV) logEvent('page_view'); }
 
 // ---- email waitlist (carries source) ----
 function bindForm(form, msgId) {

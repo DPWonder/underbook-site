@@ -113,6 +113,17 @@
           row.remove();
           p.textContent = 'Thank you. Anything to add in your own words? One line is plenty.';
           input.placeholder = 'Optional';
+          // data-chip-next="<answer>|<link>|<link words>" (2026-12-10, web-checks owner): the tapped answer leads on in one
+          // press. First use: the home phone ask's "A hotel I already booked" opens the booked-stay price watch (a he-IL
+          // stranger tapped it on 12/09 and was shown only a thank-you). Entries are separated by ";;".
+          (host.getAttribute('data-chip-next') || '').split(';;').forEach(function (n) {
+            var f = n.split('|');
+            if (f.length < 3 || f[0].trim() !== c || !/^\/[a-z0-9\-\/?=&_]*$/i.test(f[1].trim())) return;
+            var go = el('a', 'display:inline-block;margin:0 0 10px;padding:11px 16px;border-radius:12px;background:#10b981;color:#0a0a0a;font-weight:700;font-size:15px;text-decoration:none;', f[2].trim());
+            go.href = f[1].trim();
+            go.setAttribute('data-ask-next', id);
+            box.insertBefore(go, form);
+          });
         });
         row.appendChild(b);
       });

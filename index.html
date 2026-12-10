@@ -368,7 +368,7 @@
                landings reached this page, mostly phones. It now sits right under the check form, and answers in one tap
                (data-chips in /ask.js: "tap: <answer>", the line stays for own words). English only, phones and tablets only,
                filed as page "home-phone"; read with scripts/words_read.py. -->
-          <div data-ub-ask="home-phone" class="mt-4" data-q="What brought you here today? One tap is enough." data-chips="A hotel I am about to book|A hotel I already booked|Just looking around|Something else" data-ph="Or say it in your own words" hidden></div>
+          <div data-ub-ask="home-phone" class="mt-4" data-q="What brought you here today? One tap is enough." data-chips="A hotel I am about to book|A hotel I already booked|Just looking around|Something else" data-chip-next="A hotel I already booked|/watch-my-booking?src=home_tap|Watch the price of the stay you booked, free" data-ph="Or say it in your own words" hidden></div>
           <!-- The dates start as the checker's own defaults (21 and 23 days ahead; it labels them "Sample dates" only on a
                visit from a hotel or city page or a shared link);
                check-out follows check-in and keeps the stay's length, as on the hotel pages (scripts/hotel_pages.py PAGE_JS).
@@ -645,7 +645,7 @@
   <!-- One line in their words (2026-11-26, the owner; docs/USER_QUESTIONS.md): /ask.js draws the question and its box
        here, English only; hidden until then. Sends only the typed words, this page's id, the language and the time. -->
   <section class="px-6 pb-16" data-ub-ask="home" data-q="Not adding Underbook today? One line on why would help us most." hidden></section>
-  <script src="/ask.js?v=20261207a" defer></script>
+  <script src="/ask.js?v=20261210a" defer></script>
 
 <!-- hotel-hubs:start -->
   <section class="px-6 pb-20 max-w-5xl mx-auto">

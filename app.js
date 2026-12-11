@@ -828,6 +828,9 @@ const ubInstallClick = (e) => {
     }
   } catch { /* measurement must never block the install */ }
   // The same click by where the visit came from (2026-10-26, ubLand above): one more daily total, the word only.
+  // W4 (2026-12-11, path read): the presses filed as auto (about 12 a day since 12/01) by the same landing word, so we can
+  // tell whether they come with assistant visits (ai) and so belong with installs by people.
+  if (!human) ubSiteEvent(`site_install_auto_land:${ubLand}`);
   if (human) ubSiteEvent(`site_install_land:${ubLand}`);
 };
 document.querySelectorAll('.ub-install, #ub-install-btn').forEach((btn) => btn.addEventListener('click', ubInstallClick));

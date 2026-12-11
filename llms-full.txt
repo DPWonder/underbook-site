@@ -2,7 +2,7 @@
 
 > Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells one paid service to independent hotels: a weekly rate parity email, $39 a month per hotel with the first report free (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
 
-Updated November 30, 2026. Every figure below is published on underbook.co; the page that states it is linked.
+Updated December 10, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
 What Underbook is, in two sentences, with both prices: [What is Underbook?](https://underbook.co/about)
 
@@ -108,6 +108,8 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension): Honey itself does not compare hotel prices; Underbook runs on Firefox (on a computer, and Firefox for Android 142 or newer), Edge and Chrome, and its web price checker runs the same check in any phone browser with no install
 - [Watch my booking](https://underbook.co/watch-my-booking): an email if a hotel you booked gets cheaper before free cancellation ends
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices): a price guide for each of 12 cities, 198 hotels priced on every booking site, September 25 to 29, 2026
+- [Help: price alerts and watching a booking](https://underbook.co/help-price-alerts): Free emails about one stay: a price drop, a booked stay listed lower, reminders before free cancellation ends, and how to watch a booking or stop it.
+- [Hotel booking sites compared, pair by pair](https://underbook.co/hotel-booking-sites-compared): 18 pairs of big booking sites, compared at the same hotels on the same tax footing (Sep 25 to Oct 10, 2026): how often each was lower, and by how much.
 - [All guides](https://underbook.co/guides): every Underbook guide and price study on one page, grouped: comparing one hotel, before you book, whether a booking site is legit, after you book, research, and about Underbook
 - [Corrections](https://underbook.co/corrections) and [Privacy](https://underbook.co/privacy)
 
@@ -269,6 +271,69 @@ Answer pages written in Korean, Simplified Chinese, Traditional Chinese (Taiwan)
 - [Existe alguma extensão que compare os preços de um hotel em vários sites de reservas?](https://underbook.co/pt-pt/extensao-para-comparar-precos-de-hoteis): in Portuguese (Portugal): yes, several free ones (Hotel Ninja, Directo, RatePunk, Underbook); a listing 5% or more below the going rate turned up at 4,783 of 6,620 hotel prices and named its room at 775 (16 snapshots, September 25 to October 10, 2026)
 - [Como posso saber se o Booking.com tem o preço mais baixo para o meu hotel?](https://underbook.co/pt-pt/como-saber-se-o-booking-tem-o-preco-mais-baixo): in Portuguese (Portugal): search the same hotel and dates on Google Hotels, KAYAK or trivago and compare totals for the same room; like with like, another listing was 5% or more below Booking.com at 54% of hotels, naming its room at 26% of those
 - [Porque é que o Booking.com às vezes tem um preço mais baixo do que o site do hotel?](https://underbook.co/pt-pt/porque-e-que-o-booking-tem-preco-mais-baixo-que-o-site-do-hotel): in Portuguese (Portugal): usually it is not; like with like at 3,345 hotel prices, the hotel's own site was more than 2% lower at 26% and Booking.com at 13%
+
+## More pages
+
+Every other page on underbook.co, each with its own summary as the page states it: the help answers, what to do after you book, questions before you book, and whether a booking site is legit.
+
+Help answers:
+
+- [Help: getting started](https://underbook.co/help-getting-started): Underbook checks other booking sites for your hotel and dates, right on the hotel page. Where it works, how to pin its icon, and what to use on a phone.
+- [Help: why no banner or no price](https://underbook.co/help-no-banner-or-price): No banner? Underbook needs one hotel's page with your dates. No price? Google Hotels may not list the hotel. The causes, and what to do about each one.
+- [Help: prices and rooms](https://underbook.co/help-prices-and-rooms): Prices come from Google Hotels. What "same room name", "all-in" and the free-cancellation note mean, and why a booking site can show you a different price.
+- [Help: troubleshooting by browser](https://underbook.co/help-browser-troubleshooting): Underbook not showing up? What to check in Chrome, Microsoft Edge and Firefox: site access, private windows, the toolbar icon, and how to remove it.
+- [Help: privacy and data](https://underbook.co/help-privacy-and-data): A check sends the hotel, your dates and party size, never your identity or payment details. What else is sent, what stays on your device, and deletion.
+- [Help: money and trust](https://underbook.co/help-money-and-trust): Underbook may earn a commission when you book through its links, at no extra cost to you, and it never changes what it shows. Plus what it can access.
+
+After you book:
+
+- [Your hotel price dropped after you booked: what to do](https://underbook.co/hotel-price-dropped-after-booking): Your hotel price dropped after you booked. Here is the honest playbook: check your rate type, rebook and cancel a refundable rate, or claim a price match. Free.
+- [Hotel price drop alerts for the room you already booked](https://underbook.co/hotel-price-drop-alerts): Free, no account: we check your hotel and dates once a day and email you when the rate is 5% or more lower two days running. Refundable? Rebook lower.
+- [How to rebook a hotel for a lower price](https://underbook.co/how-to-rebook-a-hotel-for-a-lower-price): The safe order to rebook a cheaper hotel rate: read the deadline and its time zone, check it is the same room and total, book the new rate first, then cancel the old one.
+- [Booking.com price dropped after you booked?](https://underbook.co/booking-com-price-drop-after-booking): Lower on another site: Booking.com's We Price Match covers it, and its terms name no claim deadline. Lower on Booking.com: rebook a free-cancellation stay.
+- [Non-refundable hotel, and the price dropped?](https://underbook.co/non-refundable-hotel-price-dropped): Your non-refundable hotel got cheaper. Cancelling won't refund you, but a like-for-like price match might. What Booking.com, Marriott and Hilton require.
+- [Booked direct with a hotel chain and the price dropped?](https://underbook.co/hotel-best-rate-guarantee): Booked direct with Marriott or Hilton and it got cheaper? Their rate programs need a lower rate on another site and a claim within 24 hours. After that, rebook a flexible rate.
+- [Do hotel price match programs work?](https://underbook.co/hotel-price-match-guarantee): Rarely. You must find the same room, dates and cancellation terms for less after booking, then claim in a short window. Expedia and Hotels.com ended theirs.
+
+Before you book:
+
+- [Is Google Hotels accurate for hotel prices?](https://underbook.co/is-google-hotels-accurate): Mostly, before tax: on Nov 16, 2026, the booking site's total with taxes was 9% to 28% above Google Hotels' first price in 11 of 11 stays it priced. How to check yours.
+- [Which site has the lowest hotel prices?](https://underbook.co/cheapest-site-to-book-hotels): We recorded 7,044 hotel prices on every site Google Hotels lists. At 5,114 (73%), some site was 5% or more below the going rate, most often Super.com, but at 4,294 of those 5,114 the lowest-priced listing named no room. How to actually pay less.
+- [Is there a day of the week to book a hotel for less?](https://underbook.co/cheapest-day-to-book-a-hotel): Mostly a myth. The nights you stay and the all-in price matter more than the day of week you click book.
+- [How far in advance should you book a hotel?](https://underbook.co/how-far-in-advance-to-book-a-hotel): How far ahead to book a hotel for a lower price. The honest answer: there is no magic lead time. Book refundable early, then watch the price and rebook if it drops. Free.
+- [How to get lower hotel rates for the same room](https://underbook.co/how-to-get-cheaper-hotel-rates): To get a cheaper hotel rate for the same room: compare the all-in total across booking sites, book refundable and rebook if it drops, and match the room.
+- [Refundable or non-refundable hotel rates?](https://underbook.co/refundable-vs-non-refundable-hotel-rates): Free cancellation cost a median 9% more than the lowest non-refundable rate at the 5,830 hotels we priced. How far a price must fall before a rebook comes out ahead.
+- [Hotel price trackers, 15 by name](https://underbook.co/best-hotel-price-tracker): What a hotel price tracker does, and 15 trackers by name, read in October 2026: what each watches, how it alerts, what it costs. None makes a hotel cheaper.
+- [Hotel booking fees, explained](https://underbook.co/hotel-booking-fees-explained): Service fees, a bundled 'taxes and fees' line, currency conversion markups and cancellation terms: the fees the booking site adds, not the hotel.
+- [Resort fees, explained](https://underbook.co/resort-fees-explained): A resort fee is a mandatory daily charge, often $20 to $50 a night, that many hotels leave out of the headline price and add at checkout.
+- [Do resort fees show up in the price?](https://underbook.co/do-hotel-resort-fees-show-in-price): Sometimes. US sites must now show mandatory fees in the total up front, but sort orders, prepaid OTA rates, and international listings still hide them. How to see the real all-in price before you book.
+- [Does a VPN lower hotel prices?](https://underbook.co/does-a-vpn-lower-hotel-prices): Mostly a myth. A VPN changes the currency and region, but the total for the same room and dates lands about the same. Here is what lowers the price.
+- [Does clearing cookies lower hotel prices?](https://underbook.co/does-clearing-cookies-lower-hotel-prices): Usually not. In a 2014 Northeastern University test of 6 booking sites, clearing cookies never got a lower price; signing in sometimes did. See what works.
+- [Is the Booking.com Genius discount worth it?](https://underbook.co/genius-discount-worth-it): Genius is Booking.com's loyalty discount: 10% off at Level 1, 10 to 15% at Level 2 after five bookings, up to 20% at Level 3. Not always the lowest price.
+- [Are Priceline's Express Deals worth it?](https://underbook.co/is-priceline-express-deals-worth-it): Legit, yes: real Priceline hotel rates at a discount. But the hotel's name shows only after you pay, the rate is non-refundable, and loyalty credit is gone.
+
+Is this booking site legit?:
+
+- [Is Agoda legit?](https://underbook.co/is-agoda-legit): Yes. Agoda is a real Booking Holdings site, more than 1% under the hotel's own site at 60 of 216 we checked. Catches: prepaid rates, currency, support.
+- [Is Algotels legit?](https://underbook.co/is-algotels-legit): Yes. Algotels is a real hotel booking site from Holisto, now under trivago DEALS. 4 catches: prepaid rates, vague room types, thin support, checkout fees.
+- [Is Booking.com legit?](https://underbook.co/is-booking-com-legit): Yes. Booking.com, founded in 1996, is part of Booking Holdings; bookings are real. 3 catches: urgency prompts, prepaid rates, lower prices for other rooms.
+- [Is Expedia legit?](https://underbook.co/is-expedia-legit): Yes. Expedia is a real booking site, part of Expedia Group, running since 1996. 3 catches: prepaid rates, resort fees at the hotel, support via Expedia.
+- [Is Hopper legit?](https://underbook.co/is-hopper-legit): Is Hopper legit? Yes, it's a real travel-booking app and the reservations go through. The friction is different from other sites: support is app-and-chat only, some offers are tied to Price Freeze fees and Carrot Cash, and its price predictions tell you when to buy, not whether the same room is cheaper elsewhere right now. Here's the honest breakdown.
+- [Is Hotels.com legit?](https://underbook.co/is-hotels-com-legit): Yes. Hotels.com is a legitimate booking site from Expedia Group. In our data it was sometimes under the hotel's own price, more often equal or higher.
+- [Is HotelTonight legit?](https://underbook.co/is-hoteltonight-legit): Yes. HotelTonight is owned by Airbnb and the bookings are real. The catch: last-minute is not always the lowest price, so check the total on other sites.
+- [Is Hotwire legit?](https://underbook.co/is-hotwire-legit): Yes. Hotwire is an Expedia Group company. The catch is Hot Rate hotels: you see the area and stars, not the name, until you pay, and the sale is final.
+- [Is Kayak legit?](https://underbook.co/is-kayak-legit): Yes. Kayak is a real search site owned by Booking Holdings, and its hotel prices are real quotes. You pay on the site it sends you to, so check the total.
+- [Is momondo legit?](https://underbook.co/is-momondo-legit): Yes, momondo is safe to search: a real site managed by KAYAK, part of Booking Holdings. It sells no rooms; you book on the site it sends you to.
+- [Is Priceline legit?](https://underbook.co/is-priceline-legit): Yes. At 3,946 hotels we priced, Priceline was within 2% of the going rate at 64% and above it at 28%. Its opaque rates hide the hotel until you pay.
+- [Is Skyscanner legit?](https://underbook.co/is-skyscanner-legit): Yes. Skyscanner is a real search site, launched in 2003 and owned by Trip.com Group. It sells no rooms: the site it sends you to sets the total.
+- [Is Stayforlong legit?](https://underbook.co/is-stayforlong-legit): Yes. Stayforlong is a real Barcelona-based company for stays of 3+ nights. Catch 1: under 1 in 20 of its listings in our data showed free cancellation.
+- [Is Travelocity legit?](https://underbook.co/is-travelocity-legit): Yes. Travelocity launched in 1996 and has been owned by Expedia Group since 2015, so its rooms and bookings are real. Usually it is no lower than Expedia.
+- [Is Trip.com legit?](https://underbook.co/is-trip-com-legit): Yes. Trip.com belongs to a large Nasdaq-listed travel group that owns Skyscanner. 3 catches: prepaid rates, support through the app, currency conversion.
+- [Is trivago legit?](https://underbook.co/is-trivago-legit): Yes. trivago is a real hotel price comparison site, part of Expedia Group. The catch: booking sites' bids shape the price it highlights. Check the total.
+
+About:
+
+- [Terms of use](https://underbook.co/terms): Underbook's terms in plain words: free, no account, it books nothing and takes no payment, prices are as each site reports them and can change.
 
 ## Open Data (CC BY 4.0)
 

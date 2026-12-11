@@ -997,6 +997,30 @@ if (ubPhoneEls.length) {
   const ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   let started = false, done = false;
   const sent = () => { if (!done) { done = true; ubSiteEvent('phone_link_done'); } };
+  // One send button's work, shared by the cards and the homepage's next step below (phone_link_start and phone_link_done
+  // stay once per page view across all of them): the share menu, else the clipboard, else the link shown selected.
+  const wireSend = (btn, url, msg, box, field) => {
+    field.value = url;
+    field.addEventListener('copy', sent);
+    btn.addEventListener('click', async (e) => {
+      if (!e.isTrusted) return;
+      if (!started) { started = true; ubSiteEvent('phone_link_start'); }
+      msg.textContent = ''; box.classList.add('hidden');
+      if (navigator.share && !ubMacSafari) {
+        try { await navigator.share({ title: 'Underbook for your computer', text: 'Open this on your computer to add the free Underbook extension to Chrome, Edge or Firefox:', url }); sent(); return; }
+        catch (err) { if (err && err.name === 'AbortError') return; /* no share menu here: copy instead */ }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        sent();
+        msg.textContent = ubMacSafari ? 'Link copied. Paste it into Chrome, Edge or Firefox.' : 'Link copied. Paste it into a note or a message to yourself, then open it on your computer.';
+      } catch {
+        box.classList.remove('hidden');
+        msg.textContent = ubMacSafari ? 'Copy this link and open it in Chrome, Edge or Firefox.' : 'Copy this link and open it on your computer.';
+        try { field.focus(); field.select(); } catch { /* ignore */ }
+      }
+    });
+  };
   ubPhoneEls.forEach((el, i) => {
     const place = el.getAttribute('data-ub-phone');
     // Safari on a Mac with the Mac version live: the card is the App Store line only (the copy-link line said Underbook
@@ -1071,27 +1095,8 @@ if (ubPhoneEls.length) {
         } catch { rmsg.textContent = 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
       });
     }
-    const msg = el.querySelector('[data-ub-phone-msg]'), box = el.querySelector('[data-ub-phone-copy]'), field = box.querySelector('input');
-    field.value = url;
-    field.addEventListener('copy', sent);
-    el.querySelector('[data-ub-phone-send]').addEventListener('click', async (e) => {
-      if (!e.isTrusted) return;
-      if (!started) { started = true; ubSiteEvent('phone_link_start'); }
-      msg.textContent = ''; box.classList.add('hidden');
-      if (navigator.share && !ubMacSafari) {
-        try { await navigator.share({ title: 'Underbook for your computer', text: 'Open this on your computer to add the free Underbook extension to Chrome, Edge or Firefox:', url }); sent(); return; }
-        catch (err) { if (err && err.name === 'AbortError') return; /* no share menu here: copy instead */ }
-      }
-      try {
-        await navigator.clipboard.writeText(url);
-        sent();
-        msg.textContent = ubMacSafari ? 'Link copied. Paste it into Chrome, Edge or Firefox.' : 'Link copied. Paste it into a note or a message to yourself, then open it on your computer.';
-      } catch {
-        box.classList.remove('hidden');
-        msg.textContent = ubMacSafari ? 'Copy this link and open it in Chrome, Edge or Firefox.' : 'Copy this link and open it on your computer.';
-        try { field.focus(); field.select(); } catch { /* ignore */ }
-      }
-    });
+    const box = el.querySelector('[data-ub-phone-copy]');
+    wireSend(el.querySelector('[data-ub-phone-send]'), url, el.querySelector('[data-ub-phone-msg]'), box, box.querySelector('input'));
     // The App Store link is a store click (site_install here, drawn after those buttons got their listener; home_install
     // on the homepage); phone_appstore_click comes from the document listener above.
     const store = el.querySelector('[data-ub-appstore]');
@@ -1101,6 +1106,42 @@ if (ubPhoneEls.length) {
     // got their listener) and, on the homepage, home_install (its listener reads the ub-install class at click time).
     if (amo) amo.addEventListener('click', ubInstallClick);
   });
+  // 2026-12-10 (helper a107, the owner's brief "one obvious next step for every phone"): in 12/04 to 12/10 phones opened the
+  // homepage 38 times and ran 12 checks from it, and "Send the link to myself" was pressed 0 times in 14 days. On an Android
+  // phone the homepage's first screen held the check form and no step toward an install: the card began 1.1 screens down
+  // and led with Firefox for Android. An iPhone already has X131's App Store button under the H1. So on the English
+  // homepage, a phone or tablet without the App Store gets one next step right under the form's note, still in the first
+  // screen, and the form stays first and where it was: the send button (the /get link, utm_campaign=phone_home_top,
+  // counted as the cards' phone_link_start and phone_link_done), or, in Firefox for Android 142+, the Firefox Add-ons
+  // listing (utm_campaign=fx_android_home_top; site_install and home_install, as every store tap). The card is unchanged.
+  // Read on 12/11 and 12/12: phone_link_start, phone_link_done and site_install against 12/04 to 12/10.
+  // Undo: git revert of this commit (the step is drawn only here; nothing else reads it).
+  const homeForm = isHandheld && !ubMacSafari && ubAppStore !== 'ios' && ubEnglishPage
+    && (location.pathname === '/' || location.pathname === '/index.html') ? document.getElementById('ub-home-check') : null;
+  if (homeForm && !document.querySelector('[data-ub-phone-next]')) {
+    try {
+      const note = homeForm.nextElementSibling;
+      const next = document.createElement('div');
+      next.className = 'mt-4';
+      next.setAttribute('data-ub-phone-next', ubFxAndroid ? 'amo' : 'send');
+      const btnCls = 'inline-flex items-center gap-1.5 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition';
+      next.innerHTML = ubFxAndroid
+        ? '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
+          + `<p class="mt-2"><a href="${amoFor('home_top')}" target="_blank" rel="noopener" data-ub-amo="next" class="ub-install ${btnCls}">Add it from Firefox Add-ons</a></p>`
+        : '<p class="text-sm text-slate-700"><strong class="text-ink">Booking on a computer too?</strong> Send yourself the link and add the free extension there.</p>'
+          + '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">'
+          + `<button type="button" data-ub-next-send class="${btnCls}">${ICON} Send the link to myself</button>`
+          + '<span data-ub-next-msg class="text-sm text-stone-500" role="status" aria-live="polite"></span></div>'
+          + '<div data-ub-next-copy class="hidden mt-2"><label for="ub-phone-url-next" class="block text-xs text-stone-500 mb-1">Link to open on your computer</label>'
+          + '<input id="ub-phone-url-next" type="text" readonly class="w-full min-w-0 px-3 py-2 rounded-lg border border-stone-500 bg-stone-50 text-base" /></div>';
+      ((note && note.matches('p.text-xs')) ? note : homeForm).insertAdjacentElement('afterend', next);
+      if (ubFxAndroid) next.querySelector('[data-ub-amo]').addEventListener('click', ubInstallClick);
+      else {
+        const box = next.querySelector('[data-ub-next-copy]');
+        wireSend(next.querySelector('[data-ub-next-send]'), linkFor('home_top'), next.querySelector('[data-ub-next-msg]'), box, box.querySelector('input'));
+      }
+    } catch { /* the page stays as written */ }
+  }
   // The "get" note: only on a visit that came from /get. The result card then stays put for this page view (one card).
   // Counted as phone_get_view (once per page load): a phone or tablet arrived here from /get, the one count of how many
   // phone visitors the short link sends (/get itself sends nothing on its way to the checker).

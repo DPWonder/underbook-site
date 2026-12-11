@@ -1843,6 +1843,41 @@
     }
     // ---- end one line where a lower price is shown ----
 
+    // ---- The computer offer joins the answer (2026-12-10, the owner's brief, desk-offer helper) ----
+    // 12/04 to 12/10: the offer was drawn 21 times to people and pressed 0 times (0 of 18 the week before), on a computer
+    // where every answer is read. Read at 1366x657 after two live checks (both a lower price, as about half of all answers
+    // are): X20's share row ("Traveling with someone?") sat between the Open button and the offer, so the offer's store
+    // button straddled the bottom of the first screen (619px to 667px), and its words did not say what the visitor had just
+    // seen. Two moves, on a computer with the offer drawn only (never on a phone or tablet, where the offer is not on the
+    // page; never after "Not now", in a window under 640px or on the welcome page's "installed" note):
+    // 1. On a lower-price answer the share row and its note go back to where they sit on every other answer, above
+    //    "Already booked" (X20's own read of 11/07 said so: 0 taps in 54+ lower-price answers). The offer is then directly
+    //    under the Open button on every priced answer, its button inside the first screen. X152's Booking.com line and the
+    //    one question stay right under the offer, as uqAfter() put them.
+    // 2. On English pages the offer's first line says what the extension gives this visitor: this same answer on the hotel
+    //    page, with no typing, on the four sites it names. X118's count line (answer 2 on) and X124's line (a visit that
+    //    began at an AI assistant) keep their place as the first line; offerAfterGo() still rewrites it after a booking-site
+    //    press. Translated pages keep leadPlain()'s words.
+    // Every count is unchanged: web_install_shown, web_install_click, web_install_after_go, result_install_*, and app.js's
+    // site_install on the same store link (moved, never redrawn, so app.js's browser routing and its click listener stay).
+    // Written apart from the pieces scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
+    // Read: web_install_click against web_install_shown (people) on 12/11 and 12/12, against 0. Undo: revert this block.
+    function deskOffer() {
+      if (!ic || !ic.isConnected || fromWelcome || !ic.getClientRects().length) return;
+      if (shared && shared.lower) {
+        var row = $('shareRow'), bj = $('bookedJump');
+        // Only when X20 put the row above the offer (the offer follows it in the page).
+        if (row && bj && (row.compareDocumentPosition(ic) & 4)) { bj.insertAdjacentElement('beforebegin', row); row.insertAdjacentElement('afterend', $('shareCopy')); }
+      }
+      if (L10N || !$('installLead')) return;
+      var head = offerReset.n >= 2 ? T('You have run {n} checks in this visit.', { n: offerReset.n }) : landNow() === 'ai' ? 'Checking the other hotels on your list?' : 'Get this same answer on the hotel page, with no typing.';
+      $('installLead').innerHTML = '<strong class="block text-base text-ink">' + head + '</strong> ' +
+        'The free Underbook extension for ' + BROWSER + ' shows it by itself when you open a hotel with your dates on Booking.com, Expedia, Hotels.com or Agoda. No account needed.';
+    }
+    var deskRender = render;
+    render = function (a, cur) { deskRender(a, cur); deskOffer(); };
+    // ---- end the computer offer joins the answer ----
+
     // X141 (2026-11-28, docs/owners/web-checks.md B25): the phone card on a no-price result. On a phone or tablet the card
     // (#phoneLink: the App Store line on an iPhone or iPad, the link to open on a computer elsewhere) sat inside #result,
     // which a no-price answer, or a check the search ration refused, keeps hidden, so such a visitor saw no way to install

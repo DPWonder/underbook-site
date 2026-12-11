@@ -4,7 +4,7 @@
 
 Full text: [llms-full.txt](https://underbook.co/llms-full.txt) has the summary of every guide, the research figures and the answers in other languages. This file lists the pages.
 
-Updated November 30, 2026. Every figure below is published on underbook.co; the page that states it is linked.
+Updated December 10, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
 What Underbook is, in two sentences, with both prices: [What is Underbook?](https://underbook.co/about)
 
@@ -104,6 +104,8 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension)
 - [Watch my booking](https://underbook.co/watch-my-booking)
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices)
+- [Help: price alerts and watching a booking](https://underbook.co/help-price-alerts)
+- [Hotel booking sites compared, pair by pair](https://underbook.co/hotel-booking-sites-compared)
 - [All guides](https://underbook.co/guides)
 - [Corrections](https://underbook.co/corrections)
 

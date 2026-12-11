@@ -207,6 +207,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Booking o Expedia: ¿cuál tiene el precio más bajo?](https://underbook.co/es/booking-o-expedia-cual-tiene-el-precio-mas-bajo)
 - [Alternativas ao Google Hotels: o que cada uma mostra, e o quarto](https://underbook.co/pt-br/alternativas-ao-google-hotels)
 - [Booking ou Expedia: qual tem o preço mais baixo?](https://underbook.co/pt-br/booking-ou-expedia-qual-tem-o-preco-mais-baixo)
+- [Como encontrar o menor preço de um hotel na internet?](https://underbook.co/pt-br/como-encontrar-o-menor-preco-de-um-hotel)
 
 ## Answers in German, French, Italian and Japanese
 

@@ -104,8 +104,22 @@
 
     <!-- One line in their words (2026-11-26, the owner; docs/USER_QUESTIONS.md): /ask.js draws the question and its box
          here on an English page only; hidden until then. Sends only the typed words, "welcome", the language and the time. -->
-    <div class="mb-10" data-ub-ask="welcome" data-q="One question: what made you add Underbook today?" hidden></div>
-    <script src="/ask.js?v=20261126a" defer></script>
+    <!-- X165 (2026-12-12, web-checks owner): four one-tap answers above the line, and (data-any-lang) the question and its
+         taps in the ten languages most installs came from this week; a tap files the English answer at the same place. -->
+    <div class="mb-10" data-ub-ask="welcome" data-q="One question: what made you add Underbook today? One tap is enough."
+         data-chips="A hotel I am about to book|A stay I already booked|I saw it in the store|Something else"
+         data-ph="Or say it in your own words" data-any-lang
+         data-q-pt-br="Uma pergunta: por que você adicionou o Underbook hoje? Um toque basta." data-chips-pt-br="Um hotel que vou reservar|Uma estadia que já reservei|Vi na loja|Outro motivo" data-thanks-pt-br="Obrigado. Lemos cada resposta."
+         data-q-pt-pt="Uma pergunta: porque adicionou o Underbook hoje? Um toque chega." data-chips-pt-pt="Um hotel que vou reservar|Uma estadia que já reservei|Vi na loja|Outro motivo" data-thanks-pt-pt="Obrigado. Lemos todas as respostas."
+         data-q-es="Una pregunta: ¿por qué añadiste Underbook hoy? Basta con un toque." data-chips-es="Un hotel que voy a reservar|Una estancia que ya reservé|Lo vi en la tienda|Otro motivo" data-thanks-es="Gracias. Leemos cada respuesta."
+         data-q-it="Una domanda: perché hai aggiunto Underbook oggi? Basta un tocco." data-chips-it="Un hotel che sto per prenotare|Un soggiorno già prenotato|L&#x27;ho visto nello store|Altro" data-thanks-it="Grazie. Leggiamo ogni risposta."
+         data-q-fr="Une question : pourquoi avez-vous ajouté Underbook aujourd&#x27;hui ? Un clic suffit." data-chips-fr="Un hôtel que je vais réserver|Un séjour déjà réservé|Je l&#x27;ai vu dans la boutique|Autre chose" data-thanks-fr="Merci. Nous lisons chaque réponse."
+         data-q-de="Eine Frage: Warum haben Sie Underbook heute hinzugefügt? Ein Klick genügt." data-chips-de="Ein Hotel, das ich buchen will|Ein Aufenthalt, den ich gebucht habe|Im Store gesehen|Etwas anderes" data-thanks-de="Danke. Wir lesen jede Antwort."
+         data-q-ja="ひとつだけ質問です。今日 Underbook を追加した理由は? ワンタップで答えられます。" data-chips-ja="これから予約するホテル|予約済みの宿泊|ストアで見つけた|その他" data-thanks-ja="ありがとうございます。すべての回答を読んでいます。"
+         data-q-zh-cn="一个问题:您今天为什么添加 Underbook?点一下即可。" data-chips-zh-cn="准备预订的酒店|已经预订的住宿|在商店里看到的|其他原因" data-thanks-zh-cn="谢谢。每条回答我们都会阅读。"
+         data-q-zh-tw="一個問題:您今天為什麼新增 Underbook?點一下即可。" data-chips-zh-tw="準備預訂的飯店|已經預訂的住宿|在商店裡看到的|其他原因" data-thanks-zh-tw="謝謝。每則回答我們都會閱讀。"
+         data-q-he="שאלה אחת: למה הוספת היום את Underbook? מספיקה הקשה אחת." data-chips-he="מלון שאני עומד להזמין|שהות שכבר הזמנתי|ראיתי בחנות|משהו אחר" data-thanks-he="תודה. אנחנו קוראים כל תשובה." hidden></div>
+    <script src="/ask.js?v=20261212a" defer></script>
 
     <section class="bg-white rounded-2xl border border-stone-200 p-6 md:p-8 mb-10">
       <h2 class="text-2xl font-bold tracking-tight mb-2">Or type a hotel you are considering</h2>

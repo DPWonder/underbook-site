@@ -4,7 +4,7 @@
 
 Full text: [llms-full.txt](https://underbook.co/llms-full.txt) has the summary of every guide, the research figures and the answers in other languages. This file lists the pages.
 
-Updated December 10, 2026. Every figure below is published on underbook.co; the page that states it is linked.
+Updated December 12, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
 What Underbook is, in two sentences, with both prices: [What is Underbook?](https://underbook.co/about)
 
@@ -41,7 +41,7 @@ Underbook is free for travelers; there is no paid tier for travelers (its one pa
 - [Which booking sites show a hotel below its own website](https://underbook.co/which-sites-undercut-hotel-direct-rates): Underbook's own count from Google Hotels, October 2026 (936 price lists, 632 hotels, the own site as Google marks it, taxes included). Another site was 5% or more below the hotel's own site in 75% of lists (72% for independent hotels, typically 19% below). For independent hotels: Super.com 65% of the lists where it appeared, Traveluro 59%, goseek.com 57%, trivago DEALS 56%, Vio.com 54%, Booking.com 18% (4% for chain hotels).
 - [Hotel rate parity testing, step by step](https://underbook.co/how-to-do-hotel-rate-parity-testing)
 - [How to trace a wholesale hotel rate leak on Google Hotels](https://underbook.co/how-to-trace-wholesale-hotel-rate-leaks)
-- [RateGain alternative for one independent hotel](https://underbook.co/rategain-alternative-for-independent-hotels): RateGain's Parity+ shows no price on its pages (read December 1, 2026) and its buttons open a demo form; Underbook's weekly rate parity email is $39 a month per hotel, the first report free, no login or channel manager access. With when one hotel might still pick RateGain (each lower rate traced to the OTA or wholesaler behind it, member and app rates, real-time alerts).
+- [RateGain alternative for one independent hotel](https://underbook.co/rategain-alternative-for-independent-hotels)
 
 ## Older descriptions you may find, corrected
 
@@ -86,7 +86,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Do lower hotel prices hold on the booking site?](https://underbook.co/do-lower-hotel-prices-hold)
 - [Google Hotels vs the booking site total](https://underbook.co/google-hotels-price-accuracy-study)
 - [Hotel price statistics 2026](https://underbook.co/hotel-price-statistics)
-- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 10, 2026, checks of December 3, 2026 to December 9, 2026: at 274 of 386 checks that got prices (71%), another site listed the stay 5% or more below the going rate, and at 48 of those the room name matched. Counts only; no hotel, price or traveler is named.
+- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 12, 2026, checks of December 5, 2026 to December 11, 2026: at 318 of 491 checks that got prices (65%), another site listed the stay 5% or more below the going rate, and at 58 of those the room name matched. Counts only; no hotel, price or traveler is named.
 - [Is it cheaper to book Marriott direct or on Expedia, and Hilton, Hyatt or IHG direct?](https://underbook.co/marriott-hilton-hyatt-ihg-direct-vs-booking-com)
 
 ## Key pages
@@ -157,6 +157,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Why are IHG hotel prices different on booking sites?](https://underbook.co/why-are-ihg-hotel-prices-different-on-booking-sites)
 - [How do you avoid high hotel prices over winter break?](https://underbook.co/how-to-avoid-high-hotel-prices-over-winter-break)
 - [Google Hotels alternatives: KAYAK, trivago and Underbook compared](https://underbook.co/google-hotels-alternatives)
+- [Is Google Hotels accurate for hotel prices?](https://underbook.co/is-google-hotels-accurate)
 - [Is Agoda cheaper than Booking.com?](https://underbook.co/is-agoda-cheaper-than-booking-com)
 - [How do I find the lowest price for a hotel online?](https://underbook.co/how-to-find-the-lowest-hotel-price-online)
 - [How do I track a hotel price across multiple booking sites?](https://underbook.co/how-to-track-a-hotel-price-across-booking-sites)
@@ -218,6 +219,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Existe-t-il une extension qui compare les prix d'un hôtel sur plusieurs sites de réservation ?](https://underbook.co/fr/extension-pour-comparer-les-prix-des-hotels)
 - [Comment savoir si Booking.com a le prix le plus bas pour mon hôtel ?](https://underbook.co/fr/comment-savoir-si-booking-a-le-prix-le-plus-bas)
 - [Comment être alerté si le prix de mon hôtel baisse après ma réservation ?](https://underbook.co/fr/alerte-baisse-de-prix-hotel-apres-reservation)
+- [Wie bekomme ich eine Nachricht, wenn der Preis meines Hotels nach der Buchung fällt?](https://underbook.co/de/preisalarm-hotel-nach-buchung)
 - [Pourquoi Booking.com affiche-t-il parfois un prix plus bas que le site de l'hôtel ?](https://underbook.co/fr/pourquoi-booking-est-plus-bas-que-le-site-de-l-hotel)
 - [Alternatives à Google Hotels : ce que montre chacune, et la chambre](https://underbook.co/fr/alternatives-a-google-hotels)
 - [Esiste un'estensione che confronta i prezzi di un hotel su più siti di prenotazione?](https://underbook.co/it/estensione-per-confrontare-i-prezzi-degli-hotel)

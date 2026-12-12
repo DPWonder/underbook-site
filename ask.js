@@ -22,7 +22,13 @@
  *
  * 2026-11-30 (outside review NORTHSTAR.md, /for-hotels: "one unstructured text box"): data-fields="A|B|C" (at most 4)
  * draws one box per field instead of the one line; each must have 2 characters or more, a field named with "email" is
- * an email box, and what is sent is still the one text field, "A: ... | B: ... | C: ...", up to 300 characters.
+ * an email box, and what is sent is still the one text field, "A: ... | B: ... | C: ...", up to 300 characters. *
+ * 2026-12-12 (web-checks owner, X165): data-any-lang lets a box with data-chips draw on a translated page too, as the
+ * question and its one-tap answers only (no line, no small print): data-q-<lang> and data-chips-<lang> (lang as i18n.js
+ * names it, lower case, e.g. data-q-pt-br) give the words; without both, nothing is drawn in that language. A tap files
+ * the ENGLISH answer at the same place in data-chips, with the browser's language, so every line reads the same way;
+ * data-thanks-<lang> replaces the answers after the tap. First use: the welcome page every install opens (16 of 26
+ * installs in the 7 days to 12/11 were browsers not set to English, and they never saw a question).
  */
 (function () {
   var URL = 'https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words';
@@ -47,7 +53,14 @@
     // data-btn (2026-11-30, outside review LOOK.md, /for-hotels): the button's words; "Send" when not given.
     var btnText = (host.getAttribute('data-btn') || 'Send').slice(0, 40);
     var fields = (host.getAttribute('data-fields') || '').split('|').map(function (f) { return f.trim(); }).filter(Boolean).slice(0, 4);
-    if (!TEST && store('ub_ask_' + id)) return;
+    var tl = pageLang();
+    var other = tl !== 'en' && host.hasAttribute('data-any-lang');
+    if (other) {
+      // X165: a translated page draws only the question and its taps, in that language, or nothing.
+      q = host.getAttribute('data-q-' + tl) || '';
+      if (!q || !host.getAttribute('data-chips-' + tl) || fields.length) return;
+    }
+    if (!TEST && store('ub_ask_' + id) && !other) return;
 
     var box = el('div', 'border:1px solid #e7e5e4;background:#fff;border-radius:16px;padding:16px 20px;max-width:42rem;margin:0 auto;');
     var p = el('p', 'margin:0 0 10px;color:#334155;font-weight:600;', q);
@@ -92,11 +105,16 @@
     // A tap sends "tap: <answer>" at once (same collection, same fields), the answers give way to a thank-you, and the line
     // stays for anyone who wants to say more in their own words. Once tapped in this browser the answers are not drawn again.
     var chips = (host.getAttribute('data-chips') || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, 4);
+    var shown = chips;
+    if (other) {
+      shown = (host.getAttribute('data-chips-' + tl) || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, chips.length);
+      if (shown.length !== chips.length || (!TEST && store('ub_ask_tap_' + id))) return;
+    }
     if (chips.length && !boxes.length && (TEST || !store('ub_ask_tap_' + id))) {
       var row = el('div', 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;');
       var tapped = false;
-      chips.forEach(function (c) {
-        var b = el('button', 'padding:9px 14px;border:1px solid #d6d3d1;border-radius:12px;background:#fafaf9;color:#0f172a;font-weight:600;font-size:15px;cursor:pointer;text-align:left;', c);
+      chips.forEach(function (c, ci) {
+        var b = el('button', 'padding:9px 14px;border:1px solid #d6d3d1;border-radius:12px;background:#fafaf9;color:#0f172a;font-weight:600;font-size:15px;cursor:pointer;text-align:left;', shown[ci]);
         b.type = 'button';
         b.addEventListener('click', function () {
           if (tapped) return;
@@ -111,6 +129,7 @@
             if (r.ok) store('ub_ask_tap_' + id, '1');
           }).catch(function () {});
           row.remove();
+          if (other) { p.textContent = host.getAttribute('data-thanks-' + tl) || '\u2713'; return; }
           p.textContent = 'Thank you. Anything to add in your own words? One line is plenty.';
           input.placeholder = 'Optional';
           // data-chip-next="<answer>|<link>|<link words>" (2026-12-10, web-checks owner): the tapped answer leads on in one
@@ -129,9 +148,11 @@
       });
       box.appendChild(row);
     }
-    box.appendChild(form);
-    box.appendChild(small);
-    box.appendChild(msg);
+    if (!other) {
+      box.appendChild(form);
+      box.appendChild(small);
+      box.appendChild(msg);
+    }
     host.appendChild(box);
     host.hidden = false;
 
@@ -181,23 +202,26 @@
     });
   }
 
-  function allowed() {
+  // The page's language as i18n.js shows it, lower case ('en' when the page is English or i18n.js is not on it).
+  function pageLang() {
+    return String((window.UBI18N && UBI18N.lang) || 'en').toLowerCase();
+  }
+
+  function allowed(host) {
     if (navigator.webdriver && !TEST) return false;
-    if (window.UBI18N && UBI18N.lang && UBI18N.lang !== 'en' && !TEST) return false;
+    if (pageLang() !== 'en' && !TEST && !(host && host.hasAttribute('data-any-lang'))) return false;
     return true;
   }
 
   function start() {
-    if (!allowed()) return;
     var hosts = document.querySelectorAll('[data-ub-ask]');
-    for (var i = 0; i < hosts.length; i++) { if (!hosts[i].hasAttribute('data-ub-ask-wait')) { try { draw(hosts[i]); } catch (x) {} } }
+    for (var i = 0; i < hosts.length; i++) { if (!hosts[i].hasAttribute('data-ub-ask-wait') && allowed(hosts[i])) { try { draw(hosts[i]); } catch (x) {} } }
   }
 
   window.ubAsk = function (id) {
     try {
-      if (!allowed()) return null;
       var host = document.querySelector('[data-ub-ask="' + String(id).replace(/[^a-z0-9-]/gi, '') + '"]');
-      if (!host) return null;
+      if (!host || !allowed(host)) return null;
       if (!host.firstChild) draw(host);
       return host.firstChild ? host : null;
     } catch (x) { return null; }

@@ -832,6 +832,15 @@ const ubInstallClick = (e) => {
   // tell whether they come with assistant visits (ai) and so belong with installs by people.
   if (!human) ubSiteEvent(`site_install_auto_land:${ubLand}`);
   if (human) ubSiteEvent(`site_install_land:${ubLand}`);
+  // W3 (2026-12-12, path read): a person's click by the store its link opens, the store word only, so each store's own
+  // figure can be set against ours (site_install mixes Chrome, Edge, Firefox and the App Store).
+  if (human) {
+    let host = '';
+    try { host = new URL(((e && e.currentTarget) || {}).href || '').hostname; } catch { /* no link */ }
+    const store = /(^|\.)chrome(webstore)?\.google\.com$/.test(host) ? 'chrome' : host === 'microsoftedge.microsoft.com' ? 'edge'
+      : host === 'addons.mozilla.org' ? 'firefox' : host === 'apps.apple.com' ? 'appstore' : 'other';
+    ubSiteEvent(`site_install_store:${store}`);
+  }
 };
 document.querySelectorAll('.ub-install, #ub-install-btn').forEach((btn) => btn.addEventListener('click', ubInstallClick));
 // App Store (UB_APP_STORE above): a person's click on any link to the listing (a card's, a swapped store button, the help

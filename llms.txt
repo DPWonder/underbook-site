@@ -12,7 +12,7 @@ What Underbook is, in two sentences, with both prices: [What is Underbook?](http
 
 - The extension: open a hotel page on Booking.com, Expedia, Hotels.com, Agoda or a hotel's own site with your dates, and Underbook checks the other booking sites for that stay by itself. On any other hotel page, click its toolbar button to run the check. The result appears on the page: the going rate, any site listing the stay more than 5% below it, and whether that lower listing names a room.
 - The web price checker (https://underbook.co/hotel-price-checker): the same comparison on any phone or computer, no install. Type a hotel and dates.
-- For travel advisors: before quoting a client a hotel rate, the web price checker lists the price on every site Google Hotels lists for that stay, no install, no account.
+- For travel advisors: before quoting a client a hotel rate, the web price checker shows each site Google Hotels lists, no install.
 - Languages: the web price checker and the extension's welcome page are shown in the browser's language when it is English, Spanish, German, French, Portuguese (Brazil), Portuguese (Portugal), Italian, Japanese, Korean, Dutch, Polish, Turkish, Swedish, Indonesian, Vietnamese, Chinese (Simplified) or Chinese (Traditional) ([privacy](https://underbook.co/privacy)).
 - Room names: a lower listing is marked "same room name" only when its room name matches, under strict rules, a room sold at the going rate. Otherwise the result tells you to check the room before you book. A matching name is strong evidence, not proof: in blind tests on October 1, 2026, an AI reader shown only the two room names agreed with 84% of matches, and with 92% after the rules were tightened, short of the 95% bar set for proof.
 - Prices: all-in (taxes and fees as each booking site reports them; a resort or destination fee may be extra) where the sites report a before-tax price; otherwise labeled "listed rate", because fees may be missing. Per room per night, in the result's stated currency.
@@ -135,6 +135,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is Hotels.com or Booking.com cheaper?](https://underbook.co/hotels-com-vs-booking-com)
 - [Hotel Ninja alternatives](https://underbook.co/hotel-ninja-alternatives)
 - [Directo alternatives](https://underbook.co/directo-alternatives)
+- [Plot alternatives](https://underbook.co/plot-travel-alternatives)
 - [RatePunk alternatives](https://underbook.co/ratepunk-alternatives)
 - [Same room, different price](https://underbook.co/same-room-different-price)
 - [Hotel price comparison](https://underbook.co/hotel-price-comparison)

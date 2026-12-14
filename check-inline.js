@@ -310,7 +310,7 @@
       var verdict = a.verdict;
       var proof = verdict === 'REAL_LOWER_MATCHED' && rm.proof && rm.proof.source ? rm.proof : null;
       var lowest = a.cheapest || {};
-      var proofElsewhere = !!(proof && !(proof.source === lowest.source && proof.nightly === lowest.nightly));
+      var proofElsewhere = !!(proof && !(proof.source === lowest.source && proof.nightly === lowest.nightly && price(proof) === price(lowest)));
       if (proofElsewhere) {
         var pRow = srcs.filter(function (s) { return s.source === proof.source; })[0] || {};
         c = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || pRow.link, freeCancellation: proof.freeCancellation, rooms: [proof.room] };
@@ -321,12 +321,13 @@
         c = low;
       }
       var cheapAll = price(c);
-      var save = base != null && cheapAll != null && cheapAll < base ? base - cheapAll : null;
+      var onBase = function (s) { return a.consensusAllIn != null ? (s && s.allIn != null ? s.allIn : null) : (s ? price(s) : null); };
+      var save = base != null && onBase(c) != null && onBase(c) < base ? base - onBase(c) : null;
       if ((verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER') && !save) {
         if (low) { c = low; repick = true; }
         cheapAll = price(c);
-        save = base != null && cheapAll != null && cheapAll < base ? base - cheapAll : null;
-        verdict = save && cheapAll < base * 0.95 ? 'UNVERIFIED_LOWER' : 'PARITY';
+        save = base != null && onBase(c) != null && onBase(c) < base ? base - onBase(c) : null;
+        verdict = save && onBase(c) < base * 0.95 ? 'UNVERIFIED_LOWER' : 'PARITY';
         proof = null; proofElsewhere = false;
       }
       var roomHere = repick ? (c.rooms && c.rooms[0]) || '' : (rm.cheapRoom && a.cheapestRoom && a.cheapestRoom.source === c.source ? rm.cheapRoom : '');
@@ -477,7 +478,7 @@
           shown = shown.concat([proofRow]).sort(byShown);
         }
       }
-      var lowRow = cheapAll != null && cheapAll === lowPrice ? (proofRow || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
+      var lowRow = cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
         var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;

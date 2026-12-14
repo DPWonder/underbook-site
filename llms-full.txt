@@ -57,7 +57,7 @@ Some search indexes still hold copies of our pages and store listing from before
 
 ## Where the prices come from
 
-Google Hotels' results for your hotel, dates and party size, read as data through SerpApi, a search data service. If that lookup fails, a backup provider (MakCorps) is used: US dollars, all-in only when MakCorps reports the taxes (otherwise listed rates), no room names, no links to book. Details: https://underbook.co/how-underbook-works#prices
+Google Hotels' results for your hotel, dates and party size, read as data through SerpApi and SearchApi, two search data services. If that lookup fails, a backup provider (MakCorps) is used: US dollars, all-in only when MakCorps reports the taxes (otherwise listed rates), no room names, no links to book. Details: https://underbook.co/how-underbook-works#prices
 
 ## Install
 

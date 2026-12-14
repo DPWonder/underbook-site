@@ -322,6 +322,13 @@
       }
       var cheapAll = price(c);
       var save = base != null && cheapAll != null && cheapAll < base ? base - cheapAll : null;
+      if ((verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER') && !save) {
+        if (low) { c = low; repick = true; }
+        cheapAll = price(c);
+        save = base != null && cheapAll != null && cheapAll < base ? base - cheapAll : null;
+        verdict = save && cheapAll < base * 0.95 ? 'UNVERIFIED_LOWER' : 'PARITY';
+        proof = null; proofElsewhere = false;
+      }
       var roomHere = repick ? (c.rooms && c.rooms[0]) || '' : (rm.cheapRoom && a.cheapestRoom && a.cheapestRoom.source === c.source ? rm.cheapRoom : '');
       var q2 = function (s) { var x = String(s || '').trim(), v = esc(x.length > 60 ? x.slice(0, 57) + '...' : x); return L10N ? L10N.quote(v) : '&#39;' + v + '&#39;'; };
       var evidence = '';
@@ -460,15 +467,25 @@
         if (fcClicked || e.isTrusted === false || isAuto) return;
         fcClicked = true; wev('web_flex_click');
       });
-      var lowTag = cheapAll != null && cheapAll === lowPrice ? c.source : (low && low.source);
+      var proofRow = null;
+      if (verdict === 'REAL_LOWER_MATCHED' && proof) {
+        var kept = shown.filter(function (s) { return !s.country && s.source === proof.source; })[0];
+        if (kept && price(kept) === price(proof) && kept.rooms && kept.rooms[0] === proof.room) proofRow = kept;
+        else {
+          proofRow = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || (kept && kept.link), freeCancellation: proof.freeCancellation, rooms: [proof.room] };
+          if (proof.memberPrice) proofRow.memberPrice = proof.memberPrice;
+          shown = shown.concat([proofRow]).sort(byShown);
+        }
+      }
+      var lowRow = cheapAll != null && cheapAll === lowPrice ? (proofRow || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
-        var isCheap = !s.country && s.source === c.source;
-        var sameRoom = verdict === 'REAL_LOWER_MATCHED' && isCheap;
-        var room = sameRoom && proof ? proof.room : (s.rooms && s.rooms.length ? s.rooms[0] : '');
+        var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;
+        var sameRoom = !!proofRow && s === proofRow;
+        var room = sameRoom ? proof.room : (s.rooms && s.rooms.length ? s.rooms[0] : '');
         var link = goHref(s.link, s.source);
         return '<li class="flex items-start justify-between gap-3 py-3 border-t border-stone-100' + (isCheap ? ' bg-emerald-50/40 -mx-2 px-2 rounded-lg' : '') + '">' +
-          '<div class="min-w-0"><p class="font-semibold">' + esc(s.source) + (!s.country && s.source === lowTag ? ' <span class="text-xs font-semibold text-emerald-700">' + T('lowest') + '</span>' : '') + '</p>' +
+          '<div class="min-w-0"><p class="font-semibold">' + esc(s.source) + (s === lowRow ? ' <span class="text-xs font-semibold text-emerald-700">' + T('lowest') + '</span>' : '') + '</p>' +
           '<p class="text-xs text-stone-500 break-words">' + (room ? esc(room) + (sameRoom ? ' · ' + (sameAs ? T('same room name as on {site}', { site: esc(sameAs) }) : T('same room name')) : '') : T('No room named')) + (s.freeCancellation ? ' · ' + T('free cancellation') : '') + '</p>' + (s.country ? otherNote(s) : '') +
           (mPrice(s) != null ? '<p class="text-xs text-stone-600">' + T('Members who sign in: {price}. The price shown is without signing in.', { price: fmt(mPrice(s), cur) }) + '</p>' : '') + '</div>' +
           '<div class="text-right shrink-0"><p class="font-bold">' + fmt(all, cur) + '</p>' +
@@ -590,6 +607,7 @@
         var r = await fetch(API + '/compare?' + p.toString());
         if (r.status === 429) {
           $('stayMsg').textContent = T('You have reached today’s limit of checks from this connection. Try again tomorrow, or add the free browser extension, which checks hotel pages as you browse.');
+          $('result').classList.add('hidden');
           return;
         }
         var a = await r.json();
@@ -678,6 +696,7 @@
         render(a, a.currency || currency);
       } catch (err) {
         $('stayMsg').textContent = 'Something went wrong. Try again in a moment.';
+        $('result').classList.add('hidden'); // the same reason as the daily limit above
       } finally {
         $('checkBtn').disabled = false; $('checkBtn').textContent = 'Check every booking site';
         if (hadFocus && (!document.activeElement || document.activeElement === document.body)) { try { $('checkBtn').focus({ preventScroll: true }); } catch (x) { /* ignore */ } }

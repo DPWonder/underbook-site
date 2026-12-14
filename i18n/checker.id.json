@@ -202,7 +202,10 @@
   "Traveling with someone?": "Bepergian dengan seseorang?",
   "Send them this check": "Kirimkan pemeriksaan ini",
   "This site may ask you to sign in to see this price.": "Situs pemesanan ini mungkin meminta Anda masuk ke akun untuk melihat harga ini.",
-  "Is {site} legit?": "Apakah {site} tepercaya? (dalam bahasa Inggris)"
+  "Is {site} legit?": "Apakah {site} tepercaya? (dalam bahasa Inggris)",
+  "Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge and Firefox, or Safari on iPhone and iPad.": "Gratis. Tanpa pendaftaran. Pemeriksaan yang sama berjalan langsung di halaman hotel dengan ekstensi untuk Chrome, Edge, dan Firefox, atau untuk Safari di iPhone dan iPad.",
+  "Using Underbook as a travel advisor": "Underbook untuk konsultan perjalanan",
+  "Before you quote a client a hotel rate, type the hotel and dates above: the check lists the price on every site Google Hotels lists for that stay, with no install and no account. It says \"Same room name\" only when the room names match, and otherwise shows which room a lower price is for, so you can judge. All-in prices include taxes and fees as each site reports them (a resort or destination fee may be extra), and we never book anything: you book on the site you choose.": "Sebelum memberikan tarif hotel kepada klien, ketik hotel dan tanggalnya di atas: pemeriksaan ini menampilkan harga di setiap situs yang dicantumkan Google Hotels untuk masa inap tersebut, tanpa instalasi dan tanpa akun. Pemeriksaan ini hanya menyebut “Nama kamar sama” jika nama kamarnya cocok; jika tidak, pemeriksaan ini menunjukkan untuk kamar mana harga yang lebih rendah berlaku, agar Anda dapat menilai sendiri. Harga ditampilkan termasuk pajak dan biaya sebagaimana dicantumkan tiap situs (biaya resor atau biaya destinasi mungkin ditagih terpisah), dan kami tidak pernah memesan apa pun: Anda memesan di situs yang Anda pilih."
  },
  "@quotes": [
   "“",

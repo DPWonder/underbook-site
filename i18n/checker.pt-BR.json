@@ -202,7 +202,10 @@
   "Traveling with someone?": "Vai viajar com alguém?",
   "Send them this check": "Envie esta verificação",
   "This site may ask you to sign in to see this price.": "Este site pode pedir que você faça login para ver este preço.",
-  "Is {site} legit?": "{site} é confiável? (em inglês)"
+  "Is {site} legit?": "{site} é confiável? (em inglês)",
+  "Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge and Firefox, or Safari on iPhone and iPad.": "Grátis. Sem cadastro. A mesma verificação funciona na própria página do hotel com a extensão para Chrome, Edge e Firefox, ou para Safari no iPhone e no iPad.",
+  "Using Underbook as a travel advisor": "Underbook para consultores de viagens",
+  "Before you quote a client a hotel rate, type the hotel and dates above: the check lists the price on every site Google Hotels lists for that stay, with no install and no account. It says \"Same room name\" only when the room names match, and otherwise shows which room a lower price is for, so you can judge. All-in prices include taxes and fees as each site reports them (a resort or destination fee may be extra), and we never book anything: you book on the site you choose.": "Antes de passar a um cliente o preço de um hotel, digite acima o hotel e as datas: a verificação mostra o preço em cada site que o Google Hotels lista para essa estadia, sem instalar nada e sem conta. Ela indica “Mesmo nome de quarto” só quando os nomes dos quartos coincidem e, caso contrário, mostra para qual quarto é um preço mais baixo, para você avaliar. Os preços são mostrados com impostos e taxas incluídos, como cada site os informa (uma taxa de resort ou de destino pode ser cobrada à parte), e nunca reservamos nada: você reserva no site que escolher."
  },
  "@quotes": [
   "“",

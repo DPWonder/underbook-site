@@ -202,7 +202,10 @@
   "Traveling with someone?": "Biriyle mi seyahat ediyorsunuz?",
   "Send them this check": "Bu kontrolü ona gönder",
   "This site may ask you to sign in to see this price.": "Bu site, bu fiyatı görmeniz için oturum açmanızı isteyebilir.",
-  "Is {site} legit?": "{site} güvenilir mi? (İngilizce)"
+  "Is {site} legit?": "{site} güvenilir mi? (İngilizce)",
+  "Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge and Firefox, or Safari on iPhone and iPad.": "Ücretsiz. Kayıt gerekmez. Aynı kontrol, Chrome, Edge ve Firefox için olan uzantıyla ya da iPhone ve iPad'de Safari için olan uzantıyla doğrudan otel sayfasında yapılır.",
+  "Using Underbook as a travel advisor": "Seyahat danışmanları için Underbook",
+  "Before you quote a client a hotel rate, type the hotel and dates above: the check lists the price on every site Google Hotels lists for that stay, with no install and no account. It says \"Same room name\" only when the room names match, and otherwise shows which room a lower price is for, so you can judge. All-in prices include taxes and fees as each site reports them (a resort or destination fee may be extra), and we never book anything: you book on the site you choose.": "Bir müşteriye otel fiyatı vermeden önce oteli ve tarihleri yukarıya yazın: kontrol, Google Hotels'in o konaklama için listelediği her sitedeki fiyatı gösterir; kurulum ve hesap gerekmez. “Aynı oda adı” ifadesini yalnızca oda adları eşleştiğinde kullanır; aksi halde daha düşük bir fiyatın hangi oda için olduğunu gösterir, böylece siz değerlendirirsiniz. Fiyatlar her sitenin bildirdiği şekilde vergiler ve ücretler dahil gösterilir (ayrıca tatil köyü ücreti veya destinasyon ücreti alınabilir) ve biz asla rezervasyon yapmayız: rezervasyonu kendi seçtiğiniz sitede yaparsınız."
  },
  "@quotes": [
   "“",

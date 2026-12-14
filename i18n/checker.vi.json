@@ -202,7 +202,10 @@
   "Traveling with someone?": "Bạn đi cùng ai đó?",
   "Send them this check": "Gửi lượt kiểm tra này cho họ",
   "This site may ask you to sign in to see this price.": "Trang này có thể yêu cầu bạn đăng nhập để xem mức giá này.",
-  "Is {site} legit?": "{site} có đáng tin cậy không? (bằng tiếng Anh)"
+  "Is {site} legit?": "{site} có đáng tin cậy không? (bằng tiếng Anh)",
+  "Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge and Firefox, or Safari on iPhone and iPad.": "Miễn phí. Không cần đăng ký. Cùng một lượt kiểm tra chạy ngay trên trang khách sạn với tiện ích cho Chrome, Edge và Firefox, hoặc cho Safari trên iPhone và iPad.",
+  "Using Underbook as a travel advisor": "Underbook dành cho tư vấn viên du lịch",
+  "Before you quote a client a hotel rate, type the hotel and dates above: the check lists the price on every site Google Hotels lists for that stay, with no install and no account. It says \"Same room name\" only when the room names match, and otherwise shows which room a lower price is for, so you can judge. All-in prices include taxes and fees as each site reports them (a resort or destination fee may be extra), and we never book anything: you book on the site you choose.": "Trước khi báo giá phòng khách sạn cho khách hàng, hãy nhập khách sạn và ngày ở phía trên: lượt kiểm tra liệt kê giá trên mọi trang mà Google Hotels liệt kê cho kỳ lưu trú đó, không cần cài đặt và không cần tài khoản. Lượt kiểm tra chỉ ghi “Cùng tên phòng” khi tên phòng khớp nhau; nếu không, nó cho bạn biết một mức giá thấp hơn là cho phòng nào, để bạn tự đánh giá. Giá đã gồm thuế và phí do từng trang công bố (có thể phải trả thêm phí khu nghỉ dưỡng hoặc phí điểm đến), và chúng tôi không bao giờ đặt bất cứ thứ gì: bạn đặt phòng trên trang do bạn chọn."
  },
  "@quotes": [
   "“",

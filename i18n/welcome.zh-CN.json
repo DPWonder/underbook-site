@@ -76,7 +76,11 @@
   "Pick a check-in date from today on.": "请选择今天或之后的入住日期。",
   "Pick a check-out date after the check-in date.": "请选择晚于入住日期的退房日期。",
   "Underbook is new, so its store page shows no ratings yet. An honest rating, good or bad, helps other travelers decide whether to try it.": "Underbook 刚推出，所以它在商店页面上还没有评分。无论好坏，一个真实的评分都能帮助其他旅行者决定是否试用。",
-  "Rate Underbook in your browser's store": "在浏览器的应用商店为 Underbook 评分"
+  "Rate Underbook in your browser's store": "在浏览器的应用商店为 Underbook 评分",
+  "On your iPhone or iPad too": "在 iPhone 或 iPad 上也能用",
+  "Underbook for Safari is free on the App Store, with no account: the same check on hotel pages in Safari on your phone.": "Safari 版 Underbook 在 App Store 免费提供，无需账户：在手机 Safari 的酒店页面上进行同样的查询。",
+  "Underbook on the App Store": "App Store 上的 Underbook",
+  "On your phone, search Underbook in the App Store.": "请在手机的 App Store 中搜索 Underbook。"
  },
  "@quotes": [
   "“",

@@ -76,7 +76,11 @@
   "Pick a check-in date from today on.": "Scegli una data di check-in da oggi in poi.",
   "Pick a check-out date after the check-in date.": "Scegli una data di check-out successiva al check-in.",
   "Underbook is new, so its store page shows no ratings yet. An honest rating, good or bad, helps other travelers decide whether to try it.": "Underbook è nuovo, quindi la sua pagina nello store non mostra ancora valutazioni. Una valutazione sincera, buona o cattiva, aiuta altri viaggiatori a decidere se provarlo.",
-  "Rate Underbook in your browser's store": "Valuta Underbook nello store del tuo browser"
+  "Rate Underbook in your browser's store": "Valuta Underbook nello store del tuo browser",
+  "On your iPhone or iPad too": "Anche su iPhone o iPad",
+  "Underbook for Safari is free on the App Store, with no account: the same check on hotel pages in Safari on your phone.": "Underbook per Safari è gratis sull'App Store, senza account: lo stesso controllo sulle pagine degli hotel in Safari, sul tuo telefono.",
+  "Underbook on the App Store": "Underbook sull'App Store",
+  "On your phone, search Underbook in the App Store.": "Sul telefono, cerca Underbook nell'App Store."
  },
  "@quotes": [
   "«",

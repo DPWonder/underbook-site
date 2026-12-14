@@ -76,7 +76,11 @@
   "Pick a check-in date from today on.": "Hãy chọn ngày nhận phòng từ hôm nay trở đi.",
   "Pick a check-out date after the check-in date.": "Hãy chọn ngày trả phòng sau ngày nhận phòng.",
   "Underbook is new, so its store page shows no ratings yet. An honest rating, good or bad, helps other travelers decide whether to try it.": "Underbook còn mới nên trang của nó trên cửa hàng chưa có đánh giá nào. Một đánh giá trung thực, dù tốt hay chưa tốt, giúp những người đi du lịch khác quyết định có nên dùng thử hay không.",
-  "Rate Underbook in your browser's store": "Đánh giá Underbook trên cửa hàng của trình duyệt"
+  "Rate Underbook in your browser's store": "Đánh giá Underbook trên cửa hàng của trình duyệt",
+  "On your iPhone or iPad too": "Cả trên iPhone hoặc iPad của bạn",
+  "Underbook for Safari is free on the App Store, with no account: the same check on hotel pages in Safari on your phone.": "Underbook cho Safari miễn phí trên App Store, không cần tài khoản: cùng một lần kiểm tra trên trang khách sạn trong Safari trên điện thoại của bạn.",
+  "Underbook on the App Store": "Underbook trên App Store",
+  "On your phone, search Underbook in the App Store.": "Trên điện thoại, hãy tìm Underbook trong App Store."
  },
  "@quotes": [
   "“",

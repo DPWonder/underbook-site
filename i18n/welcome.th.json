@@ -76,7 +76,11 @@
     "Pick a check-in date from today on.": "เลือกวันเช็คอินตั้งแต่วันนี้เป็นต้นไป",
     "Pick a check-out date after the check-in date.": "เลือกวันเช็คเอาท์หลังวันเช็คอิน",
     "Underbook is new, so its store page shows no ratings yet. An honest rating, good or bad, helps other travelers decide whether to try it.": "Underbook ยังใหม่ หน้าของส่วนขยายนี้ในสโตร์จึงยังไม่มีคะแนน คะแนนที่ตรงไปตรงมา ไม่ว่าดีหรือไม่ดี ช่วยให้นักเดินทางคนอื่นตัดสินใจว่าจะลองใช้หรือไม่",
-    "Rate Underbook in your browser's store": "ให้คะแนน Underbook ในสโตร์ของเบราว์เซอร์คุณ"
+    "Rate Underbook in your browser's store": "ให้คะแนน Underbook ในสโตร์ของเบราว์เซอร์คุณ",
+    "On your iPhone or iPad too": "ใช้บน iPhone หรือ iPad ได้ด้วย",
+    "Underbook for Safari is free on the App Store, with no account: the same check on hotel pages in Safari on your phone.": "Underbook สำหรับ Safari ใช้ฟรีใน App Store ไม่ต้องมีบัญชี ตรวจราคาแบบเดียวกันบนหน้าโรงแรมใน Safari บนโทรศัพท์ของคุณ",
+    "Underbook on the App Store": "Underbook ใน App Store",
+    "On your phone, search Underbook in the App Store.": "บนโทรศัพท์ ค้นหา Underbook ใน App Store"
   },
   "@quotes": [
     "\"",

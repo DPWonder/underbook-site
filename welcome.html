@@ -157,6 +157,25 @@
         <li>Questions: the <a href="/help" class="underline">help center</a> has short answers. Something looks wrong: <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>.</li>
       </ul>
     </section>
+
+    <!-- X169 (2026-12-14, installs owner): the phones of people who just added Underbook on a computer. Computers only
+         (the script below shows it); no new counter: read by App Store first downloads in Apple's daily sales report. -->
+    <section id="phone-app" hidden aria-labelledby="phone-app-h" class="rounded-2xl border border-stone-200 bg-white px-5 py-4 mb-10">
+      <h2 id="phone-app-h" class="text-xl font-bold tracking-tight mb-1">On your iPhone or iPad too</h2>
+      <p class="text-slate-700">Underbook for Safari is free on the App Store, with no account: the same check on hotel pages in Safari on your phone.</p>
+      <p class="mt-2"><a id="phone-app-go" href="https://apps.apple.com/app/id6818661903?ct=welcome_phone" target="_blank" rel="noopener" class="font-semibold underline">Underbook on the App Store</a></p>
+      <p class="text-sm text-slate-500 mt-1">On your phone, search Underbook in the App Store.</p>
+    </section>
+    <script>
+    (function () {
+      try {
+        var n = navigator, ua = n.userAgent || '';
+        if (n.platform === 'MacIntel' && n.maxTouchPoints > 1) return;
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return;
+        document.getElementById('phone-app').hidden = false;
+      } catch (x) { /* stays hidden */ }
+    })();
+    </script>
   </main>
 
   <footer class="px-6 py-10 border-t border-stone-200">

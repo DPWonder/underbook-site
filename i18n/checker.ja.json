@@ -151,7 +151,7 @@
   "check-in": "チェックイン",
   "Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.": "ご予約の見守りを更新しました：{where}。今後は、支払った1泊あたり{paid}と掲載料金を比較します。以前の確認メールは引き続き有効です。",
   "Already watching your booking at {where}. Your earlier confirmation still applies.": "ご予約はすでに見守っています：{where}。以前の確認メールは引き続き有効です。",
-  "Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid on two daily checks in a row, until {until}.": "ご予約を見守っています：{where}。{until}まで、毎日の確認で二回続けて、支払った1泊あたり{paid}より掲載料金が5%以上低かった場合は、{email}にメールでお知らせします。",
+  "Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid (and at least {floor} a night lower) on two daily checks in a row, until {until}.": "ご予約を見守っています：{where}。{until}まで、毎日の確認で二回続けて、支払った1泊あたり{paid}より掲載料金が5%以上（かつ1泊あたり{floor}以上）低かった場合は、{email}にメールでお知らせします。",
   "This replaces the price-drop watch you had on this stay.": "この滞在に設定していた値下がりの見守りは、これに置き換わります。",
   "A confirmation is on its way from alerts@underbook.co.": "alerts@underbook.co から確認メール（英語）をお送りします。",
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "数分たっても受信トレイにない場合は、迷惑メールフォルダを確認し、「迷惑メールではない」と設定してください。値下がり通知も受け取れるようになります。",

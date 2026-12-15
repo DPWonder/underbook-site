@@ -1089,7 +1089,10 @@
       var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
-        var adLk = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(String(u || '')); };
+        // 2026-12-15 (fifth outside read): every live link arrives inside our own /go?u= (the worker's withGoLinks), so the ad
+        // test reads the link inside it first, as sitesDedup's inner() does; on the raw link it never matched and the button
+        // showed for a Booking.com row whose link is a Google ad click.
+        var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
         // X132 (2026-11-25): also when Booking.com's free listing is close, at most 5% above the price named lowest; the note
         // says how much more, in the page's own rounding, so nobody is led to a higher price without seeing it.
         var bkP = bkRow ? price(bkRow) : null;
@@ -1566,6 +1569,10 @@
       if ($('paidHint').textContent !== t) $('paidHint').textContent = t;
     }
     function watchReset(sample, low) {
+      // 2026-12-15 (fifth outside read): a free-cancellation date belongs to one booking. It stayed filled when another hotel
+      // or other dates were checked (it was cleared only when it no longer fit), so a second booked watch could go out with
+      // the first stay's date. A new stay now starts empty; the same stay checked again keeps it.
+      var newStay = !watchStay || watchStay.hotel !== stay.hotel || watchStay.checkIn !== stay.checkIn || watchStay.checkOut !== stay.checkOut;
       watchStay = stay;
       var ad = stay.adults;
       $('watchStay').innerHTML = '<span class="' + (sample ? 'text-amber-800' : '') + '">' + (sample ? '<strong>' + datesLabel + '</strong> ' : '') +
@@ -1581,7 +1588,7 @@
       $('paidNight').value = lowAllIn != null ? String(Math.round(lowAllIn)) : '';
       var t = ymd(new Date()), cb = $('cancelBy');
       cb.min = t; cb.max = stay.checkIn;
-      if (cb.value && (cb.value < t || cb.value > stay.checkIn)) cb.value = '';
+      if (cb.value && (newStay || cb.value < t || cb.value > stay.checkIn)) cb.value = '';
       paidCheck(); syncBooked();
       watchStarted = false; bookedOpened = false;
       wev('web_watch_shown');
@@ -1671,11 +1678,13 @@
           // a.upgraded: this email had a price-drop watch on this stay, and the worker turned it into this booking watch.
           // a.already: a booking watch was already running on this stay (a.updated: with another price or date, now replaced).
           var paidTxt = fmt(isBooked ? paid : a.watching, cur), until = cancelBy ? dayShow(cancelBy) : T('check-in');
-          var bv = { where: where, paid: paidTxt, email: esc(email), until: esc(until) };
+          var bv = { where: where, paid: paidTxt, email: esc(email), until: esc(until), floor: fmt(FLOOR[cur] || 5, cur) };
           $('watchMsg').innerHTML = '<span class="font-semibold text-emerald-700">' + (a.already && a.updated
             ? T('Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.', bv)
             : a.already ? T('Already watching your booking at {where}. Your earlier confirmation still applies.', bv)
-            : T('Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid on two daily checks in a row, until {until}.', bv) +
+            // 2026-12-15 (fifth outside read): the floor too, as the rule above the form and the worker's emails say it; without
+            // it, a booking under 20 times the floor (100 dollars a night) was promised an email at a 5% drop the worker does not send.
+            : T('Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid (and at least {floor} a night lower) on two daily checks in a row, until {until}.', bv) +
               (a.upgraded ? SEP + T('This replaces the price-drop watch you had on this stay.') : '')) + '</span>' + spamHint(a.already);
           keepFocus($('watchMsg'));
           return;

@@ -452,7 +452,7 @@
       var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
-        var adLk = function (u) { return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(String(u || '')); };
+        var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
         var bkP = bkRow ? price(bkRow) : null;
         var bkTie = bkP != null && fmt(bkP, cur) === fmt(cheapAll, cur);
         var bkNear = bkP != null && !bkTie && bkP > cheapAll && bkP <= cheapAll * 1.05;

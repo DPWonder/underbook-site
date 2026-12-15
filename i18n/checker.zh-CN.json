@@ -151,7 +151,7 @@
   "check-in": "入住日",
   "Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.": "已更新您的预订追踪：{where}。我们现在会将列出的价格与您支付的每晚 {paid} 进行比较。您之前收到的确认仍然有效。",
   "Already watching your booking at {where}. Your earlier confirmation still applies.": "已在追踪您的预订：{where}。您之前收到的确认仍然有效。",
-  "Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid on two daily checks in a row, until {until}.": "正在追踪您的预订：{where}。如果连续两次每日检查都显示某个列出的价格比您支付的每晚 {paid} 低至少5%，我们会发邮件到 {email}。追踪持续到{until}。",
+  "Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid (and at least {floor} a night lower) on two daily checks in a row, until {until}.": "正在追踪您的预订：{where}。如果连续两次每日检查都显示某个列出的价格比您支付的每晚 {paid} 低至少5%（且每晚至少低 {floor}），我们会发邮件到 {email}。追踪持续到{until}。",
   "This replaces the price-drop watch you had on this stay.": "这将取代您之前对此住宿设置的降价追踪。",
   "A confirmation is on its way from alerts@underbook.co.": "来自 alerts@underbook.co 的确认邮件（英文）正在发送中。",
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "如果几分钟后收件箱里还没有，请查看垃圾邮件文件夹，并将它标记为“非垃圾邮件”，这样价格提醒也能送达您。",

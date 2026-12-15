@@ -1111,7 +1111,11 @@
           shown = shown.concat([proofRow]).sort(byShown);
         }
       }
-      var lowRow = cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
+      // 2026-12-14 (third outside read): lowPrice is the lowest listed row's, read before the proof's own row joins the list.
+      // That row can be priced under every listed row (the page keeps a site's first listing; the worker prices that site's
+      // other rooms at their own rate), and then it is the lowest row shown and takes the tag.
+      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
+      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
         var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;

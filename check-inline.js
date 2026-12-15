@@ -478,7 +478,8 @@
           shown = shown.concat([proofRow]).sort(byShown);
         }
       }
-      var lowRow = cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
+      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
+      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
         var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;

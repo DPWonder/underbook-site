@@ -343,7 +343,18 @@
             (rm.relation === 'different' ? T('Different room.') : rm.relation === 'similar' ? T('Similar, but not proof.') : T('Not clear it is the same room.'));
         }
       }
-      var lowestLine = proofElsewhere && lowest.source
+      var proofRow = null;
+      if (verdict === 'REAL_LOWER_MATCHED' && proof) {
+        var kept = shown.filter(function (s) { return !s.country && s.source === proof.source; })[0];
+        if (kept && price(kept) === price(proof) && kept.rooms && kept.rooms[0] === proof.room) proofRow = kept;
+        else {
+          proofRow = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || (kept && kept.link), freeCancellation: proof.freeCancellation, rooms: [proof.room] };
+          if (proof.memberPrice) proofRow.memberPrice = proof.memberPrice;
+          shown = shown.concat([proofRow]).sort(byShown);
+        }
+      }
+      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
+      var lowestLine = proofElsewhere && lowest.source && !proofLowest
         ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowest), cur), site: esc(lowest.source),
           room: lowest.rooms && lowest.rooms.length ? T('room not confirmed: {room}', { room: q2(lowest.rooms[0]) }) : T('no room named') }) + '</p>' : '';
       var h = '', sub = '';
@@ -468,17 +479,6 @@
         if (fcClicked || e.isTrusted === false || isAuto) return;
         fcClicked = true; wev('web_flex_click');
       });
-      var proofRow = null;
-      if (verdict === 'REAL_LOWER_MATCHED' && proof) {
-        var kept = shown.filter(function (s) { return !s.country && s.source === proof.source; })[0];
-        if (kept && price(kept) === price(proof) && kept.rooms && kept.rooms[0] === proof.room) proofRow = kept;
-        else {
-          proofRow = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || (kept && kept.link), freeCancellation: proof.freeCancellation, rooms: [proof.room] };
-          if (proof.memberPrice) proofRow.memberPrice = proof.memberPrice;
-          shown = shown.concat([proofRow]).sort(byShown);
-        }
-      }
-      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
       var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
@@ -506,7 +506,7 @@
       $('shareMsg').textContent = ''; $('shareCopy').classList.add('hidden'); $('shareRow').classList.remove('hidden');
       sharePush(lowerV && cheapAll != null);
       stay.resCur = cur; // the currency the prices came back in: a booked watch is priced and compared in it
-      watchReset(sample, a.feesUnverified ? null : lowPrice);
+      watchReset(sample, a.feesUnverified ? null : proofLowest ? proofRow.allIn : lowPrice);
       $('result').classList.remove('hidden');
       offerReset(); offerShown(); phoneShown(true);
       $('result').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });

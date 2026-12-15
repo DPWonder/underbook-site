@@ -921,7 +921,30 @@
             (rm.relation === 'different' ? T('Different room.') : rm.relation === 'similar' ? T('Similar, but not proof.') : T('Not clear it is the same room.'));
         }
       }
-      var lowestLine = proofElsewhere && lowest.source
+      // 2026-12-14 (fourth outside read): the matched room's row is worked out here, before the lines above the list, so
+      // that when it is priced under every listed row the "Lowest:" line (a lower listing than the match) is left out and
+      // the watch form fills in that row's price, as the "lowest" tag already did.
+      // One "lowest" tag: on the pick when its price is the lowest shown, else on the first lowest row (a room-name
+      // match can keep the pick above a cheaper listing that names no room).
+      // 2026-12-14 (same audit): the matched room's name goes only on a row priced for that room. The page keeps one row per
+      // site (sitesDedup, the first listed), which can be another of that site's rooms at another price; the proof then gets
+      // its own row with its own price, room and link, and the site's kept row stays as listed. The "lowest" tag goes on one
+      // row, never on both rows of one site.
+      var proofRow = null;
+      if (verdict === 'REAL_LOWER_MATCHED' && proof) {
+        var kept = shown.filter(function (s) { return !s.country && s.source === proof.source; })[0];
+        if (kept && price(kept) === price(proof) && kept.rooms && kept.rooms[0] === proof.room) proofRow = kept;
+        else {
+          proofRow = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || (kept && kept.link), freeCancellation: proof.freeCancellation, rooms: [proof.room] };
+          if (proof.memberPrice) proofRow.memberPrice = proof.memberPrice;
+          shown = shown.concat([proofRow]).sort(byShown);
+        }
+      }
+      // 2026-12-14 (third outside read): lowPrice is the lowest listed row's, read before the proof's own row joins the list.
+      // That row can be priced under every listed row (the page keeps a site's first listing; the worker prices that site's
+      // other rooms at their own rate), and then it is the lowest row shown and takes the tag.
+      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
+      var lowestLine = proofElsewhere && lowest.source && !proofLowest
         ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowest), cur), site: esc(lowest.source),
           room: lowest.rooms && lowest.rooms.length ? T('room not confirmed: {room}', { room: q2(lowest.rooms[0]) }) : T('no room named') }) + '</p>' : '';
       var h = '', sub = '';
@@ -1095,26 +1118,6 @@
         if (fcClicked || e.isTrusted === false || isAuto) return;
         fcClicked = true; wev('web_flex_click');
       });
-      // One "lowest" tag: on the pick when its price is the lowest shown, else on the first lowest row (a room-name
-      // match can keep the pick above a cheaper listing that names no room).
-      // 2026-12-14 (same audit): the matched room's name goes only on a row priced for that room. The page keeps one row per
-      // site (sitesDedup, the first listed), which can be another of that site's rooms at another price; the proof then gets
-      // its own row with its own price, room and link, and the site's kept row stays as listed. The "lowest" tag goes on one
-      // row, never on both rows of one site.
-      var proofRow = null;
-      if (verdict === 'REAL_LOWER_MATCHED' && proof) {
-        var kept = shown.filter(function (s) { return !s.country && s.source === proof.source; })[0];
-        if (kept && price(kept) === price(proof) && kept.rooms && kept.rooms[0] === proof.room) proofRow = kept;
-        else {
-          proofRow = { source: proof.source, nightly: proof.nightly, allIn: proof.allIn, link: proof.link || (kept && kept.link), freeCancellation: proof.freeCancellation, rooms: [proof.room] };
-          if (proof.memberPrice) proofRow.memberPrice = proof.memberPrice;
-          shown = shown.concat([proofRow]).sort(byShown);
-        }
-      }
-      // 2026-12-14 (third outside read): lowPrice is the lowest listed row's, read before the proof's own row joins the list.
-      // That row can be priced under every listed row (the page keeps a site's first listing; the worker prices that site's
-      // other rooms at their own rate), and then it is the lowest row shown and takes the tag.
-      var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
       var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
@@ -1150,7 +1153,7 @@
       // (2026-10-10) also moves the row up under the Open button there and names the button "Send them this check".
       sharePush(lowerV && cheapAll != null);
       stay.resCur = cur; // the currency the prices came back in: a booked watch is priced and compared in it
-      watchReset(sample, a.feesUnverified ? null : lowPrice);
+      watchReset(sample, a.feesUnverified ? null : proofLowest ? proofRow.allIn : lowPrice);
       $('result').classList.remove('hidden');
       offerReset(); offerShown(); phoneShown(true);
       $('result').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });

@@ -354,9 +354,10 @@
         }
       }
       var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
-      var lowestLine = proofElsewhere && lowest.source && !proofLowest
-        ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowest), cur), site: esc(lowest.source),
-          room: lowest.rooms && lowest.rooms.length ? T('room not confirmed: {room}', { room: q2(lowest.rooms[0]) }) : T('no room named') }) + '</p>' : '';
+      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
+      var lowestLine = proofElsewhere && lowRow && lowRow !== proofRow && price(lowRow) != null && cheapAll != null && price(lowRow) < cheapAll
+        ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowRow), cur), site: esc(lowRow.source),
+          room: lowRow.rooms && lowRow.rooms.length ? T('room not confirmed: {room}', { room: q2(lowRow.rooms[0]) }) : T('no room named') }) + '</p>' : '';
       var h = '', sub = '';
       var sameAs = (proof && proof.goingSource) || rm.goingSource || '';
       var hv = { same: esc(sameAs), site: esc(c.source), amount: save ? fmt(save, cur) : '' };
@@ -479,7 +480,6 @@
         if (fcClicked || e.isTrusted === false || isAuto) return;
         fcClicked = true; wev('web_flex_click');
       });
-      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
         var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;

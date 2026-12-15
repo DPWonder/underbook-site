@@ -944,9 +944,15 @@
       // That row can be priced under every listed row (the page keeps a site's first listing; the worker prices that site's
       // other rooms at their own rate), and then it is the lowest row shown and takes the tag.
       var proofLowest = !!(proofRow && proofRow.allIn != null && (lowPrice == null || proofRow.allIn < lowPrice));
-      var lowestLine = proofElsewhere && lowest.source && !proofLowest
-        ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowest), cur), site: esc(lowest.source),
-          room: lowest.rooms && lowest.rooms.length ? T('room not confirmed: {room}', { room: q2(lowest.rooms[0]) }) : T('no room named') }) + '</p>' : '';
+      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
+      // 2026-12-14 (the saved-answer scan after the fourth read, scripts/lowtag_scan_20261214.mjs): this line named the
+      // worker's lowest listing before taxes (a.cheapest) while the list's "lowest" tag goes on the lowest row all in; in 27 of
+      // 248 saved room-name matches those were two rows and the line named a price above the tagged one (DoubleTree Newark:
+      // "Lowest: $138 on Skyscanner" over Traveluro's $137, tagged). The line now names the tagged row, and only when that row
+      // is priced under the match.
+      var lowestLine = proofElsewhere && lowRow && lowRow !== proofRow && price(lowRow) != null && cheapAll != null && price(lowRow) < cheapAll
+        ? '<p class="text-sm text-slate-600 mt-2">' + T('Lowest: {price} a night on {site} ({room}).', { price: fmt(price(lowRow), cur), site: esc(lowRow.source),
+          room: lowRow.rooms && lowRow.rooms.length ? T('room not confirmed: {room}', { room: q2(lowRow.rooms[0]) }) : T('no room named') }) + '</p>' : '';
       var h = '', sub = '';
       // Whose room name matched (2026-10-06, docs/ROOM_HEADLINE_FIX_2026-10-06.md): the proof matches a room sold at the going
       // rate on one site (goingSource), and this page measures against the going rate, so the headline names that site. A
@@ -1118,7 +1124,6 @@
         if (fcClicked || e.isTrusted === false || isAuto) return;
         fcClicked = true; wev('web_flex_click');
       });
-      var lowRow = proofLowest ? proofRow : cheapAll != null && cheapAll === lowPrice ? ((proofRow && price(proofRow) === lowPrice ? proofRow : null) || shown.filter(function (s) { return !s.country && s.source === c.source; })[0]) : low;
       var rows = shown.map(function (s) {
         var all = price(s);
         var isCheap = proofRow ? s === proofRow : !s.country && s.source === c.source;

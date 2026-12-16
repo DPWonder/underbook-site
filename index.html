@@ -372,7 +372,7 @@
                landings reached this page, mostly phones. It now sits right under the check form, and answers in one tap
                (data-chips in /ask.js: "tap: <answer>", the line stays for own words). English only, phones and tablets only,
                filed as page "home-phone"; read with scripts/words_read.py. -->
-          <div data-ub-ask="home-phone" class="mt-4" data-q="What brought you here today? One tap is enough." data-chips="A hotel I am about to book|A hotel I already booked|Just looking around|Something else" data-chip-next="A hotel I already booked|/watch-my-booking?src=home_tap|Watch the price of the stay you booked, free" data-ph="Or say it in your own words" hidden></div>
+          <div data-ub-ask="home-phone" class="mt-4" data-q="What brought you here today? One tap is enough." data-chips="A hotel I am about to book|A hotel I already booked|Just looking around|Something else" data-chip-next="A hotel I already booked|/hotel-price-checker?booked=1&amp;src=home_tap|Check the stay you booked, then we watch its price free" data-ph="Or say it in your own words" hidden></div>
           <!-- The dates start as the checker's own defaults (21 and 23 days ahead; it labels them "Sample dates" only on a
                visit from a hotel or city page or a shared link);
                check-out follows check-in and keeps the stay's length, as on the hotel pages (scripts/hotel_pages.py PAGE_JS).

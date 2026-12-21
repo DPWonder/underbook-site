@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6818661903" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <title>Underbook MCP Server: Hotel Price Check for Claude, ChatGPT and AI Assistants</title>
+  <meta name="description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://underbook.co/mcp" />
+
+  <meta property="og:title" content="Underbook MCP Server: Hotel Price Check for Claude, ChatGPT and AI Assistants" />
+  <meta property="og:description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://underbook.co/mcp" />
+  <meta property="og:image" content="https://underbook.co/assets/images/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system' font-size='17' font-weight='800' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "@id": "https://underbook.co/mcp#connector",
+  "name": "Underbook MCP server",
+  "url": "https://underbook.co/mcp",
+  "documentation": "https://underbook.co/mcp",
+  "description": "Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "provider": { "@id": "https://underbook.co/#organization" }
+}
+  </script>
+</head>
+<body class="font-sans bg-stone-50 text-ink antialiased">
+
+  <!-- ───────── NAV ───────── -->
+  <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
+        <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
+        Underbook
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/hotel-price-checker" class="ub-nav-check text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Check a price</a>
+        <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=noinstall_nav" target="_blank" rel="noopener" data-cta="noinstall_nav" class="ub-install ub-nav-install text-sm font-semibold bg-accent text-ink px-4 py-2 rounded-lg hover:bg-accent/90 transition whitespace-nowrap">
+          Add to Chrome, free
+        </a>
+      </div>
+    </div>
+  </nav>
+
+    <main id="main">
+  <section class="px-6 pt-10 md:pt-16 pb-12 max-w-3xl mx-auto">
+    <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-2">For AI assistants</p>
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.1] mb-6">Underbook in your AI assistant</h1>
+    <p class="text-lg text-slate-700 leading-relaxed mb-4"><!-- ai-answer:start -->Underbook's MCP server lets Claude, ChatGPT and other AI assistants check one hotel stay's price on the booking sites Google Hotels lists (Booking.com, Expedia, Hotels.com, Agoda, Trip.com, the hotel's own site and others) and answer with each site's price, the lowest and the going rate. It is free, needs no account or sign-in, and keeps nothing you ask.<!-- ai-answer:end --></p>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 my-6">
+      <p class="text-sm font-semibold text-slate-500 mb-2">Server address (remote MCP, Streamable HTTP, no sign-in)</p>
+      <p class="font-mono text-base break-all text-ink">https://underbook-mcp.underbook.workers.dev/mcp</p>
+    </div>
+    <p class="text-slate-700 leading-relaxed">In Claude: Settings, Connectors, Add custom connector, paste the address. In ChatGPT: Settings, Apps and Connectors (developer mode), create a connector with the address and no authentication. Any other assistant or tool that takes a remote MCP server works the same way.</p>
+  </section>
+
+  <section class="px-6 py-12 bg-white border-y border-stone-200">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight">What it does</h2>
+      <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-3">
+        <li><strong class="text-ink">check_hotel_prices</strong>: a hotel's name and town, check-in and check-out dates, and the number of adults (currency and country are optional). It answers with each booking site's price per night, all-in where the site reports taxes and fees, the lowest, the going rate, whether a lower price names the same room, when it was checked, and one link to the full result in Underbook's <a href="/hotel-price-checker" class="underline">free price checker</a>.</li>
+        <li><strong class="text-ink">how_underbook_works</strong>: what Underbook is, what it compares, what it keeps and how it earns.</li>
+      </ul>
+      <p class="text-slate-700 leading-relaxed mt-4">Example: "What does Hilton Hawaiian Village in Honolulu cost on each booking site from January 16 to 18, 2027, for two adults?"</p>
+      <p class="text-slate-700 leading-relaxed mt-4">The prices are what each site lists on Google Hotels at the time of the check and can change; the final total is on the booking site. A site Google Hotels does not list, or a price shown only after signing in, is not compared. Live checks for assistants are limited each day; past the limit the assistant gets the free price checker link instead.</p>
+    </div>
+  </section>
+
+  <section class="px-6 py-12 max-w-3xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight">What it keeps</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">Nothing you ask and nothing it answers. The server counts tool calls per day (which tool, errors, how many reached the daily limit) and nothing else: no hotel names, dates, addresses or assistant names. To price a stay it sends the hotel name, town, dates, number of adults, market and currency to Underbook's price service, as the website's checker does. A short-lived counter per network stops one script from using up the day's checks; it lives in memory only and is never stored. The rest is in Underbook's <a href="/privacy" class="underline">privacy policy</a>.</p>
+    <h2 class="text-2xl md:text-3xl font-bold mb-4 mt-10 tracking-tight">How Underbook earns</h2>
+    <p class="text-slate-700 leading-relaxed">The connector, the browser extension and the Safari app never earn anything. On the underbook.co website, a Booking.com price you press may open Booking.com through the partner Stay22, and if you book there Underbook may get a commission at no extra cost to you (not for visitors in the EU, EEA, UK or Switzerland). This never changes which prices are shown or their order. More in <a href="/how-underbook-works" class="underline">how Underbook works</a>.</p>
+    <p class="text-slate-700 leading-relaxed mt-6">Listed in the official MCP Registry as <span class="font-mono">co.underbook/hotel-prices</span>. Questions: <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>.</p>
+  </section>
+  </main>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="px-6 py-10 border-t border-stone-200">
+    <div class="max-w-6xl mx-auto mb-8 pb-8 border-b border-stone-200">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">Hotel booking guides</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 text-sm">
+        <a href="/guides" class="text-slate-500 hover:text-ink transition">All guides</a>
+        <a href="/hotel-price-comparison" class="text-slate-500 hover:text-ink transition">Hotel price comparison</a>
+        <a href="/hotel-price-comparison-extension" class="text-slate-500 hover:text-ink transition">Hotel price comparison extension</a>
+        <a href="/is-booking-com-legit" class="text-slate-500 hover:text-ink transition">Is Booking.com legit?</a>
+        <a href="/how-to-get-cheaper-hotel-rates" class="text-slate-500 hover:text-ink transition">How to get cheaper rates</a>
+        <a href="/booking-com-vs-hotel-direct" class="text-slate-500 hover:text-ink transition">Booking.com vs booking direct</a>
+        <a href="/expedia-vs-booking-com" class="text-slate-500 hover:text-ink transition">Expedia vs Booking.com</a>
+        <a href="/hotels-com-vs-booking-com" class="text-slate-500 hover:text-ink transition">Hotels.com vs Booking.com</a>
+        <a href="/hotel-booking-sites-compared" class="text-slate-500 hover:text-ink transition">Booking sites compared, pair by pair</a>
+        <a href="/best-hotel-price-tracker" class="text-slate-500 hover:text-ink transition">Best hotel price tracker</a>
+        <a href="/genius-discount-worth-it" class="text-slate-500 hover:text-ink transition">Is the Genius discount worth it?</a>
+        <a href="/hotel-price-drop-alerts" class="text-slate-500 hover:text-ink transition">Hotel price drop alerts</a>
+        <a href="/same-room-different-price" class="text-slate-500 hover:text-ink transition">Same room, different price</a>
+        <a href="/why-are-hotel-prices-different-on-different-sites" class="text-slate-500 hover:text-ink transition">Why prices differ across sites</a>
+        <a href="/resort-fees-explained" class="text-slate-500 hover:text-ink transition">Resort fees explained</a>
+        <a href="/does-clearing-cookies-lower-hotel-prices" class="text-slate-500 hover:text-ink transition">Do cookies affect hotel prices?</a>
+        <a href="/does-a-vpn-lower-hotel-prices" class="text-slate-500 hover:text-ink transition">Does a VPN lower hotel prices?</a>
+        <a href="/do-hotel-prices-drop-closer-to-the-date" class="text-slate-500 hover:text-ink transition">Do prices drop closer to the date?</a>
+        <a href="/cheapest-day-to-book-a-hotel" class="text-slate-500 hover:text-ink transition">Cheapest day to book a hotel?</a>
+        <a href="/is-super-com-legit" class="text-slate-500 hover:text-ink transition">Is Super.com legit?</a>
+        <a href="/is-vio-com-legit" class="text-slate-500 hover:text-ink transition">Is Vio.com legit?</a>
+        <a href="/is-agoda-legit" class="text-slate-500 hover:text-ink transition">Is Agoda legit?</a>
+        <a href="/is-priceline-legit" class="text-slate-500 hover:text-ink transition">Is Priceline legit?</a>
+        <a href="/is-expedia-legit" class="text-slate-500 hover:text-ink transition">Is Expedia legit?</a>
+        <a href="/is-hotels-com-legit" class="text-slate-500 hover:text-ink transition">Is Hotels.com legit?</a>
+        <a href="/is-kayak-legit" class="text-slate-500 hover:text-ink transition">Is Kayak legit?</a>
+        <a href="/is-trivago-legit" class="text-slate-500 hover:text-ink transition">Is trivago legit?</a>
+        <a href="/how-underbook-works" class="text-slate-500 hover:text-ink transition">How Underbook works</a>
+        <a href="/corrections" class="text-slate-500 hover:text-ink transition">Corrections</a>
+        <a href="/is-there-a-honey-for-hotels" class="text-slate-500 hover:text-ink transition">Is there a Honey for hotels?</a>
+        <a href="/hotel-price-comparison-extension-for-safari" class="text-slate-500 hover:text-ink transition">Hotel price comparison in Safari</a>
+        <a href="/ratepunk-alternatives" class="text-slate-500 hover:text-ink transition">RatePunk alternatives</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-6 h-6 rounded bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
+        <span><strong class="text-ink">Underbook</strong> · Your hotel, double-checked.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="/" class="hover:text-ink transition">Home</a>
+        <a href="/hotel-price-comparison" class="hover:text-ink transition">Price comparison</a>
+        <a href="/how-to-get-cheaper-hotel-rates" class="hover:text-ink transition">Cheaper rates</a>
+        <a href="/same-room-different-price" class="hover:text-ink transition">Same room, different price</a>
+        <a href="/hotel-price-checker" class="hover:text-ink transition">Check a price</a>
+        <a href="/help" class="hover:text-ink transition">Help</a>
+        <a href="/privacy" class="hover:text-ink transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js?v=20260925"></script>
+</body>
+</html>

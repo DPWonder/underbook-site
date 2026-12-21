@@ -1087,12 +1087,12 @@
       // X152 (2026-12-05): the near case goes in #bkNear, under the install offer (on a phone, under the answer); where there
       // is no such block in the page (the guide pages' box: $ gives a spare, unattached div) it stays at the top of the list.
       var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
+      // 2026-12-15 (fifth outside read): every live link arrives inside our own /go?u= (the worker's withGoLinks), so the ad
+      // test reads the link inside it first, as sitesDedup's inner() does; on the raw link it never matched and the button
+      // showed for a Booking.com row whose link is a Google ad click.
+      var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
-        // 2026-12-15 (fifth outside read): every live link arrives inside our own /go?u= (the worker's withGoLinks), so the ad
-        // test reads the link inside it first, as sitesDedup's inner() does; on the raw link it never matched and the button
-        // showed for a Booking.com row whose link is a Google ad click.
-        var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
         // X132 (2026-11-25): also when Booking.com's free listing is close, at most 5% above the price named lowest; the note
         // says how much more, in the page's own rounding, so nobody is led to a higher price without seeing it.
         var bkP = bkRow ? price(bkRow) : null;
@@ -1110,6 +1110,50 @@
           if (bkLink) { if (bkTie) tieBlock = bkHtml; else nearBlock = bkHtml; }
         }
       }
+      // X180 (2026-12-21, checker desk; the owner's conditions): sites most travelers know, by the button. In 1,967 saved priced
+      // answers the lowest price sat on a site few people know in 85% (Super.com, Traveluro, Vio.com...), and the only button
+      // was for that site; the known sites' prices were rows down the list. Where the pick is not a known site (nor the hotel's
+      // own), up to three known ones stand together, each with its own price and how much more that is than the button's.
+      // - Known = the worker's WELL_KNOWN_SITES by its siteKeyOf, copied here; engine/checker-e2e.mjs X180 fails if they drift.
+      // - Order is the list's own, price low to high; no site is moved up because its link can earn.
+      // - Never an ad: a row whose link is a Google ad click takes the same site's free listing at the same price (X105's rule),
+      //   else it has no tile (6387ca09f). Never another country's row, another tax basis, or over the going rate by more than 5%.
+      // The headline, the main button and the list stay as they were; every site is still in the list. Phone: under the main
+      // button. Computer: in #bkNear, under the install offer (X17 keeps that first), in place of X132's one line. Not beside
+      // X128's tie button. English page only, as X128: the sentence has no translations.
+      var KNOWN_SITES = ' agoda booking expedia hotels priceline trip kayak orbitz travelocity hotwire trivago tripadvisor skyscanner hopper hoteltonight ';
+      var siteKey = function (source) {
+        var s = String(source || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        s = s.replace(/\s*\([^)]*\)\s*$/, '');
+        s = s.replace(/^(?:www|[a-z]{2})\.(?=[a-z0-9-]+\.[a-z]{2,})/, '');
+        s = s.replace(/\.(?:com|net|org|co|travel)(?:\.[a-z]{2})?$|\.[a-z]{2}$/, '');
+        return s.replace(/[^a-z0-9]/g, '');
+      };
+      var isKnown = function (source) { var k = siteKey(source); return !!k && KNOWN_SITES.indexOf(' ' + k + ' ') >= 0; };
+      // The hotel's own site (Hilton, Premierinn.com): the answer does not mark it, so the pick's name is looked for in the
+      // hotel's (six letters or more, so Super.com is not read into "Super 8").
+      var pickKey = siteKey(c.source), ownSite = pickKey.length >= 6 && siteKey(stay && stay.hotel).indexOf(pickKey) >= 0;
+      var knownBlock = '';
+      if (openBtn && !tieBlock && base != null && (!window.UBI18N || UBI18N.lang === 'en') && !ownSite && !isKnown(c.source)) {
+        var knownRows = srcs.map(function (s) {
+          if (s.country || !s.link || !isKnown(s.source) || (s.allIn == null) !== (c.allIn == null) || price(s) < cheapAll || onBase(s) == null || onBase(s) > base * 1.05) return null;
+          var l = !adLk(s.link) ? s : (a.sources || []).concat(a.more || []).filter(function (o) {
+            return o && o.link && !o.country && o.source === s.source && o.allIn === s.allIn && o.nightly === s.nightly && !adLk(o.link); })[0];
+          return l ? { source: s.source, price: price(s), link: l.link } : null;
+        }).filter(Boolean).slice(0, 3);
+        if (knownRows.length) {
+          knownBlock = '<div id="ub-known" class="mt-4"><p class="text-sm text-slate-700 text-center"><strong class="text-ink">Rather use a site you know?</strong> ' +
+            (c.allIn != null && !a.feesUnverified ? 'All in, a night:' : 'Listed price a night:') + '</p><div class="mt-2 flex gap-2">' +
+            knownRows.map(function (s) {
+              var up = Math.round(s.price) - Math.round(cheapAll), more = up > 0 ? fmt(up, cur) + ' more' : 'same price';
+              return '<a href="' + esc(goHref(s.link, s.source)) + '" target="_blank" rel="noopener sponsored" data-site="' + esc(s.source) + '" data-known="1" aria-label="' +
+                T('Open {site}, {price} a night', { site: esc(s.source), price: fmt(s.price, cur) }) + ', ' + more + (up > 0 ? ' than ' : ' as ') + esc(c.source) + '" class="flex-1 min-w-0 block text-center bg-white text-ink px-1 py-2 rounded-xl border border-stone-300 hover:border-ink transition">' +
+                // The name whole on one line in a phone's third of the card: small, and "Tripadvisor.com" as its own name says it.
+                '<span class="block text-xs font-semibold tracking-tight break-words">' + esc(s.source.replace(/^(Tripadvisor|Travelocity|Skyscanner)\.com$/i, '$1')) + '</span><span class="block text-base font-bold">' + fmt(s.price, cur) + '</span><span class="block text-xs text-slate-600">' + more + '</span></a>';
+            }).join('') + '</div></div>';
+          nearBlock = handheld ? '' : knownBlock;
+        }
+      }
       var sample = linkDates && stay.checkIn === sampleIn && stay.checkOut === sampleOut;
       legitSent = false; // X22: one legit_click per result
       $('verdict').innerHTML = stayHead(sample) +
@@ -1117,7 +1161,7 @@
         (base != null ? '<p class="text-sm text-slate-600 mt-3">' + (a.feesUnverified
           ? T('Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).', { price: fmt(base, cur) })
           : T('Going rate: <strong>{price}</strong> a night all in.', { price: fmt(base, cur) })) + '</p>' : '') +
-        trustLine(a, c, verdict) + openBtn + tieBlock + fcBlock;
+        trustLine(a, c, verdict) + openBtn + tieBlock + (handheld ? knownBlock : '') + fcBlock;
       // X7 (2026-10-02, docs/EXPERIMENTS.md): the free-cancellation offer drawn with this result (web_flex_shown) and a
       // person's click on its button (web_flex_click), each once per result, never from a browser that says it is automated
       // (isAuto). Only {"ev": <name>} is sent. The click also goes through /go like every booking-site link (goWeb).
@@ -1149,6 +1193,16 @@
       if (bkUp) { bkBox.innerHTML = nearBlock; bkBox.classList.toggle('hidden', !nearBlock); nearBlock = ''; }
       $('sites').innerHTML = nearBlock + '<p class="text-sm font-semibold mb-1">' + (a.feesUnverified ? T('Listed price per night, by site (fees may be missing)') : T('All-in price per night, by site')) + '</p><ul class="list-none">' + rows + '</ul>' +
         (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '') + forHotel;
+      // X180: the known sites drawn with this result (web_known_shown) and a person's press on one of them (web_known_click),
+      // counted as X7's offer is: once per result, never automated, the name only. The press is a /go click too (goWeb).
+      if (knownBlock && !isAuto) wev('web_known_shown');
+      var knownClicked = false;
+      document.querySelectorAll('#ub-known a').forEach(function (k) {
+        k.addEventListener('click', function (e) {
+          if (knownClicked || e.isTrusted === false || isAuto) return;
+          knownClicked = true; wev('web_known_click');
+        });
+      });
       $('receipt').textContent = receiptText(nSites, cur);
       allInNote(!a.feesUnverified);
       // Share this check (2026-10-01): bound to the stay this result is for, so editing the form before checking again

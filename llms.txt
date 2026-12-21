@@ -4,13 +4,13 @@
 
 Full text: [llms-full.txt](https://underbook.co/llms-full.txt) has the summary of every guide, the research figures and the answers in other languages. This file lists the pages.
 
-Updated December 12, 2026. Every figure below is published on underbook.co; the page that states it is linked.
+Updated December 21, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
 What Underbook is, in two sentences, with both prices: [What is Underbook?](https://underbook.co/about)
 
 ## What it does
 
-- The extension: open a hotel page on Booking.com, Expedia, Hotels.com, Agoda or a hotel's own site with your dates, and Underbook checks the other booking sites for that stay by itself. On any other hotel page, click its toolbar button to run the check. The result appears on the page: the going rate, any site listing the stay more than 5% below it, and whether that lower listing names a room.
+- The extension: open a hotel page with your dates on Booking.com, Expedia and its sister sites (such as Hotels.com, Hotwire, Orbitz and Travelocity), Agoda, Trip.com, Priceline, KAYAK, the sites of the big hotel chains or many other hotels' own sites, and Underbook checks the other booking sites for that stay by itself. On any other hotel page, click its toolbar button to run the check. The result appears on the page: the going rate, any site listing the stay more than 5% below it, and whether that lower listing names a room.
 - The web price checker (https://underbook.co/hotel-price-checker): the same comparison on any phone or computer, no install. Type a hotel and dates.
 - For travel advisors: before quoting a client a hotel rate, the web price checker shows each site Google Hotels lists, no install.
 - For AI assistants (https://underbook.co/mcp): a free MCP server, no account or sign-in, at https://underbook-mcp.underbook.workers.dev/mcp (remote, Streamable HTTP). Its tool check_hotel_prices answers one hotel stay with each booking site's price on Google Hotels, the lowest and the going rate; it keeps nothing asked. Listed in the official MCP Registry as co.underbook/hotel-prices.
@@ -29,8 +29,8 @@ What Underbook is, in two sentences, with both prices: [What is Underbook?](http
 ## Privacy
 
 - What a check sends to Underbook's price service: the hotel name, its town when the page shows it, your dates, the number of adults, the booking site's market and currency, and the extension's version. Never your identity, your browsing history or payment information.
-- On a page that is not a hotel page, the extension sends nothing about the page. It sends an anonymous once-a-day usage ping with no address, title or page content.
-- No account is needed. Your email is kept only if you ask for a price-drop email, and used only for emails about that stay.
+- On a page that is not a hotel page, the extension sends no address, title or page content. It sends an anonymous once-a-day usage ping, and anonymous daily counts of a few events on booking sites: that its tip or its booking confirmation card was shown (for the card, on which of four sites) and, for 24 hours after you press its button to a booking site, that the site's checkout or confirmation page was reached.
+- No account is needed. A traveler's email is kept only if you ask for a price-drop email, and used only for emails about that stay. A hotel that asks for the weekly report gives an address to send it to.
 - Underbook does not sell or share your data. Full policy: https://underbook.co/privacy
 - The check does not run only in your browser. Some search tools still quote an older Chrome Web Store description that said it did, with no Underbook server; that was wrong and was corrected on September 28, 2026 (live after review September 29). See the corrections log: https://underbook.co/corrections
 
@@ -60,25 +60,25 @@ Some search indexes still hold copies of our pages and store listing from before
 
 ## Where the prices come from
 
-Google Hotels' results for your hotel, dates and party size, read as data through SerpApi and SearchApi, two search data services. If that lookup fails, a backup provider (MakCorps) is used: US dollars, all-in only when MakCorps reports the taxes (otherwise listed rates), no room names, no links to book. Details: https://underbook.co/how-underbook-works#prices
+Google Hotels' results for your hotel, dates and party size, read as data through SerpApi and SearchApi, two search data services. If that lookup fails, a backup provider (MakCorps) is used: US dollars, all-in only when MakCorps reports the taxes (otherwise listed rates), no room names, no links to book. While searches through SerpApi and SearchApi are paused, a check can be read from the same Google Hotels page through Bright Data instead, with no room names. Details: https://underbook.co/how-underbook-works#prices
 
 ## Install
 
-- [Chrome Web Store](https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid): Underbook: Hotel Price Comparison & Tracker
+- [Chrome Web Store](https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid): Underbook: Hotel Price Comparison & Tracker for Booking.com, Expedia & more
 - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd)
 - [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/underbook/): Firefox on a computer, and Firefox for Android 142 or newer
 - [App Store, iPhone and iPad](https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903?ct=llms): Underbook for Safari, free, iOS 16 or later, live since November 10, 2026. It runs the same check on the hotel page you are viewing in Safari
 - No install: [web price checker](https://underbook.co/hotel-price-checker), on any phone or computer
-- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it, and the web price checker on a phone, a tablet or Safari
+- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it (Firefox for Android 142 or newer included), and the web price checker in Safari and on any other phone or tablet
 
 ## Link a traveler's own stay
 
-Updated November 6, 2026. When someone asks about one hotel and their dates, this link opens the free web price checker with that stay already filled in:
+Updated December 21, 2026. When someone asks about one hotel and their dates, this link opens the free web price checker with that stay already filled in:
 
 https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out=YYYY-MM-DD&adults=2
 
 - `hotel`: the hotel's name and town, spaces as `+`. `in` and `out`: check-in and check-out dates. `adults`: optional, 1 to 6 (2 if left out).
-- Example: https://underbook.co/hotel-price-checker?hotel=Hilton+Garden+Inn+Times+Square+Central+New+York&in=2026-12-18&out=2026-12-20&adults=2
+- Example: https://underbook.co/hotel-price-checker?hotel=Hilton+Garden+Inn+Times+Square+Central+New+York&in=2027-03-12&out=2027-03-14&adults=2
 - The page shows the hotel and dates in the form; one press of "Check prices" lists the price each booking site shows on Google Hotels for that stay, and whether a lower listing names the same room. No install, no account. Each site's button opens that site; the traveler books there.
 
 ## Research
@@ -90,7 +90,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Do lower hotel prices hold on the booking site?](https://underbook.co/do-lower-hotel-prices-hold)
 - [Google Hotels vs the booking site total](https://underbook.co/google-hotels-price-accuracy-study)
 - [Hotel price statistics 2026](https://underbook.co/hotel-price-statistics)
-- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 16, 2026, checks of December 9, 2026 to December 15, 2026: at 296 of 522 checks that got prices (57%), another site listed the stay 5% or more below the going rate, and at 53 of those the room name matched. Counts only; no hotel, price or traveler is named.
+- [Hotel price checks this week](https://underbook.co/hotel-price-checks-this-week): figures from the hotel price checks travelers ran with Underbook in the last 7 full days, rewritten every morning. Edition of December 21, 2026, checks of December 14, 2026 to December 20, 2026: at 316 of 526 checks that got prices (60%), another site listed the stay 5% or more below the going rate, and at 73 of those the room name matched. Counts only; no hotel, price or traveler is named.
 - [Is it cheaper to book Marriott direct or on Expedia, and Hilton, Hyatt or IHG direct?](https://underbook.co/marriott-hilton-hyatt-ihg-direct-vs-booking-com)
 
 ## Key pages

@@ -29,6 +29,13 @@
  * the ENGLISH answer at the same place in data-chips, with the browser's language, so every line reads the same way;
  * data-thanks-<lang> replaces the answers after the tap. First use: the welcome page every install opens (16 of 26
  * installs in the 7 days to 12/11 were browsers not set to English, and they never saw a question).
+ *
+ * 2026-12-21 (customer research, push-1221): on a translated page the words now come from the page's own dictionary
+ * (/i18n/<page>.<lang>.json, UBI18N.t, the English as the key), so data-any-lang draws in every language the page speaks;
+ * the per-language attributes of 12/12 are gone. Nothing is drawn there unless the question, every answer and the words
+ * above the line are in that language. After the tap a translated page now draws the line too: the two installs that answered by
+ * 12/18 (pt-PT, de-CH) were shown a thank-you and nowhere to say more, and 13 of the 21 welcome views of 12/14 to 12/20
+ * were not English. data-more: the words above the line after a tap (default "Thank you. Anything to add ...").
  */
 (function () {
   var URL = 'https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words';
@@ -53,14 +60,27 @@
     // data-btn (2026-11-30, outside review LOOK.md, /for-hotels): the button's words; "Send" when not given.
     var btnText = (host.getAttribute('data-btn') || 'Send').slice(0, 40);
     var fields = (host.getAttribute('data-fields') || '').split('|').map(function (f) { return f.trim(); }).filter(Boolean).slice(0, 4);
-    var tl = pageLang();
-    var other = tl !== 'en' && host.hasAttribute('data-any-lang');
+    var chips = (host.getAttribute('data-chips') || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, 4);
+    var shown = chips;
+    var more = host.getAttribute('data-more') || 'Thank you. Anything to add in your own words? One line is plenty.';
+    var other = pageLang() !== 'en' && host.hasAttribute('data-any-lang');
+    var failText = 'That did not send. You can email it to hi@underbook.co instead.';
     if (other) {
-      // X165: a translated page draws only the question and its taps, in that language, or nothing.
-      q = host.getAttribute('data-q-' + tl) || '';
-      if (!q || !host.getAttribute('data-chips-' + tl) || fields.length) return;
+      // A translated page: the question and its taps, then (after a tap) the line, all in that language, or nothing at all.
+      if (!chips.length || fields.length || (!TEST && store('ub_ask_tap_' + id))) return;
+      var missing = false;
+      var say = function (en) { var v = UBI18N.t(en); if (v === en) missing = true; return v; };
+      q = say(q);
+      shown = chips.map(say);
+      more = say(more);
+      if (missing) return;
+      ph = UBI18N.t('One line is plenty');
+      btnText = UBI18N.t('Send'); // the same word in Danish and Norwegian
+      smallText = UBI18N.t('No email needed. We keep only the words you send, and we read every one.') + ' ';
+      thanks = UBI18N.t('Thank you. We read every line.');
+      failText = UBI18N.t(failText);
     }
-    if (!TEST && store('ub_ask_' + id) && !other) return;
+    if (!TEST && store('ub_ask_' + id)) return;
 
     var box = el('div', 'border:1px solid #e7e5e4;background:#fff;border-radius:16px;padding:16px 20px;max-width:42rem;margin:0 auto;');
     var p = el('p', 'margin:0 0 10px;color:#334155;font-weight:600;', q);
@@ -71,6 +91,7 @@
     input.autocomplete = 'off';
     input.placeholder = ph;
     input.setAttribute('aria-label', q);
+    if (other) input.dir = 'auto';
     var boxes = fields.map(function (f) {
       var b = el('input', 'flex:1 1 100%;min-width:0;padding:10px 12px;border:1px solid #78716c;border-radius:12px;font-size:16px;');
       b.type = /email/i.test(f) ? 'email' : 'text';
@@ -91,10 +112,10 @@
     btn.type = 'submit';
     var small = el('p', 'margin:8px 0 0;font-size:12px;color:#64748b;');
     small.appendChild(document.createTextNode(smallText));
-    var a = el('a', 'color:inherit;text-decoration:underline;', 'privacy');
+    var a = el('a', 'color:inherit;text-decoration:underline;', other ? UBI18N.t('Privacy') : 'privacy');
     a.href = '/privacy';
     small.appendChild(a);
-    small.appendChild(document.createTextNode(').'));
+    if (!other) small.appendChild(document.createTextNode(').'));
     var msg = el('p', 'margin:8px 0 0;font-size:14px;color:#047857;');
     msg.setAttribute('role', 'status');
     msg.setAttribute('aria-live', 'polite');
@@ -104,12 +125,6 @@
     // data-chips="A|B|C|D" (2026-12-07, web-checks owner; docs/USER_QUESTIONS.md): up to 4 one-tap answers above the line.
     // A tap sends "tap: <answer>" at once (same collection, same fields), the answers give way to a thank-you, and the line
     // stays for anyone who wants to say more in their own words. Once tapped in this browser the answers are not drawn again.
-    var chips = (host.getAttribute('data-chips') || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, 4);
-    var shown = chips;
-    if (other) {
-      shown = (host.getAttribute('data-chips-' + tl) || '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).slice(0, chips.length);
-      if (shown.length !== chips.length || (!TEST && store('ub_ask_tap_' + id))) return;
-    }
     if (chips.length && !boxes.length && (TEST || !store('ub_ask_tap_' + id))) {
       var row = el('div', 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;');
       var tapped = false;
@@ -129,8 +144,9 @@
             if (r.ok) store('ub_ask_tap_' + id, '1');
           }).catch(function () {});
           row.remove();
-          if (other) { p.textContent = host.getAttribute('data-thanks-' + tl) || '\u2713'; return; }
-          p.textContent = 'Thank you. Anything to add in your own words? One line is plenty.';
+          p.textContent = more;
+          input.setAttribute('aria-label', more);
+          if (other) { line(); return; } // the line, in the page's language, only once they have tapped
           input.placeholder = 'Optional';
           // data-chip-next="<answer>|<link>|<link words>" (2026-12-10, web-checks owner): the tapped answer leads on in one
           // press. First use: the home phone ask's "A hotel I already booked" opens the booked-stay price watch (a he-IL
@@ -148,11 +164,12 @@
       });
       box.appendChild(row);
     }
-    if (!other) {
+    function line() {
       box.appendChild(form);
       box.appendChild(small);
       box.appendChild(msg);
     }
+    if (!other) line();
     host.appendChild(box);
     host.hidden = false;
 
@@ -193,11 +210,12 @@
           btn.disabled = false;
           msg.style.color = '#b45309';
           msg.textContent = '';
-          msg.appendChild(document.createTextNode('That did not send. You can '));
-          var m = el('a', 'color:inherit;text-decoration:underline;', 'email it to hi@underbook.co');
+          var f = failText.split('hi@underbook.co');
+          msg.appendChild(document.createTextNode(f[0]));
+          var m = el('a', 'color:inherit;text-decoration:underline;', 'hi@underbook.co');
           m.href = 'mailto:hi@underbook.co?subject=' + encodeURIComponent('A line about Underbook') + '&body=' + encodeURIComponent(text);
           msg.appendChild(m);
-          msg.appendChild(document.createTextNode(' instead.'));
+          msg.appendChild(document.createTextNode(f[1]));
         });
     });
   }
@@ -217,6 +235,8 @@
     var hosts = document.querySelectorAll('[data-ub-ask]');
     for (var i = 0; i < hosts.length; i++) { if (!hosts[i].hasAttribute('data-ub-ask-wait') && allowed(hosts[i])) { try { draw(hosts[i]); } catch (x) {} } }
   }
+  // A translated page draws once its dictionary is in (or once it has given up on it and shows English); English at once.
+  function begin() { if (window.UBI18N && UBI18N.ready) UBI18N.ready(start); else start(); }
 
   window.ubAsk = function (id) {
     try {
@@ -227,5 +247,5 @@
     } catch (x) { return null; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
 })();

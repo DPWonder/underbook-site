@@ -450,9 +450,9 @@
         '<p class="text-xs text-stone-500 mt-1.5 text-center">' + (verdict === 'PARITY' ? T('The lowest listed price. Check the room and the final total on {site} before you book.', ov) : T('Check the room and the final total on {site} before you book.', ov)) + '</p>' : '';
       var tieBlock = '', nearBlock = '';
       var bkBox = $('bkNear'), bkUp = !!(bkBox && bkBox.isConnected);
+      var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
       if (openBtn && (!window.UBI18N || UBI18N.lang === 'en') && String(c.source || '').toLowerCase() !== 'booking.com' && !(fcAlt && String(fcAlt.source || '').toLowerCase() === 'booking.com')) {
         var bkRow = srcs.filter(function (s) { return !s.country && String(s.source || '').toLowerCase() === 'booking.com'; })[0];
-        var adLk = function (u) { u = String(u || ''); var m = /^https:\/\/[^\/?#]+\/go\?(.*)$/.exec(u); if (m) { try { u = new URLSearchParams(m[1]).get('u') || ''; } catch (x) { u = ''; } } return /^https:\/\/www\.google\.[a-z.]+\/(?:pagead\/)?aclk\?/.test(u); };
         var bkP = bkRow ? price(bkRow) : null;
         var bkTie = bkP != null && fmt(bkP, cur) === fmt(cheapAll, cur);
         var bkNear = bkP != null && !bkTie && bkP > cheapAll && bkP <= cheapAll * 1.05;
@@ -466,6 +466,36 @@
           if (bkLink) { if (bkTie) tieBlock = bkHtml; else nearBlock = bkHtml; }
         }
       }
+      var KNOWN_SITES = ' agoda booking expedia hotels priceline trip kayak orbitz travelocity hotwire trivago tripadvisor skyscanner hopper hoteltonight ';
+      var siteKey = function (source) {
+        var s = String(source || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        s = s.replace(/\s*\([^)]*\)\s*$/, '');
+        s = s.replace(/^(?:www|[a-z]{2})\.(?=[a-z0-9-]+\.[a-z]{2,})/, '');
+        s = s.replace(/\.(?:com|net|org|co|travel)(?:\.[a-z]{2})?$|\.[a-z]{2}$/, '');
+        return s.replace(/[^a-z0-9]/g, '');
+      };
+      var isKnown = function (source) { var k = siteKey(source); return !!k && KNOWN_SITES.indexOf(' ' + k + ' ') >= 0; };
+      var pickKey = siteKey(c.source), ownSite = pickKey.length >= 6 && siteKey(stay && stay.hotel).indexOf(pickKey) >= 0;
+      var knownBlock = '';
+      if (openBtn && !tieBlock && base != null && (!window.UBI18N || UBI18N.lang === 'en') && !ownSite && !isKnown(c.source)) {
+        var knownRows = srcs.map(function (s) {
+          if (s.country || !s.link || !isKnown(s.source) || (s.allIn == null) !== (c.allIn == null) || price(s) < cheapAll || onBase(s) == null || onBase(s) > base * 1.05) return null;
+          var l = !adLk(s.link) ? s : (a.sources || []).concat(a.more || []).filter(function (o) {
+            return o && o.link && !o.country && o.source === s.source && o.allIn === s.allIn && o.nightly === s.nightly && !adLk(o.link); })[0];
+          return l ? { source: s.source, price: price(s), link: l.link } : null;
+        }).filter(Boolean).slice(0, 3);
+        if (knownRows.length) {
+          knownBlock = '<div id="ub-known" class="mt-4"><p class="text-sm text-slate-700 text-center"><strong class="text-ink">Rather use a site you know?</strong> ' +
+            (c.allIn != null && !a.feesUnverified ? 'All in, a night:' : 'Listed price a night:') + '</p><div class="mt-2 flex gap-2">' +
+            knownRows.map(function (s) {
+              var up = Math.round(s.price) - Math.round(cheapAll), more = up > 0 ? fmt(up, cur) + ' more' : 'same price';
+              return '<a href="' + esc(goHref(s.link, s.source)) + '" target="_blank" rel="noopener sponsored" data-site="' + esc(s.source) + '" data-known="1" aria-label="' +
+                T('Open {site}, {price} a night', { site: esc(s.source), price: fmt(s.price, cur) }) + ', ' + more + (up > 0 ? ' than ' : ' as ') + esc(c.source) + '" class="flex-1 min-w-0 block text-center bg-white text-ink px-1 py-2 rounded-xl border border-stone-300 hover:border-ink transition">' +
+                '<span class="block text-xs font-semibold tracking-tight break-words">' + esc(s.source.replace(/^(Tripadvisor|Travelocity|Skyscanner)\.com$/i, '$1')) + '</span><span class="block text-base font-bold">' + fmt(s.price, cur) + '</span><span class="block text-xs text-slate-600">' + more + '</span></a>';
+            }).join('') + '</div></div>';
+          nearBlock = handheld ? '' : knownBlock;
+        }
+      }
       var sample = linkDates && stay.checkIn === sampleIn && stay.checkOut === sampleOut;
       legitSent = false; // X22: one legit_click per result
       $('verdict').innerHTML = stayHead(sample) +
@@ -473,7 +503,7 @@
         (base != null ? '<p class="text-sm text-slate-600 mt-3">' + (a.feesUnverified
           ? T('Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).', { price: fmt(base, cur) })
           : T('Going rate: <strong>{price}</strong> a night all in.', { price: fmt(base, cur) })) + '</p>' : '') +
-        trustLine(a, c, verdict) + openBtn + tieBlock + fcBlock;
+        trustLine(a, c, verdict) + openBtn + tieBlock + (handheld ? knownBlock : '') + fcBlock;
       if (fcBlock && !isAuto) wev('web_flex_shown');
       var fcOpen = $('ub-fc-open'), fcClicked = false;
       if (fcOpen) fcOpen.addEventListener('click', function (e) {
@@ -498,6 +528,14 @@
       if (bkUp) { bkBox.innerHTML = nearBlock; bkBox.classList.toggle('hidden', !nearBlock); nearBlock = ''; }
       $('sites').innerHTML = nearBlock + '<p class="text-sm font-semibold mb-1">' + (a.feesUnverified ? T('Listed price per night, by site (fees may be missing)') : T('All-in price per night, by site')) + '</p><ul class="list-none">' + rows + '</ul>' +
         (shown.length < nSites ? '<p class="text-xs text-stone-500 mt-2">' + moreSites(nSites - shown.length) + '</p>' : '') + forHotel;
+      if (knownBlock && !isAuto) wev('web_known_shown');
+      var knownClicked = false;
+      document.querySelectorAll('#ub-known a').forEach(function (k) {
+        k.addEventListener('click', function (e) {
+          if (knownClicked || e.isTrusted === false || isAuto) return;
+          knownClicked = true; wev('web_known_click');
+        });
+      });
       $('receipt').textContent = receiptText(nSites, cur);
       allInNote(!a.feesUnverified);
       var lowerV = verdict === 'REAL_LOWER_MATCHED' || verdict === 'UNVERIFIED_LOWER';

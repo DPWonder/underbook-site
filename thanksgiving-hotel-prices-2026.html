@@ -136,7 +136,7 @@
     <p class="text-xl text-ink leading-relaxed mb-4">Are hotels more expensive for Thanksgiving? Not at the median hotel we priced: on October 12, 2026, the going rate for Thanksgiving week (November 25 to 29) was a median 8.1% lower than for the same weekdays two weeks later, at the same 213 hotels in 25 large US cities. It was lower at 128 of them and higher at 70, so your own hotel and dates are what to check.</p>
     <!-- holiday-check:start (X48, docs/EXPERIMENTS.md: a one-field check of this page's holiday stay; opens /hotel-price-checker, which runs it) -->
     <form id="ub-holiday-check" action="/hotel-price-checker" method="get" class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 mt-6 mb-6" style="scroll-margin-top:80px">
-      <p class="text-lg sm:text-xl font-bold tracking-tight mb-3 break-words">Check your hotel for Thanksgiving week</p>
+      <p class="text-lg sm:text-xl font-bold tracking-tight mb-3 break-words">Check your hotel for your own dates</p>
       <label for="ub-h-hotel" class="block text-sm font-semibold text-slate-700 mb-1">Hotel name and city</label>
       <input id="ub-h-hotel" name="hotel" type="text" required maxlength="120" autocomplete="off" placeholder="e.g. Hilton Chicago" class="w-full min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink mb-3" />
       <input type="hidden" name="src" value="holiday" />
@@ -144,16 +144,16 @@
         <div class="grid grid-cols-2 gap-3 sm:flex-1 min-w-0">
           <div class="min-w-0">
             <label for="ub-h-in" class="block text-sm font-semibold text-slate-700 mb-1">Check-in</label>
-            <input id="ub-h-in" name="in" type="date" value="2026-11-25" class="w-full min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
+            <input id="ub-h-in" name="in" type="date" required class="w-full min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
           </div>
           <div class="min-w-0">
             <label for="ub-h-out" class="block text-sm font-semibold text-slate-700 mb-1">Check-out</label>
-            <input id="ub-h-out" name="out" type="date" value="2026-11-29" class="w-full min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
+            <input id="ub-h-out" name="out" type="date" required class="w-full min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
           </div>
         </div>
         <button type="submit" class="block w-full sm:w-auto shrink-0 mt-3 sm:mt-0 text-center bg-accent text-ink font-bold text-lg sm:text-base px-7 sm:px-5 py-4 sm:py-3 rounded-lg hover:bg-accent/90 transition">Check every booking site</button>
       </div>
-      <p class="text-xs text-slate-500 mt-3">Free, in your browser, no install. Filled in with Thanksgiving week, Wednesday, November 25 to Sunday, November 29, 2026; change the dates to yours.</p>
+      <p class="text-xs text-slate-500 mt-3">Free, in your browser, no install. Thanksgiving week 2026 has passed: put in the stay you are planning.</p>
     </form>
     <!-- holiday-check:end -->
     <p class="text-xl text-slate-600 leading-relaxed">On October 12, 2026 we priced the same 225 hotels in 25 large US travel markets twice, on every booking site Google Hotels listed: for Thanksgiving week (Wednesday, November 25 to Sunday, November 29, 2026, 4 nights) and for the same weekdays two weeks later (Wednesday, December 9 to Sunday, December 13, 2026). Two adults, as a traveler in the US, in US dollars. These are one day&#x27;s prices, and prices change daily.</p>

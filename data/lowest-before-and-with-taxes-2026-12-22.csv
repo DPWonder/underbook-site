@@ -1,0 +1,188 @@
+city,hotel,check_in,check_out,sites_with_both_prices,lowest_before_taxes_site,its_price_before_taxes_usd,its_price_with_taxes_and_fees_usd,lowest_with_taxes_site,its_price_before_taxes_usd,its_price_with_taxes_and_fees_usd,extra_at_the_first_site
+London,Premier Inn London Wembley Stadium hotel,2027-04-13,2027-04-16,15,the hotel's own site,197,237,the hotel's own site,197,237,0.0%
+London,The Tower Hotel,2027-04-13,2027-04-16,18,trivago DEALS,510,612,trivago DEALS,510,612,0.0%
+London,London Marriott Hotel Maida Vale,2027-04-13,2027-04-16,14,Super.com,528,633,Super.com,528,633,0.0%
+London,"The Royal Horseguards Hotel & One Whitehall Place, London",2027-04-13,2027-04-16,19,Super.com,931,1117,Super.com,931,1117,0.0%
+London,NOX Waterloo,2027-04-13,2027-04-16,8,the hotel's own site,415,498,the hotel's own site,415,498,0.0%
+London,"The Trafalgar St. James London, Curio Collection by Hilton",2027-04-13,2027-04-16,16,Super.com,921,1105,Super.com,921,1105,0.0%
+London,London Hilton on Park Lane,2027-04-13,2027-04-16,26,Super.com,973,1168,Super.com,973,1168,0.0%
+London,ibis London Earls Court,2027-04-13,2027-04-16,17,Super.com,366,439,Super.com,366,439,0.0%
+London,"The Rose & Crown, London Bridge (PUBLOVE)",2027-04-13,2027-04-16,11,Super.com,290,348,Super.com,290,348,0.0%
+Paris,Grand Hotel Lafayette,2027-04-13,2027-04-16,10,Super.com,419,455,Super.com,419,455,0.0%
+Paris,Da Vinci Hotel & Spa,2027-04-13,2027-04-16,17,dealbase.com,925,1068,Super.com,933,1021,4.6%
+Paris,Le Bon Hôtel,2027-04-13,2027-04-16,14,Priceline,225,246,Priceline,225,246,0.0%
+Paris,Bonsoir Madame,2027-04-13,2027-04-16,17,Hotels.com,761,892,Super.com,788,861,3.6%
+Paris,InterContinental Paris - Le Grand by IHG,2027-04-13,2027-04-16,19,Vio.com,1347,1557,Vio.com,1347,1557,0.0%
+Paris,Boutique Hôtel Mareuil Paris,2027-04-13,2027-04-16,17,trivago DEALS,532,639,trivago DEALS,532,639,0.0%
+Paris,Crowne Plaza Paris - Republique by IHG,2027-04-13,2027-04-16,16,Super.com,708,773,Super.com,708,773,0.0%
+Paris,Hôtel Louvre Richelieu,2027-04-13,2027-04-16,5,Super.com,517,565,Super.com,517,565,0.0%
+Paris,Hôtel Lumen Paris Louvre,2027-04-13,2027-04-16,12,Super.com,714,779,Super.com,714,779,0.0%
+Rome,River Palace Hotel,2027-04-13,2027-04-16,14,Super.com,481,524,Super.com,481,524,0.0%
+Rome,Hotel Artemide,2027-04-13,2027-04-16,19,Priceline,917,1004,Priceline,917,1004,0.0%
+Rome,Grand Hotel Palace Rome,2027-04-13,2027-04-16,21,Vio.com,1000,1160,Super.com,1023,1119,3.7%
+Rome,Hotel Quirinale,2027-04-13,2027-04-16,24,Vio.com,592,700,Vio.com,592,700,0.0%
+Rome,Caravel Hotel - 4 stars,2027-04-13,2027-04-16,13,Priceline,262,335,Priceline,262,335,0.0%
+Rome,Hotel NH Collection Roma Palazzo Cinquecento,2027-04-13,2027-04-16,23,Super.com,1027,1123,Super.com,1027,1123,0.0%
+Rome,Ibis Styles Vintage Hotel Rome,2027-04-13,2027-04-16,18,Vio.com,204,272,Reserving,222,270,0.7%
+Rome,Imperial Rooms,2027-04-13,2027-04-16,15,Vio.com,456,488,Vio.com,456,488,0.0%
+Rome,Mercure Roma Centro Termini,2027-04-13,2027-04-16,16,Super.com,661,722,Super.com,661,722,0.0%
+Barcelona,The One Barcelona,2027-04-13,2027-04-16,16,Priceline,992,1170,Super.com,1050,1075,8.8%
+Barcelona,Novotel Barcelona City,2027-04-13,2027-04-16,25,Priceline,474,583,Super.com,504,549,6.2%
+Barcelona,Hotel 1898,2027-04-13,2027-04-16,19,Long Stay Discounts,780,852,Long Stay Discounts,780,852,0.0%
+Barcelona,Barcelona Hotel Colonial,2027-04-13,2027-04-16,22,Priceline,450,552,Super.com,497,540,2.2%
+Barcelona,W Barcelona,2027-04-13,2027-04-16,23,Super.com,1077,1175,Super.com,1077,1175,0.0%
+Barcelona,Casa Gràcia,2027-04-13,2027-04-16,18,Vio.com,235,277,Vio.com,235,277,0.0%
+Barcelona,"Mandarin Oriental, Barcelona",2027-04-13,2027-04-16,22,Vio.com,1866,2138,Super.com,1893,2073,3.1%
+Barcelona,"Radisson Blu 1882 Hotel, Barcelona Sagrada Familia",2027-04-13,2027-04-16,18,trivago DEALS,678,786,Super.com,688,751,4.7%
+Barcelona,Hotel Soho Barcelona,2027-04-13,2027-04-16,16,Super.com,474,517,Super.com,474,517,0.0%
+Barcelona,Hotel HCC St. Moritz,2027-04-13,2027-04-16,22,Hotels.com,448,552,Traveluro,501,547,0.9%
+Madrid,Hotel Atlántico,2027-04-13,2027-04-16,18,Super.com,544,591,Super.com,544,591,0.0%
+Madrid,Casa du Soleil Hostal Boutique,2027-04-13,2027-04-16,6,Expedia.com,333,366,Expedia.com,333,366,0.0%
+Madrid,Petit Palace Alcalá,2027-04-13,2027-04-16,14,Super.com,539,585,Super.com,539,585,0.0%
+Madrid,ibis budget Madrid Calle Alcalá,2027-04-13,2027-04-16,15,Super.com,204,224,Super.com,204,224,0.0%
+Madrid,The Hat Madrid,2027-04-13,2027-04-16,10,Bluepillow.com,264,290,Bluepillow.com,264,290,0.0%
+Madrid,Hyatt Centric Gran Via Madrid,2027-04-13,2027-04-16,22,Super.com,1104,1214,Super.com,1104,1214,0.0%
+Madrid,Hotel NH Madrid Nacional,2027-04-13,2027-04-16,21,Super.com,596,656,Super.com,596,656,0.0%
+Madrid,Hotel Catalonia Gran Vía Madrid,2027-04-13,2027-04-16,22,Super.com,608,669,Super.com,608,669,0.0%
+Madrid,Hotel Riu Plaza España,2027-04-13,2027-04-16,14,Traveluro,723,795,Traveluro,723,795,0.0%
+Madrid,JW Marriott Hotel Madrid,2027-04-13,2027-04-16,13,Priceline,1733,1906,TravelUp,1752,1901,0.3%
+Amsterdam,Tribe Amsterdam City,2027-04-13,2027-04-16,21,Kiwi.com,406,525,Super.com,443,520,1.0%
+Amsterdam,Volkshotel,2027-04-13,2027-04-16,21,Super.com,373,446,Super.com,373,446,0.0%
+Amsterdam,Inntel Hotels Amsterdam Zaandam,2027-04-13,2027-04-16,15,goseek.com,406,538,Super.com,432,512,5.1%
+Amsterdam,Residence Inn by Marriott Amsterdam Schiphol Airport,2027-04-13,2027-04-16,12,Super.com,452,544,Super.com,452,544,0.0%
+Amsterdam,ClinkNOORD,2027-04-13,2027-04-16,9,Hostelworld,261,294,Hostelworld,261,294,0.0%
+Amsterdam,Hotel Nadia,2027-04-13,2027-04-16,13,Super.com,434,512,Super.com,434,512,0.0%
+Amsterdam,St Christopher's Inn Amsterdam - The Winston,2027-04-13,2027-04-16,12,Booking.com,275,319,Hostelworld,282,311,2.6%
+Amsterdam,Hotel Not Hotel,2027-04-13,2027-04-16,16,Expedia.com,215,294,Super.com,243,290,1.4%
+Amsterdam,Bob W Amsterdam Oosterpark,2027-04-13,2027-04-16,8,Super.com,494,584,Super.com,494,584,0.0%
+Amsterdam,The Flying Pig,2027-04-13,2027-04-16,15,Hotels.com,139,191,Super.com,152,182,4.9%
+Dublin,Hotel Riu Plaza The Gresham Dublin,2027-04-13,2027-04-16,18,Super.com,484,549,Super.com,484,549,0.0%
+Dublin,Temple Bar Inn,2027-04-13,2027-04-16,17,Super.com,343,389,Super.com,343,389,0.0%
+Dublin,Clontarf Castle Hotel,2027-04-13,2027-04-16,16,Super.com,479,544,Super.com,479,544,0.0%
+Dublin,NYX Hotel Dublin Portobello,2027-04-13,2027-04-16,15,Super.com,353,401,Priceline,354,399,0.5%
+Dublin,Wren Urban Nest,2027-04-13,2027-04-16,14,Super.com,312,355,Super.com,312,355,0.0%
+Dublin,"Staycity Aparthotels, Dublin, City Centre",2027-04-13,2027-04-16,13,Super.com,338,384,Super.com,338,384,0.0%
+Dublin,Dublin Skylon Hotel,2027-04-13,2027-04-16,16,dealbase.com,297,335,dealbase.com,297,335,0.0%
+Dublin,Hilton Garden Inn Dublin City Centre,2027-04-13,2027-04-16,21,Traveluro,426,483,Traveluro,426,483,0.0%
+Dublin,The Dean Docklands - Formerly The Mayson,2027-04-13,2027-04-16,12,Expedia.com,394,447,Expedia.com,394,447,0.0%
+Athens,InterContinental Athenaeum Athens by IHG,2027-04-13,2027-04-16,18,Super.com,576,654,Super.com,576,654,0.0%
+Athens,Grand Hyatt Athens,2027-04-13,2027-04-16,22,Traveluro,343,438,Traveluro,343,438,0.0%
+Athens,Niche Hotel Athens,2027-04-13,2027-04-16,21,Hotels.com,498,600,Hotels.com,498,600,0.0%
+Athens,Wyndham Grand Athens,2027-04-13,2027-04-16,14,trivago DEALS,415,519,Super.com,451,506,2.6%
+Athens,Arion Athens Hotel,2027-04-13,2027-04-16,20,Super.com,332,378,Super.com,332,378,0.0%
+Athens,Hotel Grande Bretagne,2027-04-13,2027-04-16,16,Traveluro,1353,1539,Traveluro,1353,1539,0.0%
+Athens,NJV Athens Plaza,2027-04-13,2027-04-16,16,Traveluro,616,747,Super.com,651,739,1.1%
+Athens,"Brown Acropol, a member of Brown Hotels",2027-04-13,2027-04-16,17,Super.com,230,261,Super.com,230,261,0.0%
+Athens,Meliá Athens,2027-04-13,2027-04-16,18,Super.com,367,416,Super.com,367,416,0.0%
+Athens,Hotel Plaka,2027-04-13,2027-04-16,4,Kiwi.com,442,504,Kiwi.com,442,504,0.0%
+Lisbon,Boemio FLH Hotels,2027-04-13,2027-04-16,5,Etrip.net,526,571,Etrip.net,526,571,0.0%
+Lisbon,Brown's | Avenue Hotel,2027-04-13,2027-04-16,13,Super.com,600,634,Super.com,600,634,0.0%
+Lisbon,Lx SoHo Boutique Hotel,2027-04-13,2027-04-16,7,goseek.com,266,307,Super.com,283,297,3.4%
+Lisbon,Holiday Inn Lisbon by IHG,2027-04-13,2027-04-16,16,Vio.com,304,347,Super.com,331,340,2.1%
+Lisbon,Lisbon City Apartments & Suites by City Hotels,2027-04-13,2027-04-16,14,trivago DEALS,143,177,trivago DEALS,143,177,0.0%
+Lisbon,Holiday Inn Express Lisbon - Alfragide by IHG,2027-04-13,2027-04-16,18,Super.com,222,235,Super.com,222,235,0.0%
+Lisbon,Dos Reis by The Beautique Hotels,2027-04-13,2027-04-16,13,Super.com,431,447,Super.com,431,447,0.0%
+Lisbon,DoubleTree by Hilton Lisbon - Fontana Park,2027-04-13,2027-04-16,19,Super.com,380,437,Super.com,380,437,0.0%
+Lisbon,Iberostar Selection Lisboa,2027-04-13,2027-04-16,22,Super.com,533,559,Super.com,533,559,0.0%
+Lisbon,Lisbon Wine House - Rooms & Suites,2027-04-13,2027-04-16,4,the hotel's own site,182,218,the hotel's own site,182,218,0.0%
+Cancun,Hotel Emporio Cancún optional All-Inclusive,2027-04-13,2027-04-16,20,Vio.com,283,354,Super.com,289,347,2.0%
+Cancun,Fiesta Americana Cancún Villas,2027-04-13,2027-04-16,22,trivago DEALS,242,306,trivago DEALS,242,306,0.0%
+Cancun,Hotel Riu Cancun,2027-04-13,2027-04-16,21,Super.com,742,873,Super.com,742,873,0.0%
+Cancun,Grand Park Royal Cancún,2027-04-13,2027-04-16,20,Super.com,682,822,Super.com,682,822,0.0%
+Cancun,JW Marriott Cancun Resort & Spa,2027-04-13,2027-04-16,19,Super.com,760,927,Super.com,760,927,0.0%
+Cancun,"Marriott Cancun, An All-Inclusive Resort",2027-04-13,2027-04-16,17,Super.com,923,1114,Super.com,923,1114,0.0%
+Cancun,Mayan Monkey Cancún,2027-04-13,2027-04-16,14,Hostelworld,124,177,Hostelworld,124,177,0.0%
+Cancun,Occidental Costa Cancún,2027-04-13,2027-04-16,22,Super.com,378,455,Super.com,378,455,0.0%
+Cancun,Oleo Cancun Resort All Inclusive,2027-04-13,2027-04-16,15,Traveluro,413,492,Traveluro,413,492,0.0%
+Cancun,Solymar Cancun Beach Resort,2027-04-13,2027-04-16,10,trivago DEALS,156,186,trivago DEALS,156,186,0.0%
+Cabo San Lucas,Solmar Resort,2027-04-13,2027-04-16,18,Traveluro,257,342,Traveluro,257,342,0.0%
+Cabo San Lucas,Villa Del Palmar Beach Resort & Spa Cabo San Lucas,2027-04-13,2027-04-16,12,Super.com,337,402,Super.com,337,402,0.0%
+Cabo San Lucas,Playa Grande Resort & Grand Spa,2027-04-13,2027-04-16,16,Super.com,470,607,Super.com,470,607,0.0%
+Cabo San Lucas,ME Cabo by Meliá - Adults Only,2027-04-13,2027-04-16,18,Super.com,760,984,Super.com,760,984,0.0%
+Cabo San Lucas,Hotel Riu Palace Cabo San Lucas,2027-04-13,2027-04-16,21,Super.com,912,1071,Super.com,912,1071,0.0%
+Cabo San Lucas,Hilton Los Cabos Beach & Golf Resort,2027-04-13,2027-04-16,19,trivago DEALS,872,1140,trivago DEALS,872,1140,0.0%
+Cabo San Lucas,Villa del Arco Beach Resort & Spa,2027-04-13,2027-04-16,14,Super.com,493,637,Super.com,493,637,0.0%
+Cabo San Lucas,"The Cape, a Thompson Hotel, by Hyatt",2027-04-13,2027-04-16,18,trivago DEALS,1390,1890,Super.com,1668,1882,0.4%
+Cabo San Lucas,"Marquis Los Cabos, An All-Inclusive, Adults Only & No Timeshare Resort",2027-04-13,2027-04-16,18,Vio.com,1524,1815,Vio.com,1524,1815,0.0%
+Cabo San Lucas,"Hacienda del Mar Los Cabos, An Autograph Collection All-Inclusive Resort",2027-04-13,2027-04-16,7,trivago DEALS,1394,1660,trivago DEALS,1394,1660,0.0%
+Mexico City,Hotel Emporio Ciudad de México,2027-04-13,2027-04-16,18,Super.com,150,179,Super.com,150,179,0.0%
+Mexico City,Hotel Geneve Mexico City,2027-04-13,2027-04-16,17,Super.com,249,298,Super.com,249,298,0.0%
+Mexico City,Holiday Inn Express Mexico Basilica by IHG,2027-04-13,2027-04-16,17,Super.com,145,174,Super.com,145,174,0.0%
+Mexico City,Hotel Imperial Reforma,2027-04-13,2027-04-16,17,the hotel's own site,156,187,the hotel's own site,156,187,0.0%
+Mexico City,Hotel Galería Plaza Reforma,2027-04-13,2027-04-16,23,Traveluro,289,345,Traveluro,289,345,0.0%
+Mexico City,Hilton Garden Inn Mexico City Santa Fe,2027-04-13,2027-04-16,11,Super.com,200,239,Super.com,200,239,0.0%
+Mexico City,City Centro by Marriott Ciudad De México,2027-04-13,2027-04-16,15,Super.com,233,278,Super.com,233,278,0.0%
+Mexico City,Sheraton Maria Isabel Mexico City Reforma,2027-04-13,2027-04-16,19,Super.com,440,525,Super.com,440,525,0.0%
+Mexico City,Barceló México Reforma,2027-04-13,2027-04-16,16,Super.com,330,395,Super.com,330,395,0.0%
+Punta Cana,Punta Cana Princess,2027-04-13,2027-04-16,17,Traveluro,429,549,Super.com,484,546,0.5%
+Punta Cana,Occidental Punta Cana,2027-04-13,2027-04-16,17,Super.com,421,520,Super.com,421,520,0.0%
+Punta Cana,Barceló Bávaro Palace,2027-04-13,2027-04-16,14,Super.com,579,713,Super.com,579,713,0.0%
+Punta Cana,Barceló Bávaro Beach - All Inclusive Adults Only,2027-04-13,2027-04-16,12,Super.com,639,787,Super.com,639,787,0.0%
+Punta Cana,Excellence Punta Cana,2027-04-13,2027-04-16,7,Traveluro,994,1272,Super.com,1229,1245,2.2%
+Punta Cana,Meliá Caribe Beach Resort,2027-04-13,2027-04-16,17,Traveluro,565,723,Super.com,606,707,2.3%
+Punta Cana,Ocean Blue & Sand,2027-04-13,2027-04-16,8,Super.com,503,629,Evendo,536,623,1.0%
+Punta Cana,Hotel Riu Palace Punta Cana,2027-04-13,2027-04-16,15,Super.com,727,895,Super.com,727,895,0.0%
+Punta Cana,Grand Bávaro Princess,2027-04-13,2027-04-16,18,Super.com,491,629,Super.com,491,629,0.0%
+Nassau,Courtyard by Marriott Nassau Downtown/Junkanoo Beach,2027-04-13,2027-04-16,20,Super.com,545,656,Super.com,545,656,0.0%
+Nassau,Sandyport Beach Resort,2027-04-13,2027-04-16,8,Super.com,711,831,Super.com,711,831,0.0%
+Nassau,Grand Hyatt Baha Mar,2027-04-13,2027-04-16,18,Traveluro,1445,1762,Traveluro,1445,1762,0.0%
+Nassau,Margaritaville Beach Resort Nassau,2027-04-13,2027-04-16,18,trivago DEALS,1295,1571,Super.com,1475,1543,1.8%
+Nassau,British Colonial Nassau,2027-04-13,2027-04-16,15,trivago DEALS,807,975,trivago DEALS,807,975,0.0%
+Nassau,Hotel Riu Palace Paradise Island,2027-04-13,2027-04-16,17,Super.com,1516,1654,Super.com,1516,1654,0.0%
+Nassau,Warwick Paradise Island - Bahamas,2027-04-13,2027-04-16,15,Super.com,993,1191,Super.com,993,1191,0.0%
+Nassau,The Coral at Atlantis,2027-04-13,2027-04-16,18,Vio.com,1111,1620,Super.com,1260,1408,15.1%
+Nassau,Comfort Suites Paradise Island,2027-04-13,2027-04-16,19,Traveluro,612,1020,Traveluro,612,1020,0.0%
+Toronto,Crowne Plaza Toronto - North York by IHG,2027-04-13,2027-04-16,15,Super.com,300,360,Super.com,300,360,0.0%
+Toronto,Nester Finn West Queen West,2027-04-13,2027-04-16,6,the hotel's own site,466,559,the hotel's own site,466,559,0.0%
+Toronto,Stay Inn Express Toronto,2027-04-13,2027-04-16,10,Vio.com,180,214,Vio.com,180,214,0.0%
+Toronto,Monte Carlo Inn & Suites - Downtown Markham,2027-04-13,2027-04-16,10,Super.com,302,361,Super.com,302,361,0.0%
+Toronto,Hampton Inn & Suites by Hilton Toronto Airport,2027-04-13,2027-04-16,18,Super.com,336,402,Super.com,336,402,0.0%
+Toronto,Park Inn by Radisson Toronto-Markham,2027-04-13,2027-04-16,20,Super.com,180,215,Super.com,180,215,0.0%
+Toronto,Best Western Plus Travel Hotel Toronto Airport,2027-04-13,2027-04-16,18,Super.com,251,301,Super.com,251,301,0.0%
+Toronto,Courtyard by Marriott Toronto Northeast/Markham,2027-04-13,2027-04-16,13,Traveluro,276,324,Traveluro,276,324,0.0%
+Vancouver,Quality Inn & Suites Downtown Vancouver,2027-04-13,2027-04-16,18,Super.com,241,287,Super.com,241,287,0.0%
+Vancouver,Century Plaza Hotel,2027-04-13,2027-04-16,19,Super.com,280,333,Super.com,280,333,0.0%
+Vancouver,Barclay Hotel,2027-04-13,2027-04-16,11,trivago DEALS,211,255,Reserving,218,251,1.6%
+Vancouver,Holiday Inn & Suites Vancouver Downtown by IHG,2027-04-13,2027-04-16,17,Super.com,374,451,Super.com,374,451,0.0%
+Vancouver,Pan Pacific Vancouver,2027-04-13,2027-04-16,17,Super.com,595,718,Super.com,595,718,0.0%
+Vancouver,Hampton Inn & Suites by Hilton Vancouver-Downtown,2027-04-13,2027-04-16,20,Super.com,526,635,Super.com,526,635,0.0%
+Vancouver,Hilton Vancouver Metrotown,2027-04-13,2027-04-16,22,Super.com,477,554,Super.com,477,554,0.0%
+Vancouver,Atrium Hotel Vancouver,2027-04-13,2027-04-16,12,Super.com,289,344,Super.com,289,344,0.0%
+Vancouver,Days Inn by Wyndham Vancouver Downtown,2027-04-13,2027-04-16,18,Super.com,333,402,Super.com,333,402,0.0%
+Tokyo,Tokyo Grand Hotel,2027-04-13,2027-04-16,15,dealbase.com,215,264,Super.com,229,251,5.2%
+Tokyo,Shinjuku Granbell Hotel,2027-04-13,2027-04-16,23,Traveluro,393,471,Traveluro,393,471,0.0%
+Tokyo,Mitsui Garden Hotel Gotanda,2027-04-13,2027-04-16,15,JAPANiCAN.com,457,507,JAPANiCAN.com,457,507,0.0%
+Tokyo,The Blossom Hibiya,2027-04-13,2027-04-16,17,Super.com,783,856,Super.com,783,856,0.0%
+Tokyo,ONE@Tokyo by insomnia,2027-04-13,2027-04-16,16,Vio.com,410,450,Vio.com,410,450,0.0%
+Tokyo,Tokyo Bay Shiomi Prince Hotel,2027-04-13,2027-04-16,20,the hotel's own site,600,715,the hotel's own site,600,715,0.0%
+Tokyo,Hotel East 21 Tokyo,2027-04-13,2027-04-16,11,JAPANiCAN.com,372,413,JAPANiCAN.com,372,413,0.0%
+Tokyo,The Gate Hotel Ryogoku by HULIC,2027-04-13,2027-04-16,16,Relux,456,502,Relux,456,502,0.0%
+Tokyo,KOKO HOTEL Asakusa Komagata,2027-04-13,2027-04-16,12,Priceline,306,335,Priceline,306,335,0.0%
+Kyoto,Mitsui Garden Hotel Kyoto Station,2027-04-13,2027-04-16,11,Priceline,473,517,Priceline,473,517,0.0%
+Kyoto,Hotel Emion KYŌTO,2027-04-13,2027-04-16,9,Super.com,274,302,Super.com,274,302,0.0%
+Kyoto,Shijo Kawaramachi Onsen Sora Niwa Terrace Kyoto,2027-04-13,2027-04-16,12,goseek.com,550,603,goseek.com,550,603,0.0%
+Kyoto,Hyatt Place Kyoto,2027-04-13,2027-04-16,4,goseek.com,649,792,goseek.com,649,792,0.0%
+Kyoto,THE BLOSSOM KYOTO,2027-04-13,2027-04-16,18,Trip.com,726,799,Trip.com,726,799,0.0%
+Kyoto,HOTEL MUSSE KYŌTO SHIJŌ-KAWARAMACHI MEITETSU,2027-04-13,2027-04-16,16,Vio.com,405,444,Vio.com,405,444,0.0%
+Kyoto,Sakura Cross Hotel Kyoto Kiyomizudera,2027-04-13,2027-04-16,10,Vio.com,462,515,eDreams,465,514,0.2%
+Kyoto,Kyomachiya Ryokan Sakura Urushitei,2027-04-13,2027-04-16,14,Booking.com,412,458,Booking.com,412,458,0.0%
+Bangkok,Shangri-La Bangkok,2027-04-13,2027-04-16,26,the hotel's own site,425,501,Super.com,460,490,2.2%
+Bangkok,The Berkeley Hotel Pratunam,2027-04-13,2027-04-16,26,trivago DEALS,164,192,Priceline,176,187,2.7%
+Bangkok,Anantara Riverside Bangkok Resort,2027-04-13,2027-04-16,20,Traveluro,344,378,Traveluro,344,378,0.0%
+Bangkok,"dusitD2 Samyan, Bangkok",2027-04-13,2027-04-16,17,Super.com,302,323,Super.com,302,323,0.0%
+Bangkok,"Mandarin Hotel Bangkok, managed by Centre Point",2027-04-13,2027-04-16,19,trivago DEALS,172,201,Vio.com,185,198,1.5%
+Bangkok,JC Kevin Sathorn Bangkok Hotel,2027-04-13,2027-04-16,15,Traveluro,197,231,Super.com,201,214,7.9%
+Bangkok,Ambassador Hotel Bangkok,2027-04-13,2027-04-16,14,Super.com,151,161,Super.com,151,161,0.0%
+Bangkok,Daraya Boutique Hotel,2027-04-13,2027-04-16,5,Priceline,215,229,Priceline,215,229,0.0%
+Bangkok,Siam@Siam Design Hotel Bangkok,2027-04-13,2027-04-16,16,Tripening Hotels,239,281,Super.com,262,280,0.4%
+Bangkok,The Sukhothai Bangkok Hotel,2027-04-13,2027-04-16,21,Super.com,611,653,Super.com,611,653,0.0%
+Dubai,voco Dubai Monaco Heart of Europe by IHG,2027-04-13,2027-04-16,6,Super.com,260,292,Super.com,260,292,0.0%
+Dubai,Copthorne Hotel Dubai,2027-04-13,2027-04-16,11,Super.com,206,216,Super.com,206,216,0.0%
+Dubai,Knight Castle Hotel,2027-04-13,2027-04-16,9,Vio.com,121,180,Super.com,143,149,20.8%
+Dubai,"Residence Inn by Marriott Sheikh Zayed Road, Dubai",2027-04-13,2027-04-16,12,trivago DEALS,270,342,trivago DEALS,270,342,0.0%
+Dubai,Rove Expo City,2027-04-13,2027-04-16,12,Evendo,291,366,Super.com,300,315,16.2%
+Dubai,Dusit Thani Dubai,2027-04-13,2027-04-16,14,trivago DEALS,264,339,trivago DEALS,264,339,0.0%
+Dubai,Mövenpick Grand Al Bustan Dubai,2027-04-13,2027-04-16,9,Vio.com,166,219,Vio.com,166,219,0.0%
+Dubai,"The First Collection at Jumeirah Village Circle, a Tribute Portfolio Hotel",2027-04-13,2027-04-16,5,Expedia.com,204,240,Expedia.com,204,240,0.0%
+Dubai,Crowne Plaza Dubai - Deira by IHG,2027-04-13,2027-04-16,14,Super.com,189,198,Super.com,189,198,0.0%
+Dubai,"FORM Hotel Dubai, a member of Design Hotels™",2027-04-13,2027-04-16,10,Reserving,177,201,Super.com,182,190,5.8%

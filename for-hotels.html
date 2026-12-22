@@ -38,7 +38,7 @@
       "availability": "https://schema.org/InStock",
       "price": "99",
       "priceCurrency": "USD",
-      "description": "Once, for a hotel whose own site is missing from Google's hotel price list, and only when its own site shows there with a price. Up to 10 hotels of one owner: $199 once.",
+      "description": "Once, for a hotel whose own site is missing from Google's hotel price list, and only when its own site shows there with a price. Several hotels of one owner: $99 for each that shows, never more than $199 for up to 10.",
       "url": "https://underbook.co/for-hotels#see-it-through"
     }]
   }
@@ -103,7 +103,7 @@
       Is another site selling your rooms for less than you are?
     </h1>
     <p class="text-lg font-semibold text-ink mb-4">$39 a month for one hotel, $79 for up to 5 hotels under one manager, and $15 for each hotel more. The first report is free, and there is nothing to pay until you have read it.</p>
-    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, by the next working day. Own site missing from the list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
+    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> What it offers is ready, and free: the list of every site and price Google showed, or the steps with your hotel's details filled in. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name. You get it by the next working day. Own site missing from Google's list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
     <script>if (/[?&]o=hotels/.test(location.search)) document.getElementById('fh-letter').classList.remove('hidden');</script>
     <div class="flex flex-wrap items-center gap-3 mb-3">
       <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
@@ -156,7 +156,7 @@
         <div class="min-w-0">
           <p id="ub-page-offer-lead" class="text-sm text-slate-700"></p>
           <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=answer_offer" target="_blank" rel="noopener" data-cta="answer-offer" class="ub-install inline-block bg-ink text-white font-semibold text-base px-5 py-3 rounded-lg hover:bg-stone-800 transition whitespace-nowrap">+ Add to Chrome, free</a>
+            <a href="/get?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=answer_offer" target="_blank" rel="noopener" data-cta="answer-offer" class="inline-block bg-ink text-white font-semibold text-base px-5 py-3 rounded-lg hover:bg-stone-800 transition whitespace-nowrap">+ Add to your browser, free</a>
             <button id="ub-page-offer-hide" type="button" class="text-sm text-stone-600 px-2 py-1 rounded underline underline-offset-4 hover:text-ink whitespace-nowrap">Not now</button>
           </div>
           <p class="text-xs text-stone-500 mt-2">It sends the hotel name, its town, your dates and party size to our price service (<a href="/privacy" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-ink">privacy</a>).</p>
@@ -266,15 +266,18 @@
     <div class="border border-stone-200 rounded-2xl bg-white p-6">
       <h2 class="text-xl font-bold mb-3 tracking-tight">Is yours missing? We see it through, and you pay only when it shows.</h2>
       <p class="text-slate-600 leading-relaxed mb-4">
-        <strong class="text-ink">$99 once for one hotel, $199 once for up to 10 hotels of one owner.</strong> Nothing before, and nothing if your own site never shows.
+        <strong class="text-ink">$99 for a hotel once its own site shows, and never more than $199 for all hotels of one owner.</strong> Nothing before, and nothing for a hotel that never shows. Hotels that are on the list already do not count.
       </p>
       <ol class="list-decimal pl-5 space-y-2 text-slate-700 leading-relaxed mb-4">
-        <li>We find out which company sends Google your prices, or should, and write the request for you to send to it. Only the hotel can order the connection, so we never ask for a login. On some systems, innRoad for one, the hotel switches it on itself: then you get the steps, with your hotel's details filled in.</li>
-        <li>We look at Google every working day and tell you the day your own site shows up.</li>
-        <li>Once it stands there with a price on at least three of your next four weekends, you get a picture of Google's page and a card payment link. With several hotels, that has to be true at every one that was missing and has rooms on sale.</li>
+        <li>We find out which company sends Google your prices, or should, and write the request. Your part is to send it: only the hotel can order the connection, and we never ask for a login. On some systems, innRoad for one, the hotel switches it on itself: then you get the steps, with your hotel's details filled in.</li>
+        <li>We look at Google every working day and tell you the day your own site shows up. How long that takes is up to your booking company; innRoad names up to two business days.</li>
+        <li>Once it stands there with a price on at least three of the hotel's next four weekends, you get a picture of Google's page and a card payment link for that hotel. If it drops off the list again within 60 days after you paid, reply to our email and we look into it, free.</li>
       </ol>
       <p class="text-slate-600 leading-relaxed mb-5">
-        If that has not happened after 60 days, you owe nothing and keep everything we found. You can also do it yourself, free: the report says what to ask. Google charges nothing for the place. Your booking company may charge for the connection.
+        What has not shown after 60 days costs nothing, and you keep everything we found. This offer is new, since December 22, 2026: one more reason why you pay only after you have seen it. You can also do it yourself, free: the report says what to ask. Google charges nothing for the place. Your booking company may charge for the connection, and we tell you what its own pages say about that before you order.
+      </p>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        <strong class="text-ink">You look after hotels of several owners?</strong> The same price: $99 for each that shows, never more than $199 for your list, paid by you or by the hotel.
       </p>
       <div data-ub-ask="for-hotels-shows" data-q="Your hotel, its town, and where to write to you"
            data-ph="Hotel name, town, email" data-fields="Hotel name, or names|Town|Email"
@@ -432,7 +435,7 @@
   <section class="px-6 pb-20 max-w-2xl mx-auto">
     <h2 class="text-xl font-bold mb-3 tracking-tight">Who is behind this</h2>
     <p class="text-slate-600 leading-relaxed">
-      Underbook is a free price check that travelers use in Chrome, Edge, Firefox and Safari: on a hotel page it compares the same stay on every site Google Hotels lists. This report is that same check, pointed at your hotel and sent to you instead. We are not a booking site and we do not sell rooms.
+      Underbook is a free price check that travelers use in Chrome, Edge, Firefox and Safari: on a hotel page it compares the same stay on every site Google Hotels lists. This report is that same check, pointed at your hotel and sent to you instead. We are not a booking site and we do not sell rooms. Underbook is run by DPWonder Software. A card is typed on the page of our payment company, Stripe, so we never see its number (<a href="/terms#hotels" class="underline">the terms for hotels</a>).
     </p>
   </section>
 

@@ -1812,7 +1812,8 @@
     // matched to the answer by site name and the all-in figure shown. One line, once per result, says why the two can
     // differ. English pages, and a translated page only once its dictionary has the three sentences (none has yet).
     // Written apart from render(), which scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
-    var PRE = { main: '{all} a night with taxes and fees · {pre} before taxes', row: '{pre} before taxes', why: 'Some sites, Google Hotels among them, show the before-tax number first.' };
+    var PRE = { main: '{all} a night with taxes and fees · {pre} before taxes', row: '{pre} before taxes', why: 'Some sites, Google Hotels among them, show the before-tax number first.',
+      first: 'By that number {site} would come first here, at {pre}. With taxes and fees it is {all}.' };
     var preOn = !L10N || [PRE.main, PRE.row, PRE.why].every(function (k) { return T(k) !== k; });
     function preTax(a, cur) {
       if (!preOn || !a || a.feesUnverified) return;
@@ -1834,6 +1835,12 @@
           why.id = 'ub-pretax-why';
           why.className = 'text-xs text-stone-500 mt-1';
           why.textContent = T(PRE.why);
+          // 2026-12-22 (docs/FULL_PRICE_LEAD_2026-12-22.md): the site that stands first by the number before taxes, where it costs 1% or more
+          // above this one once they are in (one hotel in six in 20 cities abroad, one in forty in the US). English pages only.
+          var first = all.reduce(function (x, y) { return !x || y.beforeTax < x.beforeTax || (y.beforeTax === x.beforeTax && y.allIn < x.allIn) ? y : x; }, null);
+          if (!L10N && first && String(first.source).trim() !== String(hit.source).trim() && first.beforeTax < hit.beforeTax && first.allIn >= hit.allIn * 1.01) {
+            why.textContent += ' ' + T(PRE.first, { site: first.source, pre: fmt(first.beforeTax, cur), all: fmt(first.allIn, cur) });
+          }
           var h2 = $('verdict').querySelector('h2');
           var at = h2;
           while (at && at.nextElementSibling && at.nextElementSibling !== open && !/^Going rate:/.test(at.nextElementSibling.textContent || '') &&

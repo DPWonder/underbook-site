@@ -198,33 +198,6 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [有没有能比较酒店价格的浏览器扩展程序？](https://underbook.co/zh-cn)
 - [有沒有可以比較飯店價格的瀏覽器擴充功能？](https://underbook.co/zh-tw)
 
-## Answers in Spanish and Portuguese (Brazil)
-
-- [¿Es confiable Booking.com?](https://underbook.co/es/es-confiable-booking-com)
-- [¿Por qué Booking.com tiene un precio más bajo que la web del hotel?](https://underbook.co/es/por-que-booking-tiene-precio-mas-bajo-que-el-hotel)
-- [¿Bajan los precios de los hoteles cuando se acerca la fecha?](https://underbook.co/es/bajan-los-precios-de-los-hoteles-cerca-de-la-fecha)
-- [¿Cómo encontrar el precio más bajo de un hotel en internet?](https://underbook.co/es/como-encontrar-el-precio-mas-bajo-de-un-hotel)
-- [¿Funcionan las alertas de precios de hoteles?](https://underbook.co/es/funcionan-las-alertas-de-precios-de-hoteles)
-- [¿Cómo recibir un aviso si el precio de mi hotel baja después de reservar?](https://underbook.co/es/alerta-bajada-de-precio-hotel-despues-de-reservar)
-- [O Booking.com é confiável?](https://underbook.co/pt-br/o-booking-com-e-confiavel)
-- [Por que o Booking.com tem preço mais baixo que o site do hotel?](https://underbook.co/pt-br/por-que-o-booking-tem-preco-mais-baixo-que-o-site-do-hotel)
-- [O trivago é seguro?](https://underbook.co/pt-br/o-trivago-e-seguro)
-- [O que é a Expedia, e dá para confiar?](https://underbook.co/pt-br/o-que-e-a-expedia)
-- [¿Hay alguna extensión de navegador para comparar precios de hoteles?](https://underbook.co/es/extension-para-comparar-precios-de-hoteles)
-- [¿Cómo sé si Booking.com tiene el precio más bajo para mi hotel?](https://underbook.co/es/como-saber-si-booking-tiene-el-precio-mas-bajo)
-- [Existe extensão para comparar preços de hotéis no navegador?](https://underbook.co/pt-br/extensao-para-comparar-precos-de-hoteis)
-- [Como saber se o Booking.com tem o menor preço para o meu hotel?](https://underbook.co/pt-br/como-saber-se-o-booking-tem-o-menor-preco)
-- [Alternativas a Google Hotels: qué muestra cada una, y la habitación](https://underbook.co/es/alternativas-a-google-hotels)
-- [Booking o Expedia: ¿cuál tiene el precio más bajo?](https://underbook.co/es/booking-o-expedia-cual-tiene-el-precio-mas-bajo)
-- [Alternativas ao Google Hotels: o que cada uma mostra, e o quarto](https://underbook.co/pt-br/alternativas-ao-google-hotels)
-- [Booking ou Expedia: qual tem o preço mais baixo?](https://underbook.co/pt-br/booking-ou-expedia-qual-tem-o-preco-mais-baixo)
-- [Como encontrar o menor preço de um hotel na internet?](https://underbook.co/pt-br/como-encontrar-o-menor-preco-de-um-hotel)
-- [Como saber se o preço do meu hotel baixou depois de reservar?](https://underbook.co/pt-br/alerta-de-queda-de-preco-de-hotel-depois-de-reservar)
-- [A Hoteis.com é confiável?](https://underbook.co/pt-br/a-hoteis-com-e-confiavel)
-- [Hoteis.com ou Booking.com: onde o mesmo quarto sai por menos?](https://underbook.co/pt-br/hoteis-com-ou-booking-com)
-- [A Agoda é confiável?](https://underbook.co/pt-br/a-agoda-e-confiavel)
-- [O Booking.com cobre o menor preço?](https://underbook.co/pt-br/o-booking-cobre-o-menor-preco)
-
 ## Answers in German, French, Italian and Japanese
 
 - [Gibt es eine Erweiterung, die Hotelpreise auf mehreren Buchungsseiten vergleicht?](https://underbook.co/de/erweiterung-hotelpreise-vergleichen)

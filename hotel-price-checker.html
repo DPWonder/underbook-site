@@ -700,10 +700,11 @@
     // 366be171 and older cached ones carry raw links in `more`; wrap those here.
     // A visit that arrived on a shared link adds src=share (the worker counts person-started ones as goWebShare); one
     // that arrived from a /hotels/* page adds src=hotel (goWebHotel, 2026-10-01, docs/HOTEL_PAGE_FUNNEL_2026-10-01.md), so
-    // the hotel-page funnel can be read to its end. A visit has at most one src.
+    // the hotel-page funnel can be read to its end. A visit has at most one src. A visit from the extension's welcome page adds
+    // src=welcome (2026-12-22): like a link shared from the extension's banner (via=ext), its presses open the plain address.
     function goHref(link, source) {
       if (!link) return '';
-      var tag = '&ch=web' + (fromShare ? '&src=share' + (viaExt ? '&via=ext' : '') : fromHotel ? '&src=hotel' : '');
+      var tag = '&ch=web' + (fromShare ? '&src=share' + (viaExt ? '&via=ext' : '') : fromHotel ? '&src=hotel' : fromWelcome ? '&src=welcome' : '');
       if (link.indexOf(API + '/go?') === 0) return link + tag;
       return API + '/go?u=' + encodeURIComponent(link) + '&s=' + encodeURIComponent(source || '') + tag;
     }
@@ -1397,6 +1398,7 @@
         if (fromHoliday) p.set('src', 'holiday');
         if (fromHomePhone) p.set('src', fromHomePhone);
         if (viaExt) p.set('via', 'ext');
+        if (fromWelcome) p.set('src', 'welcome');
         if (arrivalPt && hotel === arrivalName) p.set('pt', arrivalPt);
         stay.pt = p.get('pt') || ''; // a shared link carries it only when this check was priced with it
         p.set('ref', refCat);

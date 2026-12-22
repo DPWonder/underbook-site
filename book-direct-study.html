@@ -262,7 +262,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=e0ee7c54b0';
+        s.src = '/check-inline.js?v=1fac88c61e';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -424,6 +424,25 @@
     </ol>
   </section>
 
+  <section class="px-6 pb-12 max-w-3xl mx-auto" style="scroll-margin-top:5rem" id="advisors">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3">For travel advisors: &quot;I found it cheaper online&quot;</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">Your client may well be right: at 90% of these hotels some site was below the hotel&#x27;s own price. Four questions show whether it is the same stay.</p>
+    <ol class="list-decimal pl-6 space-y-3 text-slate-700 leading-relaxed mb-6">
+      <li><strong class="text-ink">Which site is it?</strong> The big booking sites mostly ask what the hotel asks. The lowest of the six was the same at 60% of hotels and lower at 26%. A lower price is more often on a smaller site, most often Super.com.</li>
+      <li><strong class="text-ink">Can it be cancelled free?</strong> Of the 20 lower prices we opened, 12 could not.</li>
+      <li><strong class="text-ink">Is it the same room, for every night?</strong> One of the 20 meant changing rooms between the two nights. Two were for an accessible room.</li>
+      <li><strong class="text-ink">What is still to pay at the hotel?</strong> At Hilton Orlando $105.75 of the $509 on Super.com was the resort charge with tax, paid at the hotel.</li>
+    </ol>
+    <p class="text-slate-700 leading-relaxed mb-4">The box at the top of this page shows the whole list your client saw. Or send us the stay you are pricing now: we answer with the price on each site within one working day, free.</p>
+    <div data-ub-ask="advisors" data-q="The stay you are pricing, and where to send the answer"
+         data-ph="Hotel, town, dates, email" data-fields="Hotel and town|Dates|Email for the answer"
+         data-btn="Send me the prices"
+         data-small="No client name, please. We use these words only to answer you ("
+         data-thanks="Thank you. The answer comes from hi@underbook.co within one working day."
+         hidden></div>
+    <p class="text-slate-700 leading-relaxed mt-6"><strong class="text-ink">Writing a newsletter, or training advisors?</strong> Print any figure on this page, free, with our name and a link to it. We can also write the short version for you: ask at <a href="mailto:hi@underbook.co?subject=The%20short%20version%20for%20our%20advisors" class="underline">hi@underbook.co</a>.</p>
+  </section>
+
   <!-- ───────── FAQ ───────── -->
   <section class="px-6 pb-12 max-w-3xl mx-auto">
     <h2 id="questions" class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Questions people ask</h2>
@@ -482,7 +501,7 @@
   </section>
 
   <section class="px-6 pb-20" data-ub-ask="book-direct" data-q="Did this page answer what you came for? Tell us in one line." hidden></section>
-  <script src="/ask.js?v=20261126a" defer></script>
+  <script src="/ask.js?v=20261222a" defer></script>
 
   </main>
 

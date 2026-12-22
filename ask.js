@@ -253,9 +253,10 @@
   // 2026-12-22: the hotel pages carry no app.js, so a hotel that came from one of our letters was never seen there. This is the same anonymous page view app.js
   // writes on every other page (/privacy: the campaign tag and the time), once per page and tab, only where a hotel form stands (its name starts with
   // "for-hotels"), never from a browser that says it is automated or a crawler. Read with scripts/outreach_opens.py.
+  function robot() { return navigator.webdriver || /bot|crawl|spider|headless|preview|scan|monitor|python|curl|wget|inspectiontool/i.test(navigator.userAgent || ''); }
   function seen() {
     try {
-      if (navigator.webdriver || /bot|crawl|spider|headless|preview|scan|monitor|python|curl|wget|inspectiontool/i.test(navigator.userAgent || '')) return;
+      if (robot()) return;
       if (!document.querySelector('[data-ub-ask^="for-hotels"]') || document.querySelector('script[src*="/app.js"]')) return;
       var page = location.pathname.replace(/^\/|\.html$|\/$/g, '').slice(0, 53), key = 'ub_hv_' + page;
       if (sessionStorage.getItem(key)) return;
@@ -267,6 +268,20 @@
       } }) }).catch(function () {});
     } catch (x) {}
   }
+
+  // 2026-12-22: a press on a card payment link of /for-hotels (data-ub-pay="39"), with the letter's code. The payment itself is read from Stripe
+  // (scripts/stripe_paid.py); this says how many went as far as the pay page. Same anonymous line as above, never from an automated browser.
+  function toPay(e) {
+    try {
+      var a = e.target && e.target.closest && e.target.closest('a[data-ub-pay]');
+      if (!a || robot()) return;
+      fetch(URL.replace(/words$/, 'events'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ fields: {
+        type: { stringValue: 'install_click' }, source: { stringValue: 'hotel:pay:' + a.getAttribute('data-ub-pay') }, offer: { stringValue: (sessionStorage.getItem('ub_o') || 'none').slice(0, 19) },
+        createdAt: { timestampValue: new Date().toISOString() },
+      } }) }).catch(function () {});
+    } catch (x) {}
+  }
+  document.addEventListener('click', toPay);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
   seen();

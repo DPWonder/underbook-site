@@ -66,7 +66,7 @@
       {
         "@type": "Question",
         "name": "What does Underbook's rate parity check cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
+        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you pay by card on this page, or reply \"yes\" and we send the payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
       }
     ]
   }
@@ -105,10 +105,11 @@
     <p class="text-lg font-semibold text-ink mb-4">$39 a month for one hotel, $79 for up to 5 hotels under one manager, and $15 for each hotel more. The first report is free, and there is nothing to pay until you have read it.</p>
     <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, by the next working day. Own site missing from the list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
     <script>if (/[?&]o=hotels/.test(location.search)) document.getElementById('fh-letter').classList.remove('hidden');</script>
-    <div class="flex flex-wrap items-center gap-3 mb-8">
+    <div class="flex flex-wrap items-center gap-3 mb-3">
       <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
       <a href="#sample-report" class="inline-block px-5 py-3 rounded-xl border border-stone-200 bg-white font-semibold text-ink">See a sample report</a>
     </div>
+    <p class="text-sm text-slate-600 leading-relaxed mb-8">Seen enough? <a href="#start" class="underline text-ink">Start the weekly report by card</a>.</p>
     <!-- own-share:start (scripts/own_site_missing_page.py) --><p class="text-lg text-slate-600 leading-relaxed mb-4">
       <strong class="text-ink">At 31% of 566 independent US hotels, the hotel's own site was not in Google's price list on either stay we looked up.</strong> The booking sites were. Google charges nothing for that place (<a href="#own-site" class="underline">how to get it</a>).
     </p><!-- own-share:end -->
@@ -205,7 +206,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=e0ee7c54b0';
+        s.src = '/check-inline.js?v=1fac88c61e';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -244,7 +245,7 @@
          data-small="We use these words only to send your report and to write to you about it ("
          data-thanks="Thank you. Your first report comes from hi@underbook.co within two working days. If you think of a date you care about, reply to it and we will add it."
          hidden></div>
-    <script src="/ask.js?v=20261130c" defer></script>
+    <script src="/ask.js?v=20261222a" defer></script>
     <p class="text-sm text-slate-500 mt-5 leading-relaxed">
       Prefer email? Write to <a href="mailto:hi@underbook.co?subject=First%20rate%20report%20for%20my%20hotel&body=Hotel%20name%3A%0ATown%3A%0ADates%20I%20care%20about%20(optional)%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
     </p>
@@ -377,6 +378,15 @@
         <li><strong>What changed since last week.</strong> Sites that started or stopped undercutting you, so you know whom to call.</li>
         <li><strong>Nothing to install or connect.</strong> No login, no channel manager access, no code on your site. We check the public prices a guest sees.</li>
       </ul>
+      <div id="start" class="mt-8 border border-stone-200 rounded-2xl p-6" style="scroll-margin-top:5rem">
+        <h3 class="text-xl font-bold mb-2 tracking-tight">Start it now, by card</h3>
+        <p class="text-slate-600 leading-relaxed mb-4">Your free first report still comes within two working days, then one every Monday. It runs month to month: reply "stop" to any report and nothing more is charged.</p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <a href="https://buy.stripe.com/bJefZgdoj9LmgL2e15cfK00?client_reference_id=page" data-ub-pay="39" target="_blank" rel="noopener" class="inline-block text-center px-5 py-3 rounded-xl bg-ink text-white font-semibold">One hotel: $39 a month</a>
+          <a href="https://buy.stripe.com/cNi9ASgAv1eQbqI4qvcfK01?client_reference_id=page" data-ub-pay="79" target="_blank" rel="noopener" class="inline-block text-center px-5 py-3 rounded-xl bg-ink text-white font-semibold">Up to 5 hotels: $79 a month</a>
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed">The card is typed on the page of our payment company, Stripe. More than 5 hotels: <a href="mailto:hi@underbook.co?subject=Weekly%20report%20for%20our%20hotels" class="underline">write to us</a> and the link for your number comes the same working day. <a href="/terms#hotels" class="underline">What you buy and how it stops</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -412,7 +422,7 @@
     </p>
     <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
     <p class="text-slate-600 leading-relaxed">
-      $39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply "stop".
+      $39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you <a href="#start" class="underline">pay by card on this page</a>, or reply "yes" and we send the payment link. There is no contract: a paid report runs month to month and stops whenever you reply "stop".
     </p>
     <p class="text-slate-600 leading-relaxed mt-4">
       <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How this compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>, from their own published prices, and <a href="/rategain-alternative-for-independent-hotels" class="underline">with RateGain</a>. To do it yourself: <a href="/how-to-do-hotel-rate-parity-testing" class="underline">hotel rate parity testing, step by step</a>, then <a href="/how-to-trace-wholesale-hotel-rate-leaks" class="underline">how to trace a wholesale rate leak</a>.

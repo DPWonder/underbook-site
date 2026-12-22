@@ -203,7 +203,7 @@
     var stay = null;
     function goHref(link, source) {
       if (!link) return '';
-      var tag = '&ch=web' + (fromShare ? '&src=share' + (viaExt ? '&via=ext' : '') : fromHotel ? '&src=hotel' : '');
+      var tag = '&ch=web' + (fromShare ? '&src=share' + (viaExt ? '&via=ext' : '') : fromHotel ? '&src=hotel' : fromWelcome ? '&src=welcome' : '');
       if (link.indexOf(API + '/go?') === 0) return link + tag;
       return API + '/go?u=' + encodeURIComponent(link) + '&s=' + encodeURIComponent(source || '') + tag;
     }
@@ -677,6 +677,7 @@
         if (fromHoliday) p.set('src', 'holiday');
         if (fromHomePhone) p.set('src', fromHomePhone);
         if (viaExt) p.set('via', 'ext');
+        if (fromWelcome) p.set('src', 'welcome');
         if (arrivalPt && hotel === arrivalName) p.set('pt', arrivalPt);
         stay.pt = p.get('pt') || ''; // a shared link carries it only when this check was priced with it
         p.set('ref', refCat);

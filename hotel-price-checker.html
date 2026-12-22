@@ -455,7 +455,9 @@
     // A shared link made by the extension's banner (2026-10-01) also carries via=ext: forwarded with src=share on every
     // check and booking-site click this visit, and the arrival counts web_share_visit_ext too, so /stats can tell shares
     // from the extension apart (cwebShareExt, goWebShareExt). A share made here again carries no via.
-    var viaExt = fromShare && q.get('via') === 'ext';
+    // 2026-12-22: via=ext also stands on the links of our emails about an alert set in the extension. Whoever arrives with it
+    // was sent by the extension: the buttons here open the booking site's plain address, and an alert set here says so (/watch ext).
+    var viaExt = q.get('via') === 'ext';
     var sharedIn = fromShare && /^\d{4}-\d{2}-\d{2}$/.test(q.get('in') || '') && /^\d{4}-\d{2}-\d{2}$/.test(q.get('out') || '');
     // Where the visitor came from (2026-09-29), as a CATEGORY only: the referrer's address never leaves the page.
     // search engine, our own site, none (typed or bookmarked), a social site, or another site. Sent with each check.
@@ -704,7 +706,7 @@
     // src=welcome (2026-12-22): like a link shared from the extension's banner (via=ext), its presses open the plain address.
     function goHref(link, source) {
       if (!link) return '';
-      var tag = '&ch=web' + (fromShare ? '&src=share' + (viaExt ? '&via=ext' : '') : fromHotel ? '&src=hotel' : fromWelcome ? '&src=welcome' : '');
+      var tag = '&ch=web' + (fromShare ? '&src=share' : fromHotel ? '&src=hotel' : fromWelcome ? '&src=welcome' : '') + (viaExt ? '&via=ext' : '');
       if (link.indexOf(API + '/go?') === 0) return link + tag;
       return API + '/go?u=' + encodeURIComponent(link) + '&s=' + encodeURIComponent(source || '') + tag;
     }
@@ -1397,7 +1399,7 @@
         if (fromShare) p.set('src', 'share');
         if (fromHoliday) p.set('src', 'holiday');
         if (fromHomePhone) p.set('src', fromHomePhone);
-        if (viaExt) p.set('via', 'ext');
+        if (fromShare && viaExt) p.set('via', 'ext');
         if (fromWelcome) p.set('src', 'welcome');
         if (arrivalPt && hotel === arrivalName) p.set('pt', arrivalPt);
         stay.pt = p.get('pt') || ''; // a shared link carries it only when this check was priced with it
@@ -1757,6 +1759,7 @@
       // A price watch is priced in this check's market and currency too (2026-10-02; it went without them, so the worker
       // priced it for the US in dollars after a check in euros). A worker before that ignores both.
       var req = { email: email, hotel: st.hotel, checkIn: st.checkIn, checkOut: st.checkOut, adults: st.adults, currency: cur, gl: gl };
+      if (fromWelcome || viaExt) req.ext = 1; // the extension sent this visitor: the alert's emails earn nothing
       // A booked watch is priced in the market and currency of this check (gl and the currency the prices came back in).
       if (isBooked) { req.booked = true; req.paidNight = paid; if (cancelBy) req.cancelBy = cancelBy; }
       try {

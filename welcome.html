@@ -89,17 +89,14 @@
 
     <div id="demo" class="hidden rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 mb-10" aria-live="polite"></div>
 
-    <!-- X133 (2026-11-25, the installs owner; docs/EXPERIMENTS.md X133): the store tile shows 0.0 stars on Chrome, Edge and
-         Firefox beside rivals with hundreds, and 27 of 34 installs in the 7 days to 11/24 came straight from store search.
-         The extension's own ask reached 9 people in 7 days. Every install opens this page, so it carries one quiet line, in
-         the page's language: no question, no reward, never "a good one". Shown only on a real install's page (src=install,
-         or dev) on a computer browser whose store we know; the button opens that store's review page (Chrome Web Store
-         reviews tab, Edge Add-ons, Firefox Add-ons) in a new tab. Counted with the legacy names review_shown (line drawn)
-         and review_click (button pressed), which no current build sends (0 in the 14 days to 11/25 but one old copy on 11/16),
-         so no worker change. The link's text and href stay fixed for i18n.js; the click handler picks the store. -->
-    <section id="rate-line" hidden class="rounded-2xl border border-stone-200 bg-white px-5 py-4 mb-10">
-      <p class="text-slate-700">Underbook is new, so its store page shows no ratings yet. An honest rating, good or bad, helps other travelers decide whether to try it.</p>
-      <p class="mt-2"><a id="rate-go" href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid/reviews" target="_blank" rel="noopener" class="font-semibold underline">Rate Underbook in your browser's store</a></p>
+    <!-- X204 (2026-12-22, the conversion specialist's idea; docs/EXPERIMENTS.md X204): most people who tap an answer in the
+         question below have already booked, and the page had no next step for them on a translated page. This place held the
+         rating line of X133 (39 shown, 0 pressed, dropped 12/09). The button opens the web checker with the booked-stay box
+         ticked, in the page's language where the checker has it. src=welcome keeps every press there plain: whoever has the
+         extension is never sent to our site to earn from. The words are static, so i18n.js translates them. -->
+    <section id="booked-line" class="rounded-2xl border border-stone-200 bg-white px-5 py-4 mb-10">
+      <p class="text-slate-700">Already booked? Get an email if the price of your stay drops before free cancellation ends.</p>
+      <p class="mt-3"><a id="booked-go" href="/hotel-price-checker?booked=1&amp;src=welcome" class="inline-block bg-ink text-white font-semibold px-6 py-3 rounded-lg hover:bg-stone-800 transition">Watch my booking</a></p>
     </section>
 
     <!-- One line in their words (2026-11-26, the owner; docs/USER_QUESTIONS.md): /ask.js draws the question and its box
@@ -110,9 +107,10 @@
          English answer at the same place ("tap: I am still comparing prices"). Read: scripts/words_read.py, page "welcome". -->
     <div class="mb-10" data-ub-ask="welcome" data-q="Have you booked your hotel yet? If not, what is holding you back?"
          data-chips="I am still comparing prices|I have not picked a hotel yet|I already booked|Something else"
+         data-chip-next="I already booked|/hotel-price-checker?booked=1&amp;src=welcome|Watch my booking"
          data-more="Thank you. Can you tell us why, in your own words?"
          data-ph="Or say it in your own words" data-any-lang hidden></div>
-    <script src="/ask.js?v=20261221a" defer></script>
+    <script src="/ask.js?v=20261222b" defer></script>
 
     <section class="bg-white rounded-2xl border border-stone-200 p-6 md:p-8 mb-10">
       <h2 class="text-2xl font-bold tracking-tight mb-2">Or type a hotel you are considering</h2>
@@ -206,29 +204,6 @@
       try { fetch('https://underbook-backend.underbook.workers.dev/event', { method: 'POST', body: body, keepalive: true }); } catch (x) {}
     }
     ev('welcome_view');
-    // X133: the rating line (see the comment on #rate-line). The store by browser, as /rate picks it (computers only).
-    (function rateLine() {
-      if (src !== 'install' && src !== 'dev') return;
-      var n = navigator, ua = '', store = null;
-      try { ua = n.userAgent || ''; } catch (x) { return; }
-      var touchMac = n.platform === 'MacIntel' && n.maxTouchPoints > 1;
-      if (n.webdriver === true || touchMac || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return;
-      var TAGS = '?utm_source=welcome&utm_medium=page&utm_campaign=review_ask';
-      if (/\bEdg\//.test(ua)) store = 'https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd';
-      else if (/\bFirefox\//.test(ua)) store = 'https://addons.mozilla.org/firefox/addon/underbook/' + TAGS;
-      else if (/\bOPR\//.test(ua)) store = null;
-      else if (/\bChrome\//.test(ua)) store = 'https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid/reviews' + TAGS;
-      var box = document.getElementById('rate-line'), go = document.getElementById('rate-go');
-      if (!store || !box || !go) return;
-      box.hidden = false;
-      ev('review_shown');
-      var sent = false;
-      go.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (!sent) { sent = true; ev('review_click'); }
-        window.open(store, '_blank', 'noopener');
-      });
-    })();
     // A try is counted once per page view (welcome_try) and on every example click (welcome_try_ex).
     var tried = false;
     function onTryEx() { if (!tried) { tried = true; ev('welcome_try'); } ev('welcome_try_ex'); }

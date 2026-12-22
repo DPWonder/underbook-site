@@ -26,14 +26,21 @@
     "areaServed": "US",
     "audience": { "@type": "BusinessAudience", "audienceType": "Independent hotels" },
     "provider": { "@type": "Organization", "name": "Underbook", "url": "https://underbook.co", "email": "hi@underbook.co" },
-    "offers": {
+    "offers": [{
       "@type": "Offer",
       "availability": "https://schema.org/InStock",
       "price": "39",
       "priceCurrency": "USD",
       "description": "Per hotel, per month. Up to 5 hotels under one manager: $79 a month, then $15 for each hotel more. The first report is free.",
       "url": "https://underbook.co/for-hotels#first-report"
-    }
+    }, {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "price": "99",
+      "priceCurrency": "USD",
+      "description": "Once, for a hotel whose own site is missing from Google's hotel price list, and only when its own site shows there with a price. Up to 10 hotels of one owner: $199 once.",
+      "url": "https://underbook.co/for-hotels#see-it-through"
+    }]
   }
   </script>
   <script type="application/ld+json">
@@ -96,7 +103,7 @@
       Is another site selling your rooms for less than you are?
     </h1>
     <p class="text-lg font-semibold text-ink mb-4">$39 a month for one hotel, $79 for up to 5 hotels under one manager, and $15 for each hotel more. The first report is free, and there is nothing to pay until you have read it.</p>
-    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, the same working day.</p>
+    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, the same working day. Own site missing from the list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
     <script>if (/[?&]o=hotels/.test(location.search)) document.getElementById('fh-letter').classList.remove('hidden');</script>
     <div class="flex flex-wrap items-center gap-3 mb-8">
       <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
@@ -253,6 +260,29 @@
     <p class="text-slate-600 leading-relaxed">
       Google can list a hotel's own site there and charges nothing for it, once the hotel's booking system is connected to Google and sends it prices. The booking company may charge for that. The free report says whether yours is there on each weekend. If it is not, it says what to ask the company behind your booking page. <a href="/hotel-website-missing-from-google-hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check yours in a minute</a>.
     </p>
+  </section>
+  <section id="see-it-through" class="px-6 pb-12 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <div class="border border-stone-200 rounded-2xl bg-white p-6">
+      <h2 class="text-xl font-bold mb-3 tracking-tight">Is yours missing? We see it through, and you pay only when it shows.</h2>
+      <p class="text-slate-600 leading-relaxed mb-4">
+        <strong class="text-ink">$99 once for one hotel, $199 once for up to 10 hotels of one owner.</strong> Nothing before, and nothing if your own site never shows.
+      </p>
+      <ol class="list-decimal pl-5 space-y-2 text-slate-700 leading-relaxed mb-4">
+        <li>We find out which company sends Google your prices, or should, and write the request for you to send to it. Only the hotel can order the connection, so we never ask for a login.</li>
+        <li>We look at Google every working day and tell you the day your own site shows up.</li>
+        <li>Once it stands there with a price on at least three of your next four weekends, you get a picture of Google's page and a card payment link. With several hotels, that has to be true at every one that was missing and has rooms on sale.</li>
+      </ol>
+      <p class="text-slate-600 leading-relaxed mb-5">
+        If that has not happened after 60 days, you owe nothing and keep everything we found. You can also do it yourself, free: the report says what to ask. Google charges nothing for the place. Your booking company may charge for the connection.
+      </p>
+      <div data-ub-ask="for-hotels-shows" data-q="Your hotel, its town, and where to write to you"
+           data-ph="Hotel name, town, email" data-fields="Hotel name, or names|Town|Email"
+           data-btn="See it through for us"
+           data-small="Nothing to pay now. We use these words only to write to you about your hotel ("
+           data-thanks="Thank you. We write to you from hi@underbook.co within two working days, with what Google shows for your hotel and the request for you to send."
+           hidden></div>
+      <p class="text-sm text-slate-500 mt-4">Prefer email? Write to <a href="mailto:hi@underbook.co?subject=See%20it%20through%20for%20our%20hotel&amp;body=Hotel%20name%3A%0ATown%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.</p>
+    </div>
   </section>
   <!-- own-site:end -->
 

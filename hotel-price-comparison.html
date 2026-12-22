@@ -9,6 +9,7 @@
   <title>Hotel Price Comparison: Check Every Booking Site Before You Pay | Underbook</title>
   <meta name="description" content="Free extension and web checker: each booking site&#x27;s Google Hotels price for your hotel and dates, all-in where reported, and whether a lower one names the same room." />
   <link rel="canonical" href="https://underbook.co/hotel-price-comparison" />
+  <meta name="robots" content="noindex, follow" /><!-- out_of_search.py -->
 
   <!-- Open Graph -->
   <meta property="og:title" content="Hotel Price Comparison: Check Every Booking Site Before You Pay" />
@@ -300,7 +301,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=4030af2d5a';
+        s.src = '/check-inline.js?v=fe48b416a9';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);

@@ -172,17 +172,24 @@
   var WEEK = '(?:\\b(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?\\.?,?\\s+)?';
   var TO = '\\s*(?:-|\\u2013|\\u2014|~|\\u301c|\\uff5e|\\u2192|\\b(?:to|until|till|through|thru)\\b)\\s*', NOTDAY = '(?!\\s*(?:nights?\\b|nts?\\b|' + MONX + '|[\\/.:]\\d))';
   var MARK = '\u0001';
+  // Dots put the day first wherever people write them (Germany, Poland, Turkey, the Nordics, Israel), whatever the rest of the text does.
+  var DTO = '\\s*(?:-|\\u2013|\\u2014|~|\\u2192|\\b(?:to|until|till|through|bis|tot|t\\/m|do|al?|au|til)\\b)\\s*', DM = '(\\d{1,2})\\.\\s?(\\d{1,2})', DY = '\\.\\s?(20\\d\\d|\\d\\d)(?!\\d|\\.\\d)';
   // Each: the pattern, its [year or '', month, day] once or twice, and whether it is written in numbers only.
   var DATES = [
     // July 4-7, 2027 | 4-7 July 2027: two days of one month
     [WEEK + '\\b' + MON + '\\s+' + DAY + TO + DAY + NOTDAY + YEAR, function (m) { return [[m[4], m[1], m[2]], [m[4], m[1], m[3]]]; }],
     [WEEK + '\\b' + DAY + TO + DAY + '\\s+' + OF + MON + YEAR, function (m) { return [[m[4], m[3], m[1]], [m[4], m[3], m[2]]]; }],
     ['(20\\d\\d)([-\\/.])(\\d{1,2})\\2(\\d{1,2})(?!\\d)', function (m) { return [[m[1], m[3], m[4]]]; }, true],
-    ['(\\d{1,2})([-\\/.])(\\d{1,2})\\2(20\\d\\d(?!\\d)|\\d\\d(?!\\d|\\2\\d))', function (m) { return [inOrder(m[4], m[1], m[3])]; }, true],
+    // 30.12. - 2.1.2027 | 5.-8.1.2027 | 5.1. - 8.1. | 5. 1. 2027
+    [DM + '\\.?' + DTO + DM + DY, function (m) { return [['', m[2], m[1]], [full(m[5]), m[4], m[3]]]; }, true],
+    ['(\\d{1,2})(?:\\.' + DTO + '|[-\\u2013])' + DM + DY, function (m) { return +m[1] < +m[2] ? [[full(m[4]), m[3], m[1]], [full(m[4]), m[3], m[2]]] : null; }, true],
+    [DM + '\\.' + DTO + DM + '\\.(?!\\s?\\d)', function (m) { return [['', m[2], m[1]], ['', m[4], m[3]]]; }, 2],
+    ['(\\d{1,2})\\.\\s(\\d{1,2})\\.\\s(20\\d\\d)(?!\\d)', function (m) { return [[m[3], m[2], m[1]]]; }, true],
+    ['(\\d{1,2})([-\\/.])(\\d{1,2})\\2(20\\d\\d(?!\\d)|\\d\\d(?!\\d|\\2\\d))', function (m) { return [inOrder(m[4], m[1], m[3], m[2] === '.')]; }, true],
     // July 4, 2027 (never the "Mar 3" of "Casa del Mar 3-6 May") | 4 July 2027, 4-Jul-27
     [WEEK + '\\b' + MON + GAP + DAY + '(?!' + TO + '\\d{1,2}' + NTH + '\\s+' + OF + MONX + ')' + YEAR, function (m) { return [[m[3], m[1], m[2]]]; }],
     [WEEK + '\\b' + DAY + GAP + OF + MON + YEAR, function (m) { return [[m[3], m[2], m[1]]]; }]
-  ].map(function (d) { return [new RegExp(d[0], 'gi'), d[1], !!d[2]]; });
+  ].map(function (d) { return [new RegExp(d[0], 'gi'), d[1], d[2]]; });
   // 7/4 to 7/7: only as a pair, so the "24/7" in a name stays a name. Joined by a "to" first, then side by side.
   var PAIRS = [TO, '[\\s,;()]*(?:\\b(?:check[\\s-]?out|and|depart(?:ure|ing)?)\\b[\\s:]*)?'].map(function (j) { return new RegExp('(\\d{1,2})\\/(\\d{1,2})' + j + '(\\d{1,2})\\/(\\d{1,2})(?![\\d\\/])', 'gi'); });
   // Something that looks like a date, in any language: such a line is never given other dates.
@@ -191,11 +198,11 @@
 
   // Day or month first. DF is the order now tried, miss counts the dates that cannot be read in it (13/5 as month 13).
   var DF = false, miss = 0;
-  function inOrder(y, a, b) {
-    var day = DF;
-    if (DF ? +b > 12 : +a > 12) { miss++; day = !DF; }
-    y = y && y.length === 2 ? '20' + y : y || '';
-    return day ? [y, b, a] : [y, a, b];
+  function full(y) { return y && y.length === 2 ? '20' + y : y || ''; }
+  function inOrder(y, a, b, dots) {
+    var day = dots || DF;
+    if (day ? +b > 12 : +a > 12) { if (!dots) miss++; day = !day; }
+    return day ? [full(y), b, a] : [full(y), a, b];
   }
   function asDay(y, m, d) {
     m = MONTHS[String(m).slice(0, 3).toLowerCase()] || +m; d = +d; y = +y < 100 ? 2000 + +y : +y;
@@ -226,8 +233,8 @@
     DATES.forEach(function (d) {
       var re = d[0], m; re.lastIndex = 0;
       while ((m = re.exec(t)) && !(best && m.index >= best.at)) {
-        var kept = miss, days = d[1](m), y = +days[0][0];
-        if (!d[2] || (!/\d$|\d[.\/]$/.test(t.slice(0, m.index)) && y >= y0 - 1 && y <= y0 + 3 && asDay(days[0][0], days[0][1], days[0][2]))) { best = { at: m.index, end: m.index + m[0].length, days: days }; return; }
+        var kept = miss, days = d[1](m), y = days && +(days[0][0] || (days[1] || days[0])[0] || (d[2] === 2 ? y0 : 0));
+        if (days && (!d[2] || (!/\d$|\d[.\/]$/.test(t.slice(0, m.index)) && y >= y0 - 1 && y <= y0 + 3 && days.every(function (x) { return asDay(x[0] || y, x[1], x[2]); })))) { best = { at: m.index, end: m.index + m[0].length, days: days }; return; }
         miss = kept; re.lastIndex = m.index + 1;
       }
     });
@@ -240,7 +247,7 @@
   var LABEL = /^\W*(?:(?:stop|days?|nights?|leg|part|option)\s*#?\s*\d{1,2}(?:\s*[-\u2013]\s*\d{1,2})?\s*(?:[:.,)\u2013\u2014-]\s*|$)|(?:hotel|stay|lodging|accommodation|property|hotel name|name|where|staying at|overnight)\s*:\s*)/i;
   var PLACE = /^[A-Z\u00c0-\u00dd]\S*(?:\s+(?:[A-Z\u00c0-\u00dd]\S*|de|da|do|del|la|le|di))*$/;   // Lisbon, New York: not "rooftop bar"
   var AFTER = /^(?:booked|paid|confirmed|reserved|done|free|breakfast|from|about|approx|incl|with|no\b|~|[$\u20ac\u00a3]|\d)/i;
-  var EDGE = '(?:[\\s,;|:()\\[\\]\\u2013\\u2014>\\u2192*-]|\\b(?:check[\\s-]?in|check[\\s-]?out|arriv(?:e|al|ing)|depart(?:ure|ing)?|from|to|until|till|through|for|on|and|of|at|in|when|trip|travel|dates?|stay(?:ing)?)\\b)*';
+  var EDGE = '(?:[\\s,;|:()\\[\\]\\u2013\\u2014>\\u2192*-]|\\b(?:check[\\s-]?in|check[\\s-]?out|arriv(?:e|al|ing)|depart(?:ure|ing)?|from|to|until|till|through|for|on|and|of|at|in|when|trip|travel|dates?|stay(?:ing)?|vom|von|bis|dal|du|tot|til)\\b)*';
   function tidy(x) {
     x = x.replace(/\s*,(?:\s*,)*\s*/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,;:|"'\u201c\u201d\u2013\u2014>\u2192-]+|[\s,;:|"\u201c\u201d\u2013\u2014-]+$/g, '');
     return (x.match(/\(/g) || []).length > (x.match(/\)/g) || []).length ? x + ')' : x;
@@ -332,9 +339,16 @@
   }
 
   // A header row names the columns: | Stop | City | Dates | Hotel |. Every row under it with as many cells is read by them.
-  var COLS = { h: /^(?:hotels?|property|accommodations?|lodging|stay|name|where to stay)(?: name)?$/i, t: /^(?:town|city|location|destination|place)(?:\s*\/\s*\w+)?$/i, i: /^(?:check[\s-]?in|arriv\w*|from|start)(?: date)?$/i,
-    o: /^(?:check[\s-]?out|depart\w*|to|until|end)(?: date)?$/i, d: /^(?:stay )?dates?$/i, n: /^(?:#\s*|no\.? of |number of )?nights?$/i };
-  var HEADWORD = /^(?:hotels?|name|property|accommodations?|lodging|destination|town|city|location|place|country|area|check[\s-]?(?:in|out)|arriv\w*|depart\w*|from|to|dates?|nights?|price|rate|cost|total|rooms?|notes?|status|stop|day|link|#|no\.?)(?: (?:name|date|type|per night))?$/i;
+  // Its words in English, then in German, French, Spanish, Italian, Portuguese, Dutch, Polish and Turkish.
+  var COLW = {
+    h: 'hotels?|property|accommodations?|lodging|stay|name|where to stay|unterkunft|h\u00f4tels?|h\u00e9bergement|alojamiento|alloggio|hospedagem|alojamento|otel|nazwa',
+    t: 'town|city|location|destination|place|stadt|ort|ville|lieu|ciudad|lugar|citt\u00e0|luogo|cidade|stad|plaats|miasto|miejsce|\u015fehir',
+    i: 'check[\\s-]?in|arriv\\w*|from|start|anreise|arriv\u00e9e|llegada|entrada|chegada|aankomst|przyjazd|giri\u015f',
+    o: 'check[\\s-]?out|depart\\w*|to|until|end|abreise|d\u00e9part|salida|partenza|sa\u00edda|partida|vertrek|wyjazd|\u00e7\u0131k\u0131\u015f',
+    d: 'dates?|datum|daten|fechas?|datas?|daty|tarih(?:ler)?', n: 'nights?|n\u00e4chte|nuits|noches|notti|noites|nachten|noce|gece' };
+  var COLS = { h: new RegExp('^(?:' + COLW.h + ')(?: name)?$', 'i'), t: new RegExp('^(?:' + COLW.t + ')(?:\\s*\\/\\s*\\w+)?$', 'i'), i: new RegExp('^(?:' + COLW.i + ')(?: date)?$', 'i'),
+    o: new RegExp('^(?:' + COLW.o + ')(?: date)?$', 'i'), d: new RegExp('^(?:stay )?(?:' + COLW.d + ')$', 'i'), n: new RegExp('^(?:#\\s*|no\\.? of |number of )?(?:' + COLW.n + ')$', 'i') };
+  var HEADWORD = new RegExp('^(?:' + [COLW.h, COLW.t, COLW.i, COLW.o, COLW.d, COLW.n].join('|') + '|country|area|land|pays|pa[i\u00ed]s|paese|price|preis|prix|precio|prezzo|pre\u00e7o|prijs|cena|fiyat|rate|cost|total|rooms?|notes?|status|stop|day|link|#|no\\.?)(?: (?:name|date|type|per night))?$', 'i');
   function cells(line) {
     var s = line.replace(/\*\*|__|`/g, '').trim(), by = /\t/.test(line) ? '\t' : /\|/.test(s) ? '|' : ',';
     if (by === '|') s = s.replace(/^\||\|$/g, '');
@@ -432,7 +446,9 @@
 
   // ---- the list ----
   // guest: these lines came with a link and nobody has touched them, so they never push out a list the visitor made.
-  var S = { adults: 2, cur: CUR[gl], rows: [], seen: {}, old: null, guest: false };
+  // card: the list came from the extension's card. The extension earns nothing, so its lists carry no partner link either: every
+  // link out says so (via=ext) and the price service keeps it plain. It stays until the list is cleared.
+  var S = { adults: 2, cur: CUR[gl], rows: [], seen: {}, old: null, guest: false, card: false };
   var seq = 0, running = false, stopNow = false, capped = false, note = '';
   function row(h, i, o) { return { id: ++seq, h: h || '', i: i || '', o: o || '', s: '', a: null, was: null, msg: '', sugg: [], edit: !(h && i && o) }; }
   function same(r) { return r.h.toLowerCase().replace(/\s+/g, ' ').trim() + '|' + r.i + '|' + r.o; }
@@ -445,7 +461,7 @@
       var now = Date.now(), seen = {};
       Object.keys(S.seen).filter(function (k) { return now - (S.seen[k].t || 0) < KEEP; }).sort(function (a, b) { return S.seen[b].t - S.seen[a].t; }).slice(0, 120).forEach(function (k) { seen[k] = S.seen[k]; });
       S.seen = seen;
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, adults: S.adults, cur: S.cur, rows: S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }), seen: seen, old: S.old, guest: S.guest ? 1 : 0 }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, adults: S.adults, cur: S.cur, rows: S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }), seen: seen, old: S.old, guest: S.guest ? 1 : 0, card: S.card ? 1 : 0 }));
     } catch (x) { /* storage blocked: the list lives as long as the page */ }
   }
   function load() {
@@ -460,7 +476,7 @@
       .map(function (x) { return row(x[0].slice(0, 120), day.test(x[1]) ? x[1] : '', day.test(x[2]) ? x[2] : ''); }); };
     S.rows = read(d.rows);
     var old = read(d.old).map(function (r) { return [r.h, r.i, r.o]; });
-    S.old = old.length ? old : null; S.guest = d.guest === 1;
+    S.old = old.length ? old : null; S.guest = d.guest === 1; S.card = d.card === 1;
   }
 
   // ---- one answer, read the way the checker's list shows it ----
@@ -499,7 +515,7 @@
   function go(link, source) {
     if (!link) return '';
     var u = link.indexOf(API + '/go?') === 0 ? link : API + '/go?u=' + encodeURIComponent(link) + '&s=' + encodeURIComponent(source || '');
-    return u + '&ch=web&src=list&arm=x190';
+    return u + '&ch=web&src=list' + (S.card ? '&via=ext' : '') + '&arm=x190';
   }
   // An answer that never comes must not hold the list: 75 seconds, then the line says so and the next one starts.
   async function ask(p) {
@@ -516,6 +532,7 @@
       var as = r.as && r.as.d === r.h ? r.as : null;
       var p = new URLSearchParams({ hotel: as ? as.h : r.h, checkIn: r.i, checkOut: r.o, adults: String(S.adults), currency: S.cur, gl: (as && as.g) || gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1', src: 'list', ref: refCat, ls: landNow() });
       if (as && as.l) p.set('loc', as.l);
+      if (S.card) p.set('via', 'ext');
       var got = await ask(p), a = got.a;
       if (got.status >= 500) {  // the checker's second try, with the town beside the name
         var c = r.h.lastIndexOf(','), town = c > 0 ? r.h.slice(c + 1).trim() : '';
@@ -535,6 +552,7 @@
           : a.reason === 'other_country' ? 'The booking sites only list prices for travelers in another country here.'
           : r.sugg.length ? 'We could not match that name exactly. Did you mean:'
           : a.reason === 'not_found' ? 'We could not find a hotel by that name on Google Hotels, where our prices come from. Type its name as your booking site shows it, with the town.'
+          : /^\d{4}-\d\d-\d\d$/.test(a.opens || '') ? 'Google Hotels, where our prices come from, lists prices up to about 330 days ahead. For this stay they begin around ' + dayFmt(a.opens) + '.'
           : 'No booking site lists a price for this hotel and these dates right now.';
       }
     } catch (x) { r.s = 'none'; r.a = null; r.msg = 'We could not get prices for this one just now.'; }
@@ -768,7 +786,7 @@
   $('tl-cur').addEventListener('change', function () { S.cur = this.value; S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-copy').addEventListener('click', function () { copy(listText(), 'Copied, with the prices and the day they were checked.'); });
   $('tl-link').addEventListener('click', function () { copy(listUrl(), 'Link copied. It opens this list, and one press checks it.'); });
-  $('tl-clear').addEventListener('click', function () { if (running) return; S.rows = []; S.seen = {}; S.old = null; S.guest = false; note = ''; start(); try { localStorage.removeItem(KEY); } catch (x) { /* nothing kept */ } $('tl-copied').textContent = ''; drawAll(); });
+  $('tl-clear').addEventListener('click', function () { if (running) return; S.rows = []; S.seen = {}; S.old = null; S.guest = false; S.card = false; note = ''; start(); try { localStorage.removeItem(KEY); } catch (x) { /* nothing kept */ } $('tl-copied').textContent = ''; drawAll(); });
   $('tl-oldshow').addEventListener('click', function () { if (running || !S.old) return; var was = S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }); S.rows = S.old.map(function (x) { return row(x[0], x[1], x[2]); }); S.old = was.length && !S.guest ? was : null; S.guest = false; note = ''; save(); drawAll(); });
   function start() { var d = new Date(); d.setDate(d.getDate() + 21); var i = ymd(d); S.rows = [row('', i, addDays(i, 2))]; }
 
@@ -791,6 +809,7 @@
   }).filter(function (r) { return r.h; }), given = sent.slice(0, MAX);
   if (sent.length > MAX) note = 'This link has ' + sent.length + ' hotels and a list holds ' + MAX + ', so the last ' + (sent.length - MAX) + ' are not here.';
   if (given.length) {
+    if (ext) S.card = true;
     var mine = S.rows.map(same), theirs = given.map(function (r) { return same(r); });
     // Every stay of the link is in the visitor's own list already (a reload after adding more): that list stays.
     if (!theirs.every(function (k) { return mine.indexOf(k) >= 0; })) {

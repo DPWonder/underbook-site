@@ -1,8 +1,8 @@
 {
   "name": "co.underbook/hotel-prices",
   "title": "Underbook hotel price check",
-  "description": "Live price check for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in.",
-  "version": "1.0.0",
+  "description": "Hotel prices across booking sites, live, and one link that compares a whole trip. Free, no sign-in.",
+  "version": "1.1.0",
   "websiteUrl": "https://underbook.co/mcp",
   "remotes": [
     {
@@ -17,6 +17,10 @@
     {
       "name": "check_hotel_prices",
       "description": "One hotel, one stay: each booking site's price per night on Google Hotels, lowest first, with a link to the full result."
+    },
+    {
+      "name": "compare_several_hotels_link",
+      "description": "Two or more hotels, or every stop of a trip: one underbook.co link with each hotel and its dates filled in. Nothing is checked until the traveler presses."
     },
     {
       "name": "how_underbook_works",

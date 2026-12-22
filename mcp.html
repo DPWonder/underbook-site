@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#0a0a0a" />
 
   <title>Underbook MCP Server: Hotel Price Check for Claude, ChatGPT and AI Assistants</title>
-  <meta name="description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask." />
+  <meta name="description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for a hotel stay across the booking sites Google Hotels lists, and one link that compares a whole trip. Free, no sign-in, keeps nothing you ask." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://underbook.co/mcp" />
 
   <meta property="og:title" content="Underbook MCP Server: Hotel Price Check for Claude, ChatGPT and AI Assistants" />
-  <meta property="og:description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask." />
+  <meta property="og:description" content="Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for a hotel stay across the booking sites Google Hotels lists, and one link that compares a whole trip. Free, no sign-in, keeps nothing you ask." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://underbook.co/mcp" />
   <meta property="og:image" content="https://underbook.co/assets/images/og.png" />
@@ -34,7 +34,7 @@
   "name": "Underbook MCP server",
   "url": "https://underbook.co/mcp",
   "documentation": "https://underbook.co/mcp",
-  "description": "Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for one hotel stay across the booking sites Google Hotels lists. Free, no sign-in, keeps nothing you ask.",
+  "description": "Add Underbook to Claude, ChatGPT or any AI assistant that takes a remote MCP connector: live prices for a hotel stay across the booking sites Google Hotels lists, and one link that compares a whole trip. Free, no sign-in, keeps nothing you ask.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "provider": { "@id": "https://underbook.co/#organization" }
 }
@@ -62,7 +62,7 @@
   <section class="px-6 pt-10 md:pt-16 pb-12 max-w-3xl mx-auto">
     <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-2">For AI assistants</p>
     <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.1] mb-6">Underbook in your AI assistant</h1>
-    <p class="text-lg text-slate-700 leading-relaxed mb-4"><!-- ai-answer:start -->Underbook's MCP server lets Claude, ChatGPT and other AI assistants check one hotel stay's price on the booking sites Google Hotels lists (Booking.com, Expedia, Hotels.com, Agoda, Trip.com, the hotel's own site and others) and answer with each site's price, the lowest and the going rate. It is free, needs no account or sign-in, and keeps nothing you ask.<!-- ai-answer:end --></p>
+    <p class="text-lg text-slate-700 leading-relaxed mb-4"><!-- ai-answer:start -->Underbook's MCP server lets Claude, ChatGPT and other AI assistants check one hotel stay's price on the booking sites Google Hotels lists (Booking.com, Expedia, Hotels.com, Agoda, Trip.com, the hotel's own site and others) and answer with each site's price, the lowest and the going rate. For two or more hotels, or a trip with several stops, it makes one link that opens with every hotel and its dates filled in. It is free, needs no account or sign-in, and keeps nothing you ask.<!-- ai-answer:end --></p>
     <div class="bg-white border border-stone-200 rounded-2xl p-5 my-6">
       <p class="text-sm font-semibold text-slate-500 mb-2">Server address (remote MCP, Streamable HTTP, no sign-in)</p>
       <p class="font-mono text-base break-all text-ink">https://underbook-mcp.underbook.workers.dev/mcp</p>
@@ -75,16 +75,18 @@
       <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight">What it does</h2>
       <ul class="list-disc pl-6 text-slate-700 leading-relaxed space-y-3">
         <li><strong class="text-ink">check_hotel_prices</strong>: a hotel's name and town, check-in and check-out dates, and the number of adults (currency and country are optional). It answers with each booking site's price per night, all-in where the site reports taxes and fees, the lowest, the going rate, whether a lower price names the same room, when it was checked, and one link to the full result in Underbook's <a href="/hotel-price-checker" class="underline">free price checker</a>.</li>
+        <li><strong class="text-ink">compare_several_hotels_link</strong>: for two or more hotels, or every stop of a trip. It answers with one link that opens <a href="/compare-several-hotels-at-once" class="underline">Underbook's list of hotels</a> with each hotel and its dates filled in. You press once and see every stay's lowest listed price, who has it and the hotel's own price where it is listed. Nothing is checked until you press, and it has no daily limit.</li>
         <li><strong class="text-ink">how_underbook_works</strong>: what Underbook is, what it compares, what it keeps and how it earns.</li>
       </ul>
       <p class="text-slate-700 leading-relaxed mt-4">Example: "What does Hilton Hawaiian Village in Honolulu cost on each booking site from January 16 to 18, 2027, for two adults?"</p>
+      <p class="text-slate-700 leading-relaxed mt-4">Or: "We stay at Hotel Mundial in Lisbon from May 3 to 6, 2027 and at Hotel Infante Sagres in Porto from May 6 to 9. Give me one link that compares the prices of both."</p>
       <p class="text-slate-700 leading-relaxed mt-4">The prices are what each site lists on Google Hotels at the time of the check and can change; the final total is on the booking site. A site Google Hotels does not list, or a price shown only after signing in, is not compared. Live checks for assistants are limited each day; past the limit the assistant gets the free price checker link instead.</p>
     </div>
   </section>
 
   <section class="px-6 py-12 max-w-3xl mx-auto">
     <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight">What it keeps</h2>
-    <p class="text-slate-700 leading-relaxed mb-4">Nothing you ask and nothing it answers. The server counts tool calls per day (which tool, errors, how many reached the daily limit) and nothing else: no hotel names, dates, addresses or assistant names. To price a stay it sends the hotel name, town, dates, number of adults, market and currency to Underbook's price service, as the website's checker does. A short-lived counter per network stops one script from using up the day's checks; it lives in memory only and is never stored. The rest is in Underbook's <a href="/privacy" class="underline">privacy policy</a>.</p>
+    <p class="text-slate-700 leading-relaxed mb-4">Nothing you ask and nothing it answers. The server counts tool calls per day (which tool, how they ended, how many reached the daily limit, how many hotels a list link held) and nothing else: no hotel names, dates, addresses or assistant names. To price a stay it sends the hotel name, town, dates, number of adults, market and currency to Underbook's price service, as the website's checker does. A short-lived counter per network stops one script from using up the day's checks; it lives in memory only and is never stored. The rest is in Underbook's <a href="/privacy" class="underline">privacy policy</a>.</p>
     <h2 class="text-2xl md:text-3xl font-bold mb-4 mt-10 tracking-tight">How Underbook earns</h2>
     <p class="text-slate-700 leading-relaxed">The connector, the browser extension and the Safari app never earn anything. On the underbook.co website, a Booking.com price you press may open Booking.com through the partner Stay22, and if you book there Underbook may get a commission at no extra cost to you (not for visitors in the EU, EEA, UK or Switzerland). This never changes which prices are shown or their order. More in <a href="/how-underbook-works" class="underline">how Underbook works</a>.</p>
     <p class="text-slate-700 leading-relaxed mt-6">Listed in the official MCP Registry as <span class="font-mono">co.underbook/hotel-prices</span> and on <a href="https://glama.ai/mcp/connectors/co.underbook/hotel-prices" class="underline">Glama</a>. Questions: <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>.</p>

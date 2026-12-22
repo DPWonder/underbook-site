@@ -9,6 +9,7 @@
   <title>Black Friday Hotel Sales 2026: Is the Sale Price Lower?</title>
   <meta name="description" content="Check the sale hotel on every site. Underbook, priced November 3, 2026: another site listed Thanksgiving week 5% or more below Booking.com at 74 of 76 hotels." />
   <link rel="canonical" href="https://underbook.co/black-friday-hotel-prices-2026" />
+  <meta name="robots" content="noindex, follow" /><!-- out_of_search.py -->
   <meta property="og:title" content="Black Friday Hotel Sales 2026: Is the Sale Price Lower?" />
   <meta property="og:description" content="Check the sale hotel on every site. Underbook, priced November 3, 2026: another site listed Thanksgiving week 5% or more below Booking.com at 74 of 76 hotels." />
   <meta property="og:type" content="article" />
@@ -198,7 +199,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=4030af2d5a';
+        s.src = '/check-inline.js?v=fe48b416a9';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);

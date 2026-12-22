@@ -511,7 +511,7 @@
               var up = Math.round(s.price) - Math.round(cheapAll), more = up > 0 ? fmt(up, cur) + ' more' : 'same price';
               return '<a href="' + esc(goHref(s.link, s.source)) + '" target="_blank" rel="noopener sponsored" data-site="' + esc(s.source) + '" data-known="1" aria-label="' +
                 T('Open {site}, {price} a night', { site: esc(s.source), price: fmt(s.price, cur) }) + ', ' + more + (up > 0 ? ' than ' : ' as ') + esc(c.source) + '" class="flex-1 min-w-0 block text-center bg-white text-ink px-1 py-2 rounded-xl border border-stone-300 hover:border-ink transition">' +
-                '<span class="block text-xs font-semibold tracking-tight break-words">' + esc(s.source.replace(/^(Tripadvisor|Travelocity|Skyscanner)\.com$/i, '$1')) + '</span><span class="block text-base font-bold">' + fmt(s.price, cur) + '</span><span class="block text-xs text-slate-600">' + more + '</span></a>';
+                '<span class="block text-xs font-semibold tracking-tight break-words">' + esc(s.source.replace(/^(Tripadvisor|Travelocity|Skyscanner)\.(?:com?(?:\.[a-z]{2})?|[a-z]{2})$/i, '$1')) + '</span><span class="block text-base font-bold">' + fmt(s.price, cur) + '</span><span class="block text-xs text-slate-600">' + more + '</span></a>';
             }).join('') + '</div></div>';
           nearBlock = handheld ? '' : knownBlock;
         }
@@ -728,6 +728,8 @@
             });
           } else if (a && a.reason === 'not_found') {
             $('stayMsg').textContent = 'We couldn’t find a hotel by that name on Google Hotels, where our prices come from. If you typed a town, type the hotel’s name as your booking site shows it. Small guesthouses and holiday rentals are often not listed there.';
+          } else if (a && !L10N && /^\d{4}-\d\d-\d\d$/.test(a.opens || '')) {
+            $('stayMsg').textContent = 'Google Hotels, where our prices come from, lists prices up to about 330 days ahead. For this stay they begin around ' + dayFmt(a.opens) + '. Until then, look on the booking site itself.';
           } else if (a && a.reason === 'zero_rates' && adults < 3) {
             $('stayMsg').textContent = 'Google Hotels, where our prices come from, lists this hotel but shows no prices for these dates right now. Try again later.';
           } else {

@@ -31,7 +31,7 @@
       "availability": "https://schema.org/InStock",
       "price": "39",
       "priceCurrency": "USD",
-      "description": "Per hotel, per month. The first report is free.",
+      "description": "Per hotel, per month. Up to 5 hotels under one manager: $79 a month, then $15 for each hotel more. The first report is free.",
       "url": "https://underbook.co/for-hotels#first-report"
     }
   }
@@ -44,7 +44,7 @@
       {
         "@type": "Question",
         "name": "Is Underbook free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "For travelers, yes: the Underbook extension, Underbook for Safari and the web price checker are free, with no account. For a hotel, the Weekly Rate Parity Check on this page is $39 a month per hotel, and the first report is free." }
+        "acceptedAnswer": { "@type": "Answer", "text": "For travelers, yes: the Underbook extension, Underbook for Safari and the web price checker are free, with no account. For a hotel, the Weekly Rate Parity Check on this page is $39 a month for one hotel, less for each when one manager has several, and the first report is free." }
       },
       {
         "@type": "Question",
@@ -59,7 +59,7 @@
       {
         "@type": "Question",
         "name": "What does Underbook's rate parity check cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
+        "acceptedAnswer": { "@type": "Answer", "text": "$39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply \"yes\" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply \"stop\"." }
       }
     ]
   }
@@ -95,13 +95,18 @@
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] mb-6">
       Is another site selling your rooms for less than you are?
     </h1>
-    <p class="text-lg font-semibold text-ink mb-4">$39 a month per hotel. The first report is free, and there is nothing to pay until you have read it.</p>
+    <p class="text-lg font-semibold text-ink mb-4">$39 a month for one hotel, $79 for up to 5 hotels under one manager, and $15 for each hotel more. The first report is free, and there is nothing to pay until you have read it.</p>
+    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, within two working days.</p>
+    <script>if (/[?&]o=hotels/.test(location.search)) document.getElementById('fh-letter').classList.remove('hidden');</script>
     <div class="flex flex-wrap items-center gap-3 mb-8">
       <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
       <a href="#sample-report" class="inline-block px-5 py-3 rounded-xl border border-stone-200 bg-white font-semibold text-ink">See a sample report</a>
     </div>
+    <!-- own-share:start (scripts/own_site_missing_page.py) --><p class="text-lg text-slate-600 leading-relaxed mb-4">
+      <strong class="text-ink">At 31% of 566 independent US hotels, the hotel's own site was not in Google's price list on either stay we looked up.</strong> The booking sites were. Google charges nothing for that place (<a href="#own-site" class="underline">how to get it</a>).
+    </p><!-- own-share:end -->
     <p class="text-lg text-slate-600 leading-relaxed mb-4">
-      In September 2026 we priced 1,142 independent hotels across the United States on every booking site Google Hotels lists. 686 of them had their own site in that list, and at 439 of those (64%), at least one other site showed the same stay more than 5% below the hotel's own price, taxes included. The site most often lowest was Super.com (<a href="/which-sites-undercut-hotel-direct-rates" class="underline">which sites, and how often</a>).
+      On December 21, 2026 we compared 497 independent US hotels with every booking site Google Hotels lists, for one weekend in January, taxes and fees included. At 67% of them some site was 5% or more below the hotel's own price. At 43% it was one of the six big ones: Booking.com, Expedia, Hotels.com, Agoda, Priceline or Trip.com (<a href="/which-sites-undercut-hotel-direct-rates" class="underline">which sites, and how often</a>).
     </p>
     <p class="text-lg text-slate-600 leading-relaxed mb-4">
       <!--ub-week-->This week too: of 522 hotel price checks travelers ran with Underbook from December 9 to December 15, 2026, 296 (57%) found a booking site listing that stay 5% or more below the going rate across the sites Google Hotels lists<!--/ub-week--> (<a href="/hotel-price-checks-this-week" class="text-ink underline decoration-accent decoration-2 underline-offset-2">this week's checks, day by day</a>).
@@ -115,7 +120,7 @@
   <div class="mb-8">
     <form id="ub-page-check" action="/hotel-price-checker" method="get" aria-labelledby="ub-page-check-h" class="max-w-2xl bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm">
       <h2 id="ub-page-check-h" class="text-xl font-bold tracking-tight mb-1">Check your own hotel now, free</h2>
-      <p class="text-sm text-slate-600 mb-4 leading-relaxed">Type your hotel&#39;s name and town and a date you care about. We check the booking sites Google Hotels lists and show here, in seconds, what each site asks for that stay and <strong class="text-ink">whether one names your room below your own site</strong>. No email asked. The weekly report below does this for every date you pick.</p>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">Type your hotel&#39;s name and town and a date you care about. We check the booking sites Google Hotels lists and show here, in seconds, what each site asks for that stay, lowest first. No email asked. The weekly report below does this for every date you pick.</p>
       <label for="ub-page-hotel" class="block text-sm font-semibold text-slate-700 mb-1">Hotel</label>
       <input id="ub-page-hotel" name="hotel" type="text" required maxlength="120" autocomplete="off" placeholder="Your hotel and town, e.g. Harbour Inn, Portland" class="w-full min-w-0 px-3.5 py-3 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
       <div class="grid grid-cols-2 gap-3 mt-3">
@@ -239,6 +244,18 @@
    </div>
   </section>
 
+  <!-- own-site:start (scripts/own_site_missing_page.py) -->
+  <section id="own-site" class="px-6 pb-12 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
+    <h2 class="text-xl font-bold mb-3 tracking-tight">First: is your own site on Google's price list at all?</h2>
+    <p class="text-slate-600 leading-relaxed mb-4">
+      <strong class="text-ink">At 176 of 566 independent US hotels (31%) it was not.</strong> On December 21, 2026 we looked up two January stays at each: booking sites had a price, and the hotel's own site was not one of the choices.
+    </p>
+    <p class="text-slate-600 leading-relaxed">
+      Google can list a hotel's own site there and charges nothing for it, once the hotel's booking system is connected to Google and sends it prices. The booking company may charge for that. The free report says whether yours is there on each weekend. If it is not, it says what to ask the company behind your booking page. <a href="/hotel-website-missing-from-google-hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check yours in a minute</a>.
+    </p>
+  </section>
+  <!-- own-site:end -->
+
   <section class="px-6 pb-12 max-w-2xl mx-auto">
     <div class="border border-stone-200 rounded-2xl bg-white p-6">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">One measured example</p>
@@ -325,7 +342,8 @@
       <h2 class="text-2xl font-bold mb-6 tracking-tight">The weekly report</h2>
       <ul class="space-y-4 text-slate-700 leading-relaxed">
         <li><strong>One email every Monday.</strong> For your next four weekends, or the dates you pick, every site that lists your hotel and the price it shows, with and without taxes and fees, as a guest in your own country sees them, in your currency.</li>
-        <li><strong>The listings below your rate, marked.</strong> Each one more than 5% below your own direct rate, with the site, the room name it shows (or that it shows none), and how far below it is.</li>
+        <li><strong>Whether your own site is in the list.</strong> For each weekend: there with a price, or not one of the choices a guest gets. When it drops out, the next Monday's email says so.</li>
+        <li><strong>The listings below your rate, marked.</strong> Each one more than 5% below your own direct rate, with the site, the room name it shows (or that it shows none), and how far below it is. Where Google shows a member price on your own site, we compare with that one.</li>
         <li><strong>What changed since last week.</strong> Sites that started or stopped undercutting you, so you know whom to call.</li>
         <li><strong>Nothing to install or connect.</strong> No login, no channel manager access, no code on your site. We check the public prices a guest sees.</li>
       </ul>
@@ -342,7 +360,7 @@
           <tr class="border-b border-stone-200"><th scope="row" class="py-2 pr-3 align-top font-semibold text-ink">A free one-off web tool</th><td class="py-2 pr-3 align-top">Free</td><td class="py-2 pr-3 align-top">One check at a time, for the stay you type, with no weekly report. <a href="/hotel-price-checker" class="underline">Underbook&#39;s own web checker</a> is one.</td></tr>
           <tr class="border-b border-stone-200"><th scope="row" class="py-2 pr-3 align-top font-semibold text-ink">An enterprise rate shopper</th><td class="py-2 pr-3 align-top">Lighthouse and RateGain show no price on their sites and ask for a demo first; ampliphi&#39;s Acoustic plan is $199 a month after a 30-day free trial (their own pages as we read them on November 30 and December 1, 2026).</td><td class="py-2 pr-3 align-top">A platform you sign in to, with rates, market data and parity, as they describe it. <a href="/lighthouse-alternative-for-independent-hotels" class="underline">The full comparison</a>.</td></tr>
           <tr class="border-b border-stone-200"><th scope="row" class="py-2 pr-3 align-top font-semibold text-ink">A rate shopper sold to small hotels</th><td class="py-2 pr-3 align-top">ParityWatch from $29 a month, with a free 2-property preview; Optimand&#39;s Rate Shopper from $49 a month per property, its parity checks and reports on the $99 Enterprise plan; 123Compare.me&#39;s Magic Parity Tool shows no price and asks for a demo; RatePulse from &pound;99.99 a month excluding VAT, with a 14-day trial and no property system needed; Triptease, a direct booking platform with a Meta Parity Tool, quotes each hotel through a form (their own pages as we read them on December 14, 15 and 16, 2026).</td><td class="py-2 pr-3 align-top">A dashboard you sign in to, with alerts or reports, as they describe it. <a href="/lighthouse-alternative-for-independent-hotels" class="underline">The full comparison</a>.</td></tr>
-          <tr class="border-b border-stone-200"><th scope="row" class="py-2 pr-3 align-top font-semibold text-ink">The Underbook weekly report</th><td class="py-2 pr-3 align-top">The first report is free, then $39 a month per hotel, month to month.</td><td class="py-2 pr-3 align-top">One email every Monday for your next four weekends or the dates you pick, with each site more than 5% below your own direct rate marked.</td></tr>
+          <tr class="border-b border-stone-200"><th scope="row" class="py-2 pr-3 align-top font-semibold text-ink">The Underbook weekly report</th><td class="py-2 pr-3 align-top">The first report is free, then $39 a month for one hotel or $79 for up to 5 under one manager and $15 for each hotel more, month to month.</td><td class="py-2 pr-3 align-top">One email every Monday for your next four weekends or the dates you pick, with each site more than 5% below your own direct rate marked.</td></tr>
         </tbody>
       </table>
     </div>
@@ -352,7 +370,7 @@
     <h2 class="text-xl font-bold mb-4 tracking-tight">Four questions hotels ask</h2>
     <h3 class="font-semibold mb-2">Is Underbook free?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
-      For travelers, yes: the Underbook extension, Underbook for Safari and the web price checker are free, with no account. For a hotel, the Weekly Rate Parity Check on this page is $39 a month per hotel, and the first report is free.
+      For travelers, yes: the Underbook extension, Underbook for Safari and the web price checker are free, with no account. For a hotel, the Weekly Rate Parity Check on this page is $39 a month for one hotel, less for each when one manager has several, and the first report is free.
     </p>
     <h3 class="font-semibold mb-2">How can an independent hotel check whether Agoda or Super.com undercut its direct rate?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
@@ -364,7 +382,7 @@
     </p>
     <h3 class="font-semibold mb-2">What does Underbook's rate parity check cost?</h3>
     <p class="text-slate-600 leading-relaxed">
-      $39 a month per hotel. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply "stop".
+      $39 a month for one hotel, or $79 a month for up to 5 hotels under one manager and $15 for each hotel more. The first report is free and comes within two working days, and there is nothing to pay until you have read it and decide. To go on, you reply "yes" and we send a card payment link. There is no contract: a paid report runs month to month and stops whenever you reply "stop".
     </p>
     <p class="text-slate-600 leading-relaxed mt-4">
       <a href="/lighthouse-alternative-for-independent-hotels" class="underline">How this compares with Lighthouse, OTABot, ampliphi and Hotel Price Reporter</a>, from their own published prices, and <a href="/rategain-alternative-for-independent-hotels" class="underline">with RateGain</a>. To do it yourself: <a href="/how-to-do-hotel-rate-parity-testing" class="underline">hotel rate parity testing, step by step</a>, then <a href="/how-to-trace-wholesale-hotel-rate-leaks" class="underline">how to trace a wholesale rate leak</a>.

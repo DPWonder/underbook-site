@@ -1,0 +1,763 @@
+hotel_number,town,kind,google_reviews,own_site_jan_13_to_14,booking_sites_jan_13_to_14,own_site_jan_29_to_31,booking_sites_jan_29_to_31
+0,Solvang California,independent,200 to 999,listed,19,listed,13
+1,Laguna Beach California,independent,200 to 999,listed,32,listed,16
+2,Chincoteague Virginia,independent,under 200,listed,11,listed,7
+4,Deadwood South Dakota,independent,200 to 999,missing,8,missing,6
+6,Port Townsend Washington,independent,200 to 999,listed,13,listed,11
+9,Mammoth Lakes California,independent,1000 or more,listed,31,listed,22
+14,Avalon California,independent,200 to 999,missing,19,missing,11
+15,Petoskey Michigan,independent,200 to 999,listed,28,listed,16
+16,Fredericksburg Texas,independent,200 to 999,listed,5,listed,4
+18,Estes Park Colorado,independent,under 200,listed,9,listed,4
+20,Santa Cruz California,independent,200 to 999,listed,19,listed,8
+23,Meredith New Hampshire,independent,200 to 999,listed,14,listed,5
+27,West Yellowstone Montana,independent,under 200,listed,14,listed,7
+30,New Hope Pennsylvania,independent,200 to 999,listed,14,listed,8
+31,Springdale Utah,independent,200 to 999,listed,25,listed,20
+35,Deadwood South Dakota,independent,200 to 999,listed,20,listed,11
+39,Mammoth Lakes California,independent,under 200,listed,26,listed,18
+42,Grand Marais Minnesota,independent,under 200,listed,11,listed,3
+43,Rockport Massachusetts,independent,200 to 999,missing,23,missing,11
+44,Hudson New York,independent,under 200,missing,5,missing,3
+45,Blowing Rock North Carolina,independent,200 to 999,listed,25,listed,9
+56,Port Aransas Texas,independent,200 to 999,listed,20,listed,8
+58,Lincoln New Hampshire,independent,under 200,listed,5,listed,4
+63,Eureka California,independent,200 to 999,listed,9,listed,7
+66,Rockaway Beach Oregon,independent,200 to 999,listed,24,listed,21
+67,Bishop California,independent,under 200,missing,10,missing,4
+69,Leavenworth Washington,independent,200 to 999,listed,14,listed,10
+70,Mendocino California,independent,200 to 999,missing,18,missing,15
+72,Pagosa Springs Colorado,independent,200 to 999,listed,4,listed,3
+75,Folly Beach South Carolina,independent,under 200,missing,10,missing,3
+76,Deadwood South Dakota,independent,200 to 999,listed,19,listed,9
+77,Hermann Missouri,independent,under 200,missing,5,missing,6
+78,Mammoth Lakes California,independent,200 to 999,listed,18,listed,23
+80,Prescott Arizona,independent,200 to 999,listed,17,listed,5
+81,Meredith New Hampshire,independent,200 to 999,listed,15,listed,7
+86,Flagler Beach Florida,independent,200 to 999,listed,14,listed,8
+87,Idyllwild California,independent,under 200,missing,10,missing,6
+88,Lincoln New Hampshire,independent,200 to 999,listed,13,listed,5
+90,Kailua-Kona Hawaii,independent,under 200,listed,16,listed,11
+91,Traverse City Michigan,independent,1000 or more,missing,24,missing,16
+95,Long Beach Washington,independent,under 200,listed,7,listed,4
+97,Anna Maria Island Florida,independent,1000 or more,listed,21,listed,16
+103,Winter Park Colorado,independent,200 to 999,listed,26,listed,11
+104,Telluride Colorado,independent,under 200,listed,17,listed,9
+107,Sonora California,independent,under 200,listed,7,listed,5
+108,Holland Michigan,independent,1000 or more,missing,6,missing,3
+111,South Lake Tahoe California,independent,1000 or more,listed,20,listed,14
+112,Gloucester Massachusetts,independent,200 to 999,listed,24,listed,9
+113,Hudson New York,independent,200 to 999,listed,16,listed,9
+114,Rockport Texas,independent,200 to 999,listed,16,listed,10
+119,Gloucester Massachusetts,independent,under 200,listed,20,listed,6
+123,Pigeon Forge Tennessee,independent,1000 or more,missing,25,missing,20
+124,Santa Cruz California,independent,1000 or more,listed,29,listed,18
+125,Napa California,independent,200 to 999,listed,27,listed,24
+127,Cedar Key Florida,independent,200 to 999,missing,5,missing,3
+130,Big Bear Lake California,independent,200 to 999,listed,26,listed,16
+132,Fredericksburg Texas,independent,200 to 999,missing,20,missing,10
+133,Luray Virginia,independent,under 200,missing,7,missing,3
+134,Beaufort North Carolina,independent,1000 or more,listed,22,listed,13
+135,Petoskey Michigan,independent,200 to 999,listed,23,listed,11
+138,Bend Oregon,independent,1000 or more,listed,20,listed,14
+142,Napa California,independent,200 to 999,listed,25,listed,10
+145,Rockport Texas,independent,200 to 999,missing,10,missing,4
+146,Avalon California,independent,200 to 999,listed,27,listed,19
+147,Cooperstown New York,independent,under 200,missing,13,missing,5
+151,Staunton Virginia,independent,200 to 999,listed,13,missing,6
+156,Lake Geneva Wisconsin,independent,1000 or more,listed,25,listed,13
+157,Townsend Tennessee,independent,200 to 999,missing,12,missing,9
+160,Rapid City South Dakota,independent,under 200,listed,22,listed,6
+163,North Conway New Hampshire,independent,1000 or more,listed,28,listed,18
+169,Manitou Springs Colorado,independent,200 to 999,missing,15,missing,7
+171,Big Bear Lake California,independent,under 200,missing,13,missing,9
+175,Lenox Massachusetts,independent,under 200,listed,13,listed,5
+177,Sonora California,independent,200 to 999,listed,21,listed,8
+184,South Lake Tahoe California,independent,1000 or more,listed,30,listed,23
+185,Meredith New Hampshire,independent,under 200,listed,11,listed,7
+187,Lake Geneva Wisconsin,independent,under 200,listed,19,listed,4
+189,Winthrop Washington,independent,200 to 999,missing,13,missing,10
+193,Winthrop Washington,independent,200 to 999,listed,11,listed,5
+197,South Lake Tahoe California,independent,200 to 999,listed,22,listed,17
+200,Skaneateles New York,independent,1000 or more,missing,19,missing,17
+201,Dunedin Florida,independent,1000 or more,listed,20,listed,12
+203,New Smyrna Beach Florida,independent,200 to 999,missing,10,missing,4
+206,Sedona Arizona,independent,1000 or more,listed,30,listed,28
+208,Killington Vermont,independent,200 to 999,missing,17,missing,14
+211,Anna Maria Island Florida,independent,under 200,listed,20,listed,12
+213,Grand Marais Minnesota,independent,200 to 999,listed,12,listed,6
+214,Vero Beach Florida,independent,under 200,listed,17,missing,16
+218,Nantucket Massachusetts,independent,under 200,listed,18,listed,10
+220,Pagosa Springs Colorado,independent,under 200,listed,8,listed,4
+221,Naples Florida,independent,200 to 999,missing,24,missing,11
+222,Ashland Oregon,independent,200 to 999,listed,25,listed,17
+226,Pompano Beach Florida,independent,under 200,listed,11,listed,10
+227,Tubac Arizona,independent,1000 or more,listed,24,listed,18
+229,Manchester Vermont,independent,under 200,listed,11,listed,4
+237,Taos New Mexico,independent,200 to 999,listed,18,listed,12
+238,Idyllwild California,independent,under 200,listed,22,listed,15
+241,Woodstock New York,independent,200 to 999,listed,20,listed,9
+243,Leavenworth Washington,independent,1000 or more,missing,19,missing,15
+245,Solvang California,independent,200 to 999,listed,28,listed,17
+252,Bisbee Arizona,independent,200 to 999,listed,12,missing,10
+253,Hilton Head Island South Carolina,independent,200 to 999,missing,15,missing,9
+256,Dahlonega Georgia,independent,under 200,listed,12,listed,10
+259,Ouray Colorado,independent,under 200,listed,12,listed,14
+267,Lone Pine California,independent,200 to 999,missing,12,missing,7
+268,Cannon Beach Oregon,independent,200 to 999,listed,19,listed,7
+270,Mammoth Lakes California,independent,200 to 999,listed,18,listed,12
+274,Long Beach Washington,independent,1000 or more,listed,23,listed,16
+281,Fish Creek Wisconsin,independent,200 to 999,listed,19,listed,6
+283,Rehoboth Beach Delaware,independent,200 to 999,missing,21,missing,11
+284,Beaufort South Carolina,independent,under 200,missing,12,missing,7
+290,Ojai California,independent,200 to 999,missing,20,missing,5
+292,Santa Cruz California,independent,200 to 999,listed,22,listed,13
+293,Deadwood South Dakota,independent,1000 or more,listed,13,listed,10
+296,Ocean Shores Washington,independent,200 to 999,listed,14,listed,6
+303,Healdsburg California,independent,under 200,missing,15,listed,5
+306,Bardstown Kentucky,independent,200 to 999,missing,17,missing,10
+308,Taos New Mexico,independent,200 to 999,listed,11,listed,12
+311,Blowing Rock North Carolina,independent,200 to 999,listed,30,listed,16
+317,Cape May New Jersey,independent,200 to 999,listed,11,listed,11
+324,Lincoln City Oregon,independent,1000 or more,missing,19,missing,11
+326,Winter Park Colorado,independent,under 200,missing,6,missing,3
+333,Saratoga Springs New York,independent,under 200,listed,25,listed,7
+335,Pacific Grove California,independent,200 to 999,listed,23,listed,12
+337,North Conway New Hampshire,independent,200 to 999,listed,11,listed,13
+340,Lenox Massachusetts,independent,under 200,listed,17,listed,7
+343,Sonora California,independent,under 200,listed,15,listed,8
+345,Truckee California,independent,200 to 999,listed,21,listed,18
+346,Hot Springs Arkansas,independent,200 to 999,missing,16,missing,7
+354,Capitola California,independent,200 to 999,listed,14,listed,8
+356,Bozeman Montana,independent,200 to 999,listed,23,listed,19
+357,Pismo Beach California,independent,200 to 999,listed,18,listed,12
+359,Stillwater Minnesota,independent,under 200,listed,16,listed,6
+362,Atlantic City New Jersey,independent,1000 or more,missing,21,missing,27
+363,Alpine Texas,independent,200 to 999,listed,9,listed,4
+364,Springdale Utah,independent,1000 or more,listed,25,missing,17
+365,Newport Oregon,independent,under 200,listed,20,missing,7
+367,St. Augustine Florida,independent,200 to 999,listed,27,listed,15
+370,Sturgeon Bay Wisconsin,independent,200 to 999,missing,12,missing,4
+372,Duluth Minnesota,independent,under 200,listed,19,listed,9
+377,Deadwood South Dakota,independent,under 200,listed,6,listed,5
+379,Half Moon Bay California,independent,under 200,listed,17,listed,13
+380,Calistoga California,independent,200 to 999,listed,25,listed,16
+382,Gettysburg Pennsylvania,independent,under 200,listed,27,listed,17
+384,Kapaa Hawaii,independent,200 to 999,missing,27,missing,17
+390,Sanibel Florida,independent,200 to 999,listed,9,listed,7
+395,Salida Colorado,independent,200 to 999,listed,19,listed,7
+397,Falmouth Massachusetts,independent,200 to 999,missing,21,missing,14
+398,Newport Rhode Island,independent,under 200,missing,23,missing,9
+405,Julian California,independent,200 to 999,listed,23,listed,10
+407,Meredith New Hampshire,independent,under 200,listed,7,listed,4
+411,Portsmouth New Hampshire,independent,under 200,listed,23,listed,11
+412,Jackson Wyoming,independent,1000 or more,listed,36,listed,16
+413,Sturgeon Bay Wisconsin,independent,200 to 999,missing,18,missing,7
+414,Walla Walla Washington,independent,1000 or more,missing,24,missing,9
+421,Morro Bay California,independent,200 to 999,listed,14,listed,10
+422,Williams Arizona,independent,200 to 999,missing,6,missing,5
+425,Durango Colorado,independent,200 to 999,missing,18,missing,7
+426,Sturgeon Bay Wisconsin,independent,200 to 999,listed,22,listed,7
+428,Townsend Tennessee,independent,200 to 999,listed,26,listed,12
+430,Hudson New York,independent,200 to 999,listed,17,listed,9
+431,Lake George New York,independent,1000 or more,listed,27,listed,19
+434,Oceanside California,independent,200 to 999,listed,18,listed,8
+435,West Yellowstone Montana,independent,under 200,missing,15,missing,4
+437,Port Aransas Texas,independent,1000 or more,missing,11,missing,5
+441,Helen Georgia,independent,200 to 999,missing,12,missing,10
+442,Steamboat Springs Colorado,independent,200 to 999,missing,23,missing,9
+445,Wisconsin Dells Wisconsin,independent,200 to 999,listed,21,listed,11
+447,Depoe Bay Oregon,independent,200 to 999,missing,19,missing,7
+450,Bardstown Kentucky,independent,under 200,listed,13,listed,4
+452,Nashville Indiana,independent,under 200,listed,11,listed,3
+453,Ashland Oregon,independent,under 200,missing,5,missing,3
+458,Flagstaff Arizona,independent,1000 or more,listed,25,listed,15
+463,Bardstown Kentucky,independent,200 to 999,missing,17,missing,6
+464,Wimberley Texas,independent,under 200,missing,13,missing,8
+465,Leavenworth Washington,independent,200 to 999,missing,7,missing,6
+470,Whitefish Montana,independent,200 to 999,listed,21,listed,20
+471,Yachats Oregon,independent,200 to 999,missing,17,listed,5
+472,Telluride Colorado,independent,200 to 999,listed,15,listed,14
+473,Long Beach Washington,independent,200 to 999,missing,14,missing,12
+475,Bar Harbor Maine,independent,200 to 999,missing,20,missing,10
+477,Napa California,independent,200 to 999,listed,19,listed,14
+478,Naples Florida,independent,200 to 999,listed,25,listed,17
+481,Lincoln City Oregon,independent,200 to 999,listed,21,listed,13
+483,Idyllwild California,independent,200 to 999,listed,20,listed,10
+484,Hyannis Massachusetts,independent,200 to 999,listed,33,missing,10
+485,Newport Oregon,independent,200 to 999,listed,21,listed,17
+490,Pacific Grove California,independent,under 200,listed,12,listed,8
+492,Ocean Shores Washington,independent,200 to 999,listed,15,listed,8
+493,Healdsburg California,independent,under 200,listed,25,listed,15
+495,Fish Creek Wisconsin,independent,200 to 999,missing,18,missing,11
+496,Beaufort North Carolina,independent,200 to 999,listed,24,listed,11
+497,Falmouth Massachusetts,independent,200 to 999,listed,27,listed,10
+498,Astoria Oregon,independent,1000 or more,listed,25,listed,14
+499,Park City Utah,independent,200 to 999,missing,26,missing,7
+501,Sedona Arizona,independent,1000 or more,listed,32,listed,24
+506,Wimberley Texas,independent,200 to 999,listed,15,listed,11
+510,Port Angeles Washington,independent,200 to 999,listed,15,listed,9
+514,Cody Wyoming,independent,200 to 999,listed,14,listed,8
+515,Ojai California,independent,200 to 999,listed,19,listed,11
+522,South Lake Tahoe California,independent,200 to 999,listed,25,listed,13
+525,Pawleys Island South Carolina,independent,under 200,listed,16,listed,14
+527,Hermann Missouri,independent,under 200,listed,11,listed,4
+528,Pismo Beach California,independent,1000 or more,missing,27,listed,20
+534,Camden Maine,independent,200 to 999,listed,17,listed,13
+537,Yachats Oregon,independent,200 to 999,listed,19,listed,9
+540,Highlands North Carolina,independent,200 to 999,listed,18,listed,6
+542,Wisconsin Dells Wisconsin,independent,200 to 999,missing,17,missing,7
+543,Trinidad California,independent,1000 or more,missing,17,missing,11
+544,Jackson Wyoming,independent,200 to 999,missing,6,missing,6
+546,Cannon Beach Oregon,independent,200 to 999,listed,17,listed,14
+547,Cape May New Jersey,independent,1000 or more,missing,21,missing,14
+552,Mammoth Lakes California,independent,1000 or more,missing,27,missing,17
+556,Seaside Oregon,independent,1000 or more,listed,28,listed,10
+559,Leavenworth Washington,independent,200 to 999,missing,17,missing,9
+561,Joshua Tree California,independent,200 to 999,listed,27,listed,15
+562,Bandon Oregon,independent,200 to 999,listed,21,listed,9
+565,Highlands North Carolina,independent,under 200,listed,22,listed,13
+574,Oxford Mississippi,independent,under 200,missing,16,missing,6
+576,Rockaway Beach Oregon,independent,200 to 999,listed,27,listed,10
+580,Eureka Springs Arkansas,independent,1000 or more,listed,21,listed,14
+585,Hudson New York,independent,under 200,listed,16,listed,9
+586,Half Moon Bay California,independent,1000 or more,listed,31,listed,15
+592,Brookings Oregon,independent,200 to 999,listed,18,listed,8
+595,Long Beach Washington,independent,1000 or more,missing,29,missing,14
+598,Estes Park Colorado,independent,1000 or more,listed,22,listed,17
+599,Astoria Oregon,independent,under 200,listed,14,missing,5
+600,Lake Geneva Wisconsin,independent,200 to 999,missing,21,missing,16
+602,Staunton Virginia,independent,under 200,missing,18,missing,8
+609,Maggie Valley North Carolina,independent,200 to 999,missing,15,missing,9
+613,Mount Dora Florida,independent,under 200,missing,20,missing,10
+619,Park City Utah,independent,200 to 999,missing,16,missing,10
+622,Ocean Shores Washington,independent,under 200,missing,12,missing,7
+623,Napa California,independent,200 to 999,listed,5,listed,7
+624,Venice Florida,independent,200 to 999,listed,10,listed,6
+625,Islamorada Florida,independent,200 to 999,missing,17,missing,7
+629,Ashland Oregon,independent,under 200,missing,5,missing,4
+630,Bellingham Washington,independent,200 to 999,listed,25,listed,12
+631,Hermann Missouri,independent,200 to 999,listed,18,listed,10
+643,Hood River Oregon,independent,under 200,listed,11,listed,11
+644,Prescott Arizona,independent,200 to 999,listed,9,listed,5
+648,Whitefish Montana,independent,under 200,listed,13,listed,7
+651,Mammoth Lakes California,independent,under 200,missing,11,listed,7
+656,Beaufort South Carolina,independent,under 200,missing,10,missing,5
+657,Fredericksburg Texas,independent,1000 or more,missing,26,missing,19
+660,New Smyrna Beach Florida,independent,under 200,listed,13,listed,14
+664,Newport Rhode Island,independent,200 to 999,missing,20,listed,8
+665,Williams Arizona,independent,200 to 999,listed,19,listed,12
+667,Blowing Rock North Carolina,independent,under 200,listed,11,listed,3
+670,Amelia Island Florida,independent,under 200,listed,12,listed,4
+676,Dana Point California,independent,200 to 999,listed,23,listed,8
+682,Islamorada Florida,independent,1000 or more,listed,12,listed,6
+683,Saratoga Springs New York,independent,200 to 999,missing,25,missing,23
+687,Pismo Beach California,independent,under 200,listed,26,listed,12
+688,Jackson Wyoming,independent,1000 or more,listed,27,listed,14
+689,Morro Bay California,independent,200 to 999,listed,18,listed,9
+690,Solvang California,independent,under 200,missing,27,missing,11
+703,Lincoln City Oregon,independent,200 to 999,listed,16,missing,9
+705,Traverse City Michigan,independent,200 to 999,missing,23,missing,10
+709,Bryson City North Carolina,independent,200 to 999,missing,11,missing,6
+710,San Simeon California,independent,200 to 999,listed,26,listed,16
+713,Stowe Vermont,independent,200 to 999,missing,17,missing,13
+714,Duluth Minnesota,independent,under 200,listed,28,listed,19
+718,Marco Island Florida,independent,200 to 999,listed,26,listed,11
+719,Luray Virginia,independent,under 200,listed,9,listed,6
+722,Calistoga California,independent,1000 or more,listed,27,listed,19
+731,Walla Walla Washington,independent,200 to 999,listed,23,listed,5
+736,Boone North Carolina,independent,200 to 999,listed,15,listed,8
+738,Siesta Key Florida,independent,under 200,listed,11,listed,7
+739,Newport Oregon,independent,1000 or more,missing,15,missing,6
+741,Staunton Virginia,independent,200 to 999,listed,12,listed,8
+742,Idyllwild California,independent,under 200,listed,20,missing,13
+745,Pagosa Springs Colorado,independent,200 to 999,listed,21,listed,15
+749,Lake George New York,independent,200 to 999,listed,20,listed,18
+753,Wisconsin Dells Wisconsin,independent,1000 or more,missing,24,missing,13
+754,Ojai California,independent,200 to 999,missing,18,missing,10
+757,Ojai California,independent,1000 or more,listed,27,listed,15
+764,Outer Banks North Carolina,independent,200 to 999,listed,14,listed,11
+766,Salida Colorado,independent,200 to 999,listed,15,listed,12
+767,Pacific Grove California,independent,1000 or more,missing,24,missing,8
+768,Lambertville New Jersey,independent,200 to 999,listed,25,listed,16
+770,Brookings Oregon,independent,200 to 999,listed,19,listed,9
+772,South Padre Island Texas,independent,1000 or more,missing,18,missing,7
+779,Lenox Massachusetts,independent,200 to 999,listed,20,listed,14
+780,Meredith New Hampshire,independent,under 200,missing,18,missing,11
+781,Islamorada Florida,independent,1000 or more,listed,28,listed,21
+783,Mammoth Lakes California,independent,200 to 999,listed,26,listed,18
+786,Marathon Florida,independent,200 to 999,missing,6,missing,5
+791,Idyllwild California,independent,200 to 999,listed,21,listed,12
+795,Rockaway Beach Oregon,independent,under 200,missing,12,missing,9
+796,Florence Oregon,independent,1000 or more,missing,18,missing,13
+798,Dana Point California,independent,1000 or more,listed,23,listed,18
+800,Jekyll Island Georgia,independent,1000 or more,listed,20,listed,7
+801,Bisbee Arizona,independent,under 200,listed,21,listed,12
+803,Sanibel Florida,independent,1000 or more,listed,22,listed,20
+812,Bodega Bay California,independent,under 200,listed,15,listed,11
+813,Naples Florida,independent,under 200,listed,13,listed,10
+815,Falmouth Massachusetts,independent,200 to 999,listed,27,listed,15
+817,Ocean City Maryland,independent,200 to 999,listed,20,listed,10
+818,Estes Park Colorado,independent,200 to 999,listed,11,listed,8
+821,Long Beach Washington,independent,200 to 999,listed,26,listed,15
+822,Freeport Maine,independent,under 200,listed,12,listed,3
+824,Orange Beach Alabama,independent,1000 or more,listed,30,listed,19
+826,Lauderdale-by-the-Sea Florida,independent,1000 or more,listed,32,listed,26
+832,Outer Banks North Carolina,independent,200 to 999,listed,15,listed,5
+833,Port Aransas Texas,independent,200 to 999,listed,18,listed,17
+838,Long Beach Washington,independent,200 to 999,listed,26,listed,17
+846,Bandon Oregon,independent,200 to 999,missing,30,missing,21
+847,Springdale Utah,independent,200 to 999,missing,17,missing,16
+848,Naples Florida,independent,200 to 999,missing,25,missing,18
+854,Falmouth Massachusetts,independent,200 to 999,listed,26,listed,15
+858,Prescott Arizona,independent,200 to 999,missing,24,missing,9
+860,Pawleys Island South Carolina,independent,200 to 999,listed,18,listed,15
+862,Torrey Utah,independent,200 to 999,listed,18,listed,9
+865,Traverse City Michigan,independent,1000 or more,listed,26,listed,23
+867,Yachats Oregon,independent,200 to 999,listed,17,listed,10
+869,Lenox Massachusetts,independent,200 to 999,listed,25,listed,15
+870,Salida Colorado,independent,200 to 999,listed,8,listed,6
+872,Sonora California,independent,200 to 999,listed,26,listed,11
+873,Hudson New York,independent,under 200,missing,16,missing,6
+874,Bay St. Louis Mississippi,independent,200 to 999,missing,17,missing,9
+876,Williams Arizona,independent,200 to 999,listed,16,listed,7
+877,Mendocino California,independent,under 200,listed,12,listed,9
+880,Gloucester Massachusetts,independent,1000 or more,listed,24,listed,15
+886,Newport Rhode Island,independent,1000 or more,listed,29,listed,23
+887,Stowe Vermont,independent,200 to 999,missing,18,missing,6
+889,Galena Illinois,independent,1000 or more,listed,18,listed,23
+898,Portland Maine,independent,1000 or more,listed,31,listed,17
+899,Estes Park Colorado,independent,200 to 999,listed,10,listed,10
+900,Stowe Vermont,independent,200 to 999,listed,25,listed,22
+901,Cocoa Beach Florida,independent,under 200,missing,8,missing,4
+904,Silver City New Mexico,independent,under 200,listed,9,listed,4
+911,Half Moon Bay California,independent,under 200,listed,19,listed,10
+915,Myrtle Beach South Carolina,independent,1000 or more,listed,21,listed,10
+917,Montauk New York,independent,under 200,missing,16,missing,10
+922,Palm Springs California,independent,200 to 999,listed,24,listed,14
+926,Dahlonega Georgia,independent,under 200,missing,19,missing,11
+934,Idyllwild California,independent,200 to 999,listed,22,listed,18
+935,Napa California,independent,under 200,listed,16,listed,10
+936,Mendocino California,independent,under 200,missing,22,listed,18
+937,Kailua-Kona Hawaii,independent,200 to 999,missing,10,missing,5
+940,Solvang California,independent,200 to 999,listed,24,listed,22
+944,Rehoboth Beach Delaware,independent,1000 or more,missing,23,missing,12
+947,Capitola California,independent,under 200,listed,8,listed,5
+949,Luray Virginia,independent,200 to 999,listed,21,listed,15
+952,Morro Bay California,independent,200 to 999,listed,18,missing,4
+954,Key West Florida,independent,1000 or more,listed,10,listed,10
+955,Burlington Vermont,independent,1000 or more,listed,28,listed,14
+959,Pismo Beach California,independent,1000 or more,listed,27,listed,16
+962,Bodega Bay California,independent,under 200,missing,19,missing,8
+965,Taos New Mexico,independent,200 to 999,listed,7,listed,6
+970,Blowing Rock North Carolina,independent,200 to 999,listed,18,listed,8
+973,Luray Virginia,independent,200 to 999,listed,22,listed,13
+974,Oxford Mississippi,independent,200 to 999,listed,24,listed,8
+984,Breckenridge Colorado,independent,200 to 999,listed,11,listed,4
+985,Leavenworth Washington,independent,1000 or more,listed,14,listed,13
+986,Myrtle Beach South Carolina,independent,1000 or more,listed,26,listed,26
+989,Lancaster Pennsylvania,independent,200 to 999,listed,17,listed,8
+992,Hilo Hawaii,independent,200 to 999,listed,17,listed,13
+995,Lenox Massachusetts,independent,200 to 999,listed,24,listed,15
+996,Capitola California,independent,under 200,listed,9,listed,6
+998,Yachats Oregon,independent,200 to 999,missing,16,missing,14
+999,Red River New Mexico,independent,under 200,missing,12,missing,5
+1000,Dunedin Florida,independent,1000 or more,missing,12,missing,4
+1002,South Padre Island Texas,independent,200 to 999,missing,19,missing,10
+1003,Ruidoso New Mexico,independent,200 to 999,listed,16,missing,6
+1004,Delray Beach Florida,independent,200 to 999,listed,19,listed,11
+1006,Paso Robles California,independent,under 200,missing,26,missing,20
+1008,Seaside Oregon,independent,200 to 999,listed,20,listed,20
+1010,Hermann Missouri,independent,200 to 999,missing,11,missing,14
+1011,Jerome Arizona,independent,200 to 999,listed,20,listed,13
+1017,St. Francisville Louisiana,independent,1000 or more,listed,22,listed,7
+1019,Healdsburg California,independent,200 to 999,listed,20,listed,3
+1021,Traverse City Michigan,independent,200 to 999,listed,23,listed,12
+1025,Lake Geneva Wisconsin,independent,1000 or more,listed,30,listed,22
+1028,Cannon Beach Oregon,independent,200 to 999,listed,22,listed,14
+1029,Meredith New Hampshire,independent,1000 or more,missing,11,missing,9
+1036,Meredith New Hampshire,independent,200 to 999,listed,16,listed,9
+1037,Ithaca New York,independent,1000 or more,missing,24,missing,21
+1038,Torrey Utah,independent,200 to 999,listed,21,listed,9
+1041,Stillwater Minnesota,independent,200 to 999,listed,16,listed,6
+1044,Islamorada Florida,independent,1000 or more,missing,28,missing,18
+1048,Calistoga California,independent,under 200,missing,11,missing,8
+1049,Fort Bragg California,independent,200 to 999,missing,23,missing,6
+1050,St. Augustine Florida,independent,200 to 999,missing,14,missing,19
+1051,Lancaster Pennsylvania,independent,200 to 999,listed,18,listed,9
+1053,South Padre Island Texas,independent,200 to 999,listed,19,listed,11
+1055,Jackson Wyoming,independent,200 to 999,listed,17,listed,8
+1056,Panama City Beach Florida,independent,1000 or more,listed,32,listed,23
+1061,Cocoa Beach Florida,independent,under 200,missing,16,missing,6
+1065,Hyannis Massachusetts,independent,under 200,listed,12,listed,10
+1067,Sonora California,independent,200 to 999,missing,18,missing,6
+1069,Ketchum Idaho,independent,1000 or more,missing,26,missing,11
+1074,Ogunquit Maine,independent,under 200,listed,19,listed,10
+1079,Key West Florida,independent,1000 or more,listed,12,listed,11
+1085,Port Townsend Washington,independent,under 200,missing,25,missing,13
+1091,Bisbee Arizona,independent,under 200,listed,18,listed,10
+1094,Sandpoint Idaho,independent,under 200,listed,9,listed,4
+1102,Telluride Colorado,independent,200 to 999,listed,9,listed,4
+1103,Napa California,independent,1000 or more,listed,29,listed,15
+1104,Healdsburg California,independent,under 200,missing,7,listed,12
+1105,Joshua Tree California,independent,200 to 999,listed,10,listed,9
+1108,Rockaway Beach Oregon,independent,200 to 999,listed,23,listed,9
+1109,Cape May New Jersey,independent,200 to 999,listed,13,listed,8
+1111,Cannon Beach Oregon,independent,200 to 999,missing,21,missing,5
+1112,Fish Creek Wisconsin,independent,200 to 999,listed,12,listed,3
+1113,Lake Havasu City Arizona,independent,under 200,listed,20,listed,8
+1114,Morro Bay California,independent,200 to 999,listed,12,listed,8
+1115,Siesta Key Florida,independent,200 to 999,listed,16,listed,11
+1116,Pismo Beach California,independent,200 to 999,listed,26,listed,17
+1123,Telluride Colorado,independent,200 to 999,listed,27,missing,13
+1125,Telluride Colorado,independent,under 200,missing,8,missing,5
+1127,Mammoth Lakes California,independent,200 to 999,listed,14,listed,13
+1129,Hermann Missouri,independent,200 to 999,listed,24,listed,10
+1130,Fish Creek Wisconsin,independent,under 200,missing,6,missing,4
+1133,Glenwood Springs Colorado,independent,1000 or more,missing,19,missing,23
+1134,South Lake Tahoe California,independent,200 to 999,missing,14,missing,13
+1136,Ocean Shores Washington,independent,200 to 999,listed,18,listed,13
+1137,Winter Park Colorado,independent,200 to 999,listed,23,missing,9
+1139,Lake Geneva Wisconsin,independent,1000 or more,listed,26,missing,15
+1140,Myrtle Beach South Carolina,independent,1000 or more,listed,19,listed,14
+1141,Half Moon Bay California,independent,under 200,missing,9,missing,4
+1142,St. Augustine Florida,independent,1000 or more,listed,21,listed,7
+1143,Seaside Oregon,independent,200 to 999,listed,19,listed,11
+1144,Winthrop Washington,independent,under 200,listed,14,listed,9
+1145,Siesta Key Florida,independent,200 to 999,missing,17,missing,10
+1156,Ocean City Maryland,independent,1000 or more,listed,28,listed,18
+1157,Half Moon Bay California,independent,200 to 999,listed,24,listed,19
+1161,Panama City Beach Florida,independent,under 200,missing,12,missing,4
+1167,Hudson New York,independent,under 200,listed,18,listed,12
+1169,Joshua Tree California,independent,200 to 999,missing,11,missing,8
+1170,Coronado California,independent,200 to 999,listed,30,listed,17
+1173,Stowe Vermont,independent,200 to 999,missing,23,missing,13
+1175,San Luis Obispo California,independent,200 to 999,listed,27,listed,18
+1176,Brookings Oregon,independent,200 to 999,missing,16,missing,8
+1179,Siesta Key Florida,independent,1000 or more,listed,17,listed,12
+1183,Flagler Beach Florida,independent,under 200,listed,16,listed,11
+1187,Paso Robles California,independent,1000 or more,listed,23,listed,20
+1189,Hilton Head Island South Carolina,independent,1000 or more,listed,15,listed,12
+1191,Calistoga California,independent,under 200,listed,14,listed,13
+1194,Treasure Island Florida,independent,200 to 999,listed,20,listed,15
+1197,Taos New Mexico,independent,200 to 999,missing,22,missing,15
+1198,Paso Robles California,independent,200 to 999,listed,24,listed,13
+1199,Blowing Rock North Carolina,independent,200 to 999,listed,20,listed,14
+1207,Gettysburg Pennsylvania,independent,under 200,listed,12,missing,5
+1211,Mendocino California,independent,200 to 999,listed,16,listed,9
+1213,Carolina Beach North Carolina,independent,200 to 999,missing,16,missing,8
+1216,Saratoga Springs New York,independent,200 to 999,missing,20,missing,12
+1218,Natchez Mississippi,independent,200 to 999,listed,19,listed,10
+1223,Killington Vermont,independent,200 to 999,listed,9,listed,4
+1226,Mammoth Lakes California,independent,200 to 999,listed,26,missing,10
+1227,Cambria California,independent,200 to 999,listed,26,listed,20
+1229,Black Mountain North Carolina,independent,1000 or more,missing,20,missing,17
+1231,Ogunquit Maine,independent,200 to 999,listed,11,listed,5
+1232,Ashland Oregon,independent,under 200,listed,16,listed,7
+1233,Hermann Missouri,independent,under 200,missing,16,missing,8
+1234,Newport Rhode Island,independent,1000 or more,listed,26,listed,19
+1236,Hermann Missouri,independent,200 to 999,listed,11,listed,8
+1244,Manchester Vermont,independent,under 200,missing,17,missing,9
+1246,Jackson Wyoming,independent,200 to 999,listed,19,listed,14
+1248,Salida Colorado,independent,200 to 999,listed,12,listed,9
+1250,Morro Bay California,independent,200 to 999,listed,20,listed,11
+1251,Treasure Island Florida,independent,200 to 999,listed,9,listed,7
+1255,Lincoln City Oregon,independent,200 to 999,missing,24,missing,10
+1256,Islamorada Florida,independent,200 to 999,listed,19,listed,13
+1257,Santa Cruz California,independent,1000 or more,listed,26,listed,21
+1260,Bisbee Arizona,independent,200 to 999,listed,22,listed,12
+1261,Woodstock Vermont,independent,under 200,missing,18,missing,10
+1264,Charlottesville Virginia,independent,200 to 999,listed,24,listed,11
+1265,Big Sky Montana,independent,200 to 999,missing,16,missing,12
+1269,Falmouth Massachusetts,independent,under 200,listed,10,listed,3
+1272,Provincetown Massachusetts,independent,under 200,listed,16,listed,10
+1277,Cooperstown New York,independent,200 to 999,listed,16,listed,10
+1279,Cocoa Beach Florida,independent,200 to 999,missing,22,missing,9
+1280,Hood River Oregon,independent,200 to 999,missing,21,missing,13
+1282,Santa Cruz California,independent,200 to 999,listed,13,listed,10
+1283,Atlantic City New Jersey,independent,under 200,listed,18,listed,5
+1284,Ashland Oregon,independent,200 to 999,missing,22,missing,11
+1289,Pacific Grove California,independent,200 to 999,listed,25,listed,20
+1290,Boone North Carolina,independent,200 to 999,listed,13,listed,7
+1291,Lake George New York,independent,under 200,missing,20,listed,10
+1293,Anna Maria Island Florida,independent,under 200,missing,5,missing,3
+1294,Siesta Key Florida,independent,200 to 999,missing,18,missing,10
+1302,Delray Beach Florida,independent,under 200,listed,19,listed,12
+1303,Portland Maine,independent,1000 or more,listed,23,listed,26
+1304,Ojai California,independent,200 to 999,missing,21,missing,14
+1306,Red Lodge Montana,independent,200 to 999,listed,19,listed,6
+1307,Eureka Springs Arkansas,independent,200 to 999,missing,27,missing,14
+1308,Fort Bragg California,independent,200 to 999,listed,19,listed,11
+1309,Montauk New York,independent,1000 or more,listed,28,listed,21
+1310,New Smyrna Beach Florida,independent,200 to 999,missing,21,missing,12
+1311,Joshua Tree California,independent,200 to 999,listed,11,listed,6
+1312,Flagstaff Arizona,independent,200 to 999,listed,12,listed,9
+1314,Hyannis Massachusetts,independent,200 to 999,listed,13,listed,11
+1315,Jim Thorpe Pennsylvania,independent,under 200,missing,11,missing,5
+1317,Lake George New York,independent,under 200,listed,10,listed,3
+1321,Estes Park Colorado,independent,200 to 999,listed,20,listed,7
+1323,Blowing Rock North Carolina,independent,200 to 999,listed,30,listed,15
+1326,Ashland Oregon,independent,200 to 999,listed,23,listed,11
+1328,Hyannis Massachusetts,independent,1000 or more,missing,18,missing,8
+1331,Saugatuck Michigan,independent,under 200,missing,14,missing,5
+1335,Mendocino California,independent,200 to 999,listed,6,listed,5
+1336,Natchez Mississippi,independent,200 to 999,listed,27,listed,5
+1337,Ketchum Idaho,independent,200 to 999,listed,23,listed,13
+1339,Manchester Vermont,independent,under 200,listed,22,listed,15
+1341,Sandpoint Idaho,independent,200 to 999,listed,16,listed,7
+1343,Lancaster Pennsylvania,independent,200 to 999,listed,26,listed,14
+1345,Laguna Beach California,independent,under 200,listed,17,listed,8
+1351,Rhinebeck New York,independent,under 200,missing,9,missing,6
+1353,Jerome Arizona,independent,200 to 999,missing,7,missing,6
+1356,Big Sky Montana,independent,200 to 999,listed,13,listed,9
+1357,Kennebunkport Maine,independent,under 200,listed,10,listed,4
+1359,South Lake Tahoe California,independent,200 to 999,listed,18,listed,14
+1361,Pensacola Beach Florida,independent,200 to 999,missing,17,missing,10
+1362,West Yellowstone Montana,independent,200 to 999,listed,22,listed,13
+1364,Gettysburg Pennsylvania,independent,1000 or more,listed,28,listed,13
+1365,Laguna Beach California,independent,under 200,missing,20,missing,8
+1370,Palm Springs California,independent,200 to 999,listed,20,listed,11
+1371,Morro Bay California,independent,200 to 999,listed,29,listed,16
+1383,Ocean Shores Washington,independent,1000 or more,missing,13,missing,9
+1385,Sanibel Florida,independent,200 to 999,missing,17,missing,10
+1388,Newport Rhode Island,independent,under 200,listed,26,listed,10
+1389,Springdale Utah,independent,200 to 999,missing,10,missing,3
+1390,Santa Cruz California,independent,200 to 999,missing,24,missing,10
+1391,Sonora California,independent,under 200,listed,9,listed,8
+1392,Isle of Palms South Carolina,independent,200 to 999,listed,23,listed,15
+1395,South Lake Tahoe California,independent,1000 or more,missing,19,missing,22
+1397,Coeur d'Alene Idaho,independent,under 200,listed,25,listed,9
+1400,Blowing Rock North Carolina,independent,200 to 999,missing,17,missing,5
+1401,South Padre Island Texas,independent,200 to 999,missing,25,missing,8
+1402,Winthrop Washington,independent,200 to 999,missing,9,missing,3
+1404,Lincoln New Hampshire,independent,200 to 999,missing,21,missing,10
+1408,Traverse City Michigan,independent,1000 or more,missing,25,missing,11
+1411,Bend Oregon,independent,200 to 999,missing,15,missing,10
+1414,Bar Harbor Maine,independent,under 200,listed,8,listed,10
+1416,Highlands North Carolina,independent,200 to 999,missing,19,missing,11
+1418,Joshua Tree California,independent,under 200,listed,17,listed,9
+1422,Joshua Tree California,independent,under 200,listed,18,listed,12
+1423,Port Townsend Washington,independent,200 to 999,listed,21,listed,17
+1426,Hollywood Beach Florida,independent,200 to 999,missing,19,missing,9
+1428,Healdsburg California,independent,under 200,listed,13,listed,11
+1429,Camden Maine,independent,under 200,listed,15,listed,6
+1432,Lake Havasu City Arizona,independent,200 to 999,listed,18,listed,16
+1436,Rehoboth Beach Delaware,independent,200 to 999,missing,17,missing,8
+1437,Rockaway Beach Oregon,independent,200 to 999,missing,17,missing,9
+1439,Skaneateles New York,independent,200 to 999,listed,25,listed,13
+1442,Meredith New Hampshire,independent,200 to 999,missing,10,missing,11
+1443,Eureka Springs Arkansas,independent,under 200,missing,13,missing,3
+1449,Steamboat Springs Colorado,independent,1000 or more,missing,17,missing,11
+1450,Big Bear Lake California,independent,under 200,listed,20,listed,10
+1452,Helen Georgia,independent,200 to 999,listed,18,listed,11
+1453,Treasure Island Florida,independent,200 to 999,listed,12,listed,9
+1460,Friday Harbor Washington,independent,under 200,listed,9,listed,8
+1462,St. Simons Island Georgia,independent,200 to 999,missing,10,missing,5
+1465,Lone Pine California,independent,200 to 999,missing,18,missing,9
+1467,Cape May New Jersey,independent,200 to 999,listed,26,listed,17
+1468,Bisbee Arizona,independent,200 to 999,missing,8,missing,6
+1469,Breckenridge Colorado,independent,200 to 999,listed,12,listed,9
+1473,Galveston Texas,independent,200 to 999,listed,18,listed,10
+1474,Cape May New Jersey,independent,200 to 999,listed,17,listed,9
+1478,Lincoln New Hampshire,independent,200 to 999,missing,4,missing,4
+1479,Bar Harbor Maine,independent,200 to 999,missing,22,missing,10
+1480,Half Moon Bay California,independent,under 200,listed,25,listed,14
+1482,Townsend Tennessee,independent,1000 or more,listed,22,listed,12
+1490,Gettysburg Pennsylvania,independent,under 200,listed,15,listed,7
+1492,West Yellowstone Montana,independent,200 to 999,listed,20,listed,8
+12,Isle of Palms South Carolina,chain,200 to 999,listed,24,listed,19
+17,Kapaa Hawaii,chain,1000 or more,listed,27,listed,16
+19,New Braunfels Texas,chain,200 to 999,listed,26,listed,18
+21,Walla Walla Washington,chain,200 to 999,listed,30,listed,16
+29,Walla Walla Washington,chain,200 to 999,listed,28,listed,15
+33,Lake Worth Beach Florida,chain,200 to 999,listed,25,listed,20
+36,Maggie Valley North Carolina,chain,under 200,listed,15,listed,13
+37,Highlands North Carolina,chain,200 to 999,listed,28,listed,16
+40,Black Mountain North Carolina,chain,1000 or more,listed,27,listed,18
+41,South Padre Island Texas,chain,1000 or more,listed,25,listed,21
+46,Jerome Arizona,chain,1000 or more,listed,27,listed,12
+47,Duluth Minnesota,chain,200 to 999,listed,22,listed,14
+49,Salida Colorado,chain,200 to 999,listed,24,listed,19
+50,Red River New Mexico,chain,200 to 999,listed,25,listed,13
+55,Bend Oregon,chain,200 to 999,listed,25,listed,18
+57,Dahlonega Georgia,chain,1000 or more,listed,25,listed,14
+61,Oceanside California,chain,1000 or more,missing,4,listed,26
+64,North Conway New Hampshire,chain,1000 or more,listed,35,listed,20
+65,Kapaa Hawaii,chain,200 to 999,listed,23,listed,21
+68,Pensacola Beach Florida,chain,1000 or more,listed,31,listed,25
+71,Beaufort South Carolina,chain,200 to 999,listed,19,listed,11
+73,Bozeman Montana,chain,1000 or more,listed,16,listed,7
+83,Deadwood South Dakota,chain,200 to 999,listed,19,listed,13
+84,Rapid City South Dakota,chain,200 to 999,listed,26,listed,10
+85,Saugatuck Michigan,chain,200 to 999,listed,24,missing,13
+94,Ventura California,chain,200 to 999,listed,18,listed,13
+98,Staunton Virginia,chain,200 to 999,listed,27,listed,17
+99,Wrightsville Beach North Carolina,chain,under 200,listed,19,listed,17
+100,Bardstown Kentucky,chain,200 to 999,listed,23,listed,13
+101,Trinidad California,chain,1000 or more,listed,25,listed,10
+102,Fairhope Alabama,chain,200 to 999,listed,21,listed,17
+106,Hot Springs Arkansas,chain,1000 or more,listed,19,listed,14
+110,Bodega Bay California,chain,200 to 999,listed,23,listed,13
+115,Las Cruces New Mexico,chain,under 200,listed,17,listed,9
+116,Port Aransas Texas,chain,200 to 999,listed,27,listed,16
+120,Lenox Massachusetts,chain,200 to 999,listed,23,listed,17
+121,Carolina Beach North Carolina,chain,200 to 999,listed,26,listed,17
+122,Dunedin Florida,chain,under 200,listed,22,listed,16
+131,Pensacola Beach Florida,chain,1000 or more,listed,25,listed,15
+137,Bozeman Montana,chain,200 to 999,listed,29,listed,14
+139,South Padre Island Texas,chain,1000 or more,listed,22,listed,8
+143,Fredericksburg Texas,chain,200 to 999,listed,26,listed,14
+150,Sedona Arizona,chain,1000 or more,listed,32,listed,19
+153,Pawleys Island South Carolina,chain,200 to 999,listed,25,listed,20
+154,Duluth Minnesota,chain,200 to 999,listed,25,listed,17
+155,Mystic Connecticut,chain,1000 or more,listed,34,listed,24
+162,Oceanside California,chain,1000 or more,listed,26,listed,23
+165,Berea Kentucky,chain,200 to 999,listed,20,listed,10
+167,Pensacola Beach Florida,chain,1000 or more,listed,30,listed,11
+168,Las Cruces New Mexico,chain,1000 or more,listed,23,listed,17
+172,Las Cruces New Mexico,chain,200 to 999,listed,21,listed,14
+178,Burlington Vermont,chain,200 to 999,listed,29,listed,22
+180,Daytona Beach Florida,chain,200 to 999,listed,21,listed,13
+182,Eureka California,chain,200 to 999,listed,25,listed,16
+183,Mount Dora Florida,chain,200 to 999,listed,25,listed,12
+186,Napa California,chain,under 200,listed,23,listed,22
+188,Pigeon Forge Tennessee,chain,200 to 999,listed,21,listed,19
+190,Paso Robles California,chain,under 200,listed,17,listed,14
+192,Truth or Consequences New Mexico,chain,200 to 999,listed,25,listed,21
+196,Laguna Beach California,chain,1000 or more,listed,27,listed,21
+199,Williams Arizona,chain,200 to 999,listed,25,listed,24
+202,Winter Park Colorado,chain,200 to 999,listed,27,listed,20
+204,Portsmouth New Hampshire,chain,200 to 999,listed,27,listed,23
+207,Steamboat Springs Colorado,chain,200 to 999,listed,24,listed,16
+209,Galveston Texas,chain,1000 or more,listed,33,listed,22
+215,Chincoteague Virginia,chain,200 to 999,listed,26,listed,14
+223,Ketchum Idaho,chain,200 to 999,listed,26,listed,14
+225,St. Augustine Florida,chain,200 to 999,listed,28,listed,24
+230,Franklin Tennessee,chain,200 to 999,listed,25,listed,13
+231,Kapaa Hawaii,chain,1000 or more,listed,25,listed,19
+232,Staunton Virginia,chain,200 to 999,listed,24,listed,12
+233,Galveston Texas,chain,1000 or more,listed,25,listed,17
+234,Flagstaff Arizona,chain,200 to 999,listed,22,listed,7
+236,Pigeon Forge Tennessee,chain,1000 or more,listed,32,listed,25
+239,Prescott Arizona,chain,under 200,listed,16,listed,10
+240,Half Moon Bay California,chain,200 to 999,listed,16,listed,22
+242,Stillwater Minnesota,chain,under 200,listed,19,listed,10
+244,Hilton Head Island South Carolina,chain,1000 or more,listed,29,listed,18
+246,Manitou Springs Colorado,chain,200 to 999,listed,29,listed,23
+247,Manitou Springs Colorado,chain,1000 or more,listed,23,listed,13
+251,Charlottesville Virginia,chain,200 to 999,listed,27,listed,14
+254,Folly Beach South Carolina,chain,1000 or more,listed,31,listed,24
+255,Frederick Maryland,chain,200 to 999,listed,19,listed,16
+257,Ashland Oregon,chain,200 to 999,listed,30,listed,17
+258,Bardstown Kentucky,chain,200 to 999,listed,24,listed,17
+263,Myrtle Beach South Carolina,chain,1000 or more,listed,29,listed,20
+265,Franklin Tennessee,chain,200 to 999,listed,23,listed,11
+269,Breaux Bridge Louisiana,chain,200 to 999,listed,23,listed,15
+271,Sonora California,chain,1000 or more,missing,3,listed,18
+272,Taos New Mexico,chain,200 to 999,listed,27,listed,15
+282,Paso Robles California,chain,1000 or more,listed,28,listed,19
+285,Prescott Arizona,chain,under 200,listed,24,listed,17
+286,Jekyll Island Georgia,chain,200 to 999,missing,25,listed,13
+287,Vero Beach Florida,chain,200 to 999,listed,31,listed,17
+288,McCall Idaho,chain,200 to 999,listed,26,listed,18
+300,Alpine Texas,chain,200 to 999,listed,28,listed,21
+302,Rapid City South Dakota,chain,200 to 999,listed,22,listed,14
+305,Orange Beach Alabama,chain,1000 or more,listed,28,listed,23
+307,Solvang California,chain,1000 or more,listed,25,listed,17
+314,Durango Colorado,chain,1000 or more,listed,28,listed,16
+315,Sedona Arizona,chain,1000 or more,listed,36,listed,26
+316,Sandpoint Idaho,chain,200 to 999,listed,27,listed,19
+318,Lenox Massachusetts,chain,1000 or more,listed,25,missing,23
+319,Jim Thorpe Pennsylvania,chain,200 to 999,listed,27,listed,25
+322,Big Bear Lake California,chain,1000 or more,listed,27,listed,22
+325,Park City Utah,chain,1000 or more,listed,15,listed,21
+327,Cocoa Beach Florida,chain,1000 or more,listed,28,listed,21
+334,Gulf Shores Alabama,chain,under 200,listed,18,listed,9
+339,Breaux Bridge Louisiana,chain,200 to 999,listed,20,listed,14
+342,Wisconsin Dells Wisconsin,chain,200 to 999,listed,22,listed,15
+347,Ithaca New York,chain,200 to 999,listed,29,listed,18
+349,Kihei Hawaii,chain,1000 or more,listed,27,listed,30
+350,Frisco Colorado,chain,200 to 999,listed,27,listed,19
+351,Fort Bragg California,chain,1000 or more,missing,24,listed,15
+352,North Conway New Hampshire,chain,200 to 999,listed,28,listed,27
+353,Amelia Island Florida,chain,200 to 999,listed,28,listed,15
+360,Portland Maine,chain,under 200,listed,15,listed,9
+361,Gettysburg Pennsylvania,chain,1000 or more,listed,29,listed,23
+366,Bozeman Montana,chain,1000 or more,listed,23,listed,17
+373,St. Augustine Florida,chain,200 to 999,listed,25,listed,18
+374,Lake George New York,chain,1000 or more,listed,24,listed,16
+378,Ventura California,chain,200 to 999,listed,29,listed,16
+381,South Padre Island Texas,chain,1000 or more,listed,29,listed,20
+383,Silver City New Mexico,chain,200 to 999,listed,18,listed,9
+385,Stillwater Minnesota,chain,1000 or more,listed,32,listed,20
+386,Williams Arizona,chain,1000 or more,listed,24,listed,20
+387,Flagstaff Arizona,chain,1000 or more,listed,29,listed,21
+389,Atlantic City New Jersey,chain,200 to 999,listed,14,listed,11
+391,Saratoga Springs New York,chain,200 to 999,listed,25,listed,16
+392,Burlington Vermont,chain,1000 or more,listed,26,listed,27
+393,Healdsburg California,chain,1000 or more,listed,17,listed,14
+396,Amelia Island Florida,chain,200 to 999,listed,25,listed,17
+403,Nashville Indiana,chain,200 to 999,listed,29,listed,25
+406,Cooperstown New York,chain,200 to 999,listed,27,listed,18
+409,Portland Maine,chain,200 to 999,listed,30,listed,19
+415,Bryson City North Carolina,chain,200 to 999,listed,21,listed,13
+424,Berea Kentucky,chain,under 200,listed,18,listed,6
+439,Portsmouth New Hampshire,chain,200 to 999,listed,22,listed,12
+440,Ruidoso New Mexico,chain,200 to 999,listed,27,listed,11
+443,Eureka Springs Arkansas,chain,1000 or more,listed,30,listed,24
+446,Bozeman Montana,chain,under 200,listed,15,listed,8
+448,Las Cruces New Mexico,chain,1000 or more,listed,26,listed,19
+457,Mount Dora Florida,chain,200 to 999,listed,27,listed,20
+466,Annapolis Maryland,chain,200 to 999,listed,29,listed,17
+467,Oxford Mississippi,chain,200 to 999,listed,26,listed,15
+468,Lenox Massachusetts,chain,200 to 999,listed,26,listed,14
+469,Amelia Island Florida,chain,200 to 999,listed,25,listed,14
+476,Natchez Mississippi,chain,200 to 999,listed,23,listed,13
+479,Staunton Virginia,chain,200 to 999,listed,28,listed,17
+480,Hendersonville North Carolina,chain,200 to 999,listed,25,listed,17
+486,Folly Beach South Carolina,chain,1000 or more,listed,28,listed,15
+488,Paso Robles California,chain,200 to 999,listed,30,listed,22
+489,Black Mountain North Carolina,chain,under 200,listed,23,listed,17
+491,Luray Virginia,chain,200 to 999,listed,26,listed,14
+494,Beaufort South Carolina,chain,200 to 999,listed,23,listed,19
+502,Sonora California,chain,200 to 999,listed,27,listed,16
+503,Hendersonville North Carolina,chain,200 to 999,listed,25,listed,13
+504,Half Moon Bay California,chain,1000 or more,listed,32,listed,29
+508,St. Augustine Florida,chain,1000 or more,listed,23,listed,17
+511,Berea Kentucky,chain,200 to 999,listed,23,listed,10
+520,Freeport Maine,chain,200 to 999,missing,25,listed,19
+521,Staunton Virginia,chain,200 to 999,listed,28,listed,15
+523,Saratoga Springs New York,chain,under 200,listed,21,listed,8
+526,Portsmouth New Hampshire,chain,200 to 999,listed,19,listed,17
+529,Hot Springs Arkansas,chain,200 to 999,listed,26,listed,13
+530,Lambertville New Jersey,chain,200 to 999,listed,20,listed,16
+531,St. Augustine Florida,chain,1000 or more,listed,31,listed,22
+541,Pompano Beach Florida,chain,1000 or more,listed,30,listed,19
+545,Prescott Arizona,chain,200 to 999,listed,19,listed,13
+548,Saugatuck Michigan,chain,200 to 999,listed,29,listed,16
+550,St. Augustine Florida,chain,200 to 999,listed,27,listed,22
+551,Eureka California,chain,200 to 999,listed,24,listed,15
+554,Glenwood Springs Colorado,chain,200 to 999,listed,23,listed,18
+555,Las Cruces New Mexico,chain,200 to 999,listed,23,listed,16
+558,Naples Florida,chain,200 to 999,listed,22,listed,18
+566,Branson Missouri,chain,1000 or more,listed,30,listed,23
+571,Atlantic City New Jersey,chain,1000 or more,listed,25,listed,23
+575,Gold Beach Oregon,chain,200 to 999,listed,28,listed,11
+577,Prescott Arizona,chain,1000 or more,listed,35,listed,15
+578,Cannon Beach Oregon,chain,200 to 999,listed,27,listed,21
+579,Mendocino California,chain,200 to 999,listed,30,listed,19
+581,Franklin Tennessee,chain,200 to 999,listed,24,listed,16
+582,Flagstaff Arizona,chain,1000 or more,listed,26,listed,20
+583,Bellingham Washington,chain,1000 or more,missing,9,missing,7
+584,Newport Oregon,chain,200 to 999,listed,14,listed,6
+588,Annapolis Maryland,chain,under 200,listed,13,listed,12
+593,Black Mountain North Carolina,chain,under 200,listed,11,listed,9
+603,Lone Pine California,chain,200 to 999,listed,18,listed,15
+605,Lambertville New Jersey,chain,200 to 999,listed,26,listed,17
+606,Wrightsville Beach North Carolina,chain,200 to 999,listed,22,listed,13
+608,Gold Beach Oregon,chain,1000 or more,listed,19,listed,10
+610,Jerome Arizona,chain,200 to 999,listed,23,listed,16
+614,Maggie Valley North Carolina,chain,200 to 999,listed,19,listed,8
+616,Springdale Utah,chain,1000 or more,missing,29,listed,23
+618,Manitou Springs Colorado,chain,200 to 999,missing,24,missing,10
+626,Meredith New Hampshire,chain,200 to 999,listed,24,listed,10

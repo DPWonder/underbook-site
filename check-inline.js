@@ -677,6 +677,7 @@
           var town = /^[^\d@\/]{2,40}$/.test(townTyped) ? townTyped : (arrivalCity && hotel.indexOf(arrivalName) === 0 ? arrivalCity : '');
           if (town) {
             p.set('loc', town);
+            if (town === townTyped) p.set('hotel', hotel.slice(0, cm).trim());
             try {
               var r3 = await fetch(API + '/compare?' + p.toString());
               var a3 = await r3.json();

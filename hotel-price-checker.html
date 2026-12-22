@@ -1395,6 +1395,9 @@
           var town = /^[^\d@\/]{2,40}$/.test(townTyped) ? townTyped : (arrivalCity && hotel.indexOf(arrivalName) === 0 ? arrivalCity : '');
           if (town) {
             p.set('loc', town);
+            // The name alone, the town beside it, as the extension asks: "Bellagio by MGM, Las Vegas" as one name got no
+            // result from Google, the same name with loc=Las Vegas got 12 sites (2026-12-21).
+            if (town === townTyped) p.set('hotel', hotel.slice(0, cm).trim());
             try {
               var r3 = await fetch(API + '/compare?' + p.toString());
               var a3 = await r3.json();

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://underbook.co/sitemap.xml
+Sitemap: https://underbook.co/sitemap-noindex-recrawl.xml

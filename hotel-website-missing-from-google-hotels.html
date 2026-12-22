@@ -37,6 +37,14 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "How do I check whether my hotel's own site is in Google's price list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them has the lowest price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words \"Official Site\" below it."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Why is my hotel's own website not on Google's price list?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -113,6 +121,20 @@
     .os-list p { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid #e7e5e4; }
     .os-list p:first-child { border-top: 0; }
     .os-gone { color: #b91c1c; font-weight: 600; }
+    .oc-field { flex: 1 1 15rem; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid #78716c; border-radius: 0.75rem; font-size: 1rem; background: #fff; }
+    .oc-btn { padding: 0.75rem 1.15rem; border: 1px solid transparent; border-radius: 0.75rem; background: #10b981; color: #0a0a0a; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: left; }
+    .oc-btn[disabled] { background: #d6d3d1; cursor: default; }
+    .oc-plain { background: #fff; border-color: #78716c; }
+    .oc-when { margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #475569; }
+    .oc-when select { padding: 0.3rem 0.4rem; border: 1px solid #78716c; border-radius: 0.5rem; background: #fff; font-size: 1rem; color: #0a0a0a; }
+    #oc-out { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e7e5e4; }
+    #oc-head { outline: 0; }
+    .oc-stay { border-top: 1px solid #e7e5e4; padding: 0.75rem 0; font-size: 0.95rem; line-height: 1.55; color: #475569; }
+    .oc-stay p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; margin-bottom: 0.15rem; }
+    .oc-tag { display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #f5f5f4; color: #44403c; }
+    .oc-k-out { background: #fee2e2; color: #991b1b; }
+    .oc-k-in { background: #d1fae5; color: #065f46; }
+    .oc-text { width: 100%; border: 1px solid #78716c; border-radius: 0.75rem; padding: 0.75rem; font-size: 0.9rem; line-height: 1.5; background: #fafaf9; color: #0a0a0a; }
   </style>
 </head>
 <body class="font-sans bg-stone-50 text-ink antialiased">
@@ -138,6 +160,17 @@
     <p class="text-lg text-slate-600 leading-relaxed mb-4">
       <strong class="text-ink">At 176 of 566 independent US hotels (31%) it was.</strong> On both January stays we looked up, booking sites had a price for the hotel and its own site was not one of the choices. Of 196 chain hotels in the same count, 2 (1%) were missing on both stays.
     </p>
+    <form id="own-check" class="border border-stone-200 rounded-2xl bg-white p-5 mb-6" style="scroll-margin-top:5rem" hidden>
+      <label for="oc-hotel" class="block text-lg font-bold mb-2">Is yours there? Look it up, free</label>
+      <div class="flex flex-wrap gap-2">
+        <input id="oc-hotel" type="text" maxlength="120" autocomplete="off" placeholder="Hotel name, town" class="oc-field" />
+        <button id="oc-go" type="submit" class="oc-btn">Look it up</button>
+      </div>
+      <p class="oc-when"><label for="oc-month">A weeknight and a weekend, 2 adults,</label> <select id="oc-month"><option value="">in about 3 and 5 weeks</option></select></p>
+      <div id="oc-out" hidden></div>
+      <p id="oc-said" class="sr-only" role="status" aria-live="polite"></p>
+    </form>
+    <script src="/own-check.js?v=2ec946bac2" defer></script>
     <p class="text-lg text-slate-600 leading-relaxed mb-6">
       Google charges nothing for that place in the list. The hotel's booking system has to be connected to Google and send it prices.
     </p>
@@ -154,7 +187,7 @@
   <!-- ───────── CHECK YOURS ───────── -->
   <section id="check-yours" class="px-6 py-12 bg-white border-y border-stone-200" style="scroll-margin-top:5rem">
     <div class="max-w-2xl mx-auto">
-      <h2 class="text-2xl font-bold mb-5 tracking-tight">Check yours in a minute</h2>
+      <h2 class="text-2xl font-bold mb-5 tracking-tight">Or look on Google yourself, in a minute</h2>
       <ol class="space-y-3 text-slate-700 leading-relaxed list-decimal pl-5">
         <li>Open <a href="https://www.google.com/travel/hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2" rel="noopener">Google Hotels</a>, type your hotel's name and town, and open its prices.</li>
         <li>Pick a weeknight about three weeks ahead. Look under "All options" for your hotel's name with the words "Official Site" below it.</li>
@@ -243,9 +276,13 @@
     </p>
   </section>
 
-  <!-- ───────── FOUR QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <!-- ───────── FIVE QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
   <section class="px-6 pb-12 max-w-2xl mx-auto">
-    <h2 class="text-xl font-bold mb-4 tracking-tight">Four questions hotels ask</h2>
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Five questions hotels ask</h2>
+    <h3 class="font-semibold mb-2">How do I check whether my hotel's own site is in Google's price list?</h3>
+    <p class="text-slate-600 leading-relaxed mb-6">
+      Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them has the lowest price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words "Official Site" below it.
+    </p>
     <h3 class="font-semibold mb-2">Why is my hotel's own website not on Google's price list?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
       Google shows a hotel's own site there once it receives the hotel's prices from a booking system that is connected to Google: a booking engine, a channel manager, a reservation system or a property system. Google's help page for hotel owners says a hotel cannot connect directly at the moment, and Google has a form for hotels that want to. If your site is missing, ask the company behind your booking page whether it sends your prices to Google for free booking links, and for which dates. Your own site can also drop out for nights it shows as sold out or that need a longer stay.

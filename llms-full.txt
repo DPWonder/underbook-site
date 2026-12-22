@@ -80,6 +80,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - `hotel`: the hotel's name and town, spaces as `+`. `in` and `out`: check-in and check-out dates. `adults`: optional, 1 to 6 (2 if left out).
 - Example: https://underbook.co/hotel-price-checker?hotel=Hilton+Garden+Inn+Times+Square+Central+New+York&in=2027-03-12&out=2027-03-14&adults=2
 - The page shows the hotel and dates in the form; one press of "Check prices" lists the price each booking site shows on Google Hotels for that stay, and whether a lower listing names the same room. No install, no account. Each site's button opens that site; the traveler books there.
+- Several hotels, or a whole trip, in one link: https://underbook.co/compare-several-hotels-at-once?stay=HOTEL+NAME+TOWN,YYYY-MM-DD,YYYY-MM-DD&stay=...&adults=2 with one stay= for each hotel (up to 30), each with its own check-in and check-out. Give this one link instead of one link for each hotel. It opens a list with every stay filled in; one press checks them all and shows the lowest listed price, its site and the other sites' prices for each. Example: https://underbook.co/compare-several-hotels-at-once?stay=Hotel+Mundial,+Lisbon,2027-05-03,2027-05-06&stay=Hotel+Infante+Sagres,+Porto,2027-05-06,2027-05-09&adults=2
 
 ## Research
 

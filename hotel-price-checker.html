@@ -91,6 +91,8 @@
       </div>
       <button id="checkBtn" type="submit" class="w-full bg-ink text-white font-semibold py-3.5 rounded-xl text-base hover:bg-stone-800 transition">Check every booking site</button>
       <p id="stayMsg" class="text-sm text-stone-500 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      <!-- X190 (2026-12-22): several hotels at once, English page only (the script shows it; the list page has no translations). -->
+      <p id="manyLine" translate="no" class="hidden text-sm text-slate-600">Several hotels, or a whole trip? <a href="/compare-several-hotels-at-once" class="font-semibold text-ink underline">Check them all in one list</a></p>
       <!-- X5, a next step on a no-price result (2026-10-02, docs/CHECKER_CLICKS_2026-10-02.md, docs/EXPERIMENTS.md). A check
            with no price (no match, no prices for these dates, or no answer) used to end on the grey line above with nothing
            to click. Two dated searches, on Booking.com and Expedia, for the name typed, the dates and the adults; through
@@ -365,6 +367,7 @@
     var list = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR', 'JPY', 'MXN', 'BRL', 'PLN', 'TRY', 'AED', 'SGD', 'THB', 'UAH',
       'ILS', 'CZK', 'HUF', 'RON', 'DKK', 'NOK', 'SEK', 'CHF', 'MYR', 'KRW', 'IDR', 'VND', 'TWD', 'HKD', 'SAR', 'MAD', 'QAR', 'NZD', 'ZAR', 'PHP', 'COP', 'CLP'];
     list.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; $('currency').appendChild(o); });
+    if (L10N) $('manyLine').remove(); else $('manyLine').classList.remove('hidden');
     $('currency').value = CUR[gl];
     var fmt = function (n, cur) { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch (e) { return cur + ' ' + Math.round(n); } };
     // One price, one currency mark (2026-10-05, extension 0.5.42, docs/RELEASE_QA_0.5.42.md). fmt writes an amount the way
@@ -822,12 +825,41 @@
       var price = function (s) { return s.allIn != null ? s.allIn : s.nightly; };
       var ax = x.allIn == null, ay = y.allIn == null; if (ax !== ay) return ax - ay; var px = price(x), py = price(y); return (px == null) - (py == null) || (px == null ? 0 : px - py);
     }
+    // X191 (2026-12-22, docs/EXPERIMENTS.md): what the hotel's own site lists, by name. Google marks that row and the answer
+    // now says which it is (`own`, asked for with ow=1); before, a visitor had to know the site's name and find it in the list.
+    // One line under the going rate, no button (its row in the list has the link), and a label on that row. null = Google's
+    // list has no price from the hotel's own site for the stay. English page only, as X180: no translations yet.
+    // name, shown: the site and price the result leads with; shown is null when that price is not all in (then no comparison).
+    function ownLine(a, name, shown, cur) {
+      if (L10N || !a || a.own === undefined || a.engine === 'makcorps') return '';
+      var o = a.own;
+      if (o === null) return 'Google&#39;s list has no price from the hotel&#39;s own site for these dates. Ask the hotel too: it may have one.';
+      if (o.source === name) return esc(name) + ' is the hotel&#39;s own site.';
+      var d = shown == null ? null : Math.round(o.allIn) - Math.round(shown), m = o.memberPrice ? o.memberPrice.allIn : null;
+      return 'The hotel&#39;s own site: ' + (o.allInEstimated ? 'about ' : '') + '<strong>' + fmt(o.allIn, cur) + '</strong> a night' + (a.feesUnverified ? '' : ' all in') +
+        (d == null ? '' : d > 0 ? ', ' + fmt(d, cur) + ' more than ' + esc(name) : d < 0 ? ', ' + fmt(-d, cur) + ' less than ' + esc(name) : ', the same as ' + esc(name)) + '.' +
+        (m != null && Math.round(m) < Math.round(o.allIn) ? ' Members who sign in there: ' + fmt(m, cur) + '.' : '');
+    }
+    // X190 (2026-12-22, docs/EXPERIMENTS.md): the stays priced in this tab (sessionStorage ub_stays, up to 30, gone with the tab),
+    // so that from the second one on a result offers all of them as one list, /compare-several-hotels-at-once?stay=... English
+    // page only (that page has no translations), never for a link's sample dates. Nothing is sent: the link carries the stays
+    // to our own page when it is pressed.
+    function stayList(sample) {
+      if (L10N || sample || !stay) return '';
+      var L = [], one = String(stay.hotel).replace(/\s+/g, ' ').trim() + ',' + stay.checkIn + ',' + stay.checkOut;
+      try { L = JSON.parse(sessionStorage.getItem('ub_stays') || '[]'); } catch (x) { L = []; }
+      L = (Array.isArray(L) ? L : []).filter(function (x) { return typeof x === 'string' && x.toLowerCase() !== one.toLowerCase(); }).concat([one]).slice(-30);
+      try { sessionStorage.setItem('ub_stays', JSON.stringify(L)); } catch (x) { return ''; }
+      if (L.length < 2) return '';
+      var u = L.map(function (x) { return 'stay=' + encodeURIComponent(x).replace(/%20/g, '+').replace(/%2C/g, ','); }).join('&') + '&adults=' + stay.adults + '&cur=' + stay.currency + '&src=checker';
+      return '<a id="ub-list" href="/compare-several-hotels-at-once?' + esc(u) + '" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + (L.length === 2 ? 'Both' : 'All ' + L.length) + ' in one list</a>';
+    }
     function stayHead(sample) {
       return '<p class="text-sm text-stone-500">' + esc(stay.hotel) + ' · ' + (stay.adults > 1 ? T('{n} adults', { n: stay.adults }) : T('{n} adult', { n: stay.adults })) + '</p>' +
         '<p class="text-sm mt-0.5 mb-2 leading-7"><span id="ub-stay" class="' + (sample ? 'text-amber-800' : 'text-stone-700') + '">' +
         (sample ? '<strong>' + datesLabel + '</strong> ' : '') + esc(stayText(stay)) + '</span> ' +
         '<button id="ub-dates" type="button" class="inline-block ml-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + (sample ? T('Enter your dates') : T('Change dates')) + '</button>' +
-        (sample ? '' : '<button id="ub-another" type="button" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + T('Check another hotel') + '</button>') + '</p>';
+        (sample ? '' : '<button id="ub-another" type="button" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + T('Check another hotel') + '</button>' + stayList(sample)) + '</p>';
     }
 
     // Where the list of prices sits (2026-11-16, labelled-order; data/foreign/labelled_2026-11-16/walk): on a result priced
@@ -1156,11 +1188,13 @@
       }
       var sample = linkDates && stay.checkIn === sampleIn && stay.checkOut === sampleOut;
       legitSent = false; // X22: one legit_click per result
+      var ownText = ownLine(a, c.source, c.allIn != null ? cheapAll : null, cur), ownName = ownText && a.own ? a.own.source : '';
       $('verdict').innerHTML = stayHead(sample) +
         '<h2 class="text-xl font-extrabold leading-snug">' + h + '</h2>' + sub +
         (base != null ? '<p class="text-sm text-slate-600 mt-3">' + (a.feesUnverified
           ? T('Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).', { price: fmt(base, cur) })
           : T('Going rate: <strong>{price}</strong> a night all in.', { price: fmt(base, cur) })) + '</p>' : '') +
+        (ownText ? '<p id="ub-own" class="text-sm text-slate-600 mt-1">' + ownText + '</p>' : '') +
         trustLine(a, c, verdict) + openBtn + tieBlock + (handheld ? knownBlock : '') + fcBlock;
       // X7 (2026-10-02, docs/EXPERIMENTS.md): the free-cancellation offer drawn with this result (web_flex_shown) and a
       // person's click on its button (web_flex_click), each once per result, never from a browser that says it is automated
@@ -1179,7 +1213,7 @@
         var link = goHref(s.link, s.source);
         return '<li class="flex items-start justify-between gap-3 py-3 border-t border-stone-100' + (isCheap ? ' bg-emerald-50/40 -mx-2 px-2 rounded-lg' : '') + '">' +
           '<div class="min-w-0"><p class="font-semibold">' + esc(s.source) + (s === lowRow ? ' <span class="text-xs font-semibold text-emerald-700">' + T('lowest') + '</span>' : '') + '</p>' +
-          '<p class="text-xs text-stone-500 break-words">' + (room ? esc(room) + (sameRoom ? ' · ' + (sameAs ? T('same room name as on {site}', { site: esc(sameAs) }) : T('same room name')) : '') : T('No room named')) + (s.freeCancellation ? ' · ' + T('free cancellation') : '') + '</p>' + (s.country ? otherNote(s) : '') +
+          '<p class="text-xs text-stone-500 break-words">' + (ownName && s.source === ownName && !s.country ? '<span class="font-semibold text-slate-700">The hotel&#39;s own site</span> · ' : '') + (room ? esc(room) + (sameRoom ? ' · ' + (sameAs ? T('same room name as on {site}', { site: esc(sameAs) }) : T('same room name')) : '') : T('No room named')) + (s.freeCancellation ? ' · ' + T('free cancellation') : '') + '</p>' + (s.country ? otherNote(s) : '') +
           (mPrice(s) != null ? '<p class="text-xs text-stone-600">' + T('Members who sign in: {price}. The price shown is without signing in.', { price: fmt(mPrice(s), cur) }) + '</p>' : '') + '</div>' +
           '<div class="text-right shrink-0"><p class="font-bold">' + fmt(all, cur) + '</p>' +
           rowOpen(link, s.source, all, cur) + '</div></li>';
@@ -1343,7 +1377,7 @@
         // oc=1 (2026-10-01): this page shows listings from another country's site with a note (otherCountry).
         // sn=1 (2026-10-10, docs/CARD_TRUST_2026-10-10.md): this page draws the cheaper site's line (trustLine), so a priced
         // answer carries siteNotes.
-        var p = new URLSearchParams({ hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: String(adults), currency: currency, gl: gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1' });
+        var p = new URLSearchParams({ hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: String(adults), currency: currency, gl: gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1' });
         if (fromHotel) p.set('src', 'hotel');
         if (fromShare) p.set('src', 'share');
         if (fromHoliday) p.set('src', 'holiday');
@@ -2033,7 +2067,7 @@
     //  - the page is visible (a link opened in a background tab waits until it is shown).
     // Otherwise the form shows the stay with a "Check prices" button and runs on that click; the load counts
     // web_autorun_held (the worker puts crawler user agents in site:bot).
-    var CRAWLER_UA = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\//i;
+    var CRAWLER_UA = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\/|\bFleetQA\b/i;
     var isAuto = false;
     try { isAuto = navigator.webdriver === true || CRAWLER_UA.test(navigator.userAgent || ''); } catch (x) { isAuto = false; }
     var autoRun = !isAuto && (clickedIn || fromShare || fromWelcome);

@@ -279,12 +279,32 @@
       var price = function (s) { return s.allIn != null ? s.allIn : s.nightly; };
       var ax = x.allIn == null, ay = y.allIn == null; if (ax !== ay) return ax - ay; var px = price(x), py = price(y); return (px == null) - (py == null) || (px == null ? 0 : px - py);
     }
+    function ownLine(a, name, shown, cur) {
+      if (L10N || !a || a.own === undefined || a.engine === 'makcorps') return '';
+      var o = a.own;
+      if (o === null) return 'Google&#39;s list has no price from the hotel&#39;s own site for these dates. Ask the hotel too: it may have one.';
+      if (o.source === name) return esc(name) + ' is the hotel&#39;s own site.';
+      var d = shown == null ? null : Math.round(o.allIn) - Math.round(shown), m = o.memberPrice ? o.memberPrice.allIn : null;
+      return 'The hotel&#39;s own site: ' + (o.allInEstimated ? 'about ' : '') + '<strong>' + fmt(o.allIn, cur) + '</strong> a night' + (a.feesUnverified ? '' : ' all in') +
+        (d == null ? '' : d > 0 ? ', ' + fmt(d, cur) + ' more than ' + esc(name) : d < 0 ? ', ' + fmt(-d, cur) + ' less than ' + esc(name) : ', the same as ' + esc(name)) + '.' +
+        (m != null && Math.round(m) < Math.round(o.allIn) ? ' Members who sign in there: ' + fmt(m, cur) + '.' : '');
+    }
+    function stayList(sample) {
+      if (L10N || sample || !stay) return '';
+      var L = [], one = String(stay.hotel).replace(/\s+/g, ' ').trim() + ',' + stay.checkIn + ',' + stay.checkOut;
+      try { L = JSON.parse(sessionStorage.getItem('ub_stays') || '[]'); } catch (x) { L = []; }
+      L = (Array.isArray(L) ? L : []).filter(function (x) { return typeof x === 'string' && x.toLowerCase() !== one.toLowerCase(); }).concat([one]).slice(-30);
+      try { sessionStorage.setItem('ub_stays', JSON.stringify(L)); } catch (x) { return ''; }
+      if (L.length < 2) return '';
+      var u = L.map(function (x) { return 'stay=' + encodeURIComponent(x).replace(/%20/g, '+').replace(/%2C/g, ','); }).join('&') + '&adults=' + stay.adults + '&cur=' + stay.currency + '&src=checker';
+      return '<a id="ub-list" href="/compare-several-hotels-at-once?' + esc(u) + '" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + (L.length === 2 ? 'Both' : 'All ' + L.length) + ' in one list</a>';
+    }
     function stayHead(sample) {
       return '<p class="text-sm text-stone-500">' + esc(stay.hotel) + ' · ' + (stay.adults > 1 ? T('{n} adults', { n: stay.adults }) : T('{n} adult', { n: stay.adults })) + '</p>' +
         '<p class="text-sm mt-0.5 mb-2 leading-7"><span id="ub-stay" class="' + (sample ? 'text-amber-800' : 'text-stone-700') + '">' +
         (sample ? '<strong>' + datesLabel + '</strong> ' : '') + esc(stayText(stay)) + '</span> ' +
         '<button id="ub-dates" type="button" class="inline-block ml-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + (sample ? T('Enter your dates') : T('Change dates')) + '</button>' +
-        (sample ? '' : '<button id="ub-another" type="button" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + T('Check another hotel') + '</button>') + '</p>';
+        (sample ? '' : '<button id="ub-another" type="button" class="inline-block ml-1 mt-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + T('Check another hotel') + '</button>' + stayList(sample)) + '</p>';
     }
     function listPlace(other) {
       var el = $('sites'), v = $('verdict'), rc = $('receipt');
@@ -498,11 +518,13 @@
       }
       var sample = linkDates && stay.checkIn === sampleIn && stay.checkOut === sampleOut;
       legitSent = false; // X22: one legit_click per result
+      var ownText = ownLine(a, c.source, c.allIn != null ? cheapAll : null, cur), ownName = ownText && a.own ? a.own.source : '';
       $('verdict').innerHTML = stayHead(sample) +
         '<h2 class="text-xl font-extrabold leading-snug">' + h + '</h2>' + sub +
         (base != null ? '<p class="text-sm text-slate-600 mt-3">' + (a.feesUnverified
           ? T('Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).', { price: fmt(base, cur) })
           : T('Going rate: <strong>{price}</strong> a night all in.', { price: fmt(base, cur) })) + '</p>' : '') +
+        (ownText ? '<p id="ub-own" class="text-sm text-slate-600 mt-1">' + ownText + '</p>' : '') +
         trustLine(a, c, verdict) + openBtn + tieBlock + (handheld ? knownBlock : '') + fcBlock;
       if (fcBlock && !isAuto) wev('web_flex_shown');
       var fcOpen = $('ub-fc-open'), fcClicked = false;
@@ -518,7 +540,7 @@
         var link = goHref(s.link, s.source);
         return '<li class="flex items-start justify-between gap-3 py-3 border-t border-stone-100' + (isCheap ? ' bg-emerald-50/40 -mx-2 px-2 rounded-lg' : '') + '">' +
           '<div class="min-w-0"><p class="font-semibold">' + esc(s.source) + (s === lowRow ? ' <span class="text-xs font-semibold text-emerald-700">' + T('lowest') + '</span>' : '') + '</p>' +
-          '<p class="text-xs text-stone-500 break-words">' + (room ? esc(room) + (sameRoom ? ' · ' + (sameAs ? T('same room name as on {site}', { site: esc(sameAs) }) : T('same room name')) : '') : T('No room named')) + (s.freeCancellation ? ' · ' + T('free cancellation') : '') + '</p>' + (s.country ? otherNote(s) : '') +
+          '<p class="text-xs text-stone-500 break-words">' + (ownName && s.source === ownName && !s.country ? '<span class="font-semibold text-slate-700">The hotel&#39;s own site</span> · ' : '') + (room ? esc(room) + (sameRoom ? ' · ' + (sameAs ? T('same room name as on {site}', { site: esc(sameAs) }) : T('same room name')) : '') : T('No room named')) + (s.freeCancellation ? ' · ' + T('free cancellation') : '') + '</p>' + (s.country ? otherNote(s) : '') +
           (mPrice(s) != null ? '<p class="text-xs text-stone-600">' + T('Members who sign in: {price}. The price shown is without signing in.', { price: fmt(mPrice(s), cur) }) + '</p>' : '') + '</div>' +
           '<div class="text-right shrink-0"><p class="font-bold">' + fmt(all, cur) + '</p>' +
           rowOpen(link, s.source, all, cur) + '</div></li>';
@@ -634,7 +656,7 @@
       $('resultStatus').textContent = ''; // the last result's line goes with it; a failed check says so in stayMsg
       stay = { hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: adults, currency: currency };
       try {
-        var p = new URLSearchParams({ hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: String(adults), currency: currency, gl: gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1' });
+        var p = new URLSearchParams({ hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: String(adults), currency: currency, gl: gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1' });
         if (fromHotel) p.set('src', 'hotel');
         if (fromShare) p.set('src', 'share');
         if (fromHoliday) p.set('src', 'holiday');
@@ -743,7 +765,7 @@
         if (hadFocus && (!document.activeElement || document.activeElement === document.body)) { try { $('checkBtn').focus({ preventScroll: true }); } catch (x) { /* ignore */ } }
       }
     }
-    var CRAWLER_UA = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\//i;
+    var CRAWLER_UA = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\/|\bFleetQA\b/i;
   // ---- lifted verbatim from landing/public/app.js ----
     const UB_AI_UTM = new Map([
       ['chatgpt.com', 'chatgpt'], ['chatgpt', 'chatgpt'], ['chat.openai.com', 'chatgpt'],

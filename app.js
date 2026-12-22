@@ -55,7 +55,7 @@ try { sessionStorage.setItem('ub_s', SOURCE); sessionStorage.setItem('ub_o', OFF
 // 2026-10-01: plus the named crawlers and link-preview fetchers whose user agent has no bot word (Naver's Yeti, Daum,
 // Meta, WhatsApp, Google's InspectionTool / Read-Aloud / GoogleOther, WebPageTest's PTST and others; the sources are
 // cited at NAMED_CRAWLER_UA in backend/cloudflare/worker.js, and scripts/worker-ladder-test.mjs TCG8 keeps the lists in step).
-const UB_BOT = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|^$|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\//i;
+const UB_BOT = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|^$|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\/|\bFleetQA\b/i;
 const UB_IS_BOT = (() => { try { return UB_BOT.test(navigator.userAgent || '') || navigator.webdriver === true; } catch { return false; } })();
 
 // Person-started checks (2026-10-01, docs/CHECKER_CRAWLER_GUARD_2026-10-01.md). The web checker runs a check by itself
@@ -544,7 +544,11 @@ if ((isHandheld || ubMacSafari || ubAppStore === 'mac') && (ubAppStore === 'mac'
     a.classList.remove('ub-install');
     a.dataset.handheld = '1';
     const parent = a.parentElement;
-    if (parent && !inNav) parent.querySelectorAll('a[href="/hotel-price-checker"]:not([data-handheld])').forEach((s) => { s.style.display = 'none'; });
+    // 2026-12-22: 21 pages end with "or <link>"; with the link hidden a phone showed a lone "or", so the line goes with it.
+    if (parent && !inNav) parent.querySelectorAll('a[href="/hotel-price-checker"]:not([data-handheld])').forEach((s) => {
+      const l = s.parentElement;
+      (l && l.tagName === 'P' && l.textContent.replace(s.textContent, '').trim() === 'or' ? l : s).style.display = 'none';
+    });
     if (inNav && parent) parent.querySelectorAll('a[href="/hotel-price-checker"]:not([data-handheld])').forEach((s) => { s.style.display = 'none'; });
   });
 }

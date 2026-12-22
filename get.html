@@ -57,6 +57,15 @@
         var m = String(ua || '').match(/\bFirefox\/(\d+)/);
         return UB_FX_ANDROID_LIVE === true && /\bAndroid\b/.test(String(ua || '')) && !!m && Number(m[1]) >= UB_FX_ANDROID_MIN;
       }
+      // Safari on a Mac (2026-12-22): the App Store listing runs on a Mac too (app.js UB_APP_STORE 'ios+mac', since
+      // 2026-11-11), mirrored here because this page loads no app.js (engine/app-store-e2e.mjs S3 fails if the two
+      // differ). Until then a Mac owner who opened underbook.co/get in Safari landed on the price form, with no word
+      // about adding anything. The test is app.js's ubSafariMac; an iPad that calls itself a Mac is not one.
+      var UB_APP_STORE_LIVE = 'ios+mac';
+      function ubSafariMac(ua, touchMac) {
+        return UB_APP_STORE_LIVE === 'ios+mac' && touchMac !== true && /\bMacintosh\b/.test(ua)
+          && /\bVersion\/[\d.]+.*\bSafari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua);
+      }
       var n = navigator, ua = '', store = null, fxAndroid = false;
       try {
         ua = n.userAgent || '';
@@ -66,6 +75,7 @@
         var d = n.userAgentData;
         store = ubRateStore(ua, d && d.brands, d && d.mobile, n.platform === 'MacIntel' && n.maxTouchPoints > 1);
         if (!store && ubFxAndroid(ua)) { store = 'amo'; fxAndroid = true; }
+        if (!store && ubSafariMac(ua, n.platform === 'MacIntel' && n.maxTouchPoints > 1)) store = 'app';
       } catch (x) { store = null; }
       // The utm tags of the link the visitor followed, and nothing else from the address: never a destination.
       var tags = '', tag = {};
@@ -79,7 +89,7 @@
       function go() {
         var a = document.getElementById('get-' + (store || 'web'));
         if (!a) return;
-        // Phone path (2026-10-06, docs/PHONE_PATH_2026-10-06.md). To the checker (a phone, a tablet, Safari): a two-minute
+        // Phone path (2026-10-06, docs/PHONE_PATH_2026-10-06.md). To the checker (a phone, a tablet): a two-minute
         // mark in this tab's own sessionStorage, with the link's utm_source and utm_campaign, so the checker can say the
         // extension is for computers and keep those tags in the link it offers to send to the visitor's computer; it never
         // leaves the browser (app.js reads and deletes it). To a store: when the link is one a phone visitor sent to
@@ -95,8 +105,10 @@
         }
         // Tags go only where this page's link says they are read (data-carry-utm: the Chrome Web Store, Firefox Add-ons
         // and the web checker; scripts/store_link_utm.py --check holds the store links to its rule).
+        // The App Store reads one word instead, ct= (App Store Connect's campaign), as on the site's other links to it.
         var carry = tags && a.hasAttribute('data-carry-utm');
-        location.replace(a.href + (carry ? (a.href.indexOf('?') < 0 ? '?' : '&') + tags : ''));
+        var add = store === 'app' ? 'ct=' + ('mac_get_' + (tag.utm_campaign || tag.utm_source || 'link')).replace(/[^A-Za-z0-9_]+/g, '_').slice(0, 40) : carry ? tags : '';
+        location.replace(a.href + (add ? (a.href.indexOf('?') < 0 ? '?' : '&') + add : ''));
       }
       function ready() {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
@@ -118,12 +130,12 @@
        (scripts/build_sitemap.py, scripts/seo-link-audit.mjs).
        With JavaScript, the script in <head> replaces this page at once (location.replace, so Back never returns here and
        there is no redirect loop): Chrome and the other Chromium browsers (Brave, Opera, Vivaldi, Arc) to the Chrome Web
-       Store listing, Edge to Edge Add-ons, Firefox to Firefox Add-ons; phones, tablets, Safari and browsers it cannot
-       tell to the web checker. The link's utm_* tags go with the visitor to the Chrome Web Store, Firefox Add-ons and the
+       Store listing, Edge to Edge Add-ons, Firefox to Firefox Add-ons, Safari on a Mac to the App Store (2026-12-22);
+       phones, tablets and browsers it cannot tell to the web checker. The link's utm_* tags go with the visitor to the Chrome Web Store, Firefox Add-ons and the
        checker, and not to Edge Add-ons, which reports no traffic source (the rule of scripts/store_link_utm.py and
-       app.js). Nothing else in the address is read, and the destinations are the four links below: no open redirect.
+       app.js). Nothing else in the address is read, and the destinations are the five links below: no open redirect.
        Crawlers and automated browsers are not sent anywhere: they stay on this page (noindex, follow) and its links.
-       Without JavaScript it is a plain page with the three stores and the checker.
+       Without JavaScript it is a plain page with the four stores and the checker.
        Not counted: a redirect is not a person's click on a store button, so it is not a site_install (app.js); this page
        loads no app.js (its store-link rewriting would change the links below) and sends no event, with one exception
        (2026-10-06, docs/PHONE_PATH_2026-10-06.md): a link a phone visitor sent to themselves (utm_medium=send_to_self)
@@ -149,7 +161,7 @@
       Underbook is a free browser extension. On a hotel page with your dates, it shows whether another booking site lists the same stay for less, and whether that price names the same room. Pick the store for your browser.
     </p>
 
-    <h2 id="stores" class="text-xl font-bold tracking-tight mb-4">The three stores</h2>
+    <h2 id="stores" class="text-xl font-bold tracking-tight mb-4">The four stores</h2>
     <ul class="space-y-3">
       <li>
         <a id="get-cws" data-store="cws" data-carry-utm href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid" class="block border border-stone-200 rounded-xl p-5 bg-white hover:border-ink transition">
@@ -169,11 +181,17 @@
           <span class="block text-sm text-slate-600">For Firefox on a computer or an Android phone.</span>
         </a>
       </li>
+      <li>
+        <a id="get-app" data-store="appstore" href="https://apps.apple.com/app/id6818661903" class="block border border-stone-200 rounded-xl p-5 bg-white hover:border-ink transition">
+          <span class="block font-bold mb-1">App Store</span>
+          <span class="block text-sm text-slate-600">For Safari on a Mac, an iPhone or an iPad.</span>
+        </a>
+      </li>
     </ul>
 
-    <h2 class="text-xl font-bold tracking-tight mt-10 mb-4">On a phone, a tablet or Safari</h2>
+    <h2 class="text-xl font-bold tracking-tight mt-10 mb-4">On any other phone or tablet</h2>
     <p class="text-slate-600 leading-relaxed mb-4">
-      The extension runs in Chrome, Edge and Firefox on a computer, and in Firefox on Android. Anywhere else, the web price checker runs the same check with no install.
+      The extension runs in Chrome, Edge, Firefox and Safari on a computer, in Safari on iPhone and iPad, and in Firefox on Android. Anywhere else, the web price checker runs the same check with no install.
     </p>
     <a id="get-web" data-carry-utm href="/hotel-price-checker" class="inline-block bg-ink text-white font-semibold text-lg px-7 py-3.5 rounded-lg hover:bg-stone-800 transition">Check a hotel's price</a>
   </section>

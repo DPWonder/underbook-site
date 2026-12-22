@@ -510,11 +510,41 @@ const ubIosKeepCheck = (() => {
     return p === '/' || p === '/index' || /^\/(hotel-price-checker|how-underbook-works|does-booking-com-have-the-lowest-prices|which-sites-does-google-hotels-show|lesser-known-hotel-booking-sites|compare-one-hotel-no-install|compare-hotel-prices-on-your-phone)$/.test(p);
   } catch { return true; }
 })();
+// The text links that offer the extension ("or add the Chrome extension", 22 of them on 14 English guides) and the homepage's dark
+// button under the picture. Until 2026-12-22 the loop below left them as written on a phone, so they opened the Chrome Web Store, where a
+// phone can add nothing, and in Safari on a Mac it wrote a whole button's words into the middle of a sentence. Now an iPhone, an iPad and
+// Safari on a Mac read "Safari" and get the App Store (ct= as the buttons below); every other phone or tablet reads "for your computer"
+// and gets /get, whose card hands over the link to open there. Firefox for Android has its own store in the Firefox block. Two kinds
+// stay as written because their own sentence or table row says they are for a computer: "Underbook extension" (on a Mac it opens the App
+// Store) and "Chrome Web Store".
+if (ubEnglishPage && (ubAppStore || (isHandheld && !ubFxAndroid))) {
+  document.querySelectorAll('a[href^="https://chromewebstore.google.com/detail/"]').forEach((a) => {
+    const t = a.textContent.replace(/\s+/g, ' ').trim();
+    if (a.dataset.store || /\bbg-accent\b/.test(a.className)) return;
+    if (t === 'Chrome Web Store') { a.dataset.ubText = 'stays'; return; }
+    if (!/\bextension\b/i.test(t) || (t === 'Underbook extension' && ubAppStore !== 'mac')) return;
+    let med = '', camp = '';
+    try { const q = new URL(a.href).searchParams; med = q.get('utm_medium') || ''; camp = q.get('utm_campaign') || ''; } catch { /* untagged */ }
+    if (ubAppStore) {
+      a.textContent = t.replace(/\bChrome\b/g, 'Safari');
+      a.href = ubAppStoreHref([ubAsTag, med || 'page', camp].filter(Boolean).join('_'));
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.dataset.ubAppstore = 'page';
+      return;
+    }
+    const or = (/^or /i.exec(t) || [''])[0], end = (/, free$| \u2192$/.exec(t) || [''])[0];
+    a.textContent = t === 'Chrome extension' ? 'extension for your computer' : `${or}${or || t[0] !== 'A' ? 'get' : 'Get'} the extension for your computer${end}`;
+    a.href = `/get?${new URLSearchParams({ utm_source: 'underbook.co', utm_medium: med || 'guide', utm_campaign: camp || 'text_link' })}`;
+    a.removeAttribute('target');
+    a.classList.remove('ub-install');
+  });
+}
 if ((isHandheld || ubMacSafari || ubAppStore === 'mac') && (ubAppStore === 'mac' || !location.pathname.startsWith('/hotel-price-checker'))) {
   document.querySelectorAll('a[href^="https://chromewebstore.google.com/detail/"]').forEach((a) => {
-    // Inline text links stay as they are. X70: Safari on a Mac is wider than a phone, so it also sees the outline store
+    // Text links: the block above. X70: Safari on a Mac is wider than a phone, so it also sees the outline store
     // button that md:block hides on phones; links naming one store on purpose (data-store) stay.
-    if (!/\bbg-accent\b/.test(a.className) && !(ubMacSafari && a.classList.contains('ub-install') && !a.dataset.store)) return;
+    if (!/\bbg-accent\b/.test(a.className) && !(ubMacSafari && a.classList.contains('ub-install') && !a.dataset.store && !a.dataset.ubText)) return;
     const inNav = !!a.closest('nav');
     // App Store, Safari on a Mac (UB_APP_STORE.live 'ios+mac'): the button opens the App Store listing, on every English
     // page and the checker (its nav and its result offer); the link beside it to the web checker stays. ct=mac_<the
@@ -551,6 +581,13 @@ if ((isHandheld || ubMacSafari || ubAppStore === 'mac') && (ubAppStore === 'mac'
     });
     if (inNav && parent) parent.querySelectorAll('a[href="/hotel-price-checker"]:not([data-handheld])').forEach((s) => { s.style.display = 'none'; });
   });
+}
+
+// The checker's top button on a tablet or a phone held sideways (2026-12-22): the page hides it below 640 px only, so there it
+// still said "Add to Chrome, free" and opened a store that can add nothing on that device. The check itself is the page's
+// first step; an iPhone or iPad has the App Store button under the page's title, Firefox for Android its own store below.
+if (isHandheld && !ubFxAndroid && location.pathname.startsWith('/hotel-price-checker')) {
+  document.querySelectorAll('nav a[data-cta="checker-nav"]').forEach((a) => { a.style.display = 'none'; });
 }
 
 // App Store on the language pages (2026-11-13, branch appstore-l10n): a page written in one of the 16 languages above
@@ -1088,8 +1125,11 @@ if (ubPhoneEls.length) {
         const email = String(rf.elements.email.value || '').trim();
         if (!/^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"().]{2,}$/.test(email)) { rmsg.textContent = 'Type the email address you open on your computer.'; return; }
         rbtn.disabled = true; rmsg.textContent = 'Sending...';
+        // 2026-12-22: no answer within 30 seconds counts as not sent (the button stayed grey for ever before)
+        const stop = window.AbortController ? new AbortController() : null;
+        if (stop) setTimeout(() => stop.abort(), 30000);
         try {
-          const r = await fetch('https://underbook-backend.underbook.workers.dev/remind-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, place }) });
+          const r = await fetch('https://underbook-backend.underbook.workers.dev/remind-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, place }), signal: stop ? stop.signal : undefined });
           const j = await r.json().catch(() => ({}));
           if (r.ok) { rmsg.textContent = j.repeat ? 'We already sent the link to that address. Look for an email from Underbook.' : 'Sent. Open the email on your computer and add Underbook there.'; rf.elements.email.value = '';
             // 2026-12-05 (web-checks; list line "asked, right under the Sent line"): the home-phone box heard 0 strangers in

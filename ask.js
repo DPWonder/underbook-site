@@ -197,7 +197,10 @@
         lang: { stringValue: lang },
         createdAt: { timestampValue: new Date().toISOString() },
       } });
-      fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
+      // 2026-12-22: no answer within 30 seconds counts as not sent, so the button comes back with the address to write to. Before, it stayed grey.
+      var stop = window.AbortController ? new AbortController() : null;
+      if (stop) setTimeout(function () { stop.abort(); }, 30000);
+      fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: stop ? stop.signal : undefined })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           store('ub_ask_' + id, '1');
@@ -247,5 +250,24 @@
     } catch (x) { return null; }
   };
 
+  // 2026-12-22: the hotel pages carry no app.js, so a hotel that came from one of our letters was never seen there. This is the same anonymous page view app.js
+  // writes on every other page (/privacy: the campaign tag and the time), once per page and tab, only where a hotel form stands (its name starts with
+  // "for-hotels"), never from a browser that says it is automated or a crawler. Read with scripts/outreach_opens.py.
+  function seen() {
+    try {
+      if (navigator.webdriver || /bot|crawl|spider|headless|preview|scan|monitor|python|curl|wget|inspectiontool/i.test(navigator.userAgent || '')) return;
+      if (!document.querySelector('[data-ub-ask^="for-hotels"]') || document.querySelector('script[src*="/app.js"]')) return;
+      var page = location.pathname.replace(/^\/|\.html$|\/$/g, '').slice(0, 53), key = 'ub_hv_' + page;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      var from = (new URLSearchParams(location.search).get('o') || sessionStorage.getItem('ub_o') || 'none').slice(0, 19);
+      sessionStorage.setItem('ub_o', from);
+      fetch(URL.replace(/words$/, 'events'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ fields: {
+        type: { stringValue: 'page_view' }, source: { stringValue: 'hotel:' + page }, offer: { stringValue: from }, createdAt: { timestampValue: new Date().toISOString() },
+      } }) }).catch(function () {});
+    } catch (x) {}
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
+  seen();
 })();

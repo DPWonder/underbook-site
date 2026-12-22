@@ -103,7 +103,7 @@
       Is another site selling your rooms for less than you are?
     </h1>
     <p class="text-lg font-semibold text-ink mb-4">$39 a month for one hotel, $79 for up to 5 hotels under one manager, and $15 for each hotel more. The first report is free, and there is nothing to pay until you have read it.</p>
-    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, the same working day. Own site missing from the list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
+    <p id="fh-letter" class="hidden border border-stone-200 bg-white rounded-xl px-4 py-3 mb-6 text-base text-slate-700 leading-relaxed"><strong class="text-ink">Here from our letter?</strong> Your list for the four weekends is ready: every site and price Google showed. Reply to the letter, or write to <a href="mailto:hi@underbook.co?subject=Our%20hotel%27s%20list" class="underline text-ink">hi@underbook.co</a> with your hotel's name, and it comes free, by the next working day. Own site missing from the list? <a href="#see-it-through" class="underline text-ink">We see it through, and you pay only when it shows</a>.</p>
     <script>if (/[?&]o=hotels/.test(location.search)) document.getElementById('fh-letter').classList.remove('hidden');</script>
     <div class="flex flex-wrap items-center gap-3 mb-8">
       <a href="#first-report" class="inline-block px-5 py-3 rounded-xl bg-ink text-white font-semibold">Get the first report free</a>
@@ -205,7 +205,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=fe48b416a9';
+        s.src = '/check-inline.js?v=e0ee7c54b0';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -258,7 +258,7 @@
       <strong class="text-ink">At 176 of 566 independent US hotels (31%) it was not.</strong> On December 21, 2026 we looked up two January stays at each: booking sites had a price, and the hotel's own site was not one of the choices.
     </p>
     <p class="text-slate-600 leading-relaxed">
-      Google can list a hotel's own site there and charges nothing for it, once the hotel's booking system is connected to Google and sends it prices. The booking company may charge for that. The free report says whether yours is there on each weekend. If it is not, it says what to ask the company behind your booking page. <a href="/hotel-website-missing-from-google-hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check yours in a minute</a>.
+      Google can list a hotel's own site there and charges nothing for it, once the hotel's booking system is connected to Google and sends it prices. The booking company may charge for that. The free report says whether yours is there on each weekend. If it is not, it says what to ask the company behind your booking page. <a href="/hotel-website-missing-from-google-hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check yours in a minute</a>, and see <a href="/hotel-booking-systems-google-free-booking-links" class="text-ink underline decoration-accent decoration-2 underline-offset-2">how often each booking system's hotels are there</a>.
     </p>
   </section>
   <section id="see-it-through" class="px-6 pb-12 max-w-2xl mx-auto" style="scroll-margin-top:5rem">
@@ -268,7 +268,7 @@
         <strong class="text-ink">$99 once for one hotel, $199 once for up to 10 hotels of one owner.</strong> Nothing before, and nothing if your own site never shows.
       </p>
       <ol class="list-decimal pl-5 space-y-2 text-slate-700 leading-relaxed mb-4">
-        <li>We find out which company sends Google your prices, or should, and write the request for you to send to it. Only the hotel can order the connection, so we never ask for a login.</li>
+        <li>We find out which company sends Google your prices, or should, and write the request for you to send to it. Only the hotel can order the connection, so we never ask for a login. On some systems, innRoad for one, the hotel switches it on itself: then you get the steps, with your hotel's details filled in.</li>
         <li>We look at Google every working day and tell you the day your own site shows up.</li>
         <li>Once it stands there with a price on at least three of your next four weekends, you get a picture of Google's page and a card payment link. With several hotels, that has to be true at every one that was missing and has rooms on sale.</li>
       </ol>

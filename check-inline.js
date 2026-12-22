@@ -643,6 +643,21 @@
       var def = allIn && price != null ? 'All-in = taxes and fees as each site reports them; a resort or destination fee may be extra. ' : '';
       return head + line + def + 'Underbook checked ' + nSites + ' booking site' + (nSites === 1 ? '' : 's') + '. The link runs the check again with today’s prices.';
     }
+    function timed(u, o) {
+      if (!window.AbortController) return fetch(u, o || {});
+      var c = new AbortController(), m = { signal: c.signal };
+      for (var k in o || {}) m[k] = o[k];
+      setTimeout(function () { c.abort(); }, 75000);
+      return fetch(u, m);
+    }
+    function noAnswer() {
+      var next = $('noneNext');
+      $('stayMsg').textContent = next && next.isConnected
+        ? 'We could not get prices just now. Try again in a few minutes, or search this stay on a booking site below.'
+        : 'We could not get prices just now. Try again in a few minutes.';
+      $('result').classList.add('hidden');
+      noneShow(stay);
+    }
     async function run() {
       var hotel = $('hotel').value.trim(), checkIn = $('checkIn').value, checkOut = $('checkOut').value;
       var adults = Math.min(6, Math.max(1, parseInt($('adults').value, 10) || 2)), currency = $('currency').value;
@@ -666,7 +681,7 @@
         stay.pt = p.get('pt') || ''; // a shared link carries it only when this check was priced with it
         p.set('ref', refCat);
         p.set('ls', landNow()); // where the visit came from, one word (landNow above)
-        var r = await fetch(API + '/compare?' + p.toString());
+        var r = await timed(API + '/compare?' + p.toString());
         if (r.status === 429) {
           $('stayMsg').textContent = T('You have reached today’s limit of checks from this connection. Try again tomorrow, or add the free browser extension, which checks hotel pages as you browse.');
           $('result').classList.add('hidden');
@@ -682,7 +697,7 @@
             hotel.toLowerCase().indexOf(arrivalCity.toLowerCase()) < 0) {
           var withCity = hotel + ', ' + arrivalCity;
           p.set('hotel', withCity);
-          var r2 = await fetch(API + '/compare?' + p.toString());
+          var r2 = await timed(API + '/compare?' + p.toString());
           if (r2.ok) {
             var a2 = await r2.json();
             if (a2 && !a2.error && !a2.none && a2.consensus != null) { a = a2; hotel = withCity; stay.hotel = withCity; stay.pt = ''; $('hotel').value = withCity; }
@@ -701,19 +716,14 @@
             p.set('loc', town);
             if (town === townTyped) p.set('hotel', hotel.slice(0, cm).trim());
             try {
-              var r3 = await fetch(API + '/compare?' + p.toString());
+              var r3 = await timed(API + '/compare?' + p.toString());
               var a3 = await r3.json();
               if (r3.ok && a3 && !a3.error && !a3.none && a3.consensus != null) { r = r3; a = a3; stay.pt = ''; }
             } catch (e) { /* keep the first answer */ }
           }
         }
         if (!a || a.error || a.none || a.consensus == null) {
-          if (r.status >= 500) {
-            $('stayMsg').textContent = 'We could not get prices just now. Try again in a few minutes, or search this stay on a booking site below.';
-            $('result').classList.add('hidden');
-            noneShow(stay);
-            return;
-          }
+          if (r.status >= 500) { noAnswer(); return; }
           if (a && Array.isArray(a.suggestions) && a.suggestions.length) {
             var dymSugg = a.suggestions.slice(0, 3), dymPressed = false;
             $('stayMsg').innerHTML = T('We could not match that name exactly. Did you mean:') + ' ' + dymSugg.map(function (s, i) {
@@ -760,8 +770,7 @@
         try { history.replaceState(null, '', shareUrl(stay, false)); } catch (e) { /* ignore */ }
         render(a, a.currency || currency);
       } catch (err) {
-        $('stayMsg').textContent = 'Something went wrong. Try again in a moment.';
-        $('result').classList.add('hidden'); // the same reason as the daily limit above
+        noAnswer(); // the last result goes too, for the same reason as at the daily limit above
       } finally {
         $('checkBtn').disabled = false; $('checkBtn').textContent = 'Check every booking site';
         if (hadFocus && (!document.activeElement || document.activeElement === document.body)) { try { $('checkBtn').focus({ preventScroll: true }); } catch (x) { /* ignore */ } }

@@ -187,13 +187,6 @@
              under the answer on a phone, where the offer is not drawn. Filled by render() with each result, emptied by
              renderOther(); the guide pages' check box has no such block and keeps it at the top of its site list. -->
         <div id="bkNear" class="hidden mt-4"></div>
-        <!-- One question (2026-11-13, docs/USER_QUESTIONS.md): the week's one-tap question to the people who run a check, once
-             per visitor, English pages only. Empty and hidden here; the script (the "One question" block) fills it after the
-             first result and moves it with each result: on a result with prices directly under the install offer above (or,
-             where no offer is drawn for this visitor, directly under the answer, #verdict); at the end of X5's block
-             (#noneNext, after X40's offer) on a no-price result. It never touches #installCta or #noneInstall. Counted as
-             uq_view (half of it in the window for one second) and uq_1 to uq_4 (which button), nothing else. -->
-        <div id="uq" class="hidden mt-4 border border-stone-200 bg-stone-50 rounded-xl p-4"></div>
         <!-- Share this check (2026-10-01): right under the main button, above the long list, so it is in reach on a phone.
              The link carries the hotel, dates, adults and currency (never an email or a price paid) and runs the check again. -->
         <div id="shareRow" class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -864,7 +857,7 @@
 
     // Where the list of prices sits (2026-11-16, labelled-order; data/foreign/labelled_2026-11-16/walk): on a result priced
     // for another country (renderOther) the list is the answer, so it goes directly under the heading's note (#verdict),
-    // ahead of the install offer, the one question, the watch line and the phone card; every other result puts it back in
+    // ahead of the install offer, the watch line and the phone card; every other result puts it back in
     // its own place, just above the receipt line. The guide pages' box (check-inline.js) keeps its list in a closed
     // "See the price on each site" fold: on such a result the fold moves with it and is opened, and closed again on the
     // next result only if it was opened here.
@@ -1359,6 +1352,26 @@
       return head + line + def + 'Underbook checked ' + nSites + ' booking site' + (nSites === 1 ? '' : 's') + '. The link runs the check again with today’s prices.';
     }
 
+    // 2026-12-22: an answer that never comes must not hold the button for ever. After 75 seconds the request ends and the words say so (the list page has the
+    // same limit). Once an answer has been read, ending it does nothing.
+    function timed(u, o) {
+      if (!window.AbortController) return fetch(u, o || {});
+      var c = new AbortController(), m = { signal: c.signal };
+      for (var k in o || {}) m[k] = o[k];
+      setTimeout(function () { c.abort(); }, 75000);
+      return fetch(u, m);
+    }
+    // 2026-12-22: what a check without an answer says: the price service failed, there is no connection, or the limit above ran out. The two searches it
+    // names stand under it on this page; a guide's box has none (check-inline.js), so there the sentence ends earlier.
+    function noAnswer() {
+      var next = $('noneNext');
+      $('stayMsg').textContent = next && next.isConnected
+        ? 'We could not get prices just now. Try again in a few minutes, or search this stay on a booking site below.'
+        : 'We could not get prices just now. Try again in a few minutes.';
+      $('result').classList.add('hidden');
+      noneShow(stay);
+    }
+
     async function run() {
       var hotel = $('hotel').value.trim(), checkIn = $('checkIn').value, checkOut = $('checkOut').value;
       var adults = Math.min(6, Math.max(1, parseInt($('adults').value, 10) || 2)), currency = $('currency').value;
@@ -1388,7 +1401,7 @@
         stay.pt = p.get('pt') || ''; // a shared link carries it only when this check was priced with it
         p.set('ref', refCat);
         p.set('ls', landNow()); // where the visit came from, one word (landNow above)
-        var r = await fetch(API + '/compare?' + p.toString());
+        var r = await timed(API + '/compare?' + p.toString());
         if (r.status === 429) {
           $('stayMsg').textContent = T('You have reached today’s limit of checks from this connection. Try again tomorrow, or add the free browser extension, which checks hotel pages as you browse.');
           // 2026-12-14 (outside audit): `stay` is already the new hotel, and the last result's watch form uses it. The last
@@ -1409,7 +1422,7 @@
             hotel.toLowerCase().indexOf(arrivalCity.toLowerCase()) < 0) {
           var withCity = hotel + ', ' + arrivalCity;
           p.set('hotel', withCity);
-          var r2 = await fetch(API + '/compare?' + p.toString());
+          var r2 = await timed(API + '/compare?' + p.toString());
           if (r2.ok) {
             var a2 = await r2.json();
             if (a2 && !a2.error && !a2.none && a2.consensus != null) { a = a2; hotel = withCity; stay.hotel = withCity; stay.pt = ''; $('hotel').value = withCity; }
@@ -1434,7 +1447,7 @@
             // result from Google, the same name with loc=Las Vegas got 12 sites (2026-12-21).
             if (town === townTyped) p.set('hotel', hotel.slice(0, cm).trim());
             try {
-              var r3 = await fetch(API + '/compare?' + p.toString());
+              var r3 = await timed(API + '/compare?' + p.toString());
               var a3 = await r3.json();
               if (r3.ok && a3 && !a3.error && !a3.none && a3.consensus != null) { r = r3; a = a3; stay.pt = ''; }
             } catch (e) { /* keep the first answer */ }
@@ -1444,12 +1457,7 @@
           // 2026-11-22 (docs/owners/web-checks.md, floor F2): the price service itself did not answer (a 5xx: its search plan
           // refusing or out, or a fault). Until today this fell to the last line below, which says no booking site is publishing a
           // price: untrue, nothing was read. Now it says so, and the two searches for this stay (X5's block) are the way on.
-          if (r.status >= 500) {
-            $('stayMsg').textContent = 'We could not get prices just now. Try again in a few minutes, or search this stay on a booking site below.';
-            $('result').classList.add('hidden');
-            noneShow(stay);
-            return;
-          }
+          if (r.status >= 500) { noAnswer(); return; }
           // "Did you mean" (2026-09-26): on a no-match, the worker returns Google's top candidates (up to 3; since 2026-11-13
           // also from Google's last answer, webSuggest in worker.js). A press runs the check for that name, same dates and party.
           // Counted (docs/DID_YOU_MEAN_2026-11-13.md): dym_view when the buttons are drawn, dym_press when one is pressed by a
@@ -1507,8 +1515,7 @@
         try { history.replaceState(null, '', shareUrl(stay, false)); } catch (e) { /* ignore */ }
         render(a, a.currency || currency);
       } catch (err) {
-        $('stayMsg').textContent = 'Something went wrong. Try again in a moment.';
-        $('result').classList.add('hidden'); // the same reason as the daily limit above
+        noAnswer(); // the last result goes too, for the same reason as at the daily limit above
       } finally {
         $('checkBtn').disabled = false; $('checkBtn').textContent = 'Check every booking site';
         if (hadFocus && (!document.activeElement || document.activeElement === document.body)) { try { $('checkBtn').focus({ preventScroll: true }); } catch (x) { /* ignore */ } }
@@ -1751,7 +1758,7 @@
       // A booked watch is priced in the market and currency of this check (gl and the currency the prices came back in).
       if (isBooked) { req.booked = true; req.paidNight = paid; if (cancelBy) req.cancelBy = cancelBy; }
       try {
-        var r = await fetch(API + '/watch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+        var r = await timed(API + '/watch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
         var a = await r.json();
         if (!r.ok || a.error) {
           // The worker's booked-watch errors are sentences written for this box ("Free cancellation has already ended,
@@ -1850,138 +1857,6 @@
     render = function (a, cur) { preRender(a, cur); preTax(a, cur); };
     // ---- end before taxes ----
 
-    // ---- One question (2026-11-13, docs/USER_QUESTIONS.md) ----
-    // Each week one question to the people who run a check, under the result (#uq above). Shown after the first result of a
-    // page view, priced or not; once it has been seen (uqViewed below), never again in this browser for the same question
-    // (localStorage ub_uq holds the question's id; with no storage it is once per page view). English pages only (L10N is null), never from a browser that
-    // says it is automated (isAuto) or on the install welcome page's visit (it is installed). After a tap the buttons give way
-    // to one line; "Yes" (answer 1) adds the store link this visitor's offer uses: the X29 offer's own link as app.js routed it
-    // (Chrome, Edge Add-ons, Firefox Add-ons; utm_campaign=user_question), the App Store on an iPhone or iPad when app.js
-    // offers it there (window.ubAppStore 'ios'), Firefox Add-ons in Firefox for Android 142+; never in desktop Safari (no Mac
-    // version is offered) and none where no store can add it. Counted: uq_view (seen: uqViewed) and uq_<n> (the button, 1 to 4 in
-    // UQ.a's order), once per page view each; only {"ev": <name>} is sent. Written apart from the pieces
-    // scripts/answer_check_20261026.py lifts (it wraps render, renderOther and noneShow here), so the guide pages' box is
-    // unchanged. Next week: change UQ (a new id shows it again to everyone); the five event names stay.
-    var UQ = {
-      id: '2026-12-14',
-      q: 'One question, one tap: what would you want next for this stay?',
-      a: ['An email if the price drops', 'The same check for another date', 'Nothing, this was enough', 'Something else']
-    };
-    var uqBox = $('uq'), uqState = 0; // 0 not shown, 1 asked, 2 answered, 3 off for this page view
-    var uqOffer = ic && ic.querySelector ? ic.querySelector('a.ub-install') : null; // app.js rewrites it in place for Edge or Firefox
-    function uqStoreHref() {
-      var tag = function (h) {
-        try { var u = new URL(h); if (u.searchParams.get('utm_campaign')) u.searchParams.set('utm_campaign', 'user_question'); return u.toString(); } catch (x) { return h; }
-      };
-      try {
-        var ua = navigator.userAgent || '';
-        if (handheld) {
-          if (window.ubAppStore === 'ios') {
-            var as = document.querySelector('a[data-ub-appstore]');
-            return as ? as.href.split('?')[0] + '?ct=ios_user_question' : ''; // the phone card's App Store link (app.js holds the one switch)
-          }
-          var fx = ua.match(/\bFirefox\/(\d+)/);
-          if (/\bAndroid\b/.test(ua) && fx && Number(fx[1]) >= 142) {
-            var amo = document.querySelector('a[data-ub-amo]');
-            return amo ? tag(amo.href) : ''; // app.js's phone card link (UB_FIREFOX_ANDROID)
-          }
-          return '';
-        }
-        // Safari on a Mac: no store can add it there, and no Mac version is offered (app.js ubMacSafari's test).
-        // 2026-11-14: where app.js offers the Mac version (window.ubAppStore 'mac', live since 11/13), "Yes" links the App Store.
-        if (/\bMacintosh\b/.test(ua) && /\bVersion\/[\d.]+.*\bSafari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua)) {
-          return window.ubAppStore === 'mac' && uqOffer && /^https:\/\/apps\.apple\.com\/app\/id\d+/.test(uqOffer.href) ? uqOffer.href.split('?')[0] + '?ct=mac_user_question' : '';
-        }
-        if (!CAN_ADD || !uqOffer || !/^https:\/\/(chromewebstore\.google\.com|microsoftedge\.microsoft\.com|addons\.mozilla\.org)\//.test(uqOffer.href)) return '';
-        return tag(uqOffer.href);
-      } catch (x) { return ''; }
-    }
-    function uqDraw() {
-      uqBox.innerHTML = '<div role="group" aria-labelledby="uqQ"><p id="uqQ" class="text-sm font-semibold text-ink">' + esc(UQ.q) + '</p>' +
-        '<div id="uqBtns" class="mt-3 flex flex-wrap gap-2">' + UQ.a.map(function (t, i) {
-          return '<button type="button" data-uq="' + (i + 1) + '" class="inline-flex items-center text-sm font-semibold px-3.5 py-2 rounded-lg border border-stone-300 bg-white hover:border-ink transition">' + esc(t) + '</button>';
-        }).join('') + '</div>' +
-        '<p id="uqSaid" class="text-sm text-slate-700" role="status" aria-live="polite" tabindex="-1"></p></div>';
-    }
-    // A view counts only when it is seen: half of the block inside the window for one second (IntersectionObserver), then
-    // uq_view is sent and ub_uq stored. Until then a later page view asks again. Without IntersectionObserver: at draw.
-    var uqSeen = false, uqIO = null, uqTimer = 0;
-    function uqViewed() {
-      if (uqSeen) return;
-      uqSeen = true;
-      if (uqTimer) { clearTimeout(uqTimer); uqTimer = 0; }
-      if (uqIO) { uqIO.disconnect(); uqIO = null; }
-      try { localStorage.setItem('ub_uq', UQ.id); } catch (x) { /* no storage: once per page view */ }
-      wev('uq_view');
-    }
-    function uqWatch() {
-      if (!window.IntersectionObserver) { uqViewed(); return; }
-      uqIO = new IntersectionObserver(function (es) {
-        var e = es[es.length - 1];
-        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-          if (!uqTimer) uqTimer = setTimeout(function () { uqTimer = 0; if (uqBox && uqBox.isConnected && !uqBox.classList.contains('hidden')) uqViewed(); }, 1000);
-        } else if (uqTimer) { clearTimeout(uqTimer); uqTimer = 0; }
-      }, { threshold: [0, 0.5, 1] });
-      uqIO.observe(uqBox);
-    }
-    function uqAnswer(n) {
-      if (uqState !== 1) return;
-      uqState = 2;
-      uqViewed(); // a tap is a view, even inside the first second
-      wev('uq_' + n);
-      var had = uqBox.contains(document.activeElement), href = '';
-      var btns = $('uqBtns'); if (btns) btns.parentNode.removeChild(btns);
-      var said = $('uqSaid');
-      said.innerHTML = href ? 'It is free. Add it here: <a href="' + esc(href) + '" target="_blank" rel="noopener" data-uq-store="1" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">' + (/apps\.apple\.com/.test(href) ? 'Underbook for Safari on the App Store' : 'Underbook for ' + esc(BROWSER) + (/addons\.mozilla\.org/.test(href) && handheld ? ' for Android' : '')) + '</a>'
-        : 'Thank you. That is all.'; // 2026-11-14: a phone with no store gets the next step, not a dead end
-      said.classList.add('mt-1');
-      if (had) { var to = said.querySelector('a') || said; try { to.focus({ preventScroll: true }); } catch (x) { to.focus(); } }
-    }
-    function uqDrop() {
-      uqState = 3;
-      if (uqTimer) { clearTimeout(uqTimer); uqTimer = 0; }
-      if (uqIO) { uqIO.disconnect(); uqIO = null; }
-      uqBox.parentNode.removeChild(uqBox); uqBox = null;
-    }
-    function uqAfter(kind) {
-      if (!uqBox || uqState === 3) return;
-      if (uqState === 0) {
-        var seen = false;
-        try { seen = localStorage.getItem('ub_uq') === UQ.id; } catch (x) { /* no storage: once per page view */ }
-        if (L10N || isAuto || fromWelcome || seen) { uqDrop(); return; }
-        uqDraw();
-        uqState = 1;
-      } else if (uqState === 2) {
-        uqDrop(); return; // answered: a later result goes without it
-      }
-      // Where: a no-price result, at the end of X5's block (after X40's offer); a priced result, directly under the install
-      // offer when it is drawn for this visitor (#installCta, wherever X20 puts the share row), else directly under the
-      // answer (#verdict). A result priced for another country ('other', 2026-11-16 labelled-order): the list sits directly
-      // under #verdict there (listPlace), so with no offer drawn the question goes under the list, never above it.
-      if (kind === 'none') $('noneNext').appendChild(uqBox);
-      else {
-        var off = ic && ic.isConnected && ic.getClientRects().length ? ic : kind === 'other' ? $('sites') : $('verdict');
-        // X95: an iPhone's App Store card drawn directly under the answer stays there; the question goes under it.
-        if (off === $('verdict') && pl && pl.previousElementSibling === off && pl.getClientRects().length) off = pl;
-        // X152: the Booking.com line under the offer (or the answer) stays with it; the question goes under that line.
-        var bkq = $('bkNear');
-        if (kind !== 'other' && bkq && bkq.getClientRects().length && (off === ic || off === $('verdict') || off === pl)) off = bkq;
-        off.parentNode.insertBefore(uqBox, off.nextSibling);
-      }
-      uqBox.classList.remove('hidden');
-      if (uqState === 1 && !uqSeen && !uqIO) uqWatch();
-    }
-    if (uqBox) {
-      uqBox.addEventListener('click', function (e) {
-        var bt = e.target && e.target.closest ? e.target.closest('button[data-uq]') : null;
-        if (bt && e.isTrusted !== false) uqAnswer(Number(bt.getAttribute('data-uq')));
-      });
-      var uqRender = render, uqOther = renderOther, uqNone = noneShow;
-      render = function (a, cur) { uqRender(a, cur); uqAfter('price'); };
-      renderOther = function (a, cur) { uqOther(a, cur); uqAfter('other'); };
-      noneShow = function (st) { uqNone(st); uqAfter('none'); };
-    }
-    // ---- end one question ----
 
     // ---- One line where a lower price is shown (2026-11-30, the owner chat, on the operator's suggestion) ----
     // After a priced result that shows a lower price (X20's shared.lower, set by sharePush), /ask.js draws one question with
@@ -2016,8 +1891,8 @@
     // page; never after "Not now", in a window under 640px or on the welcome page's "installed" note):
     // 1. On a lower-price answer the share row and its note go back to where they sit on every other answer, above
     //    "Already booked" (X20's own read of 11/07 said so: 0 taps in 54+ lower-price answers). The offer is then directly
-    //    under the Open button on every priced answer, its button inside the first screen. X152's Booking.com line and the
-    //    one question stay right under the offer, as uqAfter() put them.
+    //    under the Open button on every priced answer, its button inside the first screen. X152's Booking.com line
+    //    stays right under the offer.
     // 2. On English pages the offer's first line says what the extension gives this visitor: this same answer on the hotel
     //    page, with no typing, on the four sites it names. X118's count line (answer 2 on) and X124's line (a visit that
     //    began at an AI assistant) keep their place as the first line; offerAfterGo() still rewrites it after a booking-site
@@ -2046,16 +1921,16 @@
     // (#phoneLink: the App Store line on an iPhone or iPad, the link to open on a computer elsewhere) sat inside #result,
     // which a no-price answer, or a check the search ration refused, keeps hidden, so such a visitor saw no way to install
     // at all while a computer got X40's offer in X5's block. It now moves into X5's block (#noneNext), after the two
-    // searches and above the one question; the next priced result moves it back (phoneShown). Counted as before
+    // searches; the next priced result moves it back (phoneShown). Counted as before
     // (phone_appstore_click, site_install). Written apart from the pieces scripts/answer_check_20261026.py lifts, so the
     // guide pages' box is unchanged.
     if (pl) {
       var x141None = noneShow;
       noneShow = function (st) {
         x141None(st);
-        var nn = $('noneNext'), u = $('uq');
+        var nn = $('noneNext');
         if (!nn || !pl) return;
-        if (u && u.parentNode === nn) nn.insertBefore(pl, u); else nn.appendChild(pl);
+        nn.appendChild(pl);
         if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
       };
     }

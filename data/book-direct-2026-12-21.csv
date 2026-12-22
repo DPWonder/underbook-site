@@ -24,7 +24,7 @@ Albuquerque,Spark by Hilton Albuquerque North I-25,chain,2027-01-29,2027-01-31,1
 Albuquerque,SpringHill Suites by Marriott Albuquerque University Area,chain,2027-01-29,2027-01-31,145,145,Expedia,141,Super.com,13
 Albuquerque,The Clyde Hotel,independent,2027-01-29,2027-01-31,245,263,Priceline,212,Kiwi.com,18
 Albuquerque,The Querque Hotel,independent,2027-01-29,2027-01-31,99,99,Agoda,84,Etrip.net,19
-Alexandria Virginia,Archer Hotel Old Town Alexandria,independent,2027-01-29,2027-01-31,198,171,Hotels.com,162,Etrip.net,18
+Alexandria Virginia,Archer Hotel Old Town Alexandria,group,2027-01-29,2027-01-31,198,171,Hotels.com,162,Etrip.net,18
 Alexandria Virginia,Candlewood Suites Alexandria West by IHG,chain,2027-01-29,2027-01-31,131,131,Booking.com,111,Traveluro,18
 Alexandria Virginia,Courtyard by Marriott Alexandria Old Town/Southwest,chain,2027-01-29,2027-01-31,149,149,Booking.com,130,Super.com,21
 Alexandria Virginia,"Crowne Plaza Crystal City-Washington, D.C. by IHG",chain,2027-01-29,2027-01-31,149,149,Agoda,110,Etrip.net,23
@@ -44,7 +44,7 @@ Amarillo,Comfort Inn & Suites Amarillo West Near Medical Center,chain,2027-01-29
 Amarillo,"Country Inn & Suites by Radisson, Amarillo I-40 West, TX",chain,2027-01-29,2027-01-31,114,114,Booking.com,95,Super.com,16
 Amarillo,Drury Inn & Suites Amarillo,chain,2027-01-29,2027-01-31,197,197,Booking.com,176,Hotelscombined.com,16
 Amarillo,Embassy Suites by Hilton Amarillo Downtown,chain,2027-01-29,2027-01-31,160,160,Expedia,139,Super.com,16
-Amarillo,Everhome Suites Amarillo West - Medical Center,independent,2027-01-29,2027-01-31,111,111,Booking.com,103,Hotels In America,9
+Amarillo,Everhome Suites Amarillo West - Medical Center,chain,2027-01-29,2027-01-31,111,111,Booking.com,103,Hotels In America,9
 Amarillo,Hilton Garden Inn Amarillo,chain,2027-01-29,2027-01-31,103,103,Booking.com,94,Super.com,16
 Amarillo,Holiday Inn Amarillo West Medical Center by IHG,chain,2027-01-29,2027-01-31,129,129,Booking.com,112,Traveluro,18
 Amarillo,Holiday Inn Express & Suites Amarillo West by IHG,chain,2027-01-29,2027-01-31,185,185,Booking.com,131,Super.com,14
@@ -75,7 +75,7 @@ Anaheim,SpringHill Suites by Marriott Anaheim Theme Park / Convention Area,chain
 Anaheim,"The Viv Hotel, Anaheim, a Tribute Portfolio Hotel",chain,2027-01-29,2027-01-31,383,396,Priceline,297,Super.com,17
 Anaheim,WorldMark Anaheim,chain,2027-01-29,2027-01-31,357,357,Expedia,289,Traveluro,18
 Anchorage,Baymont Inn & Suites by Wyndham Anchorage Airport,chain,2027-01-29,2027-01-31,105,105,Booking.com,75,Super.com,17
-Anchorage,Coast Inn at Lake Hood,independent,2027-01-29,2027-01-31,234,210,Booking.com,150,Super.com,14
+Anchorage,Coast Inn at Lake Hood,group,2027-01-29,2027-01-31,234,210,Booking.com,150,Super.com,14
 Anchorage,Comfort Suites Anchorage International Airport,chain,2027-01-29,2027-01-31,160,160,Expedia,146,Super.com,15
 Anchorage,Fairfield by Marriott Inn & Suites Anchorage Midtown,chain,2027-01-29,2027-01-31,201,201,Booking.com,201,Bluepillow.com,12
 Anchorage,Hampton Inn Anchorage,chain,2027-01-29,2027-01-31,189,189,Booking.com,183,Super.com,14
@@ -125,13 +125,13 @@ Asheville,Lantern Lodge Asheville Biltmore Village,independent,2027-01-29,2027-0
 Asheville,Renaissance Asheville Downtown Hotel,chain,2027-01-29,2027-01-31,162,162,Agoda,156,Hotels In America,19
 Aspen,Beyul Retreat,independent,2027-01-29,2027-01-31,341,295,Booking.com,298,Bluepillow.com,8
 Aspen,W Aspen,chain,2027-01-29,2027-01-31,3218,6724,Expedia,5502,Hotelscombined.com,15
-Aspen,White Elephant Aspen,independent,2027-01-29,2027-01-31,2241,1855,Hotels.com,1894,Etrip.net,12
+Aspen,White Elephant Aspen,group,2027-01-29,2027-01-31,2241,1855,Hotels.com,1894,Etrip.net,12
 Atlanta,Atlanta Marriott Marquis,chain,2027-01-29,2027-01-31,267,267,Agoda,173,Super.com,26
 Atlanta,Fairfield by Marriott Inn & Suites Atlanta Airport North,chain,2027-01-29,2027-01-31,129,129,Booking.com,104,Super.com,15
 Atlanta,Holiday Inn Express & Suites Atlanta Buckhead by IHG,chain,2027-01-29,2027-01-31,137,137,Booking.com,110,Super.com,21
 Atlanta,Hyatt House Atlanta/Downtown,chain,2027-01-29,2027-01-31,153,153,Agoda,124,Traveluro,23
 Atlanta,Hyatt Place Atlanta/Downtown,chain,2027-01-29,2027-01-31,143,143,Booking.com,122,Super.com,18
-Atlanta,Origin Hotel Atlanta,independent,2027-01-29,2027-01-31,142,142,Agoda,109,Super.com,20
+Atlanta,Origin Hotel Atlanta,group,2027-01-29,2027-01-31,142,142,Agoda,109,Super.com,20
 Atlanta,Red Roof PLUS+ Atlanta - Buckhead,chain,2027-01-29,2027-01-31,84,85,Booking.com,72,Super.com,23
 Atlanta,SpringHill Suites by Marriott Atlanta Buckhead,chain,2027-01-29,2027-01-31,158,135,Expedia,128,Super.com,14
 Atlanta,"The Candler Hotel Atlanta, Curio Collection by Hilton",chain,2027-01-29,2027-01-31,247,242,Expedia,231,Super.com,27
@@ -139,7 +139,7 @@ Atlanta,"The Connally Hotel Downtown Atlanta, an Ascend Collection Hotel",chain,
 Atlanta,The Westin Buckhead Atlanta,chain,2027-01-29,2027-01-31,183,193,Booking.com,135,trivago DEALS,15
 Atlanta,"The Westin Peachtree Plaza, Atlanta",chain,2027-01-29,2027-01-31,193,193,Agoda,132,trivago DEALS,25
 Atlantic City,Best Western Atlantic City Beach Block,chain,2027-01-29,2027-01-31,176,177,Booking.com,156,trivago DEALS,12
-Atlantic City,Borgata Hotel Casino & Spa,independent,2027-01-29,2027-01-31,245,245,Booking.com,186,Super.com,24
+Atlantic City,Borgata Hotel Casino & Spa,chain,2027-01-29,2027-01-31,245,245,Booking.com,186,Super.com,24
 Atlantic City,Caesars Atlantic City - A Caesars Rewards Destination,chain,2027-01-29,2027-01-31,285,290,Booking.com,236,Super.com,19
 Atlantic City,Courtyard by Marriott Atlantic City Beach Block,chain,2027-01-29,2027-01-31,176,176,Agoda,152,Super.com,18
 Atlantic City,Hard Rock Hotel & Casino Atlantic City,chain,2027-01-29,2027-01-31,495,443,Booking.com,399,Super.com,26
@@ -170,7 +170,7 @@ Austin,Omni Barton Creek Resort & Spa,chain,2027-01-29,2027-01-31,394,370,Agoda,
 Austin,Red Roof PLUS+ Austin South – Airport,chain,2027-01-29,2027-01-31,75,75,Booking.com,64,Hotels In America,19
 Austin,Sonesta Simply Suites Austin South,chain,2027-01-29,2027-01-31,75,75,Booking.com,67,Super.com,14
 Austin,SpringHill Suites by Marriott Austin Parmer/Tech Ridge,chain,2027-01-29,2027-01-31,101,101,Booking.com,88,Super.com,9
-Austin,Studio Haus East 6th Austin by Kasa,independent,2027-01-29,2027-01-31,145,130,Expedia,121,Super.com,7
+Austin,Studio Haus East 6th Austin by Kasa,group,2027-01-29,2027-01-31,145,130,Expedia,121,Super.com,7
 Austin,WoodSpring Suites Austin Northwest,chain,2027-01-29,2027-01-31,65,65,Booking.com,53,Super.com,13
 Baltimore,Candlewood Suites Baltimore - Inner Harbor by IHG,chain,2027-01-29,2027-01-31,203,203,Booking.com,166,Evendo,16
 Baltimore,Canopy by Hilton Baltimore Harbor Point,chain,2027-01-29,2027-01-31,237,237,Agoda,185,Traveluro,21
@@ -242,7 +242,7 @@ Birmingham,Ramada by Wyndham Birmingham Airport,chain,2027-01-29,2027-01-31,95,9
 Birmingham,Spark by Hilton Homewood Birmingham,chain,2027-01-29,2027-01-31,111,111,Booking.com,107,Super.com,13
 Birmingham,SpringHill Suites by Marriott Birmingham Downtown at UAB,chain,2027-01-29,2027-01-31,182,182,Booking.com,173,Super.com,12
 Birmingham,"The Kelly Birmingham, Tapestry Collection by Hilton",chain,2027-01-29,2027-01-31,185,185,Booking.com,155,HotelTonight.com,23
-Boise,Americas Best Value Inn & Suites Boise,independent,2027-01-29,2027-01-31,125,113,Booking.com,89,Super.com,7
+Boise,Americas Best Value Inn & Suites Boise,chain,2027-01-29,2027-01-31,125,113,Booking.com,89,Super.com,7
 Boise,Candlewood Suites Boise-Meridian by IHG,chain,2027-01-29,2027-01-31,127,129,Booking.com,105,Traveluro,13
 Boise,Comfort Inn & Suites Boise Airport,chain,2027-01-29,2027-01-31,143,143,Booking.com,121,Super.com,17
 Boise,Comfort Suites Airport,chain,2027-01-29,2027-01-31,121,121,Booking.com,112,Hotels In America,12
@@ -252,9 +252,9 @@ Boise,Hotel Renegade,independent,2027-01-29,2027-01-31,310,288,Trip.com,255,Etri
 Boise,Hyatt Place Boise/Towne Square,chain,2027-01-29,2027-01-31,110,109,Booking.com,96,Super.com,16
 Boise,Inn at 500 Capitol,independent,2027-01-29,2027-01-31,259,191,Expedia,191,Vio.com,11
 Boise,La Quinta Inn & Suites by Wyndham Boise Towne Square,chain,2027-01-29,2027-01-31,141,141,Booking.com,110,Super.com,17
-Boise,Oxford Suites Boise,independent,2027-01-29,2027-01-31,145,155,Expedia,149,Super.com,10
+Boise,Oxford Suites Boise,group,2027-01-29,2027-01-31,145,155,Expedia,149,Super.com,10
 Boise,Ramada by Wyndham Boise,chain,2027-01-29,2027-01-31,115,103,Priceline,79,Super.com,15
-Boise,Red Lion Hotel Boise Downtowner,independent,2027-01-29,2027-01-31,121,108,Booking.com,97,Super.com,17
+Boise,Red Lion Hotel Boise Downtowner,chain,2027-01-29,2027-01-31,121,108,Booking.com,97,Super.com,17
 Boston,Battery Wharf Hotel Boston Waterfront,independent,2027-01-29,2027-01-31,191,176,Priceline,170,Etrip.net,20
 Boston,Cambria Hotel Boston Downtown - Seaport,chain,2027-01-29,2027-01-31,166,166,Expedia,99,Vio.com,25
 Boston,Courtyard by Marriott Boston-South Boston,chain,2027-01-29,2027-01-31,143,143,Booking.com,129,Super.com,16
@@ -264,7 +264,7 @@ Boston,Hampton Inn & Suites Boston Crosstown Center,chain,2027-01-29,2027-01-31,
 Boston,Hyatt Place Boston / Seaport District,chain,2027-01-29,2027-01-31,245,221,Expedia,210,Super.com,18
 Boston,Ramada by Wyndham Boston,chain,2027-01-29,2027-01-31,128,128,Agoda,103,Super.com,24
 Boston,SpringHill Suites by Marriott Boston Logan Airport Revere Beach,chain,2027-01-29,2027-01-31,156,156,Booking.com,147,Super.com,16
-Boston,The Godfrey Hotel Boston,independent,2027-01-29,2027-01-31,158,204,Expedia,172,Super.com,18
+Boston,The Godfrey Hotel Boston,group,2027-01-29,2027-01-31,158,204,Expedia,172,Super.com,18
 Boston,The Revolution Hotel,independent,2027-01-29,2027-01-31,113,96,Trip.com,95,Super.com,26
 Boulder Colorado,Comfort Inn & Suites Boulder,chain,2027-01-29,2027-01-31,343,343,Booking.com,264,Super.com,16
 Boulder Colorado,DoubleTree by Hilton Hotel Denver - Westminster,chain,2027-01-29,2027-01-31,228,228,Booking.com,212,Super.com,15
@@ -291,10 +291,10 @@ Branson,Hyatt Vacation Club at The Lodges at Timber Ridge,chain,2027-01-29,2027-
 Branson,Quality Inn Branson - Hwy 76 Central,chain,2027-01-29,2027-01-31,59,59,Expedia,54,trivago DEALS,19
 Branson,The Ozarker Lodge,independent,2027-01-29,2027-01-31,158,147,Booking.com,182,Tripadvisor.com,11
 Branson,The Suites at Fall Creek,independent,2027-01-29,2027-01-31,122,115,Expedia,89,Hotelscombined.com,16
-Branson,Westgate Branson Woods Resort,independent,2027-01-29,2027-01-31,89,72,Booking.com,54,Reserving,22
+Branson,Westgate Branson Woods Resort,group,2027-01-29,2027-01-31,89,72,Booking.com,54,Reserving,22
 Breckenridge,Beaver Run Resort & Conference Center,independent,2027-01-29,2027-01-31,640,748,Expedia,631,Etrip.net,12
 Breckenridge,Grand Timber Lodge,independent,2027-01-29,2027-01-31,474,406,Hotels.com,390,Super.com,12
-Breckenridge,Gravity Haus Breckenridge,independent,2027-01-29,2027-01-31,727,818,Priceline,649,Super.com,15
+Breckenridge,Gravity Haus Breckenridge,group,2027-01-29,2027-01-31,727,818,Priceline,649,Super.com,15
 Breckenridge,"Hotel Alpenrock Breckenridge, Curio Collection by Hilton",chain,2027-01-29,2027-01-31,933,918,Hotels.com,677,Super.com,18
 Breckenridge,Hyatt Vacation Club at The Ranahan,chain,2027-01-29,2027-01-31,574,429,Expedia,379,Etrip.net,12
 Breckenridge,Marriott's Mountain Valley Lodge at Breckenridge,chain,2027-01-29,2027-01-31,486,486,Expedia,454,KAYAK.com,13
@@ -366,10 +366,10 @@ Charlotte,Four Points by Sheraton Charlotte - Pineville,chain,2027-01-29,2027-01
 Charlotte,Hampton Inn & Suites Charlotte/Pineville,chain,2027-01-29,2027-01-31,115,115,Booking.com,89,Super.com,18
 Charlotte,Holiday Inn Charlotte-Airport Conf Ctr by IHG,chain,2027-01-29,2027-01-31,148,148,Agoda,121,Super.com,15
 Charlotte,Hyatt Place Charlotte/Arrowood,chain,2027-01-29,2027-01-31,112,113,Agoda,88,Super.com,18
-Charlotte,Kasa Dilworth Charlotte,independent,2027-01-29,2027-01-31,383,348,Expedia,348,Travelocity.com,4
-Charlotte,Kasa Edison House Charlotte,independent,2027-01-29,2027-01-31,196,175,Expedia,162,Etrip.net,13
-Charlotte,Kasa FreeMoreWest Charlotte,independent,2027-01-29,2027-01-31,186,179,Expedia,166,Clicktrip.com,14
-Charlotte,Kasa at Cortland NoDa Charlotte,independent,2027-01-29,2027-01-31,247,195,Expedia,208,Clicktrip.com,10
+Charlotte,Kasa Dilworth Charlotte,group,2027-01-29,2027-01-31,383,348,Expedia,348,Travelocity.com,4
+Charlotte,Kasa Edison House Charlotte,group,2027-01-29,2027-01-31,196,175,Expedia,162,Etrip.net,13
+Charlotte,Kasa FreeMoreWest Charlotte,group,2027-01-29,2027-01-31,186,179,Expedia,166,Clicktrip.com,14
+Charlotte,Kasa at Cortland NoDa Charlotte,group,2027-01-29,2027-01-31,247,195,Expedia,208,Clicktrip.com,10
 Charlotte,Sheraton Charlotte Airport Hotel,chain,2027-01-29,2027-01-31,156,157,Booking.com,126,Super.com,14
 Charlotte,Sonesta Charlotte Lower South End,chain,2027-01-29,2027-01-31,153,153,Booking.com,121,Etrip.net,20
 Charlotte,"The Ballantyne, a Luxury Collection Hotel, Charlotte",chain,2027-01-29,2027-01-31,568,512,Booking.com,375,Super.com,26
@@ -401,13 +401,13 @@ Chattanooga,"The Read House Hotel, Downtown",independent,2027-01-29,2027-01-31,2
 Chattanooga,The Westin Chattanooga,chain,2027-01-29,2027-01-31,201,201,Agoda,187,Hotels In America,21
 Chattanooga,Tru by Hilton Chattanooga Hamilton Place,chain,2027-01-29,2027-01-31,99,99,Booking.com,95,Traveluro,13
 Chicago,Ambassador Gold Coast - The Chicago Hotel Collection,independent,2027-01-29,2027-01-31,92,70,Priceline,63,KAYAK.com,13
-Chicago,Arlo Chicago,independent,2027-01-29,2027-01-31,191,219,Booking.com,149,Super.com,20
+Chicago,Arlo Chicago,group,2027-01-29,2027-01-31,191,219,Booking.com,149,Super.com,20
 Chicago,Baymont by Wyndham Chicago/Calumet City,chain,2027-01-29,2027-01-31,137,134,Expedia,97,Super.com,13
 Chicago,Chicago Marriott Downtown Magnificent Mile,chain,2027-01-29,2027-01-31,268,268,Booking.com,234,Hotelscombined.com,24
 Chicago,DoubleTree by Hilton Hotel Chicago - Alsip,chain,2027-01-29,2027-01-31,129,129,Agoda,108,Super.com,26
 Chicago,DoubleTree by Hilton Hotel Chicago O'Hare Airport - Rosemont,chain,2027-01-29,2027-01-31,144,144,Agoda,135,Hotelscombined.com,26
 Chicago,"Fairmont Chicago, Millennium Park",chain,2027-01-29,2027-01-31,296,249,Expedia,220,Super.com,24
-Chicago,"HI Chicago, The J. Ira and Nicki Harris Family Hostel",independent,2027-01-29,2027-01-31,96,97,Booking.com,97,Hostelworld,11
+Chicago,"HI Chicago, The J. Ira and Nicki Harris Family Hostel",group,2027-01-29,2027-01-31,96,97,Booking.com,97,Hostelworld,11
 Chicago,Hampton Inn Chicago Downtown/N Loop/Michigan Ave,chain,2027-01-29,2027-01-31,146,146,Agoda,109,Hotelscombined.com,22
 Chicago,Hilton Chicago,chain,2027-01-29,2027-01-31,231,230,Agoda,181,KAYAK.com,27
 Chicago,Hilton Garden Inn Chicago Downtown Riverwalk,chain,2027-01-29,2027-01-31,211,140,Agoda,128,Super.com,21
@@ -419,16 +419,16 @@ Chicago,InterContinental Chicago Magnificent Mile by IHG,chain,2027-01-29,2027-0
 Chicago,Le Méridien Essex Chicago,chain,2027-01-29,2027-01-31,169,169,Agoda,119,Super.com,22
 Chicago,Loews Chicago Hotel,chain,2027-01-29,2027-01-31,332,333,Agoda,248,Hotelscombined.com,22
 Chicago,"Radisson Blu Aqua Hotel, Chicago",chain,2027-01-29,2027-01-31,275,280,Expedia,211,Super.com,19
-Chicago,Sentral Michigan Avenue Chicago Hotel,independent,2027-01-29,2027-01-31,232,187,Trip.com,176,Super.com,15
+Chicago,Sentral Michigan Avenue Chicago Hotel,group,2027-01-29,2027-01-31,232,187,Trip.com,176,Super.com,15
 Chicago,Sofitel Chicago Magnificent Mile,chain,2027-01-29,2027-01-31,264,290,Booking.com,222,Tripadvisor.com,24
-Chicago,"Staypineapple, An Iconic Hotel, The Loop Chicago",independent,2027-01-29,2027-01-31,226,216,Booking.com,184,Super.com,20
+Chicago,"Staypineapple, An Iconic Hotel, The Loop Chicago",group,2027-01-29,2027-01-31,226,216,Booking.com,184,Super.com,20
 Chicago,Swissotel Chicago,chain,2027-01-29,2027-01-31,260,225,Booking.com,151,Super.com,23
 Chicago,The Allegro Royal Sonesta Hotel Chicago Loop,chain,2027-01-29,2027-01-31,173,173,Agoda,144,Super.com,22
 Chicago,The Chicago Hotel Collection Magnificent Mile Hotel & Suites,independent,2027-01-29,2027-01-31,122,124,Expedia,121,Hotelscombined.com,20
 Chicago,The Chicago Hotel Collection River North,independent,2027-01-29,2027-01-31,119,102,Hotels.com,104,Etrip.net,12
-Chicago,"The Hoxton, Chicago",independent,2027-01-29,2027-01-31,302,260,Hotels.com,256,Etrip.net,20
+Chicago,"The Hoxton, Chicago",group,2027-01-29,2027-01-31,302,260,Hotels.com,256,Etrip.net,20
 Chicago,The Wade,independent,2027-01-29,2027-01-31,151,151,Agoda,134,trivago DEALS,28
-Chicago,Warwick Allerton - Chicago,independent,2027-01-29,2027-01-31,196,130,Trip.com,120,Super.com,23
+Chicago,Warwick Allerton - Chicago,group,2027-01-29,2027-01-31,196,130,Trip.com,120,Super.com,23
 Cincinnati,Comfort Inn & Suites Cincinnati Uptown Clifton,chain,2027-01-29,2027-01-31,122,122,Booking.com,106,Super.com,18
 Cincinnati,Courtyard by Marriott Cincinnati Covington,chain,2027-01-29,2027-01-31,133,140,Priceline,124,Super.com,11
 Cincinnati,Graduate by Hilton Cincinnati,chain,2027-01-29,2027-01-31,171,171,Agoda,151,Hotelscombined.com,23
@@ -463,12 +463,12 @@ Cleveland,La Quinta Inn & Suites by Wyndham Cleveland Airport West,chain,2027-01
 Cleveland,The Tudor Arms Hotel Cleveland - a DoubleTree by Hilton,chain,2027-01-29,2027-01-31,162,162,Booking.com,140,Super.com,20
 Cleveland,Tru by Hilton Cleveland Midtown,chain,2027-01-29,2027-01-31,182,181,Hotels.com,155,Traveluro,18
 Cleveland,Wyndham Independence,chain,2027-01-29,2027-01-31,77,77,Agoda,57,Super.com,18
-Cocoa Beach,Americas Best Value Inn Satellite Beach Melbourne,independent,2027-01-29,2027-01-31,80,81,Agoda,61,Super.com,12
+Cocoa Beach,Americas Best Value Inn Satellite Beach Melbourne,chain,2027-01-29,2027-01-31,80,81,Agoda,61,Super.com,12
 Cocoa Beach,Econo Lodge Cocoa Beach - near the Port,chain,2027-01-29,2027-01-31,176,167,Booking.com,150,Super.com,14
 Cocoa Beach,"Motel 6 Cocoa Beach, FL",chain,2027-01-29,2027-01-31,134,132,Booking.com,116,Etrip.net,25
 Cocoa Beach,Sea Aire Oceanfront Inn,independent,2027-01-29,2027-01-31,189,189,Agoda,189,Bluepillow.com,7
 Cocoa Beach,South Beach Inn,independent,2027-01-29,2027-01-31,223,234,Agoda,234,Bluepillow.com,9
-Cocoa Beach,Westgate Cocoa Beach Resort,independent,2027-01-29,2027-01-31,291,294,Agoda,243,Super.com,16
+Cocoa Beach,Westgate Cocoa Beach Resort,group,2027-01-29,2027-01-31,291,294,Agoda,243,Super.com,16
 Colorado Springs,Best Western Plus Peak Vista Inn & Suites,chain,2027-01-29,2027-01-31,91,91,Agoda,81,Traveluro,25
 Colorado Springs,"Cheyenne Mountain Resort, a Destination by Hyatt Hotel",chain,2027-01-29,2027-01-31,237,236,Booking.com,218,Super.com,12
 Colorado Springs,Colorado Springs Marriott,chain,2027-01-29,2027-01-31,130,130,Agoda,121,Hotelscombined.com,20
@@ -513,7 +513,7 @@ Dallas,Holiday Inn Dallas-Richardson by IHG,chain,2027-01-29,2027-01-31,85,85,Bo
 Dallas,La Quinta Inn & Suites by Wyndham Dallas - Addison Galleria,chain,2027-01-29,2027-01-31,94,94,Agoda,84,Etrip.net,16
 Dallas,La Quinta Inn & Suites by Wyndham Dallas - Wylie,chain,2027-01-29,2027-01-31,93,93,Booking.com,76,Etrip.net,20
 Dallas,"Lorenzo Hotel Dallas, Tapestry Collection by Hilton",chain,2027-01-29,2027-01-31,144,144,Booking.com,110,trivago DEALS,21
-Dallas,Mint House Dallas Downtown by Kasa,independent,2027-01-29,2027-01-31,262,230,Agoda,206,goseek.com,16
+Dallas,Mint House Dallas Downtown by Kasa,group,2027-01-29,2027-01-31,262,230,Agoda,206,goseek.com,16
 Dallas,Omni Dallas Hotel,chain,2027-01-29,2027-01-31,222,222,Booking.com,169,Super.com,23
 Dallas,Sonesta Simply Suites Dallas Galleria,chain,2027-01-29,2027-01-31,79,79,Agoda,72,Super.com,13
 Dallas,"The Statler Dallas, Curio Collection by Hilton",chain,2027-01-29,2027-01-31,275,278,Agoda,194,Super.com,23
@@ -530,13 +530,13 @@ Denver,Hampton Inn & Suites Denver Tech Center,chain,2027-01-29,2027-01-31,98,98
 Denver,Holiday Inn Express Denver Central - North by IHG,chain,2027-01-29,2027-01-31,116,123,Booking.com,97,Super.com,20
 Denver,Holiday Inn Express Denver Downtown by IHG,chain,2027-01-29,2027-01-31,133,133,Agoda,85,trivago DEALS,26
 Denver,Hotel Teatro,independent,2027-01-29,2027-01-31,270,239,Hotels.com,216,Super.com,22
-Denver,Kasa Union Station Denver,independent,2027-01-29,2027-01-31,207,179,Expedia,164,Super.com,12
+Denver,Kasa Union Station Denver,group,2027-01-29,2027-01-31,207,179,Expedia,164,Super.com,12
 Denver,"Motel 6 Denver, CO – Downtown",chain,2027-01-29,2027-01-31,86,82,Booking.com,75,Super.com,17
 Denver,Sonesta Denver Downtown,chain,2027-01-29,2027-01-31,155,155,Agoda,132,Traveluro,20
 Denver,Spark by Hilton Denver East I 70,chain,2027-01-29,2027-01-31,88,88,Agoda,74,Super.com,17
 Denver,Super 8 by Wyndham Denver Stapleton,chain,2027-01-29,2027-01-31,78,78,Booking.com,71,Hotelscombined.com,21
 Denver,The Source Hotel,independent,2027-01-29,2027-01-31,181,178,Hotels.com,183,Michelin Guide Hotels,20
-Denver,Warwick Denver,independent,2027-01-29,2027-01-31,206,203,Booking.com,154,trivago DEALS,18
+Denver,Warwick Denver,group,2027-01-29,2027-01-31,206,203,Booking.com,154,trivago DEALS,18
 Des Moines,AmericInn by Wyndham Des Moines Airport,chain,2027-01-29,2027-01-31,76,76,Booking.com,67,Hotels In America,11
 Des Moines,Baymont by Wyndham Des Moines North,chain,2027-01-29,2027-01-31,76,76,Booking.com,60,Super.com,6
 Des Moines,"Country Inn & Suites by Radisson, Des Moines West, IA",chain,2027-01-29,2027-01-31,108,108,Booking.com,100,trivago DEALS,14
@@ -550,7 +550,7 @@ Des Moines,Hyatt Place West Des Moines/Jordan Creek,chain,2027-01-29,2027-01-31,
 Des Moines,La Quinta Inn & Suites by Wyndham Des Moines West Clive,chain,2027-01-29,2027-01-31,93,93,Booking.com,77,Super.com,21
 Des Moines,La Quinta by Wyndham Altoona Des Moines,chain,2027-01-29,2027-01-31,111,111,Booking.com,84,Super.com,17
 Des Moines,Sleep Inn & Suites West Des Moines near Jordan Creek,chain,2027-01-29,2027-01-31,98,98,Booking.com,87,Super.com,21
-Des Moines,Stoney Creek Hotel Des Moines - Johnston,independent,2027-01-29,2027-01-31,133,118,Expedia,100,trivago DEALS,13
+Des Moines,Stoney Creek Hotel Des Moines - Johnston,group,2027-01-29,2027-01-31,133,118,Expedia,100,trivago DEALS,13
 Des Moines,Tru by Hilton Norwalk Des Moines,chain,2027-01-29,2027-01-31,120,111,Booking.com,109,Hotels In America,9
 Destin,Comfort Inn & Suites Destin near Henderson Beach,chain,2027-01-29,2027-01-31,61,61,Booking.com,52,Super.com,18
 Destin,Days Inn by Wyndham Destin,chain,2027-01-29,2027-01-31,59,59,Booking.com,59,Best Hotel Deals,14
@@ -605,7 +605,7 @@ Durham North Carolina,Hyatt House Raleigh / RDU / Brier Creek,chain,2027-01-29,2
 Durham North Carolina,Hyatt Place Durham/Southpoint,chain,2027-01-29,2027-01-31,153,153,Booking.com,126,Super.com,15
 Durham North Carolina,La Quinta Inn & Suites by Wyndham Raleigh Durham Airport,chain,2027-01-29,2027-01-31,102,93,Expedia,83,trivago DEALS,16
 Durham North Carolina,La Quinta Inn & Suites by Wyndham Raleigh/Durham Southpoint,chain,2027-01-29,2027-01-31,102,102,Booking.com,72,Super.com,16
-Durham North Carolina,Millennium Hotel Durham,independent,2027-01-29,2027-01-31,111,111,Agoda,85,Super.com,20
+Durham North Carolina,Millennium Hotel Durham,chain,2027-01-29,2027-01-31,111,111,Agoda,85,Super.com,20
 Durham North Carolina,Unscripted Durham - JDV by Hyatt,chain,2027-01-29,2027-01-31,141,141,Expedia,124,Traveluro,15
 El Paso,Embassy Suites by Hilton El Paso,chain,2027-01-29,2027-01-31,167,167,Booking.com,131,Hotelscombined.com,14
 El Paso,Hawthorn Extended Stay by Wyndham El Paso,chain,2027-01-29,2027-01-31,112,112,Booking.com,81,Super.com,12
@@ -657,7 +657,7 @@ Flagstaff,DoubleTree by Hilton Hotel Flagstaff,chain,2027-01-29,2027-01-31,141,1
 Flagstaff,Embassy Suites by Hilton Flagstaff,chain,2027-01-29,2027-01-31,138,137,Agoda,129,Hotelscombined.com,21
 Flagstaff,Hilton Garden Inn Flagstaff,chain,2027-01-29,2027-01-31,132,132,Booking.com,123,Hotelscombined.com,17
 Flagstaff,La Quinta Inn & Suites by Wyndham Flagstaff,chain,2027-01-29,2027-01-31,133,133,Booking.com,111,Hotels In America,17
-Flagstaff,Little America Hotel,independent,2027-01-29,2027-01-31,170,170,Booking.com,140,Super.com,25
+Flagstaff,Little America Hotel,group,2027-01-29,2027-01-31,170,170,Booking.com,140,Super.com,25
 Fort Lauderdale,B Ocean Resort Fort Lauderdale Beach,independent,2027-01-29,2027-01-31,416,372,Expedia,309,KAYAK.com,23
 Fort Lauderdale,Best Western Fort Lauderdale Airport/Cruise Port,chain,2027-01-29,2027-01-31,424,424,Booking.com,380,Super.com,23
 Fort Lauderdale,Courtyard by Marriott Fort Lauderdale Downtown,chain,2027-01-29,2027-01-31,379,379,Booking.com,379,Best Hotel Deals,14
@@ -670,7 +670,7 @@ Fort Lauderdale,Sea Club Resort,independent,2027-01-29,2027-01-31,260,260,Bookin
 Fort Lauderdale,Sheraton Suites Fort Lauderdale at Cypress Creek,chain,2027-01-29,2027-01-31,332,337,Agoda,295,Hotelscombined.com,22
 Fort Lauderdale,The Lauderdale Boutique Hotel,independent,2027-01-29,2027-01-31,342,321,Expedia,290,Super.com,13
 Fort Lauderdale,The Westin Fort Lauderdale,chain,2027-01-29,2027-01-31,262,262,Agoda,245,Hotelscombined.com,23
-Fort Myers,Americas Best Value Inn Ft. Myers,independent,2027-01-29,2027-01-31,100,90,Booking.com,65,trivago DEALS,12
+Fort Myers,Americas Best Value Inn Ft. Myers,chain,2027-01-29,2027-01-31,100,90,Booking.com,65,trivago DEALS,12
 Fort Myers,Baymont by Wyndham Fort Myers Central,chain,2027-01-29,2027-01-31,89,88,Expedia,59,Super.com,14
 Fort Myers,Courtyard by Marriott Fort Myers Cape Coral,chain,2027-01-29,2027-01-31,213,224,Booking.com,177,Super.com,14
 Fort Myers,Days Inn & Suites by Wyndham Fort Myers Near JetBlue Park,chain,2027-01-29,2027-01-31,154,154,Booking.com,132,Super.com,15
@@ -708,7 +708,7 @@ Fresno,Best Western Village Inn,chain,2027-01-29,2027-01-31,115,115,Booking.com,
 Fresno,Comfort Suites Fresno River Park,chain,2027-01-29,2027-01-31,161,161,Booking.com,132,Super.com,13
 Fresno,Days Inn by Wyndham Fresno South,chain,2027-01-29,2027-01-31,93,91,Expedia,72,Super.com,11
 Fresno,Home2 Suites by Hilton Fresno Northwest,chain,2027-01-29,2027-01-31,135,135,Booking.com,122,Super.com,15
-Fresno,HomeTowne Studios Fresno - West,independent,2027-01-29,2027-01-31,78,78,Booking.com,68,Evendo,15
+Fresno,HomeTowne Studios Fresno - West,chain,2027-01-29,2027-01-31,78,78,Booking.com,68,Evendo,15
 Fresno,La Quinta Inn & Suites by Wyndham Clovis CA,chain,2027-01-29,2027-01-31,159,155,Expedia,130,Super.com,19
 Fresno,La Quinta Inn by Wyndham Fresno Yosemite,chain,2027-01-29,2027-01-31,109,111,Booking.com,85,trivago DEALS,19
 Fresno,Ramada by Wyndham Fresno North,chain,2027-01-29,2027-01-31,96,96,Booking.com,90,Etrip.net,15
@@ -735,7 +735,7 @@ Gatlinburg,Glenstone Lodge,independent,2027-01-29,2027-01-31,134,134,Booking.com
 Gatlinburg,Super 8 by Wyndham Downtown Gatlinburg at Convention Center,chain,2027-01-29,2027-01-31,78,78,Booking.com,58,Super.com,16
 Gatlinburg,SureStay Plus by Best Western Gatlinburg,chain,2027-01-29,2027-01-31,127,127,Booking.com,82,Super.com,20
 Gatlinburg,The Greystone Lodge On The River,independent,2027-01-29,2027-01-31,209,193,Expedia,193,Travelocity.com,20
-Gatlinburg,Westgate Smoky Mountain Resort & Water Park,independent,2027-01-29,2027-01-31,155,137,Agoda,115,Super.com,21
+Gatlinburg,Westgate Smoky Mountain Resort & Water Park,group,2027-01-29,2027-01-31,155,137,Agoda,115,Super.com,21
 Gettysburg,Comfort Suites Near Gettysburg Battlefield Visitor Center,chain,2027-01-29,2027-01-31,88,88,Booking.com,80,Super.com,19
 Gettysburg,Days Inn by Wyndham Gettysburg,chain,2027-01-29,2027-01-31,76,76,Booking.com,62,Super.com,19
 Gettysburg,Hampton Inn Gettysburg,chain,2027-01-29,2027-01-31,112,112,Booking.com,104,Super.com,14
@@ -874,7 +874,7 @@ Huntsville Alabama,Comfort Suites Huntsville MidCity District at Research Park,c
 Huntsville Alabama,Courtyard by Marriott Huntsville University Drive,chain,2027-01-29,2027-01-31,138,138,Booking.com,137,Super.com,14
 Huntsville Alabama,Drury Inn & Suites Huntsville at the Space & Rocket Center,chain,2027-01-29,2027-01-31,146,146,Booking.com,131,KAYAK.com,16
 Huntsville Alabama,Element by Marriott Huntsville,chain,2027-01-29,2027-01-31,163,167,Booking.com,123,Super.com,10
-Huntsville Alabama,Everhome Suites Huntsville - Research Park,independent,2027-01-29,2027-01-31,100,100,Booking.com,93,Super.com,13
+Huntsville Alabama,Everhome Suites Huntsville - Research Park,chain,2027-01-29,2027-01-31,100,100,Booking.com,93,Super.com,13
 Huntsville Alabama,Hampton Inn Madison Huntsville Airport,chain,2027-01-29,2027-01-31,117,117,Booking.com,107,Super.com,12
 Huntsville Alabama,Holiday Inn Research Park,chain,2027-01-29,2027-01-31,119,119,Agoda,95,Super.com,17
 Huntsville Alabama,Home2 Suites by Hilton Madison Huntsville Airport,chain,2027-01-29,2027-01-31,139,138,Booking.com,134,Super.com,11
@@ -947,7 +947,7 @@ Kansas City,Hyatt Place Kansas City/Overland Park/Metcalf,chain,2027-01-29,2027-
 Kansas City,Kansas City Marriott Country Club Plaza,chain,2027-01-29,2027-01-31,212,217,Expedia,159,Super.com,13
 Kansas City,Orangewood Inn & Suites Kansas City Airport,independent,2027-01-29,2027-01-31,102,116,Expedia,116,Best Hotel Deals,11
 Kansas City,Sonesta Select Kansas City South Overland Park,chain,2027-01-29,2027-01-31,137,137,Expedia,108,Super.com,16
-Kansas City,Stoney Creek Hotel Kansas City - Independence,independent,2027-01-29,2027-01-31,189,170,Expedia,138,trivago DEALS,18
+Kansas City,Stoney Creek Hotel Kansas City - Independence,group,2027-01-29,2027-01-31,189,170,Expedia,138,trivago DEALS,18
 Kansas City,Wingate by Wyndham Kansas City,chain,2027-01-29,2027-01-31,102,95,Expedia,75,trivago DEALS,16
 Kauai,Banyan Harbor Resort,independent,2027-01-29,2027-01-31,300,284,Priceline,227,Super.com,10
 Kauai,Club Wyndham Bali Hai Villas,chain,2027-01-29,2027-01-31,413,413,Expedia,258,Super.com,17
@@ -956,12 +956,12 @@ Kauai,Hilton Garden Inn Kauai Wailua Bay,chain,2027-01-29,2027-01-31,281,281,Ago
 Kauai,Kaha Lani Resort,independent,2027-01-29,2027-01-31,325,420,Expedia,323,Super.com,11
 Kauai,Kauai Shores Hotel,independent,2027-01-29,2027-01-31,333,350,Booking.com,286,Super.com,19
 Kauai,Marriott's Kaua'i Beach Club,chain,2027-01-29,2027-01-31,512,512,Expedia,450,Super.com,14
-Kauai,OUTRIGGER Kauai Beach Resort & Spa,independent,2027-01-29,2027-01-31,429,440,Booking.com,343,Super.com,18
+Kauai,OUTRIGGER Kauai Beach Resort & Spa,group,2027-01-29,2027-01-31,429,440,Booking.com,343,Super.com,18
 Kauai,Plantation Hale Suites,independent,2027-01-29,2027-01-31,343,343,Booking.com,344,CheapTickets.com,6
 Kauai,Sheraton Kauai Coconut Beach Resort,chain,2027-01-29,2027-01-31,386,386,Booking.com,386,KAYAK.com,12
 Kauai,"THE ISO HOTEL, Trademark Collection by Wyndham",chain,2027-01-29,2027-01-31,231,231,Agoda,196,Super.com,23
 Kauai,The Westin Princeville Ocean Resort Villas,chain,2027-01-29,2027-01-31,483,483,Booking.com,483,Bluepillow.com,16
-Kennebunkport,AWOL Kennebunkport,independent,2027-01-29,2027-01-31,213,231,Expedia,228,Michelin Guide Hotels,12
+Kennebunkport,AWOL Kennebunkport,group,2027-01-29,2027-01-31,213,231,Expedia,228,Michelin Guide Hotels,12
 Kennebunkport,Holiday Inn Express Biddeford by IHG,chain,2027-01-29,2027-01-31,124,135,Agoda,119,Super.com,20
 Kennebunkport,Kennebunkport Captains Collection,independent,2027-01-29,2027-01-31,262,285,Expedia,281,Michelin Guide Hotels,17
 Kennebunkport,Kennebunkport Inn,independent,2027-01-29,2027-01-31,202,231,Agoda,195,Super.com,11
@@ -986,7 +986,7 @@ Key West,Fairfield by Marriott Inn & Suites Key West at The Keys Collection,chai
 Key West,Hampton Inn Key West,chain,2027-01-29,2027-01-31,492,525,Agoda,482,Super.com,20
 Key West,Hilton Garden Inn Key West / The Keys Collection,chain,2027-01-29,2027-01-31,533,657,Expedia,450,Super.com,11
 Key West,Margaritaville Beach House Key West,chain,2027-01-29,2027-01-31,529,537,Booking.com,480,Super.com,25
-Key West,Opal Key Resort & Marina,independent,2027-01-29,2027-01-31,647,725,Expedia,725,CheapTickets.com,9
+Key West,Opal Key Resort & Marina,group,2027-01-29,2027-01-31,647,725,Expedia,725,CheapTickets.com,9
 Key West,Parrot Key Hotel & Villas,independent,2027-01-29,2027-01-31,691,664,Expedia,432,Super.com,20
 Key West,Southernmost Beach Resort & Guesthouses,independent,2027-01-29,2027-01-31,729,729,Agoda,515,Super.com,23
 Knoxville,Baymont by Wyndham Knoxville/Cedar Bluff,chain,2027-01-29,2027-01-31,130,130,Booking.com,110,Super.com,15
@@ -1009,7 +1009,7 @@ Kona,Four Seasons Resort Hualalai,chain,2027-01-29,2027-01-31,2641,2641,Booking.
 Kona,Holiday Inn Express & Suites Kailua-Kona by IHG,chain,2027-01-29,2027-01-31,350,342,Expedia,281,Super.com,23
 Kona,Kona Coast Resort,independent,2027-01-29,2027-01-31,282,282,Expedia,191,trivago DEALS,21
 Kona,Manago Hotel and Restaurant,independent,2027-01-29,2027-01-31,78,,,78,Tripadvisor.com,4
-Kona,OUTRIGGER Kona Resort & Spa,independent,2027-01-29,2027-01-31,319,368,Agoda,281,Super.com,16
+Kona,OUTRIGGER Kona Resort & Spa,group,2027-01-29,2027-01-31,319,368,Agoda,281,Super.com,16
 Kona,Royal Kona Resort,independent,2027-01-29,2027-01-31,331,278,Booking.com,244,Super.com,20
 Laguna Beach,Casa Laguna Hotel & Spa,independent,2027-01-29,2027-01-31,741,560,Expedia,395,Super.com,17
 Laguna Beach,Casa Loma Beach Hotel,independent,2027-01-29,2027-01-31,586,602,Expedia,518,Super.com,18
@@ -1018,8 +1018,8 @@ Laguna Beach,Hyatt Regency Newport Beach,chain,2027-01-29,2027-01-31,350,350,Exp
 Laguna Beach,Laguna Beach House,independent,2027-01-29,2027-01-31,465,474,Booking.com,434,Super.com,23
 Laguna Beach,Laguna Cliffs Marriott Resort & Spa,chain,2027-01-29,2027-01-31,400,404,Agoda,367,Super.com,22
 Laguna Beach,Laguna Cove Hotel,independent,2027-01-29,2027-01-31,270,297,Expedia,235,Vio.com,11
-Laguna Beach,Laguna Surf Lodge by SCP Hotels,independent,2027-01-29,2027-01-31,559,532,Expedia,490,Super.com,9
-Laguna Beach,SCP Seven4One,independent,2027-01-29,2027-01-31,208,194,Hotels.com,170,Etrip.net,9
+Laguna Beach,Laguna Surf Lodge by SCP Hotels,group,2027-01-29,2027-01-31,559,532,Expedia,490,Super.com,9
+Laguna Beach,SCP Seven4One,group,2027-01-29,2027-01-31,208,194,Hotels.com,170,Etrip.net,9
 Laguna Beach,Sonesta Select Laguna Hills Irvine Spectrum,chain,2027-01-29,2027-01-31,130,128,Hotels.com,101,Hotelscombined.com,20
 Lake George,Comfort Inn & Suites Lake George,chain,2027-01-29,2027-01-31,131,131,Agoda,103,Super.com,18
 Lake George,Courtyard by Marriott Lake George,chain,2027-01-29,2027-01-31,210,210,Agoda,210,Bluepillow.com,14
@@ -1033,7 +1033,7 @@ Lake George,Travelodge by Wyndham Lake George NY,chain,2027-01-29,2027-01-31,84,
 Lake George,Wingate by Wyndham Lake George,chain,2027-01-29,2027-01-31,99,99,Booking.com,82,Super.com,14
 Lake Placid,Adirondack Spruce Lodge,independent,2027-01-29,2027-01-31,203,240,Booking.com,195,HotelTonight.com,12
 Lake Placid,Cambria Hotel Lake Placid - Lakeside Resort,chain,2027-01-29,2027-01-31,297,297,Agoda,235,Super.com,23
-Lake Placid,Eastwind Hotel - Lake Placid,independent,2027-01-29,2027-01-31,277,232,Agoda,224,trivago DEALS,13
+Lake Placid,Eastwind Hotel - Lake Placid,group,2027-01-29,2027-01-31,277,232,Agoda,224,trivago DEALS,13
 Lake Placid,Hampton Inn & Suites Lake Placid,chain,2027-01-29,2027-01-31,441,441,Booking.com,411,Super.com,22
 Lake Placid,High Peaks Resort,independent,2027-01-29,2027-01-31,400,360,Expedia,330,Super.com,15
 Lake Placid,Lake Placid Inn: Main Street,independent,2027-01-29,2027-01-31,604,604,Booking.com,604,Bluepillow.com,12
@@ -1041,7 +1041,7 @@ Lake Placid,Placid Bay Hotel,independent,2027-01-29,2027-01-31,194,254,Hotels.co
 Lake Placid,The Boha Hotel,independent,2027-01-29,2027-01-31,339,368,Hotels.com,371,Super.com,12
 Lake Placid,The Interlaken Inn & Restaurant,independent,2027-01-29,2027-01-31,306,277,Booking.com,250,trivago DEALS,8
 Lake Placid,Wolfjaw Lodge,independent,2027-01-29,2027-01-31,192,214,Hotels.com,218,HotelTonight.com,11
-Lake Tahoe,Basecamp Tahoe City,independent,2027-01-29,2027-01-31,414,383,Expedia,306,Super.com,13
+Lake Tahoe,Basecamp Tahoe City,group,2027-01-29,2027-01-31,414,383,Expedia,306,Super.com,13
 Lake Tahoe,Caesars Republic Lake Tahoe - A Caesars Rewards Destination,chain,2027-01-29,2027-01-31,418,418,Booking.com,217,Super.com,18
 Lake Tahoe,Harrah's Lake Tahoe - A Caesars Rewards Destination,chain,2027-01-29,2027-01-31,304,304,Expedia,235,Super.com,18
 Lake Tahoe,Hilton Vacation Club Lake Tahoe Resort South,chain,2027-01-29,2027-01-31,270,207,Expedia,207,CheapTickets.com,21
@@ -1052,7 +1052,7 @@ Lake Tahoe,Marriott's Timber Lodge,chain,2027-01-29,2027-01-31,490,489,Agoda,419
 Lake Tahoe,Station House Inn South Lake Tahoe,independent,2027-01-29,2027-01-31,185,192,Booking.com,179,Super.com,20
 Lake Tahoe,The Incline Lodge,independent,2027-01-29,2027-01-31,368,394,Expedia,408,Hotels In America,7
 Lake Tahoe,The Jeffrey Hotel,independent,2027-01-29,2027-01-31,196,185,Agoda,167,Super.com,17
-Lake Tahoe,evo Hotel Tahoe City,independent,2027-01-29,2027-01-31,412,390,Agoda,342,Super.com,13
+Lake Tahoe,evo Hotel Tahoe City,group,2027-01-29,2027-01-31,412,390,Agoda,342,Super.com,13
 Lancaster Pennsylvania,Candlewood Suites Lancaster West by IHG,chain,2027-01-29,2027-01-31,215,215,Booking.com,195,Super.com,15
 Lancaster Pennsylvania,Clarion Inn Strasburg - Lancaster,chain,2027-01-29,2027-01-31,84,84,Booking.com,80,Hotels In America,17
 Lancaster Pennsylvania,Comfort Suites Lancaster Amish Country,chain,2027-01-29,2027-01-31,137,137,Agoda,128,Super.com,17
@@ -1062,33 +1062,33 @@ Lancaster Pennsylvania,Days Inn by Wyndham Lancaster PA Dutch Country,chain,2027
 Lancaster Pennsylvania,Dutch Wonderland Inn,independent,2027-01-29,2027-01-31,195,165,Agoda,150,Super.com,11
 Lancaster Pennsylvania,Eden Resort & Suites,independent,2027-01-29,2027-01-31,222,211,Agoda,182,Super.com,21
 Lancaster Pennsylvania,Hampton Inn Lancaster,chain,2027-01-29,2027-01-31,199,199,Agoda,182,Super.com,16
-Lancaster Pennsylvania,HomeTowne Studios Lancaster,independent,2027-01-29,2027-01-31,112,112,Expedia,112,Best Hotel Deals,10
+Lancaster Pennsylvania,HomeTowne Studios Lancaster,chain,2027-01-29,2027-01-31,112,112,Expedia,112,Best Hotel Deals,10
 Lancaster Pennsylvania,Lancaster Inn and Suites - Hotel in Manheim PA,independent,2027-01-29,2027-01-31,276,224,Expedia,176,Super.com,10
 Lancaster Pennsylvania,Quality Inn Lancaster,chain,2027-01-29,2027-01-31,98,98,Booking.com,86,Super.com,16
 Lancaster Pennsylvania,Sleep Inn & Suites of Lancaster County,chain,2027-01-29,2027-01-31,122,123,Booking.com,110,Traveluro,22
 Lancaster Pennsylvania,Spark by Hilton Lancaster,chain,2027-01-29,2027-01-31,188,188,Booking.com,175,Hotelscombined.com,15
 Lancaster Pennsylvania,The Inn At Leola Village - A Historic Hotel of America,independent,2027-01-29,2027-01-31,270,203,Agoda,184,Super.com,16
 Lancaster Pennsylvania,Wyndham Lancaster Resort and Convention Center,chain,2027-01-29,2027-01-31,199,199,Agoda,149,Traveluro,24
-Las Vegas,ARIA Resort & Casino,independent,2027-01-29,2027-01-31,347,347,Booking.com,240,Etrip.net,23
+Las Vegas,ARIA Resort & Casino,chain,2027-01-29,2027-01-31,347,347,Booking.com,240,Etrip.net,23
 Las Vegas,Bellagio Hotel & Casino,chain,2027-01-29,2027-01-31,384,384,Expedia,325,Hotelscombined.com,22
 Las Vegas,Caesars Palace,chain,2027-01-29,2027-01-31,286,278,Booking.com,224,dealbase.com,25
 Las Vegas,Club Wyndham Desert Blue,chain,2027-01-29,2027-01-31,153,123,Trip.com,97,Super.com,23
 Las Vegas,Club Wyndham Grand Desert,chain,2027-01-29,2027-01-31,182,136,Agoda,114,Super.com,27
-Las Vegas,Excalibur Hotel & Casino,independent,2027-01-29,2027-01-31,78,78,Booking.com,64,Hotelscombined.com,25
-Las Vegas,Flamingo Las Vegas,independent,2027-01-29,2027-01-31,107,107,Agoda,85,Etrip.net,28
+Las Vegas,Excalibur Hotel & Casino,chain,2027-01-29,2027-01-31,78,78,Booking.com,64,Hotelscombined.com,25
+Las Vegas,Flamingo Las Vegas,chain,2027-01-29,2027-01-31,107,107,Agoda,85,Etrip.net,28
 Las Vegas,Hilton Grand Vacations Club on the Las Vegas Strip,chain,2027-01-29,2027-01-31,256,227,Expedia,200,Super.com,25
-Las Vegas,Luxor Hotel & Casino,independent,2027-01-29,2027-01-31,82,82,Booking.com,69,Hotelscombined.com,27
+Las Vegas,Luxor Hotel & Casino,chain,2027-01-29,2027-01-31,82,82,Booking.com,69,Hotelscombined.com,27
 Las Vegas,MGM Grand,chain,2027-01-29,2027-01-31,314,314,Agoda,265,Hotelscombined.com,22
-Las Vegas,Mandalay Bay,independent,2027-01-29,2027-01-31,149,149,Booking.com,101,KAYAK.com,25
+Las Vegas,Mandalay Bay,chain,2027-01-29,2027-01-31,149,149,Booking.com,101,KAYAK.com,25
 Las Vegas,Palms Casino Resort,independent,2027-01-29,2027-01-31,158,158,Agoda,144,Super.com,28
 Las Vegas,Park MGM Las Vegas,chain,2027-01-29,2027-01-31,233,233,Booking.com,174,KAYAK.com,18
-Las Vegas,Planet Hollywood Las Vegas Resort & Casino,independent,2027-01-29,2027-01-31,158,158,Booking.com,138,Reserving,29
+Las Vegas,Planet Hollywood Las Vegas Resort & Casino,chain,2027-01-29,2027-01-31,158,158,Booking.com,138,Reserving,29
 Las Vegas,Rio Hotel & Casino,independent,2027-01-29,2027-01-31,102,102,Booking.com,72,Super.com,23
-Las Vegas,The Cosmopolitan of Las Vegas,independent,2027-01-29,2027-01-31,528,528,Booking.com,396,Hotelscombined.com,19
-Las Vegas,Treasure Island TI Las Vegas Hotel – Handwritten Collection,independent,2027-01-29,2027-01-31,152,119,Expedia,101,Yescapade.com,13
-Las Vegas,Westgate Las Vegas Resort & Casino,independent,2027-01-29,2027-01-31,123,123,Agoda,66,Etrip.net,22
+Las Vegas,The Cosmopolitan of Las Vegas,chain,2027-01-29,2027-01-31,528,528,Booking.com,396,Hotelscombined.com,19
+Las Vegas,Treasure Island TI Las Vegas Hotel – Handwritten Collection,chain,2027-01-29,2027-01-31,152,119,Expedia,101,Yescapade.com,13
+Las Vegas,Westgate Las Vegas Resort & Casino,group,2027-01-29,2027-01-31,123,123,Agoda,66,Etrip.net,22
 Leavenworth,Blue Elk Inn,independent,2027-01-29,2027-01-31,275,268,Expedia,250,Etrip.net,12
-Leavenworth,FairBridge Inn & Suites Leavenworth,independent,2027-01-29,2027-01-31,204,184,Expedia,160,Traveluro,12
+Leavenworth,FairBridge Inn & Suites Leavenworth,group,2027-01-29,2027-01-31,204,184,Expedia,160,Traveluro,12
 Leavenworth,Hampton Inn & Suites Leavenworth,chain,2027-01-29,2027-01-31,269,269,Agoda,248,Super.com,27
 Leavenworth,Hotel Leavenworth,independent,2027-01-29,2027-01-31,309,344,Expedia,316,trivago DEALS,14
 Leavenworth,Hotel Pension Anna,independent,2027-01-29,2027-01-31,279,421,Booking.com,421,BusinessHotels.com,10
@@ -1097,7 +1097,7 @@ Leavenworth,La Quinta Inn And Suites By Wyndham Leavenworth,chain,2027-01-29,202
 Leavenworth,Obertal Inn,independent,2027-01-29,2027-01-31,261,295,Booking.com,281,Tripening Hotels,9
 Leavenworth,Sleeping Lady Mountain Resort & Spa,independent,2027-01-29,2027-01-31,335,354,Expedia,306,Super.com,25
 Leavenworth,Squirrel Tree Resort,independent,2027-01-29,2027-01-31,251,210,Agoda,196,trivago DEALS,16
-Lexington,21c Museum Hotel Lexington,independent,2027-01-29,2027-01-31,192,209,Booking.com,130,Super.com,26
+Lexington,21c Museum Hotel Lexington,group,2027-01-29,2027-01-31,192,209,Booking.com,130,Super.com,26
 Lexington,Clarion Hotel Conference Center Lexington North,chain,2027-01-29,2027-01-31,126,126,Agoda,96,Super.com,20
 Lexington,"Country Inn & Suites by Radisson, Lexington, KY",chain,2027-01-29,2027-01-31,110,110,Booking.com,92,Super.com,18
 Lexington,Embassy Suites by Hilton Lexington Green,chain,2027-01-29,2027-01-31,153,153,Booking.com,139,Super.com,20
@@ -1107,7 +1107,7 @@ Lexington,Holiday Inn Lexington - Hamburg by IHG,chain,2027-01-29,2027-01-31,98,
 Lexington,Hotel LEX - Hotel and Conference Center,independent,2027-01-29,2027-01-31,80,79,Priceline,75,Etrip.net,13
 Lexington,Hyatt Place Lexington,chain,2027-01-29,2027-01-31,110,109,Hotels.com,88,Super.com,19
 Lexington,Marriott Lexington Griffin Gate Golf Resort & Spa,chain,2027-01-29,2027-01-31,199,199,Expedia,195,Super.com,13
-Lexington,Origin Hotel Lexington,independent,2027-01-29,2027-01-31,157,156,Priceline,119,Super.com,22
+Lexington,Origin Hotel Lexington,group,2027-01-29,2027-01-31,157,156,Priceline,119,Super.com,22
 Lexington,Quality Inn Lexington -Horse Park,chain,2027-01-29,2027-01-31,103,103,Booking.com,93,Super.com,11
 Lexington,"The Campbell House Lexington, Curio Collection by Hilton",chain,2027-01-29,2027-01-31,130,130,Agoda,122,Super.com,19
 Little Rock,Comfort Inn & Suites Presidential,chain,2027-01-29,2027-01-31,123,122,Booking.com,108,Super.com,18
@@ -1147,12 +1147,12 @@ Los Angeles,Hyatt Regency Los Angeles International Airport,chain,2027-01-29,202
 Los Angeles,InterContinental Los Angeles Downtown by IHG,chain,2027-01-29,2027-01-31,398,397,Priceline,361,Hotelscombined.com,28
 Los Angeles,Omni Los Angeles Hotel at California Plaza,chain,2027-01-29,2027-01-31,269,268,Priceline,240,trivago DEALS,25
 Los Angeles,"Pasadena Inn at Old Town, Los Angeles",independent,2027-01-29,2027-01-31,156,167,Expedia,138,Etrip.net,19
-Los Angeles,STILE Downtown Los Angeles,independent,2027-01-29,2027-01-31,220,165,Expedia,144,goseek.com,25
+Los Angeles,STILE Downtown Los Angeles,group,2027-01-29,2027-01-31,220,165,Expedia,144,goseek.com,25
 Los Angeles,Sheraton Gateway Los Angeles Hotel,chain,2027-01-29,2027-01-31,162,162,Agoda,136,Super.com,26
 Los Angeles,Sonesta Los Angeles Airport LAX,chain,2027-01-29,2027-01-31,158,157,Expedia,139,Etrip.net,18
 Los Angeles,"Studio 6 Suites Los Angeles, CA - Los Angeles - LAX",chain,2027-01-29,2027-01-31,117,117,Agoda,107,Etrip.net,23
-Los Angeles,"The Hoxton, Downtown LA",independent,2027-01-29,2027-01-31,294,262,Hotels.com,211,Traveluro,17
-Los Angeles,The LINE LA,independent,2027-01-29,2027-01-31,270,268,Priceline,177,Prestigia.com,23
+Los Angeles,"The Hoxton, Downtown LA",group,2027-01-29,2027-01-31,294,262,Hotels.com,211,Traveluro,17
+Los Angeles,The LINE LA,group,2027-01-29,2027-01-31,270,268,Priceline,177,Prestigia.com,23
 Los Angeles,The Sojourn Los Angeles – Sherman Oaks,independent,2027-01-29,2027-01-31,220,105,Agoda,161,trivago DEALS,9
 Los Angeles,"The Wayfarer Downtown LA, Tapestry Collection by Hilton",chain,2027-01-29,2027-01-31,281,281,Agoda,181,trivago DEALS,24
 Louisville,City Express by Marriott Louisville Southeast,chain,2027-01-29,2027-01-31,93,94,Expedia,94,HomeToGo,7
@@ -1165,7 +1165,7 @@ Louisville,Microtel Inn & Suites by Wyndham Louisville East,chain,2027-01-29,202
 Louisville,Omni Louisville Hotel,chain,2027-01-29,2027-01-31,224,220,Priceline,209,Super.com,28
 Louisville,Radisson Hotel Louisville North,chain,2027-01-29,2027-01-31,90,90,Booking.com,74,Super.com,11
 Louisville,The Bellwether Hotel,independent,2027-01-29,2027-01-31,176,186,Booking.com,186,KAYAK.com,7
-Lubbock,Americas Best Value Inn Lubbock E,independent,2027-01-29,2027-01-31,78,78,Booking.com,59,Etrip.net,20
+Lubbock,Americas Best Value Inn Lubbock E,chain,2027-01-29,2027-01-31,78,78,Booking.com,59,Etrip.net,20
 Lubbock,Ashmore Inn & Suites,independent,2027-01-29,2027-01-31,91,79,Expedia,67,Super.com,12
 Lubbock,Best Western Plus Tech Medical Center Inn,chain,2027-01-29,2027-01-31,120,120,Booking.com,105,Super.com,16
 Lubbock,"Country Inn & Suites by Radisson, Lubbock Southwest, TX",chain,2027-01-29,2027-01-31,113,113,Booking.com,91,Super.com,13
@@ -1175,7 +1175,7 @@ Lubbock,Holiday Inn Express & Suites Lubbock South by IHG,chain,2027-01-29,2027-
 Lubbock,Holiday Inn Express & Suites Lubbock Southwest - Wolfforth by IHG,chain,2027-01-29,2027-01-31,100,100,Booking.com,80,Super.com,14
 Lubbock,Lubbock Regency Inn,independent,2027-01-29,2027-01-31,113,59,Expedia,52,HomeToGo,6
 Lubbock,Quality Inn & Suites Lubbock South,chain,2027-01-29,2027-01-31,88,88,Booking.com,66,Super.com,17
-Lubbock,Quality Suites Lubbock Southwest,independent,2027-01-29,2027-01-31,97,97,Booking.com,77,Super.com,15
+Lubbock,Quality Suites Lubbock Southwest,chain,2027-01-29,2027-01-31,97,97,Booking.com,77,Super.com,15
 Lubbock,Residence Inn by Marriott Lubbock Southwest,chain,2027-01-29,2027-01-31,171,166,Priceline,149,Super.com,12
 Lubbock,Staybridge Suites Lubbock South by IHG,chain,2027-01-29,2027-01-31,177,177,Booking.com,140,Super.com,20
 Lubbock,SureStay Plus by Best Western Lubbock Medical Center,chain,2027-01-29,2027-01-31,82,82,Booking.com,69,Super.com,15
@@ -1217,12 +1217,12 @@ Maui,Hilton Grand Vacations Club Maui Bay Villas,chain,2027-01-29,2027-01-31,494
 Maui,Hyatt Regency Maui Resort and Spa,chain,2027-01-29,2027-01-31,784,908,Hotels.com,698,Best Hotel Deals,21
 Maui,Kahana Beach Resort,independent,2027-01-29,2027-01-31,314,297,Expedia,206,Super.com,17
 Maui,Maui Coast Hotel,independent,2027-01-29,2027-01-31,369,331,Agoda,319,Super.com,16
-Maui,OUTRIGGER Kāʻanapali Beach Resort,independent,2027-01-29,2027-01-31,444,540,Booking.com,439,Super.com,16
+Maui,OUTRIGGER Kāʻanapali Beach Resort,group,2027-01-29,2027-01-31,444,540,Booking.com,439,Super.com,16
 Maui,The Mauian Hotel,independent,2027-01-29,2027-01-31,407,346,Expedia,304,trivago DEALS,14
 Maui,"The Ritz-Carlton Maui, Kapalua",chain,2027-01-29,2027-01-31,1137,1126,Agoda,810,Super.com,14
 Maui,"The Westin Maui Resort & Spa, Ka'anapali",chain,2027-01-29,2027-01-31,959,858,Agoda,653,Best Hotel Deals,17
 Maui,"Wailea Beach Resort - Marriott, Maui",chain,2027-01-29,2027-01-31,844,833,Priceline,663,Super.com,26
-Memphis,ARRIVE Memphis,independent,2027-01-29,2027-01-31,251,251,Booking.com,229,trivago DEALS,18
+Memphis,ARRIVE Memphis,group,2027-01-29,2027-01-31,251,251,Booking.com,229,trivago DEALS,18
 Memphis,Aloft by Marriott Memphis Downtown,chain,2027-01-29,2027-01-31,167,167,Agoda,166,Bluepillow.com,10
 Memphis,Best Western Plus Galleria Inn & Suites,chain,2027-01-29,2027-01-31,109,109,Booking.com,94,Etrip.net,16
 Memphis,Comfort Inn Memphis Downtown,chain,2027-01-29,2027-01-31,158,158,Agoda,130,Super.com,24
@@ -1245,7 +1245,7 @@ Miami,Holiday Inn Miami-International Airport by IHG,chain,2027-01-29,2027-01-31
 Miami,Hotel Indigo Miami Brickell by IHG,chain,2027-01-29,2027-01-31,518,574,Agoda,339,Super.com,22
 Miami,InterContinental Miami by IHG,chain,2027-01-29,2027-01-31,787,787,Booking.com,529,Super.com,19
 Miami,JW Marriott Miami,chain,2027-01-29,2027-01-31,740,959,Expedia,655,Super.com,21
-Miami,Kasa Wynwood Miami,independent,2027-01-29,2027-01-31,412,360,Expedia,360,Bluepillow.com,7
+Miami,Kasa Wynwood Miami,group,2027-01-29,2027-01-31,412,360,Expedia,360,Bluepillow.com,7
 Miami,Kompose Boutique Hotel Miami Airport,independent,2027-01-29,2027-01-31,286,286,Agoda,286,Etrip.net,17
 Miami,La Quinta Inn & Suites by Wyndham Miami Airport East,chain,2027-01-29,2027-01-31,248,248,Agoda,201,trivago DEALS,31
 Miami,Metropole Suites South Beach,independent,2027-01-29,2027-01-31,546,546,Agoda,442,Reserving,17
@@ -1274,7 +1274,7 @@ Minneapolis,Hilton Minneapolis,chain,2027-01-29,2027-01-31,167,167,Agoda,130,Sup
 Minneapolis,Holiday Inn Express & Suites Eden Prairie - Minnetonka by IHG,chain,2027-01-29,2027-01-31,110,110,Booking.com,91,Super.com,22
 Minneapolis,Holiday Inn Express & Suites Minneapolis-Dwtn (Conv Ctr) by IHG,chain,2027-01-29,2027-01-31,293,293,Booking.com,233,Super.com,22
 Minneapolis,Hyatt Place Minneapolis/Downtown,chain,2027-01-29,2027-01-31,221,199,Booking.com,189,trivago DEALS,23
-Minneapolis,Kasa Bryn Mawr Minneapolis,independent,2027-01-29,2027-01-31,350,322,Expedia,315,Clicktrip.com,7
+Minneapolis,Kasa Bryn Mawr Minneapolis,group,2027-01-29,2027-01-31,350,322,Expedia,315,Clicktrip.com,7
 Minneapolis,Radisson RED Minneapolis Downtown,chain,2027-01-29,2027-01-31,233,248,Agoda,204,Super.com,22
 Minneapolis,"The Lofton Hotel Minneapolis, Tapestry Collection by Hilton",chain,2027-01-29,2027-01-31,295,314,Expedia,291,Hotelscombined.com,27
 Minneapolis,The Royal Sonesta Minneapolis Downtown,chain,2027-01-29,2027-01-31,201,201,Agoda,154,trivago DEALS,18
@@ -1283,10 +1283,10 @@ Moab,Adventure Inn Moab,independent,2027-01-29,2027-01-31,60,55,Expedia,51,Super
 Moab,Days Inn by Wyndham Moab,chain,2027-01-29,2027-01-31,67,68,Booking.com,55,Super.com,19
 Moab,Element by Marriott Moab,chain,2027-01-29,2027-01-31,103,104,Agoda,103,Bluepillow.com,14
 Moab,Fairfield by Marriott Inn & Suites Moab,chain,2027-01-29,2027-01-31,115,114,Expedia,114,Best Hotel Deals,15
-Moab,Gravity Haus Moab,independent,2027-01-29,2027-01-31,93,78,Expedia,80,Super.com,9
+Moab,Gravity Haus Moab,group,2027-01-29,2027-01-31,93,78,Expedia,80,Super.com,9
 Moab,Holiday Inn Express & Suites Moab by IHG,chain,2027-01-29,2027-01-31,101,101,Agoda,80,Super.com,18
 Moab,Hyatt Place Moab,chain,2027-01-29,2027-01-31,98,98,Booking.com,86,Super.com,15
-Moab,Quality Suites Moab near Arches National Park,independent,2027-01-29,2027-01-31,70,71,Booking.com,63,Super.com,21
+Moab,Quality Suites Moab near Arches National Park,chain,2027-01-29,2027-01-31,70,71,Booking.com,63,Super.com,21
 Moab,SpringHill Suites by Marriott Moab,chain,2027-01-29,2027-01-31,124,124,Expedia,117,Super.com,12
 Moab,Wingate by Wyndham Moab,chain,2027-01-29,2027-01-31,85,85,Agoda,58,Super.com,21
 Moab,voco Moab by IHG,chain,2027-01-29,2027-01-31,94,89,Priceline,75,Super.com,16
@@ -1340,7 +1340,7 @@ Nantucket,Martin House Inn,independent,2027-01-29,2027-01-31,176,184,Booking.com
 Nantucket,The Nantucket Hotel & Resort,independent,2027-01-29,2027-01-31,2335,2335,Booking.com,2335,HomeToGo,6
 Nantucket,The Nantucket Inn,independent,2027-01-29,2027-01-31,232,205,Hotels.com,191,Super.com,13
 Napa,"Andaz Napa, by Hyatt",chain,2027-01-29,2027-01-31,480,484,Booking.com,396,Etrip.net,22
-Napa,Archer Hotel Napa,independent,2027-01-29,2027-01-31,340,340,Booking.com,307,Etrip.net,25
+Napa,Archer Hotel Napa,group,2027-01-29,2027-01-31,340,340,Booking.com,307,Etrip.net,25
 Napa,Blackbird Inn and Finch Guest House,independent,2027-01-29,2027-01-31,247,247,Booking.com,208,Super.com,9
 Napa,DoubleTree by Hilton Napa Valley American Canyon,chain,2027-01-29,2027-01-31,119,119,Agoda,97,Super.com,19
 Napa,Hawthorn Suites by Wyndham Napa Valley,chain,2027-01-29,2027-01-31,120,120,Booking.com,98,Etrip.net,17
@@ -1357,14 +1357,14 @@ Nashville,Grand Hyatt Nashville,chain,2027-01-29,2027-01-31,481,436,Hotels.com,3
 Nashville,Holiday Inn Express & Suites Nashville Southeast - Antioch by IHG,chain,2027-01-29,2027-01-31,153,153,Booking.com,125,Super.com,25
 Nashville,Holiday Inn Nashville-Vanderbilt (Dwtn) by IHG,chain,2027-01-29,2027-01-31,141,141,Booking.com,111,Super.com,20
 Nashville,Homewood Suites by Hilton Nashville-Downtown,chain,2027-01-29,2027-01-31,318,318,Booking.com,250,Hotelscombined.com,20
-Nashville,Knights Inn Nashville,independent,2027-01-29,2027-01-31,96,97,Agoda,78,Super.com,16
+Nashville,Knights Inn Nashville,chain,2027-01-29,2027-01-31,96,97,Agoda,78,Super.com,16
 Nashville,La Quinta Inn & Suites by Wyndham Goodlettsville - Nashville,chain,2027-01-29,2027-01-31,117,117,Booking.com,96,Hotelscombined.com,18
 Nashville,La Quinta Inn & Suites by Wyndham Nashville Airport,chain,2027-01-29,2027-01-31,138,138,Booking.com,101,Super.com,20
 Nashville,La Quinta Inn by Wyndham Nashville South,chain,2027-01-29,2027-01-31,116,116,Booking.com,81,Super.com,18
 Nashville,Loews Nashville Hotel at Vanderbilt Plaza,chain,2027-01-29,2027-01-31,352,352,Booking.com,298,Super.com,27
 Nashville,Omni Nashville Hotel,chain,2027-01-29,2027-01-31,920,752,Priceline,708,Etrip.net,19
 Nashville,Sleep Inn Nashville near Percy Priest Lake,chain,2027-01-29,2027-01-31,125,125,Booking.com,103,Super.com,15
-Nashville,Sports Illustrated Resorts Nashville,independent,2027-01-29,2027-01-31,218,207,Agoda,195,HotelTonight.com,9
+Nashville,Sports Illustrated Resorts Nashville,group,2027-01-29,2027-01-31,218,207,Agoda,195,HotelTonight.com,9
 Nashville,"The Nashville Reserve, by Oliver",independent,2027-01-29,2027-01-31,179,155,Agoda,152,Etrip.net,15
 Nashville,The Westin Nashville,chain,2027-01-29,2027-01-31,433,476,Agoda,409,Super.com,22
 Nashville,Virgin Hotels Nashville,chain,2027-01-29,2027-01-31,289,280,Expedia,262,Super.com,21
@@ -1422,7 +1422,7 @@ Niagara Falls New York,Hampton Inn Niagara Falls,chain,2027-01-29,2027-01-31,125
 Niagara Falls New York,Hampton Inn Niagara Falls/Blvd,chain,2027-01-29,2027-01-31,113,113,Booking.com,104,Super.com,18
 Niagara Falls New York,"Holiday Inn Express & Suites Niagara Falls, an IHG Hotel",chain,2027-01-29,2027-01-31,83,83,Booking.com,74,Hotels In America,21
 Niagara Falls New York,Hyatt Place Niagara Falls,chain,2027-01-29,2027-01-31,135,135,Agoda,106,Super.com,23
-Niagara Falls New York,Quality Hotel & Suites At The Falls,independent,2027-01-29,2027-01-31,111,96,Priceline,92,Super.com,15
+Niagara Falls New York,Quality Hotel & Suites At The Falls,chain,2027-01-29,2027-01-31,111,96,Priceline,92,Super.com,15
 Niagara Falls New York,Sheraton Niagara Falls,chain,2027-01-29,2027-01-31,142,142,Agoda,128,Super.com,21
 Niagara Falls New York,Wingate by Wyndham Niagara Falls,chain,2027-01-29,2027-01-31,89,89,Agoda,73,Super.com,24
 Niagara Falls New York,Wyndham Garden at Niagara Falls,chain,2027-01-29,2027-01-31,182,162,Booking.com,112,Evendo,18
@@ -1475,7 +1475,7 @@ Omaha,TownePlace Suites by Marriott Omaha West,chain,2027-01-29,2027-01-31,105,1
 Omaha,Wyndham Omaha/West Dodge,chain,2027-01-29,2027-01-31,64,63,Expedia,58,KAYAK.com,20
 Orlando,"Castle Hotel, Autograph Collection",chain,2027-01-29,2027-01-31,200,200,Agoda,162,Tripadvisor.com,26
 Orlando,Clarion Inn & Suites Across From Universal Orlando Resort,chain,2027-01-29,2027-01-31,112,112,Agoda,99,Super.com,22
-Orlando,"Coco Key Resort, an Ascend Collection Resort",independent,2027-01-29,2027-01-31,180,180,Hotels.com,107,Super.com,13
+Orlando,"Coco Key Resort, an Ascend Collection Resort",chain,2027-01-29,2027-01-31,180,180,Hotels.com,107,Super.com,13
 Orlando,Courtyard by Marriott across Universal Orlando,chain,2027-01-29,2027-01-31,151,151,Agoda,106,Etrip.net,21
 Orlando,Days Inn by Wyndham Orlando Conv. Center/International Dr,chain,2027-01-29,2027-01-31,102,102,Booking.com,82,Super.com,16
 Orlando,DoubleTree by Hilton Hotel at the Entrance to Universal Orlando,chain,2027-01-29,2027-01-31,132,131,Expedia,104,Hotelscombined.com,28
@@ -1488,10 +1488,10 @@ Orlando,Hyatt House Orlando Airport,chain,2027-01-29,2027-01-31,338,338,Booking.
 Orlando,Hyatt Place across from Universal Orlando Resort™,chain,2027-01-29,2027-01-31,195,195,Agoda,169,Traveluro,28
 Orlando,Hyatt Regency Orlando,chain,2027-01-29,2027-01-31,357,357,Agoda,296,Etrip.net,30
 Orlando,Marriott's Grande Vista,chain,2027-01-29,2027-01-31,146,146,Agoda,130,trivago DEALS,21
-Orlando,Renaissance Orlando at SeaWorld®,independent,2027-01-29,2027-01-31,306,306,Agoda,235,Hotels In America,22
+Orlando,Renaissance Orlando at SeaWorld®,chain,2027-01-29,2027-01-31,306,306,Agoda,235,Hotels In America,22
 Orlando,Rosen Plaza Hotel,independent,2027-01-29,2027-01-31,208,207,Priceline,160,trivago DEALS,25
 Orlando,Staybridge Suites Orlando at Seaworld by IHG,chain,2027-01-29,2027-01-31,222,222,Agoda,159,Super.com,20
-Orlando,Westgate Lakes Resort & Spa,independent,2027-01-29,2027-01-31,124,115,Agoda,106,Hotels In America,16
+Orlando,Westgate Lakes Resort & Spa,group,2027-01-29,2027-01-31,124,115,Agoda,106,Hotels In America,16
 Orlando,Wyndham I-Drive Avanti Resort & Conference Center,chain,2027-01-29,2027-01-31,90,90,Agoda,84,Hotelscombined.com,25
 Palm Springs,Hilton Vacation Club Palm Canyon Palm Springs,chain,2027-01-29,2027-01-31,555,565,Expedia,561,Bluepillow.com,18
 Palm Springs,Mykonos Desert Suites,independent,2027-01-29,2027-01-31,297,237,Hotels.com,253,müv AI,5
@@ -1499,7 +1499,7 @@ Palm Springs,Palm Mountain Resort & Spa,independent,2027-01-29,2027-01-31,647,72
 Palm Springs,The Palm Springs Hotel,independent,2027-01-29,2027-01-31,562,544,Booking.com,526,Etrip.net,19
 Palm Springs,WorldMark Cathedral City,chain,2027-01-29,2027-01-31,285,285,Agoda,194,Hotels In America,9
 Panama City Beach,Club Wyndham Panama City Beach,chain,2027-01-29,2027-01-31,167,125,Booking.com,123,trivago DEALS,17
-Panama City Beach,Everhome Suites Panama City Beach - 30A,independent,2027-01-29,2027-01-31,75,75,Agoda,67,Super.com,13
+Panama City Beach,Everhome Suites Panama City Beach - 30A,chain,2027-01-29,2027-01-31,75,75,Agoda,67,Super.com,13
 Panama City Beach,Holiday Inn Express & Suites Panama City Beach - Beachfront by IHG,chain,2027-01-29,2027-01-31,163,163,Agoda,141,Super.com,20
 Panama City Beach,Margaritaville Beach Cottage Resort Panama City Beach,chain,2027-01-29,2027-01-31,332,332,Agoda,332,Travelocity.com,4
 Panama City Beach,The Flamingo Hotel and Tower,independent,2027-01-29,2027-01-31,100,104,Expedia,112,Reserving,5
@@ -1556,8 +1556,8 @@ Portland,Embassy Suites by Hilton Portland Downtown,chain,2027-01-29,2027-01-31,
 Portland,Heathman Hotel,independent,2027-01-29,2027-01-31,210,198,Expedia,162,Super.com,15
 Portland,La Quinta Inn & Suites by Wyndham Portland Airport,chain,2027-01-29,2027-01-31,104,103,Priceline,89,Super.com,20
 Portland,"The Benson Portland, Curio Collection by Hilton",chain,2027-01-29,2027-01-31,211,208,Priceline,168,Super.com,22
-Portland,The Clyde Hotel Portland by Kasa,independent,2027-01-29,2027-01-31,110,106,Trip.com,105,Clicktrip.com,19
-Portland,"The Hoxton, Portland",independent,2027-01-29,2027-01-31,162,145,Expedia,128,Super.com,22
+Portland,The Clyde Hotel Portland by Kasa,group,2027-01-29,2027-01-31,110,106,Trip.com,105,Clicktrip.com,19
+Portland,"The Hoxton, Portland",group,2027-01-29,2027-01-31,162,145,Expedia,128,Super.com,22
 Portland,The Royal Sonesta Portland Downtown,chain,2027-01-29,2027-01-31,154,156,Booking.com,131,Etrip.net,22
 Portland Maine,Aloft by Marriott Portland Downtown Waterfront ME,chain,2027-01-29,2027-01-31,112,116,Priceline,93,Hotelscombined.com,14
 Portland Maine,Canopy by Hilton Portland Waterfront,chain,2027-01-29,2027-01-31,209,209,Booking.com,189,Super.com,22
@@ -1661,9 +1661,9 @@ Salt Lake City,Kimpton Hotel Monaco Salt Lake City,chain,2027-01-29,2027-01-31,3
 Salt Lake City,La Quinta Inn & Suites by Wyndham Salt Lake City Airport,chain,2027-01-29,2027-01-31,99,99,Booking.com,78,Super.com,20
 Salt Lake City,Radisson Hotel Salt Lake City Airport,chain,2027-01-29,2027-01-31,117,116,Agoda,91,Super.com,20
 Salt Lake City,Spark by Hilton Salt Lake City Airport,chain,2027-01-29,2027-01-31,81,81,Booking.com,76,Traveluro,20
-Salt Lake City,The Grand America Hotel,independent,2027-01-29,2027-01-31,387,350,Agoda,321,Etrip.net,26
-Salt Lake City,The Little America Hotel - Salt Lake City,independent,2027-01-29,2027-01-31,175,154,Expedia,138,Traveluro,22
-Salt Lake City,evo Hotel Salt Lake,independent,2027-01-29,2027-01-31,182,151,Expedia,135,Traveluro,13
+Salt Lake City,The Grand America Hotel,group,2027-01-29,2027-01-31,387,350,Agoda,321,Etrip.net,26
+Salt Lake City,The Little America Hotel - Salt Lake City,group,2027-01-29,2027-01-31,175,154,Expedia,138,Traveluro,22
+Salt Lake City,evo Hotel Salt Lake,group,2027-01-29,2027-01-31,182,151,Expedia,135,Traveluro,13
 San Antonio,DoubleTree by Hilton Hotel San Antonio Downtown,chain,2027-01-29,2027-01-31,119,119,Booking.com,104,Super.com,19
 San Antonio,DoubleTree by Hilton San Antonio Northwest,chain,2027-01-29,2027-01-31,131,130,Booking.com,129,Super.com,17
 San Antonio,Drury Plaza Hotel San Antonio Riverwalk,chain,2027-01-29,2027-01-31,201,201,Booking.com,176,Traveluro,23
@@ -1683,7 +1683,7 @@ San Diego,Humphreys Half Moon Inn,independent,2027-01-29,2027-01-31,289,249,Agod
 San Diego,Hyatt Regency Mission Bay Spa and Marina,chain,2027-01-29,2027-01-31,333,306,Agoda,287,Super.com,27
 San Diego,Kings Inn San Diego,independent,2027-01-29,2027-01-31,131,111,Booking.com,97,dealbase.com,23
 San Diego,Mission View Inn & Suites - Mission Valley/San Diego Zoo,independent,2027-01-29,2027-01-31,861,775,Booking.com,669,Super.com,10
-San Diego,Palihotel San Diego,independent,2027-01-29,2027-01-31,336,235,Expedia,174,Super.com,21
+San Diego,Palihotel San Diego,group,2027-01-29,2027-01-31,336,235,Expedia,174,Super.com,21
 San Diego,Sheraton San Diego Resort,chain,2027-01-29,2027-01-31,238,238,Agoda,171,Vio.com,16
 San Diego,The Davis Downtown San Diego,independent,2027-01-29,2027-01-31,296,143,Expedia,114,Super.com,10
 San Diego,Wyndham Garden San Diego near SeaWorld,chain,2027-01-29,2027-01-31,151,151,Agoda,113,Super.com,24
@@ -1694,8 +1694,8 @@ San Francisco,Best Western Plus Bayside Hotel,chain,2027-01-29,2027-01-31,187,18
 San Francisco,Castle Inn,independent,2027-01-29,2027-01-31,115,137,Agoda,126,Super.com,24
 San Francisco,Chapter San Francisco,independent,2027-01-29,2027-01-31,93,74,Expedia,69,Super.com,11
 San Francisco,Grand Hyatt San Francisco,chain,2027-01-29,2027-01-31,261,261,Agoda,217,Super.com,25
-San Francisco,HI San Francisco Downtown Hostel,independent,2027-01-29,2027-01-31,76,86,Booking.com,86,Hostelworld,21
-San Francisco,HI San Francisco Fisherman's Wharf Hostel,independent,2027-01-29,2027-01-31,64,64,Booking.com,64,Hostelworld,6
+San Francisco,HI San Francisco Downtown Hostel,group,2027-01-29,2027-01-31,76,86,Booking.com,86,Hostelworld,21
+San Francisco,HI San Francisco Fisherman's Wharf Hostel,group,2027-01-29,2027-01-31,64,64,Booking.com,64,Hostelworld,6
 San Francisco,Handlery Union Square Hotel,independent,2027-01-29,2027-01-31,210,203,Expedia,166,goseek.com,16
 San Francisco,Hotel G,independent,2027-01-29,2027-01-31,233,227,Expedia,154,Super.com,18
 San Francisco,Hotel Julian,independent,2027-01-29,2027-01-31,246,246,Expedia,156,Super.com,11
@@ -1764,7 +1764,7 @@ Santa Monica,Ocean View Hotel,independent,2027-01-29,2027-01-31,288,311,Booking.
 Santa Monica,Sea Blue Hotel,independent,2027-01-29,2027-01-31,254,229,Expedia,185,Super.com,15
 Santa Monica,Shore Hotel,independent,2027-01-29,2027-01-31,287,327,Expedia,300,Super.com,19
 Santa Monica,Venice Suites,independent,2027-01-29,2027-01-31,239,240,Agoda,215,Etrip.net,17
-Santa Monica,Viceroy Santa Monica,independent,2027-01-29,2027-01-31,482,482,Booking.com,375,Super.com,23
+Santa Monica,Viceroy Santa Monica,group,2027-01-29,2027-01-31,482,482,Booking.com,375,Super.com,23
 Sarasota,Aloft by Marriott Sarasota,chain,2027-01-29,2027-01-31,548,566,Agoda,535,Super.com,13
 Sarasota,Cirque St. Armands Beachside,independent,2027-01-29,2027-01-31,479,479,Expedia,479,Bluepillow.com,10
 Sarasota,Comfort Suites Sarasota-Siesta Key,chain,2027-01-29,2027-01-31,234,234,Booking.com,172,Super.com,25
@@ -1794,7 +1794,7 @@ Saratoga Springs,The Inn at Saratoga,independent,2027-01-29,2027-01-31,148,145,E
 Savannah,Aloft by Marriott Savannah Downtown Historic District,chain,2027-01-29,2027-01-31,153,157,Agoda,131,Super.com,19
 Savannah,"Andaz Savannah, by Hyatt",chain,2027-01-29,2027-01-31,259,259,Booking.com,246,Traveluro,19
 Savannah,Holiday Inn Savannah Historic District by IHG,chain,2027-01-29,2027-01-31,145,145,Agoda,109,Super.com,27
-Savannah,Kasa the Altmayer Savannah,independent,2027-01-29,2027-01-31,149,134,Expedia,130,trivago DEALS,18
+Savannah,Kasa the Altmayer Savannah,group,2027-01-29,2027-01-31,149,134,Expedia,130,trivago DEALS,18
 Savannah,"Perry Lane Hotel, a Luxury Collection Hotel, Savannah",chain,2027-01-29,2027-01-31,526,580,Booking.com,439,Super.com,23
 Savannah,Planters Inn,independent,2027-01-29,2027-01-31,197,152,Expedia,136,Traveluro,12
 Savannah,The Galloway House Inn,independent,2027-01-29,2027-01-31,175,240,Expedia,184,Super.com,9
@@ -1811,7 +1811,7 @@ Scottsdale,Holiday Inn Club Vacations Scottsdale Resort,chain,2027-01-29,2027-01
 Scottsdale,"Hotel Adeline, Scottsdale, a Tribute Portfolio Hotel",chain,2027-01-29,2027-01-31,366,366,Agoda,325,Super.com,19
 Scottsdale,"Sheraton Desert Oasis Villas, Scottsdale",chain,2027-01-29,2027-01-31,373,373,Booking.com,331,Super.com,17
 Scottsdale,Sonesta ES Suites Scottsdale Paradise Valley,chain,2027-01-29,2027-01-31,241,241,Booking.com,181,trivago DEALS,19
-Seattle,Coast Seattle Downtown Hotel by APA,independent,2027-01-29,2027-01-31,124,115,Booking.com,101,Super.com,28
+Seattle,Coast Seattle Downtown Hotel by APA,group,2027-01-29,2027-01-31,124,115,Booking.com,101,Super.com,28
 Seattle,College Inn Hotel,independent,2027-01-29,2027-01-31,112,111,Expedia,106,HotelTonight.com,17
 Seattle,Crowne Plaza Seattle-Downtown by IHG,chain,2027-01-29,2027-01-31,168,153,Expedia,133,trivago DEALS,20
 Seattle,Element by Marriott Seattle Downtown,chain,2027-01-29,2027-01-31,179,179,Agoda,175,Super.com,11
@@ -1823,8 +1823,8 @@ Seattle,Mayflower Park Hotel,independent,2027-01-29,2027-01-31,203,177,Hotels.co
 Seattle,Mediterranean Inn,independent,2027-01-29,2027-01-31,211,181,Agoda,161,Super.com,11
 Seattle,The Boylston Hotel Capitol Hill,independent,2027-01-29,2027-01-31,161,125,Expedia,125,Bluepillow.com,10
 Seattle,Travelodge by Wyndham Seattle By The Space Needle,chain,2027-01-29,2027-01-31,114,112,Booking.com,82,Traveluro,23
-Seattle,Warwick Seattle,independent,2027-01-29,2027-01-31,182,182,Booking.com,139,Super.com,25
-Seattle,Watertown Hotel - A Staypineapple Hotel,independent,2027-01-29,2027-01-31,271,227,Expedia,217,trivago DEALS,17
+Seattle,Warwick Seattle,group,2027-01-29,2027-01-31,182,182,Booking.com,139,Super.com,25
+Seattle,Watertown Hotel - A Staypineapple Hotel,group,2027-01-29,2027-01-31,271,227,Expedia,217,trivago DEALS,17
 Sedona,Aiden by Best Western Sedona,chain,2027-01-29,2027-01-31,169,169,Agoda,150,Reserving,25
 Sedona,"Arroyo Pinion Hotel, an Ascend Collection Hotel",chain,2027-01-29,2027-01-31,210,210,Agoda,210,Best Hotel Deals,21
 Sedona,Bell Rock Inn Sedona,independent,2027-01-29,2027-01-31,159,128,Agoda,121,trivago DEALS,20
@@ -1833,7 +1833,7 @@ Sedona,Hilton Sedona Resort at Bell Rock,chain,2027-01-29,2027-01-31,300,296,Boo
 Sedona,Hilton Vacation Club Los Abrigados Resort & Spa Sedona,chain,2027-01-29,2027-01-31,174,175,Booking.com,144,Etrip.net,25
 Sedona,Hilton Vacation Club Ridge on Sedona,chain,2027-01-29,2027-01-31,127,111,Expedia,109,Traveluro,21
 Sedona,Hilton Vacation Club Sedona Summit,chain,2027-01-29,2027-01-31,127,118,Booking.com,118,Bluepillow.com,21
-Sedona,Outbound Sedona,independent,2027-01-29,2027-01-31,303,310,Booking.com,234,Super.com,14
+Sedona,Outbound Sedona,group,2027-01-29,2027-01-31,303,310,Booking.com,234,Super.com,14
 Sedona,Residence Inn by Marriott Sedona,chain,2027-01-29,2027-01-31,245,245,Agoda,167,Super.com,18
 Shreveport,"Country Inn & Suites by Radisson, Shreveport-Airport, LA",chain,2027-01-29,2027-01-31,86,86,Booking.com,64,Super.com,16
 Shreveport,Holiday Inn Express & Suites Shreveport - Downtown by IHG,chain,2027-01-29,2027-01-31,119,119,Booking.com,95,Super.com,20
@@ -1882,7 +1882,7 @@ South Padre Island,Holiday Inn Resort South Padre Island - Beach Front,chain,202
 South Padre Island,Home2 Suites by Hilton South Padre Island,chain,2027-01-29,2027-01-31,130,130,Expedia,130,Best Hotel Deals,7
 South Padre Island,Isla Grand Beach Resort,independent,2027-01-29,2027-01-31,138,152,Expedia,138,Tripadvisor.com,19
 South Padre Island,Padre South Hotel,independent,2027-01-29,2027-01-31,104,105,Expedia,95,Super.com,14
-South Padre Island,Peninsula Island Resort & Spa,chain,2027-01-29,2027-01-31,152,150,Expedia,140,Super.com,16
+South Padre Island,Peninsula Island Resort & Spa,independent,2027-01-29,2027-01-31,152,150,Expedia,140,Super.com,16
 South Padre Island,Ramada by Wyndham & Suites South Padre Island At the Beach,chain,2027-01-29,2027-01-31,117,116,Agoda,111,Super.com,19
 South Padre Island,Sand Rose Beach Resort,independent,2027-01-29,2027-01-31,179,154,Expedia,165,Etrip.net,14
 Spokane,Courtyard by Marriott Spokane Downtown at the Convention Center,chain,2027-01-29,2027-01-31,153,153,Booking.com,145,Super.com,13
@@ -1933,7 +1933,7 @@ St. Petersburg Florida,Holiday Inn St. Petersburg N- Clearwater by IHG,chain,202
 St. Petersburg Florida,Holiday Inn St. Petersburg West by IHG,chain,2027-01-29,2027-01-31,166,166,Agoda,137,Super.com,23
 St. Petersburg Florida,Hollander Hotel St. Petersburg / Downtown,independent,2027-01-29,2027-01-31,310,310,Booking.com,251,Super.com,18
 St. Petersburg Florida,Island Grand at TradeWinds,independent,2027-01-29,2027-01-31,260,297,Agoda,227,Hotelscombined.com,26
-St. Petersburg Florida,Mint House St. Petersburg Downtown by Kasa,independent,2027-01-29,2027-01-31,264,207,Expedia,202,Etrip.net,12
+St. Petersburg Florida,Mint House St. Petersburg Downtown by Kasa,group,2027-01-29,2027-01-31,264,207,Expedia,202,Etrip.net,12
 St. Petersburg Florida,Moxy St. Petersburg Downtown,chain,2027-01-29,2027-01-31,254,254,Agoda,226,Super.com,16
 St. Petersburg Florida,Plaza Beach Hotel - Beachfront Resort,independent,2027-01-29,2027-01-31,283,264,Expedia,232,Super.com,12
 St. Petersburg Florida,Quality Inn & Suites at Tropicana Field,chain,2027-01-29,2027-01-31,130,130,Booking.com,121,Super.com,22
@@ -1946,12 +1946,12 @@ St. Simons Island,Home2 Suites by Hilton St. Simons Island,chain,2027-01-29,2027
 St. Simons Island,Ocean Inn & Suites,independent,2027-01-29,2027-01-31,171,162,Booking.com,127,Super.com,5
 St. Simons Island,Queens Court Inn,independent,2027-01-29,2027-01-31,129,117,Expedia,111,trivago DEALS,13
 St. Simons Island,The Westin Jekyll Island Beach Resort,chain,2027-01-29,2027-01-31,325,325,Expedia,325,Bluepillow.com,17
-Stowe,AWOL Stowe,independent,2027-01-29,2027-01-31,607,522,Hotels.com,507,goseek.com,11
+Stowe,AWOL Stowe,group,2027-01-29,2027-01-31,607,522,Hotels.com,507,goseek.com,11
 Stowe,Best Western Plus Waterbury - Stowe,chain,2027-01-29,2027-01-31,297,297,Agoda,263,Traveluro,25
 Stowe,Fairfield by Marriott Inn & Suites Waterbury Stowe,chain,2027-01-29,2027-01-31,338,338,Agoda,338,Bluepillow.com,18
-Stowe,Outbound Stowe,independent,2027-01-29,2027-01-31,280,245,Hotels.com,201,Super.com,10
+Stowe,Outbound Stowe,group,2027-01-29,2027-01-31,280,245,Hotels.com,201,Super.com,10
 Stowe,Sun & Ski Inn and Suites,independent,2027-01-29,2027-01-31,447,403,Hotels.com,391,Etrip.net,20
-Stowe,"Tälta Lodge, a Bluebird by Lark",independent,2027-01-29,2027-01-31,496,546,Booking.com,344,Super.com,17
+Stowe,"Tälta Lodge, a Bluebird by Lark",group,2027-01-29,2027-01-31,496,546,Booking.com,344,Super.com,17
 Stowe,von Trapp Family Lodge & Resort,independent,2027-01-29,2027-01-31,702,588,Expedia,569,Skyscanner,15
 Tacoma,Best Western Plus Downtown Tacoma,chain,2027-01-29,2027-01-31,116,116,Booking.com,106,Super.com,10
 Tacoma,Best Western Plus Tacoma Hotel,chain,2027-01-29,2027-01-31,150,150,Booking.com,128,Super.com,21
@@ -1978,7 +1978,7 @@ Tallahassee,Hotel Indigo Tallahassee - Collegetown by IHG,chain,2027-01-29,2027-
 Tallahassee,La Quinta Inn by Wyndham Tallahassee North,chain,2027-01-29,2027-01-31,69,69,Booking.com,56,Super.com,15
 Tallahassee,Staybridge Suites Tallahassee I-10 East by IHG,chain,2027-01-29,2027-01-31,169,169,Booking.com,125,Super.com,17
 Tallahassee,TRYP by Wyndham Tallahassee North I-10 Capital Circle,chain,2027-01-29,2027-01-31,127,123,Booking.com,66,Super.com,16
-Tallahassee,stayAPT Suites Tallahassee-Capitol,independent,2027-01-29,2027-01-31,156,135,Hotels.com,141,Bluepillow.com,7
+Tallahassee,stayAPT Suites Tallahassee-Capitol,chain,2027-01-29,2027-01-31,156,135,Hotels.com,141,Bluepillow.com,7
 Tampa,"Country Inn & Suites by Radisson, RJ Stadium - Tampa Airport East",chain,2027-01-29,2027-01-31,204,204,Booking.com,178,Super.com,17
 Tampa,Days Inn & Suites by Wyndham Tampa/Fairground/Casino Area,chain,2027-01-29,2027-01-31,137,137,Booking.com,123,Hotelscombined.com,15
 Tampa,Econo Lodge Airport @ RJ Stadium,chain,2027-01-29,2027-01-31,114,114,Booking.com,103,Super.com,20
@@ -1990,19 +1990,19 @@ Tampa,Hyatt Place Tampa Downtown,chain,2027-01-29,2027-01-31,647,647,Booking.com
 Tampa,Hyatt Place Tampa/Busch Gardens,chain,2027-01-29,2027-01-31,169,169,Booking.com,136,Traveluro,24
 Tampa,La Quinta Inn & Suites by Wyndham Tampa Bay Area-Tampa South,chain,2027-01-29,2027-01-31,330,330,Booking.com,265,Super.com,15
 Tampa,La Quinta Inn by Wyndham Tampa Near Busch Gardens,chain,2027-01-29,2027-01-31,145,145,Agoda,120,Super.com,20
-Tampa,Mint House Tampa Downtown by Kasa,independent,2027-01-29,2027-01-31,491,440,Agoda,418,Super.com,12
+Tampa,Mint House Tampa Downtown by Kasa,group,2027-01-29,2027-01-31,491,440,Agoda,418,Super.com,12
 Tampa,Red Roof PLUS+ & Suites Tampa - Busch Gardens,chain,2027-01-29,2027-01-31,102,102,Booking.com,79,Hotelscombined.com,22
 Tampa,Sailport Waterfront Suites,independent,2027-01-29,2027-01-31,354,250,Agoda,311,Super.com,11
 Tampa,Seminole Hard Rock Hotel & Casino Tampa,chain,2027-01-29,2027-01-31,647,610,Hotels.com,582,Super.com,18
 Tampa,The Tampa EDITION,chain,2027-01-29,2027-01-31,954,954,Agoda,817,Super.com,23
-Traverse City,Boardwalk Suites & Residences by Kasa,independent,2027-01-29,2027-01-31,135,134,Expedia,118,Super.com,9
+Traverse City,Boardwalk Suites & Residences by Kasa,group,2027-01-29,2027-01-31,135,134,Expedia,118,Super.com,9
 Traverse City,"Country Inn & Suites by Radisson, Traverse City, MI",chain,2027-01-29,2027-01-31,91,91,Booking.com,74,Super.com,15
 Traverse City,Grand Traverse Resort and Spa,independent,2027-01-29,2027-01-31,190,190,Expedia,166,trivago DEALS,20
 Traverse City,Hotel Indigo Traverse City by IHG,chain,2027-01-29,2027-01-31,154,154,Agoda,124,Super.com,17
 Traverse City,Park Place Hotel and Conference Center,independent,2027-01-29,2027-01-31,161,154,Expedia,134,Super.com,10
 Traverse City,Parkshore Resort,independent,2027-01-29,2027-01-31,142,115,Booking.com,115,HomeToGo,9
 Traverse City,Pointes North Beachfront Resort Hotel,independent,2027-01-29,2027-01-31,108,128,Agoda,123,Super.com,11
-Traverse City,The Loop Downtown by Kasa,independent,2027-01-29,2027-01-31,155,123,Expedia,123,Bluepillow.com,6
+Traverse City,The Loop Downtown by Kasa,group,2027-01-29,2027-01-31,155,123,Expedia,123,Bluepillow.com,6
 Tucson,"Country Inn & Suites by Radisson, Tucson Airport, AZ",chain,2027-01-29,2027-01-31,244,244,Booking.com,229,Super.com,17
 Tucson,Embassy Suites by Hilton Tucson East,chain,2027-01-29,2027-01-31,359,359,Booking.com,319,Super.com,19
 Tucson,Graduate by Hilton Tucson,chain,2027-01-29,2027-01-31,595,595,Agoda,487,Super.com,24
@@ -2041,7 +2041,7 @@ Tybee Island,Tybee Island Inn,independent,2027-01-29,2027-01-31,175,219,Expedia,
 Vail,Evergreen Lodge at Vail,independent,2027-01-29,2027-01-31,480,441,Expedia,440,Super.com,16
 Vail,Four Seasons Resort and Residences Vail,chain,2027-01-29,2027-01-31,2039,2039,Booking.com,1683,Super.com,22
 Vail,Grand Hyatt Vail Resort and Spa,chain,2027-01-29,2027-01-31,1465,1464,Booking.com,1301,Etrip.net,16
-Vail,Gravity Haus Vail,independent,2027-01-29,2027-01-31,1385,1184,Expedia,979,Etrip.net,12
+Vail,Gravity Haus Vail,group,2027-01-29,2027-01-31,1385,1184,Expedia,979,Etrip.net,12
 Vail,Manor Vail Lodge,independent,2027-01-29,2027-01-31,1242,1093,Expedia,816,Super.com,14
 Vail,Residence Inn by Marriott Vail,chain,2027-01-29,2027-01-31,550,550,Agoda,459,Best Hotel Deals,12
 Vail,Sonnenalp Vail,independent,2027-01-29,2027-01-31,1326,1326,Expedia,1220,Super.com,13
@@ -2065,7 +2065,7 @@ Virginia Beach,Marriott Virginia Beach Oceanfront Resort,chain,2027-01-29,2027-0
 Virginia Beach,Moxy Virginia Beach Oceanfront,chain,2027-01-29,2027-01-31,127,127,Agoda,121,Super.com,18
 Virginia Beach,Sandcastle Resort Hotel,independent,2027-01-29,2027-01-31,120,115,Expedia,102,Super.com,16
 Virginia Beach,Wyndham Virginia Beach Oceanfront,chain,2027-01-29,2027-01-31,114,114,Agoda,114,Best Hotel Deals,12
-Washington DC,Arlo Washington DC,independent,2027-01-29,2027-01-31,207,196,Expedia,160,TravelUp,16
+Washington DC,Arlo Washington DC,group,2027-01-29,2027-01-31,207,196,Expedia,160,TravelUp,16
 Washington DC,Cambria Hotel Washington D.C. Navy Yard Riverfront,chain,2027-01-29,2027-01-31,167,167,Booking.com,119,Super.com,21
 Washington DC,"Courtyard by Marriott Washington, DC/U.S. Capitol",chain,2027-01-29,2027-01-31,129,129,Booking.com,93,Super.com,22
 Washington DC,Days Inn by Wyndham Washington DC/Connecticut Avenue,chain,2027-01-29,2027-01-31,107,107,Agoda,89,Etrip.net,23
@@ -2090,13 +2090,13 @@ West Palm Beach,SpringHill Suites by Marriott West Palm Beach I-95,chain,2027-01
 West Palm Beach,The Jaxon,independent,2027-01-29,2027-01-31,255,224,Booking.com,236,Super.com,9
 West Palm Beach,West Palm Beach Marriott,chain,2027-01-29,2027-01-31,321,321,Agoda,321,Bluepillow.com,22
 Wichita,Comfort Inn & Suites Wichita Northeast,chain,2027-01-29,2027-01-31,97,97,Booking.com,81,Super.com,17
-Wichita,Coratel Inn and Suites By Jasper Wichita North,independent,2027-01-29,2027-01-31,65,66,Expedia,60,HotelsbyWeek,10
-Wichita,Coratel Plus Suites Wichita West Airport,independent,2027-01-29,2027-01-31,93,64,Expedia,66,Etrip.net,10
-Wichita,Coratel Suites,independent,2027-01-29,2027-01-31,84,78,Expedia,74,Hotels In America,5
+Wichita,Coratel Inn and Suites By Jasper Wichita North,group,2027-01-29,2027-01-31,65,66,Expedia,60,HotelsbyWeek,10
+Wichita,Coratel Plus Suites Wichita West Airport,group,2027-01-29,2027-01-31,93,64,Expedia,66,Etrip.net,10
+Wichita,Coratel Suites,group,2027-01-29,2027-01-31,84,78,Expedia,74,Hotels In America,5
 Wichita,Courtyard by Marriott Wichita at Old Town,chain,2027-01-29,2027-01-31,126,133,Booking.com,130,Super.com,14
 Wichita,Days Inn & Suites by Wyndham Wichita,chain,2027-01-29,2027-01-31,81,81,Expedia,71,Hotels In America,10
 Wichita,DoubleTree by Hilton Hotel Wichita Airport,chain,2027-01-29,2027-01-31,118,118,Booking.com,112,Super.com,17
-Wichita,Everhome Suites Wichita Northeast,independent,2027-01-29,2027-01-31,117,117,Booking.com,117,CheapTickets.com,6
+Wichita,Everhome Suites Wichita Northeast,chain,2027-01-29,2027-01-31,117,117,Booking.com,117,CheapTickets.com,6
 Wichita,Holiday Inn Express & Suites East Wichita I-35 Andover by IHG,chain,2027-01-29,2027-01-31,87,87,Booking.com,62,Super.com,11
 Wichita,Holiday Inn Wichita East I-35 by IHG,chain,2027-01-29,2027-01-31,102,102,Expedia,85,Super.com,18
 Wichita,Howard Johnson by Wyndham Wichita Airport,chain,2027-01-29,2027-01-31,57,58,Booking.com,50,Hotels In America,12
@@ -2115,8 +2115,8 @@ Williamsburg,Holiday Inn Express Williamsbrg Busch Gardens Area by IHG,chain,202
 Williamsburg,Marriott's Manor Club at Ford's Colony,chain,2027-01-29,2027-01-31,111,111,Agoda,95,Super.com,16
 Williamsburg,Spark by Hilton Williamsburg Historic Area,chain,2027-01-29,2027-01-31,107,107,Booking.com,101,Super.com,13
 Williamsburg,The Colonies at Williamsburg,independent,2027-01-29,2027-01-31,130,121,Expedia,99,Super.com,14
-Williamsburg,Westgate Historic Williamsburg Resort,independent,2027-01-29,2027-01-31,121,134,Hotels.com,109,Super.com,14
-Wilmington North Carolina,ARRIVE Wilmington,independent,2027-01-29,2027-01-31,381,267,Booking.com,250,Etrip.net,19
+Williamsburg,Westgate Historic Williamsburg Resort,group,2027-01-29,2027-01-31,121,134,Hotels.com,109,Super.com,14
+Wilmington North Carolina,ARRIVE Wilmington,group,2027-01-29,2027-01-31,381,267,Booking.com,250,Etrip.net,19
 Wilmington North Carolina,Carolina Beach Inn,independent,2027-01-29,2027-01-31,129,141,Hotels.com,143,Bluepillow.com,5
 Wilmington North Carolina,DoubleTree by Hilton Wilmington Wrightsville Beach,chain,2027-01-29,2027-01-31,110,109,Booking.com,95,trivago DEALS,20
 Wilmington North Carolina,Hampton Inn & Suites Carolina Beach Oceanfront,chain,2027-01-29,2027-01-31,138,138,Booking.com,108,KAYAK.com,18

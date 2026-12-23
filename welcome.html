@@ -48,6 +48,31 @@
       <p id="own-how" class="text-slate-700">Switch to that tab. Nothing there? Pick your dates or reload the tab (<kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">F5</kbd>, or <kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">⌘ R</kbd> on a Mac). In another browser? Open the hotel in this one.</p>
       <p id="own-sites" class="text-sm text-slate-600 mt-2">With your dates picked, it works on Booking.com, Expedia, Hotels.com, Agoda, Trip.com, Priceline, KAYAK, Marriott, Hilton, Hyatt, IHG, other chains and many hotels' own sites. <a href="/help-getting-started#which-sites" class="underline">All sites</a></p>
     </section>
+    <!-- Safari, in English (2026-12-23). This page told an iPhone "You're set", then spoke of a toolbar, a puzzle piece and F5. In Safari the extension sees
+         hotel pages only once "Other Websites" stands on "Allow", and Safari does not ask for that by itself: of 14 first downloads in the 14 days to December
+         21, 5 switched it on and 1 reached a hotel page. The labels are Apple's: docs/safari-ios/18-settings-extension-allowed-2026-10-05.jpg (iOS 26.3) and
+         support.apple.com/guide/iphone/get-extensions-iphab0432bf6; on a Mac, Safari's own files (macOS 26.6). The words are the app's own. A translated page
+         stays as it is until its dictionary has them: an English line never stands on it. engine/welcome-e2e.mjs --local, part S. -->
+    <script>
+    window.UB_SAF = (function () {
+      var u = navigator.userAgent || '', mac = /\bMacintosh\b/.test(u);
+      if (!/\bSafari\//.test(u) || /Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(u) || (window.UBI18N && UBI18N.lang !== 'en')) return '';
+      return /\b(iPhone|iPod|iPad)\b/.test(u) || (mac && navigator.maxTouchPoints > 1) ? 'ios' : mac ? 'mac' : '';
+    })();
+    if (UB_SAF) (function () {
+      var own = document.getElementById('own-step'), how = document.getElementById('own-how'), ios = UB_SAF === 'ios', h1 = document.querySelector('main h1');
+      h1.textContent = 'One more setting, then Underbook checks hotel prices for you.';
+      h1.previousElementSibling.textContent = 'Switched on';
+      document.getElementById('own-h').textContent = 'Allow it on hotel sites';
+      how.outerHTML = '<ol id="own-how" class="list-decimal pl-5 space-y-1.5 text-slate-700">' + (ios
+        ? '<li>In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)</li>'
+          + '<li>Set <strong>\u201cOther Websites\u201d</strong> to <strong>\u201cAllow\u201d</strong>, so that it works on every hotel site.</li>'
+        : '<li>In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.</li>'
+          + '<li>Click <strong>\u201cAlways Allow on Every Website\u2026\u201d</strong>, so that it works on every hotel site.</li>')
+        + '<li>In Safari, open a hotel page with your dates, or search for one below.</li></ol>'
+        + '<p id="own-saf" class="text-slate-700 mt-2">Safari does not ask for this by itself. ' + (ios ? 'Already on \u201cAllow\u201d? Then you are set.' : 'Already allowed? Then you are set.') + '</p>';
+    })();
+    </script>
 
     <!-- The first step: the traveler's own trip, then the example (X16, 2026-10-06, docs/WELCOME_2026-10-06.md,
          docs/EXPERIMENTS.md X16). Week 9/29 to 10/05: 8 of 15 installs reached a first hotel page (5 by themselves, 3
@@ -204,6 +229,19 @@
       try { fetch('https://underbook-backend.underbook.workers.dev/event', { method: 'POST', body: body, keepalive: true }); } catch (x) {}
     }
     ev('welcome_view');
+    // Safari in English, the rest of the page (UB_SAF, above): no pin, and on an iPhone no toolbar. Booking.com gives its app /hotel/ and /searchresults
+    // (its apple-app-site-association file, read 2026-12-23), so this card's own buttons can open the app, where no extension runs: said beside them.
+    if (window.UB_SAF) {
+      var saf = UB_SAF === 'ios', tip = document.getElementById('toolbar-tip');
+      if (saf) {
+        tip.remove();
+        document.getElementById('trip-what').insertAdjacentHTML('afterend', '<p id="saf-app" class="text-slate-700 mb-2">It works in Safari, not inside the booking sites\u2019 own apps. If an app opens, go back to Safari and type the address, for example booking.com.</p>');
+      } else tip.textContent = 'On other hotel pages, click the Underbook button in Safari\u2019s toolbar.';
+      Array.prototype.forEach.call(document.querySelectorAll('#good-to-know > li'), function (li) {
+        if (/puzzle-piece/.test(li.textContent)) li.textContent = saf ? 'If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.'
+          : 'If it does not appear on a hotel you are looking at, click the Underbook button in Safari\u2019s toolbar to check that page.';
+      });
+    }
     // A try is counted once per page view (welcome_try) and on every example click (welcome_try_ex).
     var tried = false;
     function onTryEx() { if (!tried) { tried = true; ev('welcome_try'); } ev('welcome_try_ex'); }

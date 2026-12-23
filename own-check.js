@@ -192,9 +192,12 @@
     var l = String((f && f.address) || '').split(',').pop().trim();
     return /^\p{L}[\p{L}\p{M} .'\u2019-]{3,}$/u.test(l) && !/^(USA|United States( of America)?)$/i.test(gl === 'us' ? l : '') && l !== FROM && l !== region('long') ? l : '';
   }
+  // Since September 8, 2026 Google's normal search in the European Economic Area names hotels without a price; Google Hotels, where our link leads, still has the
+  // prices (yourdigitalweb.com/en/google-dma-hotels, read 2026-12-23). An owner there who types the hotel's name into the search finds no list and doubts us.
+  var EEA = /^(at|be|bg|hr|cy|cz|dk|ee|fi|fr|de|gr|hu|ie|it|lv|lt|lu|mt|nl|pl|pt|ro|sk|si|es|se|is|li|no)$/;
   function whose(f, bare) {
     var l = land(f);
-    return (FROM ? ' This is Google\u2019s list for guests in ' + the(FROM) + (gl === 'us' && !bare ? ', who see the price before taxes first, so its page can look lower.' : '.') : '') + (FROM && l ? ' Guests in ' + esc(the(l)) + ' can see another list.' : '');
+    return (FROM ? ' This is Google\u2019s list for guests in ' + the(FROM) + (gl === 'us' && !bare ? ', who see the price before taxes first, so its page can look lower.' : '.') + (EEA.test(gl) ? ' Google\u2019s normal search no longer shows hotel prices there; Google Hotels does.' : '') : '') + (FROM && l ? ' Guests in ' + esc(the(l)) + ' can see another list.' : '');
   }
   var LISTS = { out: 'Not in the list', in: 'In the list', few: 'Can\u2019t say', none: 'No prices', far: 'Too far ahead', error: 'No answer' };
   function money(x, r) { return fmt(r.p, x.cur); }
@@ -263,7 +266,8 @@
     var box = $('oc-email'), b = $('oc-send'), note = $('oc-sent'), sending = false, cut = function (s, n) { return String(s || '').replace(/[|\s]+/g, ' ').trim().slice(0, n); };
     if (!box) return;
     async function send() {
-      var to = box.value.trim(), hotel = cut(f ? f.name : typed.replace(/,.*$/, ''), 80), town = cut(f && f.address ? f.address : typed.replace(/^[^,]*,?/, ''), 70);
+      var to = box.value.trim(), hotel = cut(f ? f.name : typed.replace(/,.*$/, ''), 80), town = cut(f && f.address ? f.address : typed.replace(/^[^,]*,?/, ''), 300), left = 254 - hotel.length - to.length;
+      if (town.length > left) town = town.slice(-left).replace(/^[^,]*,\s*/, '');   // 300 letters in all; the town and the country stand at the end
       if (sending) return;
       if (!/^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/.test(to)) { note.textContent = 'Type the email address the report should go to.'; box.focus(); return; }
       sending = true; b.disabled = true; note.textContent = '';

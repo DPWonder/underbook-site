@@ -46,7 +46,7 @@
   "<strong>When no site we checked is 5% or more below the site you are on</strong>, it says so, so you can book without opening ten tabs.": "<strong>확인한 사이트 중 지금 보고 있는 사이트보다 5% 이상 낮은 곳이 없으면</strong> 그렇다고 알려 드리므로, 탭을 열 개나 열지 않고도 예약할 수 있습니다.",
   "Good to know": "알아 두면 좋은 점",
   "It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after \"Don't show tips\"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.": "호텔 페이지가 아닌 곳에서는 아무것도 표시하지 않으며, 작은 예외가 두 가지 있습니다. 예약 사이트의 홈페이지나 호텔 검색 결과에서는 짧은 팁을 하나 보여 줄 수 있고(하루 최대 한 번, 사이트별로 14일에 한 번까지이며, “Don't show tips”(팁 표시 안 함) 버튼을 누른 뒤에는 다시 표시하지 않습니다), Booking.com, Expedia, Hotels.com 또는 Agoda에서 예약한 직후에는 그 예약의 가격 추적을 한 번 제안합니다.",
-  "If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.": "보고 있는 호텔에 표시되지 않으면 도구 모음의 Underbook 아이콘을 클릭해 그 페이지를 확인하세요. 먼저 고정해 두세요. 주소창 옆의 퍼즐 조각 아이콘을 클릭한 다음 Underbook 옆의 고정 아이콘을 클릭하면 됩니다.",
+  "If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.": "보고 있는 호텔 페이지에 표시되지 않으면 도구 모음의 Underbook 아이콘을 클릭해 그 페이지를 확인하세요. 먼저 고정해 두세요. 주소창 옆의 퍼즐 조각 아이콘을 클릭한 다음 Underbook 옆의 고정 아이콘을 클릭하면 됩니다.",
   "It never books anything and never sees payment details. <a href=\"/privacy\" class=\"underline\">Privacy policy.</a>": "확장 프로그램은 아무것도 예약하지 않으며 결제 정보를 절대 보지 않습니다. <a href=\"/privacy\" class=\"underline\">개인정보 처리방침(영어).</a>",
   "Questions: the <a href=\"/help\" class=\"underline\">help center</a> has short answers. Something looks wrong: <a href=\"mailto:hi@underbook.co\" class=\"underline\">hi@underbook.co</a>.": "궁금한 점은 <a href=\"/help\" class=\"underline\">도움말 센터</a>(영어)에서 짧은 답변을 확인하세요. 잘못된 점이 보이면 <a href=\"mailto:hi@underbook.co\" class=\"underline\">hi@underbook.co</a>로 알려 주세요.",
   "Our hotel price study": "호텔 가격 조사",
@@ -96,12 +96,12 @@
   "In Safari, open a hotel page with your dates, or search for one below.": "Safari에서 날짜를 정하고 호텔 페이지를 열거나 아래에서 호텔을 검색하세요.",
   "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari가 이 설정을 먼저 묻지는 않습니다. 이미 “허용”으로 되어 있나요? 그러면 준비가 끝났습니다.",
   "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "이 확장 프로그램은 Safari에서 작동하며 예약 사이트의 자체 앱에서는 작동하지 않습니다. 앱이 열리면 Safari로 돌아가 주소를 입력하세요(예: booking.com).",
-  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "보고 있는 호텔에 표시되지 않으면 주소창의 페이지 메뉴 버튼(iPad에서는 주소창 오른쪽의 퍼즐 조각)을 탭하고 Underbook을 선택하세요.",
+  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "보고 있는 호텔 페이지에 표시되지 않으면 주소창의 페이지 메뉴 버튼(iPad에서는 주소창 오른쪽의 퍼즐 조각)을 탭하고 Underbook을 선택하세요.",
   "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Safari의 메뉴 막대에서 <strong>Safari > 설정 > 확장 프로그램</strong>을 선택하고 목록에서 Underbook을 클릭하세요. 옆의 체크상자가 선택되어 있어야 합니다.",
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "<strong>“모든 웹사이트에서 항상 허용…”</strong>을 클릭하면 모든 호텔 사이트에서 작동합니다.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari가 이 설정을 먼저 묻지는 않습니다. 이미 허용했나요? 그러면 준비가 끝났습니다.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "다른 호텔 페이지에서는 Safari 도구 막대의 Underbook 버튼을 클릭하세요.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "보고 있는 호텔에 표시되지 않으면 Safari 도구 막대의 Underbook 버튼을 클릭해 그 페이지를 확인하세요."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "보고 있는 호텔 페이지에 표시되지 않으면 Safari 도구 막대의 Underbook 버튼을 클릭해 그 페이지를 확인하세요."
  },
  "@quotes": [
   "“",

@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Alegeți o dată de sosire de azi încolo.",
     "Pick a check-out date after the check-in date.": "Alegeți o dată de plecare după data sosirii.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Ați rezervat deja? Primiți un e-mail dacă prețul sejurului dumneavoastră scade înainte să se încheie perioada de anulare gratuită.",
-    "Watch my booking": "Urmăriți rezervarea mea"
+    "Watch my booking": "Urmăriți rezervarea mea",
+    "One more setting, then Underbook checks hotel prices for you.": "Încă o setare și Underbook verifică prețurile hotelurilor pentru dumneavoastră.",
+    "Switched on": "Activat",
+    "Allow it on hotel sites": "Permiteți-l pe site-urile de hoteluri",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "În aplicația Configurări, mergeți la <strong>Aplicații > Safari > Extensii > Underbook</strong>. (Pe iOS 16 și 17: Safari > Extensii > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Setați <strong>„Alte site-uri web”</strong> pe <strong>„Permiteți”</strong>, ca să funcționeze pe toate site-urile de hoteluri.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "În Safari, deschideți pagina unui hotel cu datele sejurului sau căutați un hotel mai jos.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari nu cere singur acest lucru. Este deja pe „Permiteți”? Atunci totul e gata.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Funcționează în Safari, nu în aplicațiile site-urilor de rezervări. Dacă se deschide o aplicație, reveniți în Safari și scrieți adresa, de exemplu booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Dacă nu apare pe pagina unui hotel la care vă uitați, atingeți butonul meniului paginii din bara de adrese (pe iPad: piesa de puzzle din dreapta ei) și alegeți Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "În Safari, alegeți <strong>Safari > Configurări > Extensii</strong> și faceți clic pe Underbook în listă. Caseta de lângă el trebuie să fie bifată.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Faceți clic pe <strong>„Permiteți mereu pe orice site web…”</strong>, ca să funcționeze pe toate site-urile de hoteluri.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari nu cere singur acest lucru. Este deja permis? Atunci totul e gata.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Pe paginile altor hoteluri, faceți clic pe butonul Underbook din bara de instrumente Safari.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Dacă nu apare pe pagina unui hotel la care vă uitați, faceți clic pe butonul Underbook din bara de instrumente Safari ca să verifice acea pagină."
   },
   "@quotes": [
     "„",

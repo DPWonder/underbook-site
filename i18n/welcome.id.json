@@ -87,7 +87,21 @@
   "Pick a check-in date from today on.": "Pilih tanggal check-in mulai hari ini.",
   "Pick a check-out date after the check-in date.": "Pilih tanggal check-out setelah tanggal check-in.",
   "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Sudah memesan? Dapatkan email jika harga masa inap Anda turun sebelum masa pembatalan gratis berakhir.",
-  "Watch my booking": "Pantau pemesanan saya"
+  "Watch my booking": "Pantau pemesanan saya",
+  "One more setting, then Underbook checks hotel prices for you.": "Satu pengaturan lagi, lalu Underbook akan memeriksa harga hotel untuk Anda.",
+  "Switched on": "Sudah aktif",
+  "Allow it on hotel sites": "Izinkan di situs hotel",
+  "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "Di app Pengaturan, buka <strong>App > Safari > Ekstensi > Underbook</strong>. (Di iOS 16 dan 17: Safari > Ekstensi > Underbook.)",
+  "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Atur <strong>“Situs Web Lainnya”</strong> ke <strong>“Izinkan”</strong>, agar ekstensi ini berfungsi di setiap situs hotel.",
+  "In Safari, open a hotel page with your dates, or search for one below.": "Di Safari, buka halaman hotel dengan tanggal Anda, atau cari hotel di bawah.",
+  "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari tidak akan menanyakan ini sendiri. Sudah diatur ke “Izinkan”? Berarti semuanya siap.",
+  "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Ekstensi ini berfungsi di Safari, bukan di dalam app milik situs pemesanan. Jika sebuah app terbuka, kembali ke Safari dan ketik alamatnya, misalnya booking.com.",
+  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Jika ekstensi ini tidak muncul di hotel yang sedang Anda lihat, ketuk tombol menu halaman di bilah alamat (di iPad: kepingan puzzle di sebelah kanannya), lalu pilih Underbook.",
+  "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Di Safari, pilih <strong>Safari > Pengaturan > Ekstensi</strong>, lalu klik Underbook di daftar. Kotak di sampingnya harus dicentang.",
+  "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klik <strong>“Selalu Izinkan di Semua Situs Web…”</strong>, agar ekstensi ini berfungsi di setiap situs hotel.",
+  "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari tidak akan menanyakan ini sendiri. Sudah diizinkan? Berarti semuanya siap.",
+  "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Di halaman hotel lain, klik tombol Underbook di bar alat Safari.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jika ekstensi ini tidak muncul di hotel yang sedang Anda lihat, klik tombol Underbook di bar alat Safari untuk memeriksa halaman itu."
  },
  "@quotes": [
   "“",

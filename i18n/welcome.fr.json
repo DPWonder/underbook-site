@@ -87,7 +87,21 @@
   "Pick a check-in date from today on.": "Choisissez une date d'arrivée à partir d'aujourd'hui.",
   "Pick a check-out date after the check-in date.": "Choisissez une date de départ après la date d'arrivée.",
   "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Déjà réservé\u00a0? Recevez un e-mail si le prix de votre séjour baisse avant la fin de l'annulation gratuite.",
-  "Watch my booking": "Surveiller ma réservation"
+  "Watch my booking": "Surveiller ma réservation",
+  "One more setting, then Underbook checks hotel prices for you.": "Encore un réglage, et Underbook vérifiera les prix des hôtels pour vous.",
+  "Switched on": "Activé",
+  "Allow it on hotel sites": "Autorisez-le sur les sites d’hôtels",
+  "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "Dans l’app Réglages, allez dans <strong>Apps > Safari > Extensions > Underbook</strong>. (Sous iOS 16 et 17\u00a0: Safari > Extensions > Underbook.)",
+  "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Réglez <strong>«\u00a0Autres sites\u00a0web\u00a0»</strong> sur <strong>«\u00a0Autoriser\u00a0»</strong>, pour qu’il fonctionne sur tous les sites d’hôtels.",
+  "In Safari, open a hotel page with your dates, or search for one below.": "Dans Safari, ouvrez la page d’un hôtel avec vos dates, ou cherchez un hôtel ci-dessous.",
+  "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari ne le demande pas de lui-même. C’est déjà sur «\u00a0Autoriser\u00a0»\u00a0? Alors tout est prêt.",
+  "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Il fonctionne dans Safari, pas dans les apps des sites de réservation. Si une app s’ouvre, revenez dans Safari et saisissez l’adresse, par exemple booking.com.",
+  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "S’il n’apparaît pas sur la page d’un hôtel que vous consultez, touchez le bouton du menu de la page dans la barre d’adresse (sur iPad\u00a0: la pièce de puzzle à sa droite) et choisissez Underbook.",
+  "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Dans Safari, choisissez <strong>Safari > Réglages > Extensions</strong> et cliquez sur Underbook dans la liste. La case à côté doit être cochée.",
+  "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Cliquez sur <strong>«\u00a0Toujours autoriser sur chaque site web…\u00a0»</strong>, pour qu’il fonctionne sur tous les sites d’hôtels.",
+  "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari ne le demande pas de lui-même. C’est déjà autorisé\u00a0? Alors tout est prêt.",
+  "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Sur les autres pages d’hôtel, cliquez sur le bouton Underbook dans la barre d’outils de Safari.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "S’il n’apparaît pas sur la page d’un hôtel que vous consultez, cliquez sur le bouton Underbook dans la barre d’outils de Safari pour vérifier cette page."
  },
  "@quotes": [
   "«\u00a0",

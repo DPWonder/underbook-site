@@ -17,7 +17,7 @@
        (docs/WELCOME_16_2026-11-13.md) he, ru, ar, th, uk, cs, el, hu, ro, da, fi, nb, sk, bg, hr, ms (this page only;
        Arabic and Hebrew right to left); strings from
        /i18n/welcome.<lang>.json; English browsers get this page as it is, nothing fetched or waited for. -->
-  <script src="/i18n.js?v=20261117h" data-page="welcome"></script>
+  <script src="/i18n.js?v=20261117i" data-page="welcome"></script>
 </head>
 <body class="font-sans bg-stone-50 text-ink antialiased">
   <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur">
@@ -48,15 +48,16 @@
       <p id="own-how" class="text-slate-700">Switch to that tab. Nothing there? Pick your dates or reload the tab (<kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">F5</kbd>, or <kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">⌘ R</kbd> on a Mac). In another browser? Open the hotel in this one.</p>
       <p id="own-sites" class="text-sm text-slate-600 mt-2">With your dates picked, it works on Booking.com, Expedia, Hotels.com, Agoda, Trip.com, Priceline, KAYAK, Marriott, Hilton, Hyatt, IHG, other chains and many hotels' own sites. <a href="/help-getting-started#which-sites" class="underline">All sites</a></p>
     </section>
-    <!-- Safari, in English (2026-12-23). This page told an iPhone "You're set", then spoke of a toolbar, a puzzle piece and F5. In Safari the extension sees
-         hotel pages only once "Other Websites" stands on "Allow", and Safari does not ask for that by itself: of 14 first downloads in the 14 days to December
-         21, 5 switched it on and 1 reached a hotel page. The labels are Apple's: docs/safari-ios/18-settings-extension-allowed-2026-10-05.jpg (iOS 26.3) and
-         support.apple.com/guide/iphone/get-extensions-iphab0432bf6; on a Mac, Safari's own files (macOS 26.6). The words are the app's own. A translated page
-         stays as it is until its dictionary has them: an English line never stands on it. engine/welcome-e2e.mjs --local, part S. -->
+    <!-- Safari, in every language of the page (2026-12-23). This page told an iPhone "You're set", then spoke of a toolbar, a puzzle piece and F5. In Safari
+         the extension sees hotel pages only once "Other Websites" stands on "Allow", and Safari does not ask for that by itself: of 14 first downloads in the
+         14 days to December 21, 5 switched it on and 1 reached a hotel page. The labels are Apple's: docs/safari-ios/18-settings-extension-allowed-2026-10-05.jpg
+         (iOS 26.3) and support.apple.com/guide/iphone/get-extensions-iphab0432bf6; on a Mac, Safari's own files (macOS 26.6). The words are the app's own.
+         This script writes the English for everybody; i18n.js swaps it like the rest of the page, and the dictionaries name Apple's settings as Apple does in
+         that language (iOS 26.3's files; no Bulgarian in the Mac's Safari, so English there). engine/welcome-e2e.mjs --local, part S. -->
     <script>
     window.UB_SAF = (function () {
       var u = navigator.userAgent || '', mac = /\bMacintosh\b/.test(u);
-      if (!/\bSafari\//.test(u) || /Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(u) || (window.UBI18N && UBI18N.lang !== 'en')) return '';
+      if (!/\bSafari\//.test(u) || /Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(u)) return '';
       return /\b(iPhone|iPod|iPad)\b/.test(u) || (mac && navigator.maxTouchPoints > 1) ? 'ios' : mac ? 'mac' : '';
     })();
     if (UB_SAF) (function () {
@@ -64,7 +65,7 @@
       h1.textContent = 'One more setting, then Underbook checks hotel prices for you.';
       h1.previousElementSibling.textContent = 'Switched on';
       document.getElementById('own-h').textContent = 'Allow it on hotel sites';
-      how.outerHTML = '<ol id="own-how" class="list-decimal pl-5 space-y-1.5 text-slate-700">' + (ios
+      how.outerHTML = '<ol id="own-how" class="list-decimal pl-6 space-y-1.5 text-slate-700">' + (ios
         ? '<li>In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)</li>'
           + '<li>Set <strong>\u201cOther Websites\u201d</strong> to <strong>\u201cAllow\u201d</strong>, so that it works on every hotel site.</li>'
         : '<li>In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.</li>'
@@ -95,7 +96,7 @@
         <label class="text-sm text-slate-600">Check-in<input id="trip-in" type="date" required aria-describedby="trip-msg" class="mt-1 w-full px-2 sm:px-3 py-2.5 rounded-xl border border-stone-500 text-base" /></label>
         <label class="text-sm text-slate-600">Check-out<input id="trip-out" type="date" required aria-describedby="trip-msg" class="mt-1 w-full px-2 sm:px-3 py-2.5 rounded-xl border border-stone-500 text-base" /></label>
         <div class="col-span-2 md:col-span-3 mt-2 flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-2">
-          <button id="trip-booking" type="submit" data-site="booking" class="shrink-0 whitespace-nowrap bg-ink text-white font-semibold text-lg px-6 py-2.5 rounded-lg hover:bg-stone-800 transition">Search Booking.com</button>
+          <button id="trip-booking" type="submit" data-site="booking" class="shrink-0 bg-ink text-white font-semibold text-lg px-6 py-2.5 rounded-lg hover:bg-stone-800 transition">Search Booking.com</button>
           <button id="trip-expedia" type="submit" data-site="expedia" class="shrink-0 whitespace-nowrap bg-white text-ink font-semibold px-5 py-2.5 rounded-lg border border-stone-300 hover:border-ink transition">Or Expedia</button>
           <p id="trip-note" class="text-sm text-slate-500">Opens in a new tab, for two adults (change it there). Nothing is booked.</p>
         </div>
@@ -168,7 +169,7 @@
       <h2 class="text-2xl font-bold tracking-tight mb-4">Good to know</h2>
       <ul id="good-to-know" class="space-y-3 text-slate-700 list-disc pl-6">
         <li>It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after "Don't show tips"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.</li>
-        <li>If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.</li>
+        <li id="know-tap">If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.</li>
         <li>It never books anything and never sees payment details. <a href="/privacy" class="underline">Privacy policy.</a></li>
         <li>Questions: the <a href="/help" class="underline">help center</a> has short answers. Something looks wrong: <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>.</li>
       </ul>
@@ -229,7 +230,7 @@
       try { fetch('https://underbook-backend.underbook.workers.dev/event', { method: 'POST', body: body, keepalive: true }); } catch (x) {}
     }
     ev('welcome_view');
-    // Safari in English, the rest of the page (UB_SAF, above): no pin, and on an iPhone no toolbar. Booking.com gives its app /hotel/ and /searchresults
+    // Safari, the rest of the page (UB_SAF, above; i18n.js swaps these lines too): no pin, and on an iPhone no toolbar. Booking.com gives its app /hotel/ and /searchresults
     // (its apple-app-site-association file, read 2026-12-23), so this card's own buttons can open the app, where no extension runs: said beside them.
     if (window.UB_SAF) {
       var saf = UB_SAF === 'ios', tip = document.getElementById('toolbar-tip');
@@ -237,10 +238,8 @@
         tip.remove();
         document.getElementById('trip-what').insertAdjacentHTML('afterend', '<p id="saf-app" class="text-slate-700 mb-2">It works in Safari, not inside the booking sites\u2019 own apps. If an app opens, go back to Safari and type the address, for example booking.com.</p>');
       } else tip.textContent = 'On other hotel pages, click the Underbook button in Safari\u2019s toolbar.';
-      Array.prototype.forEach.call(document.querySelectorAll('#good-to-know > li'), function (li) {
-        if (/puzzle-piece/.test(li.textContent)) li.textContent = saf ? 'If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.'
-          : 'If it does not appear on a hotel you are looking at, click the Underbook button in Safari\u2019s toolbar to check that page.';
-      });
+      document.getElementById('know-tap').textContent = saf ? 'If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.'
+        : 'If it does not appear on a hotel you are looking at, click the Underbook button in Safari\u2019s toolbar to check that page.';
     }
     // A try is counted once per page view (welcome_try) and on every example click (welcome_try_ex).
     var tried = false;

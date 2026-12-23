@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "اختر تاريخ تسجيل وصول من اليوم فصاعدًا.",
     "Pick a check-out date after the check-in date.": "اختر تاريخ مغادرة بعد تاريخ تسجيل الوصول.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "هل حجزت بالفعل؟ احصل على رسالة بريد إلكتروني إذا انخفض سعر إقامتك قبل انتهاء مدة الإلغاء المجاني.",
-    "Watch my booking": "تابع حجزي"
+    "Watch my booking": "تابع حجزي",
+    "One more setting, then Underbook checks hotel prices for you.": "بقي إعداد واحد، ثم يتحقق Underbook من أسعار الفنادق نيابةً عنك.",
+    "Switched on": "تم التشغيل",
+    "Allow it on hotel sites": "اسمح له بالعمل على مواقع الفنادق",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "في تطبيق الإعدادات، انتقل إلى <strong>التطبيقات > سفاري > الملحقات > Underbook</strong>. (على iOS 16 و17: سفاري > الملحقات > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "اضبط <strong>\"مواقع ويب أخرى\"</strong> على <strong>\"السماح\"</strong>، ليعمل على كل مواقع الفنادق.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "في سفاري، افتح صفحة فندق بتواريخك، أو ابحث عن فندق أدناه.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "لا يطلب سفاري ذلك من تلقاء نفسه. هل الإعداد على \"السماح\" بالفعل؟ إذن كل شيء جاهز.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "يعمل في سفاري، وليس داخل تطبيقات مواقع الحجز. إذا فُتح تطبيق، فارجع إلى سفاري واكتب العنوان، مثل booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "إذا لم يظهر على فندق تتصفحه، فاضغط على زر قائمة الصفحة في شريط العنوان (على iPad: قطعة الأحجية بجوار الشريط) واختر Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "في سفاري، اختر <strong>سفاري > الإعدادات > الملحقات</strong> وانقر على Underbook في القائمة. يجب أن يكون المربع المجاور له محددًا.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "انقر على <strong>\"السماح دائمًا على كل موقع إلكتروني…\"</strong>، ليعمل على كل مواقع الفنادق.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "لا يطلب سفاري ذلك من تلقاء نفسه. هل سمحت به بالفعل؟ إذن كل شيء جاهز.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "في صفحات الفنادق الأخرى، انقر على زر Underbook في شريط أدوات سفاري.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "إذا لم يظهر على فندق تتصفحه، فانقر على زر Underbook في شريط أدوات سفاري للتحقق من تلك الصفحة."
   },
   "@quotes": [
     "\"",

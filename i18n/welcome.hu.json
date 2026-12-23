@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Mától kezdődő bejelentkezési dátumot válasszon.",
     "Pick a check-out date after the check-in date.": "A kijelentkezés dátuma legyen a bejelentkezés után.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Már foglalt? Kérjen e-mailt, ha a szállásának csökken az ára, mielőtt az ingyenes lemondás lejár.",
-    "Watch my booking": "Foglalásom figyelése"
+    "Watch my booking": "Foglalásom figyelése",
+    "One more setting, then Underbook checks hotel prices for you.": "Még egy beállítás, és az Underbook Ön helyett ellenőrzi a szállodaárakat.",
+    "Switched on": "Bekapcsolva",
+    "Allow it on hotel sites": "Engedélyezze a szállodaoldalakon",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "A Beállítások appban nyissa meg ezt: <strong>Appok > Safari > Bővítmények > Underbook</strong>. (iOS 16 és 17 rendszeren: Safari > Bővítmények > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Állítsa az <strong>„Egyéb webhelyek”</strong> beállítást erre: <strong>„Engedélyezés”</strong>, hogy minden szállodaoldalon működjön.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "Nyisson meg a Safariban egy szállodaoldalt a dátumaival, vagy keressen szállodát itt lent.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "A Safari ezt magától nem kéri. Már az „Engedélyezés” van beállítva? Akkor minden kész.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "A Safariban működik, a foglalási oldalak saját appjaiban nem. Ha megnyílik egy app, térjen vissza a Safariba, és írja be a címet, például ezt: booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Ha nem jelenik meg egy szállodánál, amelyet éppen néz, koppintson a címsorban az oldalmenü gombjára (iPaden a tőle jobbra lévő puzzle ikonra), és válassza az Underbookot.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "A Safariban válassza ezt: <strong>Safari > Beállítások > Bővítmények</strong>, majd kattintson a listában az Underbookra. A mellette lévő jelölőnégyzetnek bejelölve kell lennie.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Kattintson erre: <strong>„Engedélyezés mindig minden webhelyen…”</strong>, hogy minden szállodaoldalon működjön.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "A Safari ezt magától nem kéri. Már engedélyezte? Akkor minden kész.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Más szállodaoldalakon kattintson az Underbook gombra a Safari eszközsorában.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ha nem jelenik meg egy szállodánál, amelyet éppen néz, kattintson az Underbook gombra a Safari eszközsorában, és ellenőrzi az oldalt."
   },
   "@quotes": [
     "„",

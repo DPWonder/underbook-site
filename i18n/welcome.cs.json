@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Vyberte datum příjezdu od dneška dál.",
     "Pick a check-out date after the check-in date.": "Vyberte datum odjezdu po datu příjezdu.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Už máte rezervaci? Upozorníme vás e-mailem, když cena vašeho pobytu klesne dřív, než skončí bezplatné zrušení.",
-    "Watch my booking": "Hlídat mou rezervaci"
+    "Watch my booking": "Hlídat mou rezervaci",
+    "One more setting, then Underbook checks hotel prices for you.": "Ještě jedno nastavení a Underbook za vás bude kontrolovat ceny hotelů.",
+    "Switched on": "Zapnuto",
+    "Allow it on hotel sites": "Povolte ho na hotelových webech",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "V aplikaci Nastavení přejděte na <strong>Aplikace > Safari > Rozšíření > Underbook</strong>. (V iOS 16 a 17: Safari > Rozšíření > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Nastavte <strong>„Jiné webové stránky“</strong> na <strong>„Povolit“</strong>, aby fungoval na každém hotelovém webu.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "V Safari otevřete stránku hotelu se svým termínem, nebo si níže hotel vyhledejte.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari se na to samo nezeptá. Už je tam „Povolit“? Pak je vše hotovo.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Funguje v Safari, ne v aplikacích rezervačních webů. Když se otevře aplikace, vraťte se do Safari a napište adresu, například booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Pokud se u hotelu, který si prohlížíte, neobjeví, klepněte v adresním řádku na tlačítko menu stránky (na iPadu na dílek skládačky vpravo od něj) a vyberte Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "V Safari vyberte <strong>Safari > Nastavení > Rozšíření</strong> a v seznamu klikněte na Underbook. Políčko vedle něj musí být zaškrtnuté.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klikněte na <strong>„Vždy povolit na všech stránkách…“</strong>, aby fungoval na každém hotelovém webu.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari se na to samo nezeptá. Už jste to povolili? Pak je vše hotovo.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Na stránkách jiných hotelů klikněte na tlačítko Underbook na panelu nástrojů Safari.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Pokud se u hotelu, který si prohlížíte, neobjeví, klikněte na tlačítko Underbook na panelu nástrojů Safari a stránka se zkontroluje."
   },
   "@quotes": [
     "„",

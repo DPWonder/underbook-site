@@ -87,7 +87,21 @@
   "Pick a check-in date from today on.": "Bugün veya sonrası için bir giriş tarihi seçin.",
   "Pick a check-out date after the check-in date.": "Giriş tarihinden sonraki bir çıkış tarihi seçin.",
   "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Rezervasyon yaptınız mı? Ücretsiz iptal süresi bitmeden konaklamanızın fiyatı düşerse e-posta alın.",
-  "Watch my booking": "Rezervasyonumu takip et"
+  "Watch my booking": "Rezervasyonumu takip et",
+  "One more setting, then Underbook checks hotel prices for you.": "Bir ayar daha, sonra Underbook otel fiyatlarını sizin için kontrol eder.",
+  "Switched on": "Etkinleştirildi",
+  "Allow it on hotel sites": "Otel sitelerinde izin verin",
+  "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "Ayarlar uygulamasında şuraya gidin: <strong>Uygulamalar > Safari > Genişletmeler > Underbook</strong>. (iOS 16 ve 17’de: Safari > Genişletmeler > Underbook.)",
+  "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "<strong>“Diğer Web Siteleri”</strong> için <strong>“İzin Ver”</strong> seçeneğini belirleyin; böylece her otel sitesinde çalışır.",
+  "In Safari, open a hotel page with your dates, or search for one below.": "Safari’de tarihlerinizle bir otel sayfası açın ya da aşağıdan bir otel arayın.",
+  "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari bunu kendiliğinden sormaz. “İzin Ver” zaten seçili mi? O zaman her şey hazır.",
+  "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Safari’de çalışır, rezervasyon sitelerinin kendi uygulamalarında çalışmaz. Bir uygulama açılırsa Safari’ye dönün ve adresi yazın, örneğin booking.com.",
+  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Baktığınız bir otelde görünmezse adres çubuğundaki sayfa menüsü düğmesine (iPad’de: çubuğun sağındaki yapboz parçasına) dokunun ve Underbook’u seçin.",
+  "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Safari’de şunu seçin: <strong>Safari > Ayarlar > Genişletmeler</strong>. Sonra listede Underbook’u tıklayın. Yanındaki kutu işaretli olmalıdır.",
+  "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "<strong>“Her Web Sitesinde Her Zaman İzin Ver…”</strong> düğmesini tıklayın; böylece her otel sitesinde çalışır.",
+  "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari bunu kendiliğinden sormaz. Zaten izin verdiniz mi? O zaman her şey hazır.",
+  "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Diğer otel sayfalarında Safari araç çubuğundaki Underbook düğmesini tıklayın.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Baktığınız bir otelde görünmezse o sayfayı kontrol etmek için Safari araç çubuğundaki Underbook düğmesini tıklayın."
  },
  "@quotes": [
   "“",

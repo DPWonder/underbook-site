@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "เลือกวันเช็คอินตั้งแต่วันนี้เป็นต้นไป",
     "Pick a check-out date after the check-in date.": "เลือกวันเช็คเอาท์หลังวันเช็คอิน",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "จองแล้วใช่ไหม? รับอีเมลหากราคาการเข้าพักของคุณลดลงก่อนระยะยกเลิกฟรีจะสิ้นสุด",
-    "Watch my booking": "ติดตามการจองของฉัน"
+    "Watch my booking": "ติดตามการจองของฉัน",
+    "One more setting, then Underbook checks hotel prices for you.": "เหลืออีกหนึ่งการตั้งค่า แล้ว Underbook จะตรวจสอบราคาโรงแรมให้คุณ",
+    "Switched on": "เปิดใช้แล้ว",
+    "Allow it on hotel sites": "อนุญาตให้ใช้บนเว็บไซต์โรงแรม",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "ในแอปการตั้งค่า ให้ไปที่ <strong>แอป > Safari > ส่วนขยาย > Underbook</strong> (บน iOS 16 และ 17: Safari > ส่วนขยาย > Underbook)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "ตั้ง <strong>“เว็บไซต์อื่น”</strong> เป็น <strong>“อนุญาต”</strong> เพื่อให้ใช้ได้บนทุกเว็บไซต์โรงแรม",
+    "In Safari, open a hotel page with your dates, or search for one below.": "ใน Safari ให้เปิดหน้าโรงแรมพร้อมวันที่ของคุณ หรือค้นหาโรงแรมด้านล่าง",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari จะไม่ถามเรื่องนี้เอง ถ้าเป็น “อนุญาต” อยู่แล้ว ก็พร้อมใช้งาน",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "ส่วนขยายนี้ใช้ได้ใน Safari แต่ใช้ในแอปของเว็บไซต์จองไม่ได้ หากมีแอปเปิดขึ้นมา ให้กลับไปที่ Safari แล้วพิมพ์ที่อยู่ เช่น booking.com",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "หากไม่ปรากฏบนหน้าโรงแรมที่คุณกำลังดู ให้แตะปุ่มเมนูหน้าในแถบที่อยู่ (บน iPad: ชิ้นจิ๊กซอว์ทางขวาของแถบที่อยู่) แล้วเลือก Underbook",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "ใน Safari ให้เลือก <strong>Safari > การตั้งค่า > ส่วนขยาย</strong> แล้วคลิก Underbook ในรายการ กล่องข้างๆ ต้องมีเครื่องหมายถูกอยู่",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "คลิก <strong>“อนุญาตเสมอบนเว็บไซต์ทั้งหมด…”</strong> เพื่อให้ใช้ได้บนทุกเว็บไซต์โรงแรม",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari จะไม่ถามเรื่องนี้เอง ถ้าอนุญาตไว้แล้ว ก็พร้อมใช้งาน",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "ในหน้าโรงแรมอื่นๆ ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Safari",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "หากไม่ปรากฏบนหน้าโรงแรมที่คุณกำลังดู ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Safari เพื่อตรวจสอบหน้านั้น"
   },
   "@quotes": [
     "\"",

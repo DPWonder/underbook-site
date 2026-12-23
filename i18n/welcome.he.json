@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "בחרו תאריך צ׳ק־אין מהיום והלאה.",
     "Pick a check-out date after the check-in date.": "בחרו תאריך צ׳ק־אאוט אחרי תאריך הצ׳ק־אין.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "כבר הזמנתם? קבלו אימייל אם המחיר של השהייה שלכם יורד לפני שתסתיים תקופת הביטול ללא תשלום.",
-    "Watch my booking": "מעקב אחרי ההזמנה שלי"
+    "Watch my booking": "מעקב אחרי ההזמנה שלי",
+    "One more setting, then Underbook checks hotel prices for you.": "עוד הגדרה אחת, ואז Underbook יבדוק בשבילכם מחירי מלונות.",
+    "Switched on": "הופעל",
+    "Allow it on hotel sites": "אשרו אותו באתרי מלונות",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "ביישום הגדרות, עברו אל <strong>יישומים > Safari > הרחבות > Underbook</strong>. (ב־iOS 16 ו־17: Safari > הרחבות > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "ליד <strong>\"אתרים אחרים\"</strong> בחרו <strong>\"אישור\"</strong>, כדי שהוא יעבוד בכל אתרי המלונות.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "ב־Safari, פתחו דף של מלון עם התאריכים שלכם, או חפשו מלון למטה.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari לא מבקש את זה מעצמו. כבר בחרתם \"אישור\"? אז הכול מוכן.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "הוא עובד ב־Safari, לא בתוך היישומים של אתרי ההזמנות. אם נפתח יישום, חזרו ל־Safari והקלידו את הכתובת, לדוגמה booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "אם הוא לא מופיע במלון שאתם צופים בו, הקישו על הכפתור של תפריט העמוד בשורת הכתובת (ב־iPad: על חלק הפאזל שלידה) ובחרו Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "ב־Safari, בחרו <strong>Safari > הגדרות > הרחבות</strong> ולחצו על Underbook ברשימה. התיבה שלידו צריכה להיות מסומנת.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "לחצו על <strong>\"הרשאה קבועה בכל אתר…\"</strong>, כדי שהוא יעבוד בכל אתרי המלונות.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari לא מבקש את זה מעצמו. כבר אישרתם? אז הכול מוכן.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "בדפי מלונות אחרים, לחצו על הכפתור של Underbook בסרגל הכלים של Safari.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "אם הוא לא מופיע במלון שאתם צופים בו, לחצו על הכפתור של Underbook בסרגל הכלים של Safari כדי לבדוק את הדף."
   },
   "@quotes": [
     "\"",

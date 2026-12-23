@@ -174,8 +174,9 @@
     var mine = a.own === null ? rows.filter(function (r) { return names.indexOf(norm(r.source)) >= 0; })[0] : null, own = a.own || mine || null;
     var sites = sitesDedup(rows).filter(function (r) { return !r.country && price(r) != null && !(own && r.source === own.source); }).sort(byShown);
     // The answer names at most 28 sites and counts them all (sourceCount, the hotel's own among them when it is listed).
-    x.cur = a.currency || CUR[gl] || 'USD'; x.n = Math.max(sites.length, sites.length ? (a.sourceCount || 0) - (own || a.own === undefined ? 1 : 0) : 0); x.bare = !!a.feesUnverified;
-    x.low = sites.length ? { s: sites[0].source, p: price(sites[0]), t: sites[0].allIn != null } : null;
+    // No `own` key: listed, but its price cannot be compared. Then the own site stands somewhere among the rows without a mark, and is no booking site either.
+    x.cur = a.currency || CUR[gl] || 'USD'; x.n = sites.length ? Math.max(sites.length - (a.own === undefined ? 1 : 0), (a.sourceCount || 0) - (own || a.own === undefined ? 1 : 0)) : 0; x.bare = !!a.feesUnverified;
+    x.low = x.n ? { s: sites[0].source, p: price(sites[0]), t: sites[0].allIn != null } : null;
     x.own = own && price(own) != null ? { s: own.source, p: price(own), t: own.allIn != null } : null;
     x.k = own || a.own === undefined ? 'in' : x.n >= 3 ? 'out' : 'few';
     return x;

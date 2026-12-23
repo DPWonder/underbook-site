@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Επιλέξτε ημερομηνία check-in από σήμερα και μετά.",
     "Pick a check-out date after the check-in date.": "Επιλέξτε ημερομηνία check-out μετά την ημερομηνία check-in.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Έχετε ήδη κάνει κράτηση; Λάβετε email αν πέσει η τιμή της διαμονής σας πριν λήξει η δωρεάν ακύρωση.",
-    "Watch my booking": "Παρακολούθηση της κράτησής μου"
+    "Watch my booking": "Παρακολούθηση της κράτησής μου",
+    "One more setting, then Underbook checks hotel prices for you.": "Μία ακόμα ρύθμιση και το Underbook θα ελέγχει τις τιμές ξενοδοχείων για εσάς.",
+    "Switched on": "Ενεργοποιήθηκε",
+    "Allow it on hotel sites": "Επιτρέψτε το στους ιστότοπους ξενοδοχείων",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "Στην εφαρμογή «Ρυθμίσεις», μεταβείτε στο <strong>Εφαρμογές > Safari > Επεκτάσεις > Underbook</strong>. (Σε iOS 16 και 17: Safari > Επεκτάσεις > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Στο <strong>«Άλλοι ιστότοποι»</strong> επιλέξτε <strong>«Ναι»</strong>, για να λειτουργεί σε κάθε ιστότοπο ξενοδοχείων.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "Στο Safari, ανοίξτε τη σελίδα ενός ξενοδοχείου με τις ημερομηνίες σας ή αναζητήστε ένα ξενοδοχείο παρακάτω.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Το Safari δεν το ζητά από μόνο του. Είναι ήδη επιλεγμένο το «Ναι»; Τότε όλα είναι έτοιμα.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Λειτουργεί στο Safari, όχι μέσα στις εφαρμογές των ιστότοπων κρατήσεων. Αν ανοίξει μια εφαρμογή, επιστρέψτε στο Safari και πληκτρολογήστε τη διεύθυνση, για παράδειγμα booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Αν δεν εμφανίζεται σε ένα ξενοδοχείο που κοιτάτε, πατήστε το κουμπί του μενού σελίδας στη γραμμή διευθύνσεων (σε iPad: το κομμάτι παζλ στα δεξιά της) και επιλέξτε Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Στο Safari, επιλέξτε <strong>Safari > Ρυθμίσεις > Επεκτάσεις</strong> και κάντε κλικ στο Underbook στη λίστα. Το πλαίσιο δίπλα του πρέπει να είναι επιλεγμένο.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Κάντε κλικ στο <strong>«Να επιτρέπεται πάντα σε κάθε ιστότοπο…»</strong>, για να λειτουργεί σε κάθε ιστότοπο ξενοδοχείων.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Το Safari δεν το ζητά από μόνο του. Το έχετε ήδη επιτρέψει; Τότε όλα είναι έτοιμα.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Σε άλλες σελίδες ξενοδοχείων, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Safari.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Αν δεν εμφανίζεται σε ένα ξενοδοχείο που κοιτάτε, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Safari για να ελέγξει τη σελίδα."
   },
   "@quotes": [
     "«",

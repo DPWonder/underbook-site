@@ -87,7 +87,21 @@
   "Pick a check-in date from today on.": "请选择今天或之后的入住日期。",
   "Pick a check-out date after the check-in date.": "请选择晚于入住日期的退房日期。",
   "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "已经预订？如果您预订的住宿价格在免费取消期结束前降低，我们会发邮件通知您。",
-  "Watch my booking": "追踪我的预订"
+  "Watch my booking": "追踪我的预订",
+  "One more setting, then Underbook checks hotel prices for you.": "再完成一项设置，Underbook 就会为您查看酒店价格。",
+  "Switched on": "已开启",
+  "Allow it on hotel sites": "允许它在酒店网站上使用",
+  "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "在“设置”App 中，前往 <strong>App > Safari浏览器 > 扩展 > Underbook</strong>。（iOS 16 和 17：Safari浏览器 > 扩展 > Underbook。）",
+  "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "将<strong>“其他网站”</strong>设为<strong>“允许”</strong>，这样它就能在所有酒店网站上使用。",
+  "In Safari, open a hotel page with your dates, or search for one below.": "在 Safari 中打开已选好日期的酒店页面，或在下方搜索酒店。",
+  "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari 不会主动询问这一项。已经设为“允许”了？那就一切就绪。",
+  "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "它在 Safari 中使用，在预订网站自己的 App 里无法使用。如果打开了某个 App，请回到 Safari 并输入网址，例如 booking.com。",
+  "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "如果您正在查看的酒店页面上没有出现它，请轻点地址栏中的页面菜单按钮（在 iPad 上：地址栏右侧的拼图图标），然后选择 Underbook。",
+  "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "在 Safari 中选取 <strong>Safari浏览器 > 设置 > 扩展</strong>，然后在列表中点按 Underbook。它旁边的复选框必须已勾选。",
+  "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "点按<strong>“在每个网站上始终允许…”</strong>，这样它就能在所有酒店网站上使用。",
+  "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari 不会主动询问这一项。已经允许了？那就一切就绪。",
+  "On other hotel pages, click the Underbook button in Safari’s toolbar.": "在其他酒店页面上，请点按 Safari 工具栏中的 Underbook 按钮。",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "如果您正在查看的酒店页面上没有出现它，请点按 Safari 工具栏中的 Underbook 按钮来检查该页面。"
  },
  "@quotes": [
   "“",

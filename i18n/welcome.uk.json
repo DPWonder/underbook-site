@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Виберіть дату заїзду від сьогодні.",
     "Pick a check-out date after the check-in date.": "Виберіть дату виїзду після дати заїзду.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Уже забронювали? Отримайте лист, якщо ціна на ваше проживання знизиться до того, як закінчиться безкоштовне скасування.",
-    "Watch my booking": "Стежити за моїм бронюванням"
+    "Watch my booking": "Стежити за моїм бронюванням",
+    "One more setting, then Underbook checks hotel prices for you.": "Ще одне налаштування, і Underbook перевірятиме ціни на готелі замість вас.",
+    "Switched on": "Увімкнено",
+    "Allow it on hotel sites": "Дозвольте його на сайтах готелів",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "У програмі «Параметри» відкрийте <strong>Програми > Safari > Розширення > Underbook</strong>. (В iOS 16 і 17: Safari > Розширення > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "У пункті <strong>«Інші вебсайти»</strong> виберіть <strong>«Дозволити»</strong>, щоб розширення працювало на всіх сайтах готелів.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "У Safari відкрийте сторінку готелю зі своїми датами або знайдіть готель нижче.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Сам Safari про це не запитає. Уже вибрано «Дозволити»? Тоді все готово.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Розширення працює в Safari, а не в програмах сайтів бронювання. Якщо відкриється програма, поверніться в Safari і введіть адресу, наприклад booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Якщо він не з’являється на сторінці готелю, який ви переглядаєте, торкніть кнопку меню сторінки в адресному рядку (на iPad: значок пазла праворуч від нього) і виберіть Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "У Safari виберіть <strong>Safari > Параметри > Розширення</strong> і клацніть Underbook у списку. Поруч із ним має стояти позначка.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Клацніть <strong>«Завжди дозволяти на кожному вебсайті…»</strong>, щоб розширення працювало на всіх сайтах готелів.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Сам Safari про це не запитає. Уже дозволили? Тоді все готово.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "На сторінках інших готелів клацніть кнопку Underbook на панелі інструментів Safari.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Якщо він не з’являється на сторінці готелю, який ви переглядаєте, клацніть кнопку Underbook на панелі інструментів Safari, щоб перевірити цю сторінку."
   },
   "@quotes": [
     "«",

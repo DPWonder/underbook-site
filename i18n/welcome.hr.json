@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Odaberite datum prijave od danas nadalje.",
     "Pick a check-out date after the check-in date.": "Odaberite datum odjave nakon datuma prijave.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Već imate rezervaciju? Primite e-poruku ako cijena vašeg boravka padne prije nego što istekne besplatno otkazivanje.",
-    "Watch my booking": "Prati moju rezervaciju"
+    "Watch my booking": "Prati moju rezervaciju",
+    "One more setting, then Underbook checks hotel prices for you.": "Još jedna postavka i Underbook će umjesto vas provjeravati cijene hotela.",
+    "Switched on": "Uključeno",
+    "Allow it on hotel sites": "Dozvolite ga na stranicama hotela",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "U aplikaciji Postavke otvorite <strong>Aplikacije > Safari > Ekstenzije > Underbook</strong>. (Na iOS-u 16 i 17: Safari > Ekstenzije > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Postavite <strong>„Druge web stranice”</strong> na <strong>„Dozvoli”</strong> kako bi radio na svakoj stranici hotela.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "U Safariju otvorite stranicu hotela sa svojim datumima ili potražite hotel u nastavku.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari to neće sam zatražiti. Već je postavljeno „Dozvoli”? Onda je sve spremno.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Radi u Safariju, a ne u aplikacijama stranica za rezervacije. Ako se otvori aplikacija, vratite se u Safari i upišite adresu, na primjer booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Ako se ne pojavi na hotelu koji gledate, dodirnite tipku izbornika stranice u adresnoj traci (na iPadu: dio slagalice desno od nje) i odaberite Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "U Safariju odaberite <strong>Safari > Postavke > Ekstenzije</strong> i kliknite Underbook na popisu. Kućica pokraj njega mora biti označena.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Kliknite <strong>„Uvijek dozvoli na svakoj web stranici…”</strong> kako bi radio na svakoj stranici hotela.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari to neće sam zatražiti. Već ste to dozvolili? Onda je sve spremno.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Na stranicama drugih hotela kliknite tipku Underbook na alatnoj traci Safarija.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ako se ne pojavi na hotelu koji gledate, kliknite tipku Underbook na alatnoj traci Safarija da provjeri tu stranicu."
   },
   "@quotes": [
     "„",

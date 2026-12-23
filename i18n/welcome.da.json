@@ -87,7 +87,21 @@
     "Pick a check-in date from today on.": "Vælg en indtjekningsdato fra i dag og frem.",
     "Pick a check-out date after the check-in date.": "Vælg en udtjekningsdato efter indtjekningsdatoen.",
     "Already booked? Get an email if the price of your stay drops before free cancellation ends.": "Har du allerede booket? Få en e-mail, hvis prisen på dit ophold falder, før din gratis afbestilling udløber.",
-    "Watch my booking": "Overvåg min booking"
+    "Watch my booking": "Overvåg min booking",
+    "One more setting, then Underbook checks hotel prices for you.": "Én indstilling mere, så tjekker Underbook hotelpriser for dig.",
+    "Switched on": "Slået til",
+    "Allow it on hotel sites": "Tillad den på hotelsider",
+    "In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)": "Gå til <strong>Apps > Safari > Udvidelser > Underbook</strong> i appen Indstillinger. (På iOS 16 og 17: Safari > Udvidelser > Underbook.)",
+    "Set <strong>“Other Websites”</strong> to <strong>“Allow”</strong>, so that it works on every hotel site.": "Sæt <strong>”Andre websteder”</strong> til <strong>”Tillad”</strong>, så den virker på alle hotelsider.",
+    "In Safari, open a hotel page with your dates, or search for one below.": "Åbn en hotelside med dine datoer i Safari, eller søg efter et hotel nedenfor.",
+    "Safari does not ask for this by itself. Already on “Allow”? Then you are set.": "Safari spørger ikke om det af sig selv. Står den allerede på ”Tillad”? Så er du klar.",
+    "It works in Safari, not inside the booking sites’ own apps. If an app opens, go back to Safari and type the address, for example booking.com.": "Den virker i Safari, ikke i bookingsidernes egne apps. Hvis der åbnes en app, så gå tilbage til Safari, og skriv adressen, for eksempel booking.com.",
+    "If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.": "Hvis den ikke dukker op på et hotel, du kigger på, så tryk på sidemenuknappen i adresselinjen (på en iPad: puslespilsbrikken til højre for den), og vælg Underbook.",
+    "In Safari, choose <strong>Safari &gt; Settings &gt; Extensions</strong> and click Underbook in the list. The box next to it must be ticked.": "Vælg <strong>Safari > Indstillinger > Udvidelser</strong> i Safari, og klik på Underbook på listen. Feltet ved siden af skal være markeret.",
+    "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klik på <strong>”Tillad altid på alle websteder…”</strong>, så den virker på alle hotelsider.",
+    "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari spørger ikke om det af sig selv. Har du allerede tilladt det? Så er du klar.",
+    "On other hotel pages, click the Underbook button in Safari’s toolbar.": "På andre hotelsider skal du klikke på Underbook-knappen i Safaris værktøjslinje.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Hvis den ikke dukker op på et hotel, du kigger på, så klik på Underbook-knappen i Safaris værktøjslinje for at tjekke siden."
   },
   "@quotes": [
     "”",

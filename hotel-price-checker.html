@@ -65,6 +65,11 @@
          only then: the extension is for computers, a button hands them the link to open there, and the check is right here. -->
     <div id="phoneGet" data-ub-phone="get" class="hidden mb-4 border border-stone-200 bg-stone-50 rounded-xl p-4"></div>
 
+    <!-- X234 (2026-12-23, docs/EXPERIMENTS.md): ChatGPT answers "is there a price drop alert for a hotel I already booked"
+         with a link to this page, which said nothing about it before a check. A visit that began at an AI assistant reads
+         the way in here (English page only; the script shows it). -->
+    <p id="bookedTop" translate="no" class="hidden mb-4 text-base text-slate-600">Already booked? <a id="bookedTopLink" href="/hotel-price-checker?booked=1" class="font-semibold text-ink underline">Get an email if your hotel gets cheaper</a></p>
+
     <form id="stay" style="scroll-margin-top:72px" class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4" autocomplete="off">
       <div>
         <label for="hotel" class="block text-sm font-semibold mb-1">Hotel</label>
@@ -1795,6 +1800,7 @@
             : T('Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid (and at least {floor} a night lower) on two daily checks in a row, until {until}.', bv) +
               (a.upgraded ? SEP + T('This replaces the price-drop watch you had on this stay.') : '')) + '</span>' + spamHint(a.already);
           keepFocus($('watchMsg'));
+          if (isBooked) bookedMore();
           return;
         }
         // a.already (2026-10-01 promise audit): this email already has a watch running on this stay, so the worker kept
@@ -1947,6 +1953,58 @@
         if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
       };
     }
+
+    // X234 (2026-12-23, docs/EXPERIMENTS.md): the booked path says what it is, on the English page. Every link with ?booked=1
+    // (the homepage, /help-price-alerts, /watch-my-booking, the guides) opened "Is this hotel cheaper on another site?", and
+    // the booking's box stood under the whole site list. Now the heading and the first sentence name the wish, the App Store
+    // button of a phone steps aside, and the box follows the answer. The line above the form (#bookedTop) starts the same path
+    // without a new page; a person's press counts web_booked_link, a watch set on it web_booked_set_page (bookedVia).
+    var bookedMode = false;
+    // Three of the five people who set a booked alert here by 12/23 entered 2 to 4 bookings of one trip: the next one is one press away.
+    // The email stays in its field; the hotel is emptied, the dates wait at the last ones.
+    function bookedMore() {
+      if (L10N || $('bookedMore')) return;
+      $('watchMsg').insertAdjacentHTML('afterend', '<p id="bookedMore" translate="no" class="text-sm text-slate-600">More bookings on this trip? <button type="button" class="font-semibold text-ink underline">Add another booking</button></p>');
+      $('bookedMore').querySelector('button').addEventListener('click', function () {
+        bookedStart();
+        $('hotel').value = '';
+        try { $('stay').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { $('stay').scrollIntoView(); }
+        try { $('hotel').focus({ preventScroll: true }); } catch (x) { $('hotel').focus(); }
+      });
+    }
+    function bookedPlace() {
+      var v = $('verdict'), w = $('watch');
+      if ($('bookedMore')) $('bookedMore').remove(); // a new answer: its own box, its own next step
+      if (!bookedMode || !v || !w) return;
+      if (v.nextElementSibling !== w) v.parentNode.insertBefore(w, v.nextSibling);
+      $('bookedJump').classList.add('hidden');
+    }
+    function bookedStart() {
+      if (L10N || bookedMode) return;
+      bookedMode = true;
+      if (!bookedVia) bookedVia = 'page';
+      var h = document.querySelector('h1'), top = document.querySelector('[data-ub-ios-top]');
+      if (top) top.remove();
+      var p = h.nextElementSibling;
+      h.textContent = 'Already booked? Get an email if your hotel gets cheaper.';
+      if (p && p.tagName === 'P') p.textContent = 'For a booking you can cancel for free. Type the hotel and the dates you booked, then tell us what you paid. We check once a day and email you if a listed rate is at least 5% lower, so you can rebook. No account.';
+      $('bookedTop').classList.add('hidden');
+      if (!$('booked').checked) { $('booked').checked = true; syncBooked(); }
+      bookedPlace();
+    }
+    var bookedRender = render;
+    render = function (a, cur) { bookedRender(a, cur); bookedPlace(); };
+    if (q.get('booked') === '1') bookedStart();
+    else if (!L10N && landNow() === 'ai' && !q.get('hotel')) $('bookedTop').classList.remove('hidden');
+    $('bookedTopLink').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // a new tab opens the same path by its address
+      e.preventDefault();
+      if (e.isTrusted !== false) wev('web_booked_link');
+      bookedStart();
+      $('stayMsg').textContent = 'Already booked? Enter the hotel and your dates, then check. You can watch your booking under the result.';
+      try { $('hotel').focus({ preventScroll: true }); } catch (x) { $('hotel').focus(); }
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
+    });
 
     // Auto-run only when it is plausibly a person (2026-10-01, docs/CHECKER_CRAWLER_GUARD_2026-10-01.md). 9/29: crawler
     // user agents stopped running checks. 10/01 18:20Z to 18:35Z, right after a deploy pinged IndexNow with ~6,000 URLs,

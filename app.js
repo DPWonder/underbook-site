@@ -1097,8 +1097,8 @@ if (ubPhoneEls.length) {
     if (ubAppStore === 'ios' && place === 'result') {
       el.innerHTML = ubAsL ? appLine(place)
         : `<p class="text-sm text-slate-700"><strong class="text-ink">${ubLand === 'ai' ? 'Checking the other hotels on your list?' : 'Looking at other hotels too?'}</strong> Open them in Safari with your dates, on Booking.com, Expedia, Hotels.com or Agoda, and Underbook runs this check on the page by itself.</p>`
-          + `<p class="mt-3"><a href="${ubAppStoreHref(`${ubAsTag}_${place}`)}" target="_blank" rel="noopener" data-ub-appstore="${place}" class="ub-install flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition">Get it free on the App Store</a></p>`
-          + '<p class="text-xs text-stone-500 mt-2">No account. The app shows how to switch it on in Safari.</p>';
+          + `<p class="mt-3"><a href="${ubAppStoreHref(`${ubAsTag}_${place}`)}" target="_blank" rel="noopener" data-ub-appstore="${place}" class="ub-install flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition">Get Underbook for Safari, free</a></p>`
+          + '<p class="text-xs text-stone-500 mt-2">On the App Store, no account. The app shows how to switch it on.</p>';
       el.setAttribute('data-ub-ready', '1');
       el.querySelectorAll('[data-ub-appstore]').forEach((x) => x.addEventListener('click', ubInstallClick));
       return;

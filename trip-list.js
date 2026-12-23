@@ -448,7 +448,9 @@
   // guest: these lines came with a link and nobody has touched them, so they never push out a list the visitor made.
   // card: the list came from the extension's card. The extension earns nothing, so its lists carry no partner link either: every
   // link out says so (via=ext) and the price service keeps it plain. It stays until the list is cleared.
-  var S = { adults: 2, cur: CUR[gl], rows: [], seen: {}, old: null, guest: false, card: false };
+  // team: a team manager's list of a tournament's hotels. Its link says so (team=1), and the page then names the hotel rule.
+  var S = { adults: 2, cur: CUR[gl], rows: [], seen: {}, old: null, guest: false, card: false, team: false };
+  var met = false;   // this page view began with a filled-in link from somebody else: not the checker's, not the extension's
   var seq = 0, running = false, stopNow = false, capped = false, note = '';
   function row(h, i, o) { return { id: ++seq, h: h || '', i: i || '', o: o || '', s: '', a: null, was: null, msg: '', sugg: [], edit: !(h && i && o) }; }
   function same(r) { return r.h.toLowerCase().replace(/\s+/g, ' ').trim() + '|' + r.i + '|' + r.o; }
@@ -461,7 +463,7 @@
       var now = Date.now(), seen = {};
       Object.keys(S.seen).filter(function (k) { return now - (S.seen[k].t || 0) < KEEP; }).sort(function (a, b) { return S.seen[b].t - S.seen[a].t; }).slice(0, 120).forEach(function (k) { seen[k] = S.seen[k]; });
       S.seen = seen;
-      localStorage.setItem(KEY, JSON.stringify({ v: 1, adults: S.adults, cur: S.cur, rows: S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }), seen: seen, old: S.old, guest: S.guest ? 1 : 0, card: S.card ? 1 : 0 }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, adults: S.adults, cur: S.cur, rows: S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }), seen: seen, old: S.old, guest: S.guest ? 1 : 0, card: S.card ? 1 : 0, team: S.team ? 1 : 0 }));
     } catch (x) { /* storage blocked: the list lives as long as the page */ }
   }
   function load() {
@@ -476,7 +478,7 @@
       .map(function (x) { return row(x[0].slice(0, 120), day.test(x[1]) ? x[1] : '', day.test(x[2]) ? x[2] : ''); }); };
     S.rows = read(d.rows);
     var old = read(d.old).map(function (r) { return [r.h, r.i, r.o]; });
-    S.old = old.length ? old : null; S.guest = d.guest === 1; S.card = d.card === 1;
+    S.old = old.length ? old : null; S.guest = d.guest === 1; S.card = d.card === 1; S.team = d.team === 1;
   }
 
   // ---- one answer, read the way the checker's list shows it ----
@@ -650,6 +652,20 @@
     var D = S.rows.filter(due).length, R = S.rows.filter(ready).length, any = S.rows.some(function (r) { return r.s === 'ok'; });
     if (!running) $('tl-go').textContent = !(D || R) ? 'Check these hotels' : !D ? (R === 1 ? 'Check it again' : 'Check all ' + R + ' again') : any && D < R ? 'Check ' + D + ' more' : D === 1 ? 'Check this hotel' : 'Check all ' + D + ' hotels';
   }
+  function sameNights(R) { return R.length > 0 && R.every(function (r) { return r.i === R[0].i && r.o === R[0].o; }); }
+  // Somebody opened a link with a filled-in list (2026-12-22, X210): a team manager's, a friend's, an assistant's. The page met them with
+  // its words for people who search, and its button stood under the last hotel, five screens down on a phone for 16 hotels. They now
+  // read one sentence about this list, with the button under it. The visitor's own list, the checker's and the extension's stay as they were.
+  var words = { text: $('tl-textword').textContent, pin: $('tl-pinword').textContent, hint: $('tl-text').placeholder };
+  function greet() {
+    var R = S.rows.filter(ready), n = R.length, on = met && S.guest && n > 0 && !running;
+    $('tl-intro').hidden = met; $('tl-guest').hidden = !on; $('tl-team').hidden = $('tl-boxteam').hidden = !S.team;
+    // A team's hotels share their nights, so the box asks for names only, and for the nights beside it.
+    $('tl-textword').textContent = S.team ? 'Hotel and town, one on each line' : words.text; $('tl-pinword').textContent = S.team ? 'Check-in' : words.pin;
+    $('tl-text').placeholder = S.team ? 'Aloft Savannah Airport, Pooler\nDrury Plaza Hotel, Pooler' : words.hint;
+    if (on) $('tl-guestsaid').innerHTML = '<strong>' + (n === 1 ? 'One hotel is' : n + ' hotels are') + ' in this list' + (sameNights(R) ? (n === 1 ? '' : ', all') + ' for ' + esc(dayFmt(R[0].i)) + ' to ' + esc(dayFmt(R[0].o)) : '') +
+      '.</strong> One press shows the lowest price listed today for ' + (n === 1 ? 'it' : 'each') + ', and which booking site has it. Free, no account.';
+  }
   function drawAll() {
     $('tl-rows').innerHTML = S.rows.map(function (r) { return '<li id="tl-row-' + r.id + '" data-id="' + r.id + '" class="tl-card' + (r.edit ? ' tl-editing' : '') + '">' + cardHtml(r) + '</li>'; }).join('');
     $('tl-adults').value = String(S.adults); $('tl-cur').value = S.cur;
@@ -658,7 +674,7 @@
     goBtn.disabled = running; $('tl-stop').hidden = !running; $('tl-adults').disabled = $('tl-cur').disabled = running;   // one party and one currency for the whole run
     ['tl-same', 'tl-next', 'tl-paste'].forEach(function (id) { $(id).disabled = running || S.rows.length >= MAX; });
     $('tl-note').innerHTML = running ? '' : note; $('tl-note').hidden = running || !note; sums();
-    $('tl-share').hidden = !full; $('tl-copy').hidden = !any;
+    $('tl-share').hidden = !full; $('tl-copy').hidden = !any; greet();
     $('tl-old').hidden = !(S.old && S.old.length);
     if (S.old && S.old.length) $('tl-oldn').textContent = S.old.length === 1 ? 'Your earlier list of 1 hotel is kept.' : 'Your earlier list of ' + S.old.length + ' hotels is kept.';
   }
@@ -672,7 +688,7 @@
   // ---- the list as text and as a link ----
   function listUrl() {
     var u = location.origin + location.pathname + '?';
-    return u + S.rows.filter(ready).map(function (r) { return 'stay=' + encodeURIComponent(r.h).replace(/%20/g, '+').replace(/%2C/g, ',') + ',' + r.i + ',' + r.o; }).join('&') + '&adults=' + S.adults + '&cur=' + S.cur;
+    return u + S.rows.filter(ready).map(function (r) { return 'stay=' + encodeURIComponent(r.h).replace(/%20/g, '+').replace(/%2C/g, ',') + ',' + r.i + ',' + r.o; }).join('&') + '&adults=' + S.adults + '&cur=' + S.cur + (S.team ? '&team=1' : '');
   }
   function listText() {
     var R = S.rows.filter(function (r) { return r.s === 'ok'; }), cur = S.cur;
@@ -686,6 +702,18 @@
     try { await navigator.clipboard.writeText(text); ok = true; } catch (x) { ok = false; }
     if (!ok) { var b = $('tl-byhand'); b.hidden = false; b.value = text; b.focus(); b.select(); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } if (ok) b.hidden = true; }
     $('tl-copied').textContent = ok ? done : 'Copy it from the box below.';
+    return ok;
+  }
+  // The list handed on: a phone's own share menu, with a note above the link; a computer copies the link.
+  var canSend = handheld && !!navigator.share;
+  async function send(e) {
+    var u = listUrl(), mine = human(e), R = S.rows.filter(ready), n = R.length;
+    if (canSend) {
+      var t = (S.team ? 'Our team\u2019s hotels' : n + (n === 1 ? ' hotel' : ' hotels')) + (sameNights(R) ? ' for ' + dayFmt(R[0].i) + ' to ' + dayFmt(R[0].o) : '') + '. Open the list and press once to see that day\u2019s prices.' + (S.team ? ' Read the tournament\u2019s hotel rule before you book.' : '');
+      try { await navigator.share({ title: 'Hotel prices for our dates', text: t, url: u }); if (mine) count('list_send'); return; }
+      catch (x) { if (x && x.name === 'AbortError') return; /* no share menu here: copy instead */ }
+    }
+    if (await copy(u, 'Link copied. It opens this list, and one press checks it.') && mine) count('list_send');
   }
 
   // ---- presses ----
@@ -751,7 +779,7 @@
     $('tl-putmsg').textContent = over.length ? 'A list holds ' + MAX + ' hotels. ' + (over.length === 1 ? 'This one' : 'These ' + over.length) + ' did not fit.' : '';
     $('tl-text').value = over.join('\n'); $('tl-box').hidden = !over.length; $('tl-paste').setAttribute('aria-expanded', String(!!over.length));
     var short = function (x) { x = x.replace(/\*\*|__|`/g, '').replace(/^[\s#>*-]+|[\s.:!,;]+$/g, ''); return '\u201c' + esc(x.length > 42 ? x.slice(0, 40).trim() + '\u2026' : x) + '\u201d'; };
-    note = put ? put + (put === 1 ? ' hotel' : ' hotels') + ' added. Look over the names and dates, then press the button.' : 'These hotels are already in your list.';
+    note = put ? put + (put === 1 ? ' hotel' : ' hotels') + ' added. Look over the names and dates, then ' + (S.team ? 'send the list to the families.' : 'press the button.') : 'These hotels are already in your list.';
     if (L.left.length) note += ' Left out as no hotel: ' + L.left.slice(0, 3).map(short).join(', ') + (L.left.length > 3 ? ' and ' + (L.left.length - 3) + ' more lines' : '') + '.';
     save(); drawAll(); say(put + (put === 1 ? ' hotel' : ' hotels') + ' added.');
     var bad = S.rows.filter(function (r) { return r.edit; })[0]; if (bad) focusRow(bad); else $('tl-go').focus();
@@ -785,8 +813,9 @@
   $('tl-adults').addEventListener('change', function () { S.adults = Math.min(6, Math.max(1, parseInt(this.value, 10) || 2)); S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-cur').addEventListener('change', function () { S.cur = this.value; S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-copy').addEventListener('click', function () { copy(listText(), 'Copied, with the prices and the day they were checked.'); });
-  $('tl-link').addEventListener('click', function () { copy(listUrl(), 'Link copied. It opens this list, and one press checks it.'); });
-  $('tl-clear').addEventListener('click', function () { if (running) return; S.rows = []; S.seen = {}; S.old = null; S.guest = false; S.card = false; note = ''; start(); try { localStorage.removeItem(KEY); } catch (x) { /* nothing kept */ } $('tl-copied').textContent = ''; drawAll(); });
+  if (canSend) $('tl-link').textContent = 'Send this list';
+  $('tl-link').addEventListener('click', send);
+  $('tl-clear').addEventListener('click', function () { if (running) return; S.rows = []; S.seen = {}; S.old = null; S.guest = false; S.card = false; S.team = false; note = ''; start(); try { localStorage.removeItem(KEY); } catch (x) { /* nothing kept */ } $('tl-copied').textContent = ''; drawAll(); });
   $('tl-oldshow').addEventListener('click', function () { if (running || !S.old) return; var was = S.rows.filter(function (r) { return r.h; }).map(function (r) { return [r.h, r.i, r.o]; }); S.rows = S.old.map(function (x) { return row(x[0], x[1], x[2]); }); S.old = was.length && !S.guest ? was : null; S.guest = false; note = ''; save(); drawAll(); });
   function start() { var d = new Date(); d.setDate(d.getDate() + 21); var i = ymd(d); S.rows = [row('', i, addDays(i, 2))]; }
 
@@ -807,6 +836,8 @@
     }
     return r;
   }).filter(function (r) { return r.h; }), given = sent.slice(0, MAX);
+  // team=1: the link was made for a team, or the tournament page sent a team manager here to make one.
+  if (given.length || q.get('team') === '1') S.team = q.get('team') === '1';
   if (sent.length > MAX) note = 'This link has ' + sent.length + ' hotels and a list holds ' + MAX + ', so the last ' + (sent.length - MAX) + ' are not here.';
   if (given.length) {
     if (ext) S.card = true;
@@ -819,12 +850,16 @@
     if (ext) given.forEach(function (g) { S.rows.forEach(function (r) { if (same(r) === same(g)) r.as = g.as; }); });
     if (/^[1-6]$/.test(q.get('adults') || '')) S.adults = Number(q.get('adults'));
     if (list.indexOf(q.get('cur')) >= 0) S.cur = q.get('cur');
-    count('list_link');
+    met = !ext && q.get('src') !== 'checker';
+    count('list_link'); if (S.team) count('list_link_team');
     if (q.get('src') === 'checker') count('list_from_checker');
     if (q.get('src') === 'ext') count('list_from_ext');
   }
+  if (!given.length && q.get('team') === '1') count('list_team');
   if (!S.rows.length) start();
   count('list_view');
   drawAll();
+  // #paste opens the box for a whole list at once (the tournament page's "Make the team's list").
+  if (location.hash === '#paste' && $('tl-box').hidden) { $('tl-paste').click(); $('tl-box').scrollIntoView({ block: 'center', behavior: 'instant' }); }
   window.UBTripList = { readLine: readLine, readList: readList };
 })();

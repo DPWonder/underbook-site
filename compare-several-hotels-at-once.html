@@ -9,19 +9,25 @@
   <title>Compare Prices for Several Hotels at Once, for a Whole Trip | Underbook</title>
   <meta name="description" content="Put the hotels for your trip in one list. One press checks each stay on the booking sites Google Hotels lists. Nothing to install, no account." />
   <link rel="canonical" href="https://underbook.co/compare-several-hotels-at-once" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Compare Prices for Several Hotels at Once, for a Whole Trip" />
-  <meta property="og:description" content="Put the hotels for your trip in one list. One press checks each stay on the booking sites Google Hotels lists. Nothing to install, no account." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:title" content="A hotel list, with today&#x27;s lowest listed price for each hotel" />
+  <meta property="og:description" content="Open the list and press once: the lowest price listed today for each hotel, and which booking site has it. Free, nothing to install, no account." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://underbook.co/compare-several-hotels-at-once" />
-  <meta property="og:image" content="https://underbook.co/assets/images/og.png" />
+  <meta property="og:site_name" content="Underbook" />
+  <meta property="og:image" content="https://underbook.co/assets/images/og-page-compare-several-hotels-at-once-fdbdb97dea.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Today&#x27;s lowest listed price for each hotel in the list. And which booking site has it. Underbook." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A hotel list, with today&#x27;s lowest listed price for each hotel" />
+  <meta name="twitter:description" content="Open the list and press once: the lowest price listed today for each hotel, and which booking site has it. Free, nothing to install, no account." />
+  <meta name="twitter:image" content="https://underbook.co/assets/images/og-page-compare-several-hotels-at-once-fdbdb97dea.png" />
+  <meta name="twitter:image:alt" content="Today&#x27;s lowest listed price for each hotel in the list. And which booking site has it. Underbook." />
+
+  <!-- Open Graph -->
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Compare Prices for Several Hotels at Once, for a Whole Trip" />
-  <meta name="twitter:description" content="Put the hotels for your trip in one list. One press checks each stay on the booking sites Google Hotels lists. Nothing to install, no account." />
-  <meta name="twitter:image" content="https://underbook.co/assets/images/og.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,-apple-system' font-size='17' font-weight='800' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E" />
@@ -139,6 +145,9 @@
   </script>
   <style>
     [hidden] { display: none !important; }
+    .tl-guest p { font-size: 1.05rem; line-height: 1.55; color: #334155; margin-bottom: 1rem; }
+    .tl-guest strong { color: #0a0a0a; }
+    .tl-team { font-size: 0.95rem; line-height: 1.55; color: #44403c; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.9rem; padding: 0.75rem 0.95rem; margin-top: 1rem; }
     .tl-form { background: #fff; border: 1px solid #e7e5e4; border-radius: 1rem; padding: 1rem; margin-top: 1.5rem; }
     .tl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; font-size: 0.875rem; font-weight: 600; padding-bottom: 0.9rem; border-bottom: 1px solid #e7e5e4; }
     .tl-top label { display: flex; align-items: center; gap: 0.5rem; }
@@ -181,7 +190,8 @@
     .tl-add { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 0; }
     .tl-add button:disabled { opacity: 0.45; cursor: default; }
     .tl-box { border: 1px solid #e7e5e4; background: #fafaf9; border-radius: 0.9rem; padding: 0.9rem; margin-bottom: 1rem; }
-    .tl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.7rem 0; }
+    .tl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.7rem 0; align-items: end; }
+    #tl-boxteam { margin: 0 0 0.7rem; }
     .tl-sum { margin-top: 1rem; padding: 0.8rem 0.95rem; border-radius: 0.9rem; background: #ecfdf5; color: #0a0a0a; font-size: 0.95rem; line-height: 1.5; }
     .tl-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.6rem; margin-top: 0.7rem; font-size: 0.875rem; }
     .tl-share button { min-height: 2.75rem; }
@@ -217,7 +227,12 @@
 
   <section class="px-4 sm:px-6 pt-8 md:pt-12 pb-12 max-w-3xl mx-auto">
     <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4" style="text-wrap:balance">Compare prices for several hotels at once</h1>
-    <p class="text-lg text-slate-600 leading-relaxed">Yes, you can compare prices for several hotels at once: put up to 30 hotels in one list, each with its own dates, and one press checks every stay on the booking sites Google Hotels lists. For each hotel you see the lowest price, who has it, and what the sites you know charge.</p>
+    <p id="tl-intro" class="text-lg text-slate-600 leading-relaxed">Yes, you can compare prices for several hotels at once: put up to 30 hotels in one list, each with its own dates, and one press checks every stay on the booking sites Google Hotels lists. For each hotel you see the lowest price, who has it, and what the sites you know charge.</p>
+    <div id="tl-guest" class="tl-guest" hidden>
+      <p id="tl-guestsaid"></p>
+      <button type="submit" form="tl-form" id="tl-guestgo" class="w-full bg-accent text-ink font-semibold py-3.5 rounded-xl text-base hover:bg-accent/90 transition">See today&#39;s prices</button>
+    </div>
+    <p id="tl-team" class="tl-team" hidden><strong>Going with a team?</strong> Read your tournament&#39;s hotel rule before you book: some expel a team for booking on its own, even at the same hotel. <a href="/tournament-hotel-rate-check" class="underline">What to compare</a></p>
     <form id="tl-form" class="tl-form" novalidate autocomplete="off">
       <div class="tl-top">
         <label>Adults <input id="tl-adults" type="number" min="1" max="6" value="2" /></label>
@@ -232,10 +247,11 @@
         <button type="button" id="tl-paste" aria-expanded="false" aria-controls="tl-box">Paste a list</button>
       </div>
       <div id="tl-box" class="tl-box" hidden>
-        <label for="tl-text">One hotel on each line: name, town, check-in, check-out</label>
+        <p id="tl-boxteam" class="tl-sub" hidden>Copy the names from your tournament&#39;s hotel list and choose the nights. Then send the list: every family gets the same link.</p>
+        <label for="tl-text" id="tl-textword">One hotel on each line: name, town, check-in, check-out</label>
         <textarea id="tl-text" rows="5" placeholder="Hotel Mundial, Lisbon, 2027-05-03, 2027-05-06&#10;Hotel Infante Sagres, Porto, 2027-05-06, 2027-05-09"></textarea>
         <div class="tl-two">
-          <label>Lines without dates: check-in<input type="date" id="tl-pin" /></label>
+          <label><span id="tl-pinword">Lines without dates: check-in</span><input type="date" id="tl-pin" /></label>
           <label>Check-out<input type="date" id="tl-pout" /></label>
         </div>
         <button type="button" id="tl-put">Put them in my list</button>
@@ -246,8 +262,8 @@
       <p class="tl-sub"><button id="tl-stop" type="button" class="tl-plain" hidden>Stop after these</button></p>
       <p id="tl-said" class="sr-only" role="status" aria-live="polite"></p>
       <div id="tl-share" class="tl-share" hidden>
+        <button type="button" id="tl-link" class="tl-known">Copy a link to this list</button>
         <button type="button" id="tl-copy" class="tl-plain" hidden>Copy the list with prices</button>
-        <button type="button" id="tl-link" class="tl-plain">Copy a link to this list</button>
         <button type="button" id="tl-clear" class="tl-plain">Clear the list</button>
         <span id="tl-copied" role="status"></span>
         <textarea id="tl-byhand" readonly hidden aria-label="The list as text"></textarea>
@@ -260,7 +276,7 @@
       <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=list_result" target="_blank" rel="noopener" data-cta="list_result" class="ub-install inline-block mt-3 text-sm font-semibold bg-accent text-ink px-4 py-2.5 rounded-lg hover:bg-accent/90 transition">Add to Chrome, free</a>
     </div>
     <p class="text-xs text-slate-500 mt-4 leading-relaxed">How Underbook is free: only a Booking.com price can earn us a commission, through our partner Stay22 at no cost to you, never in the extension or the app and never in the EU, EEA, UK or Switzerland. Links to every other booking site earn us nothing, and none of it changes which prices we show or their order.</p>
-    <script src="/trip-list.js?v=82f9e5fa6c" defer></script>
+    <script src="/trip-list.js?v=66734bbb44" defer></script>
   </section>
 
   <section class="px-6 py-14 bg-white border-y border-stone-200">

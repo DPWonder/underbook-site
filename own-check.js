@@ -222,12 +222,24 @@
     return 'We looked at <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. <a href="https://www.google.com/travel/search?q=' + esc(encodeURIComponent(f.name + (f.address ? ', ' + f.address : ''))) + '" target="_blank" rel="noopener" id="oc-google" class="underline">See it on Google</a>, with the same dates. Not your hotel? Add the town or the street and look again.';
   }
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
+  // The hours Google gives guests on its page about the hotel (the answer's found.in and found.out). At 1 in 100 US hotels on file one of them looks like a
+  // slip, mostly AM for PM: check-in before 10 AM, check-out before 6 AM or from 4 PM on, or guests who may come before the others have to go.
+  function clock(t) { var m = /^(\d{1,2}):(\d\d) ([AP])M$/.exec(t || ''); return m ? +m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; }
+  function slip(f) { var a = f && clock(f.in), b = f && clock(f.out); return (a != null && a < 10) || (b != null && (b < 6 || b >= 16)) || (a != null && b != null && a < b); }
+  function hours(f) {
+    if (!f || (clock(f.in) == null && clock(f.out) == null)) return '';
+    var a = clock(f.in) != null, b = clock(f.out) != null;
+    return '<div class="oc-stay mt-5" id="oc-hours"><p><strong class="text-ink">What Google tells your guests</strong>' + (slip(f) ? '<span class="oc-tag oc-k-out">Look here</span>' : '') + '</p><p>'
+      + (a ? 'Check-in from ' + esc(f.in) : '') + (b ? (a ? ', check-out until ' : 'Check-out until ') + esc(f.out) : '') + '. ' + (slip(f) ? 'That looks like a slip.' : 'Not right?')
+      + ' You can change it free, on a computer: your Google Business Profile, \u201cEdit profile\u201d, \u201cHotel details\u201d.</p></div>';
+  }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
     var under = R.filter(function (x) { return x.k === 'in' && x.own && x.low && x.own.t === x.low.t && Math.round(x.low.p) < Math.round(x.own.p); }).length;
     var h = '<h2 class="text-xl font-bold tracking-tight mb-2" tabindex="-1" id="oc-head">' + H[1] + '</h2><p class="text-sm text-slate-600 leading-relaxed mb-3">' + hotelLine(R, typed) + '</p>'
       + R.map(function (x) { return '<div class="oc-stay"><p><strong class="text-ink">' + day(x) + '</strong><span class="oc-tag oc-k-' + x.k + '">' + LISTS[x.k] + '</span></p><p>' + rowWords(x) + '</p></div>'; }).join('')
       + (R.some(function (x) { return x.low; }) ? '<p class="text-xs text-slate-500 leading-relaxed mt-2">A night, 2 adults' + (R.some(function (x) { return x.bare; }) ? ', as each site lists it.' : ', taxes and fees in. Google shows guests in the US the price before taxes first, so its page can look lower.') + ' Rooms can differ from site to site.</p>' : '');
+    if (slip(f)) h += hours(f);
     if (kind === 'out' || kind === 'one') {
       h += (kind === 'one' ? '<p class="text-slate-600 leading-relaxed mt-4">A minimum stay, a sold-out room type or a price that is not sent for those nights can each do that. Your booking company sees which.</p>' : '')
         + '<h3 class="font-bold mt-5 mb-2">Free: send this to the company behind your booking page</h3><textarea id="oc-text" readonly rows="9" aria-label="The text for your booking company" class="oc-text"></textarea>'
@@ -240,6 +252,7 @@
     } else if (kind === 'none' || kind === 'few') {
       h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>';
     } else h += '<p class="text-slate-600 leading-relaxed mt-4">Please try again in a minute. ' + MANUAL + '</p>';
+    if (!slip(f)) h += hours(f);   // plain hours come last: the list is what was asked
     out.innerHTML = h; out.hidden = false;
     var ta = $('oc-text');
     if (ta) {
@@ -257,7 +270,7 @@
     if ($('oc-report')) $('oc-report').addEventListener('click', function () { tell('report'); });
     if ($('oc-google')) $('oc-google').addEventListener('click', function () { tell('google'); });
     fill(f);
-    tell(kind);
+    tell(kind); if (slip(f)) tell('hours');
     return H[1];
   }
   // The report's form further down starts with the hotel we found, where the owner has typed nothing yet.

@@ -111,9 +111,9 @@
     var w = m ? first(new Date(+m[1], +m[2] - 1, 8, 12), 3) : first(plus(t, 20), 3), f = m ? first(new Date(+m[1], +m[2] - 1, 15, 12), 5) : first(plus(t, 37), 5);
     return [{ i: ymd(w), o: ymd(plus(w, 1)) }, { i: ymd(f), o: ymd(plus(f, 2)) }];
   }
-  (function () {   // the next ten months: Google's list ends about 330 days ahead
+  (function () {   // the next ten months: Google's list ends about 330 days ahead. This month too while both its stays lie ahead: a letter names January, and its reader may open it in January
     var t = new Date(), dl = /^en(-|$)/i.test(navigator.language || '') ? navigator.language : 'en-US';
-    for (var k = 1; k <= 10; k++) {
+    for (var k = first(new Date(t.getFullYear(), t.getMonth(), 8, 12), 3) > plus(t, 0) ? 0 : 1; k <= 10; k++) {
       var d = new Date(t.getFullYear(), t.getMonth() + k, 1, 12), o = document.createElement('option');
       o.value = ymd(d).slice(0, 7); o.textContent = new Intl.DateTimeFormat(dl, { month: 'long', year: 'numeric' }).format(d);
       month.appendChild(o);
@@ -260,7 +260,7 @@
           body: JSON.stringify({ fields: { text: { stringValue: text }, page: { stringValue: (TEST ? 'test:' : '') + 'for-hotels-lookup' + (hand ? '-by-hand' : '') }, lang: { stringValue: String(navigator.language || '').slice(0, 12) }, createdAt: { timestampValue: new Date().toISOString() } } }) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         box.parentNode.remove(); $('oc-small').remove();
-        note.textContent = hand ? 'Thank you. We look by hand; the answer on ' + hotel + ' comes from hi@underbook.co by the next working day.' : 'Thank you. The report on ' + hotel + ' comes from hi@underbook.co within two working days. A date you care about? Reply to it and we add it.'; note.focus();
+        note.textContent = hand ? 'Thank you. We look by hand; the answer on ' + hotel + ' comes from hi@underbook.co by the next working day. If you do not see it then, look in the spam folder.' : 'Thank you. The report on ' + hotel + ' comes from hi@underbook.co within two working days. If you do not see it then, look in the spam folder. A date you care about? Reply to it and we add it.'; note.focus();
         tell('report');
       } catch (x) {
         sending = false; b.disabled = false;
@@ -359,6 +359,7 @@
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   try { var hq = (new URLSearchParams(location.search).get('hotel') || '').replace(/\s+/g, ' ').trim().slice(0, 120); if (hq && !field.value) field.value = hq; } catch (x) { /* ignore */ }
+  try { var mq = new URLSearchParams(location.search).get('month') || ''; if ([].some.call(month.options, function (o) { return o.value === mq; })) month.value = mq; } catch (x) { /* ignore */ }   // ?month=2027-01: the letters' stays
   form.hidden = false;
   if (location.hash === '#own-check') form.scrollIntoView();   // the box was not there yet when the browser looked for it
 })();

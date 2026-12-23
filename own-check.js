@@ -182,6 +182,20 @@
   }
 
   // ---- words ----
+  // Google's list depends on the country its guest looks from, so every answer and the text for the booking company say whose list it is (2026-12-23: a
+  // newsletter for hoteliers in France, Italy and Spain printed our count that day). The hotel's own country stands at the end of its address; a US
+  // address ends with the ZIP code.
+  function region(style) { try { return new Intl.DisplayNames(['en'], { type: 'region', style: style }).of(gl.toUpperCase()); } catch (x) { return gl === 'us' ? 'US' : ''; } }
+  function the(n) { return (/^(US|UK|United |Netherlands|Philippines|Bahamas|Maldives|Seychelles|Dominican Republic|.* Islands$)/.test(n) ? 'the ' : '') + n; }
+  var FROM = region('short');
+  function land(f) {   // the hotel's country, when it is another than the guest's
+    var l = String((f && f.address) || '').split(',').pop().trim();
+    return /^\p{L}[\p{L}\p{M} .'\u2019-]{3,}$/u.test(l) && !/^(USA|United States( of America)?)$/i.test(gl === 'us' ? l : '') && l !== FROM && l !== region('long') ? l : '';
+  }
+  function whose(f, bare) {
+    var l = land(f);
+    return (FROM ? ' This is Google\u2019s list for guests in ' + the(FROM) + (gl === 'us' && !bare ? ', who see the price before taxes first, so its page can look lower.' : '.') : '') + (FROM && l ? ' Guests in ' + esc(the(l)) + ' can see another list.' : '');
+  }
   var LISTS = { out: 'Not in the list', in: 'In the list', few: 'Can\u2019t say', none: 'No prices', far: 'Too far ahead', error: 'No answer' };
   function money(x, r) { return fmt(r.p, x.cur); }
   function day(s) { return esc(dayFmt(s.i)) + ', ' + nightsOf(s.i, s.o) + (nightsOf(s.i, s.o) === 1 ? ' night' : ' nights'); }
@@ -215,7 +229,7 @@
     return ['Hello,', '', 'We take bookings through your system for ' + name + '. On Google Hotels the booking sites show our prices, and our own website ' + (there.length ? 'is among them for one stay and missing for another. We would like it there on every date we sell, as a free booking link' : 'is not among them. We would like it listed there as a free booking link') + ' (https://support.google.com/hotelprices/answer/10472393).', '',
       'Please tell us:', '1. Is our hotel connected to Google for free booking links, and is that switched on?', '2. Do you send Google our prices for every date and every length of stay, weekends and stays of two nights too?',
       '3. Which page does the link open? It should be our booking page with the guest\'s dates filled in.', '4. What does it cost us, if anything, and on which day will it be live?', '',
-      'What Google\'s list showed on ' + dayFmt(ymd(new Date())) + ', for 2 adults:'].concat(gone.map(function (x) { return long(x) + ': ' + x.n + ' booking sites had a price, our own site was not listed.'; }),
+      'What Google\'s list showed ' + (FROM ? 'guests in ' + the(FROM) + ' ' : '') + 'on ' + dayFmt(ymd(new Date())) + ', for 2 adults:'].concat(gone.map(function (x) { return long(x) + ': ' + x.n + ' booking sites had a price, our own site was not listed.'; }),
       there.map(function (x) { return long(x) + ': our own site was listed.'; }), ['', 'If you cannot connect us, please say so, so that we can ask another company.', '', 'Thank you,', '']).join('\n');
   }
   function hotelLine(R, typed) {
@@ -277,7 +291,7 @@
     var under = R.filter(function (x) { return x.k === 'in' && x.own && x.low && x.own.t === x.low.t && Math.round(x.low.p) < Math.round(x.own.p); }).length;
     var h = '<h2 class="text-xl font-bold tracking-tight mb-2" tabindex="-1" id="oc-head">' + H[1] + '</h2><p class="text-sm text-slate-600 leading-relaxed mb-3">' + hotelLine(R, typed) + '</p>'
       + R.map(function (x) { return '<div class="oc-stay"><p><strong class="text-ink">' + day(x) + '</strong><span class="oc-tag oc-k-' + x.k + '">' + LISTS[x.k] + '</span></p><p>' + rowWords(x) + '</p></div>'; }).join('')
-      + (R.some(function (x) { return x.low; }) ? '<p class="text-xs text-slate-500 leading-relaxed mt-2">A night, 2 adults' + (R.some(function (x) { return x.bare; }) ? ', as each site lists it.' : ', taxes and fees in. Google shows guests in the US the price before taxes first, so its page can look lower.') + ' Rooms can differ from site to site.</p>' : '');
+      + (R.some(function (x) { return x.low; }) ? '<p class="text-xs text-slate-500 leading-relaxed mt-2">A night, 2 adults' + (R.some(function (x) { return x.bare; }) ? ', as each site lists it.' : ', taxes and fees in.') + whose(f, R.some(function (x) { return x.bare; })) + ' Rooms can differ from site to site.</p>' : '');
     if (slip(f)) h += hours(f);
     if (kind === 'out' || kind === 'one') {
       h += (kind === 'one' ? '<p class="text-slate-600 leading-relaxed mt-4">A minimum stay, a sold-out room type or a price that is not sent for those nights can each do that. Your booking company sees which.</p>' : '')

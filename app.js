@@ -1091,6 +1091,18 @@ if (ubPhoneEls.length) {
       el.querySelectorAll('[data-ub-appstore]').forEach((a) => a.addEventListener('click', ubInstallClick));
       return;
     }
+    // X233 (2026-12-23, docs/EXPERIMENTS.md): under an answer an iPhone or iPad gets one ask, the app, and nothing about a
+    // computer: "Send the link to myself" had 0 presses in the 14 days to 12/23 and "Or email me the link" 0 since 11/30,
+    // while both stood between the answer and the site list. The words fit an answer without a price too (X141 moves the card there).
+    if (ubAppStore === 'ios' && place === 'result') {
+      el.innerHTML = ubAsL ? appLine(place)
+        : `<p class="text-sm text-slate-700"><strong class="text-ink">${ubLand === 'ai' ? 'Checking the other hotels on your list?' : 'Looking at other hotels too?'}</strong> Open them in Safari with your dates, on Booking.com, Expedia, Hotels.com or Agoda, and Underbook runs this check on the page by itself.</p>`
+          + `<p class="mt-3"><a href="${ubAppStoreHref(`${ubAsTag}_${place}`)}" target="_blank" rel="noopener" data-ub-appstore="${place}" class="ub-install flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition">Get it free on the App Store</a></p>`
+          + '<p class="text-xs text-stone-500 mt-2">No account. The app shows how to switch it on in Safari.</p>';
+      el.setAttribute('data-ub-ready', '1');
+      el.querySelectorAll('[data-ub-appstore]').forEach((x) => x.addEventListener('click', ubInstallClick));
+      return;
+    }
     const copy = ubMacSafari
       ? '<strong class="text-ink">Have Chrome, Edge or Firefox on this Mac too?</strong> The free Underbook extension runs this check by itself on the hotel pages you open there. It does not run in Safari. In one of those browsers, open {get}.'
       : ubAppStore === 'ios' && place === 'get' ? COPY.getIOS : COPY[place];

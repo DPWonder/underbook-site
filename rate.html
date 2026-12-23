@@ -26,7 +26,8 @@
        sitemap and needs no inbound link (scripts/build_sitemap.py, scripts/seo-link-audit.mjs).
        Without JavaScript it is a plain list of the three stores. With it, a computer browser we recognise gets its store
        as the first button, and is sent there once when only one store is possible: Firefox to Firefox Add-ons, Chrome and
-       the other Chromium browsers (Brave, Opera, Vivaldi, Arc) to the Chrome Web Store reviews tab. Edge is not sent
+       the other Chromium browsers (Brave, Opera, Vivaldi, Arc) to the Chrome Web Store, at the address Chrome's own "Rate" link opens since September 2026
+       (/reviews/my-review; Google asks a visitor who is signed out to sign in first). Edge is not sent
        anywhere: it installs from Edge Add-ons and from the Chrome Web Store (our site sent Edge visitors to the Chrome Web
        Store until 2026-09-30), so it gets both buttons. Phones, tablets, Safari, unknown browsers and automated browsers
        stay on this page and are told, in one sentence, to open it on the computer where Underbook is installed. Once a
@@ -66,9 +67,9 @@
     <h2 id="stores" class="text-xl font-bold tracking-tight mb-4">The three stores</h2>
     <ul class="space-y-3">
       <li>
-        <a data-store="cws" href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid/reviews" class="block border border-stone-200 rounded-xl p-5 bg-white hover:border-ink transition">
+        <a data-store="cws" href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid/reviews/my-review" class="block border border-stone-200 rounded-xl p-5 bg-white hover:border-ink transition">
           <span class="block font-bold mb-1">Chrome Web Store</span>
-          <span class="block text-sm text-slate-600">For Chrome, and for Brave, Opera, Vivaldi and other browsers that add extensions from the Chrome Web Store. Opens Underbook's reviews.</span>
+          <span class="block text-sm text-slate-600">For Chrome, and for Brave, Opera, Vivaldi and other browsers that add extensions from the Chrome Web Store. Opens the page where you write your rating.</span>
         </a>
       </li>
       <li>

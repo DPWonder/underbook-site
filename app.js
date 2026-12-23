@@ -203,6 +203,13 @@ const ubAiPg = (path) => {
   } catch { return ''; }
 };
 { const ai = ubAiLanding(); if (ai) { ubSiteEvent(`ai_landing:${ai}`); ubSiteEvent(`ai_landing_page:${ubAiPage(location.pathname)}`, ubAiPg(location.pathname)); } }
+// A visit that begins with a link our connector (underbook.co/mcp) gave an AI assistant (2026-12-23): its links carry utm_source=mcp. One
+// anonymous daily total, mcp_landing, once per page load, never on a reload or a back/forward return. Not one of the assistants above: the
+// connector does not know which assistant asked. Nothing of the link is sent.
+try {
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if ((params.get('utm_source') || '').trim().toLowerCase() === 'mcp' && !(nav && (nav.type === 'reload' || nav.type === 'back_forward'))) ubSiteEvent('mcp_landing');
+} catch { /* never in the way of the page */ }
 
 // Where this visit came from, for the web checker's count of checks by source (2026-10-26, docs/ATTRIBUTION_2026-10-26.md).
 // One word from a fixed list (the worker's WEB_LANDS), worked out from a page's own campaign tags (utm_source, utm_medium)

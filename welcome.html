@@ -61,9 +61,10 @@
       return /\b(iPhone|iPod|iPad)\b/.test(u) || (mac && navigator.maxTouchPoints > 1) ? 'ios' : mac ? 'mac' : '';
     })();
     if (UB_SAF) (function () {
-      var own = document.getElementById('own-step'), how = document.getElementById('own-how'), ios = UB_SAF === 'ios', h1 = document.querySelector('main h1');
+      var own = document.getElementById('own-step'), how = document.getElementById('own-how'), ios = UB_SAF === 'ios', h1 = document.querySelector('main h1'), over = h1.previousElementSibling;
+      var said = [h1.textContent, over.textContent];
       h1.textContent = 'One more setting, then Underbook checks hotel prices for you.';
-      h1.previousElementSibling.textContent = 'Switched on';
+      over.textContent = 'Switched on';
       document.getElementById('own-h').textContent = 'Allow it on hotel sites';
       how.outerHTML = '<ol id="own-how" class="list-decimal pl-6 space-y-1.5 text-slate-700">' + (ios
         ? '<li>In the Settings app, go to <strong>Apps &gt; Safari &gt; Extensions &gt; Underbook</strong>. (On iOS 16 and 17: Safari &gt; Extensions &gt; Underbook.)</li>'
@@ -72,6 +73,44 @@
           + '<li>Click <strong>\u201cAlways Allow on Every Website\u2026\u201d</strong>, so that it works on every hotel site.</li>')
         + '<li>In Safari, open a hotel page with your dates, or search for one below.</li></ol>'
         + '<p id="own-saf" class="text-slate-700 mt-2">Safari does not ask for this by itself. ' + (ios ? 'Already on \u201cAllow\u201d? Then you are set.' : 'Already allowed? Then you are set.') + '</p>';
+
+      // The setting is on, and the page says so by itself (2026-12-23). Underbook for Safari 0.5.93 and newer marks this page (data-underbook on <html>) once it
+      // is allowed on every website, also while the page is open (ios-safari/safari-content-compat.js; it reads and sends nothing). The headline is then the one
+      // every other browser gets, and of the steps the last one stays. In any other browser a mark changes nothing: this block runs in Safari only.
+      var root = document.documentElement;
+      function set() {
+        if (!root.hasAttribute('data-underbook') || !document.getElementById('own-saf')) return;
+        h1.textContent = said[0]; over.textContent = said[1];
+        document.getElementById('own-h').remove(); document.getElementById('own-saf').remove(); own.removeAttribute('aria-labelledby');
+        document.getElementById('own-how').outerHTML = '<p id="own-how" class="text-slate-700">In Safari, open a hotel page with your dates, or search for one below.</p>';
+      }
+      set(); new MutationObserver(set).observe(root, { attributes: true, attributeFilter: ['data-underbook'] });
+
+      // Back from the settings and still no mark: an older Safari may start an extension only in a page that loads. So the page loads itself again, but only if a
+      // version that marks it has opened it (mark=1 in the address; for an older one it could show nothing new): once for each time somebody comes back after 3
+      // seconds or more (on a Mac Safari's settings are a window of their own, and the page only loses the keyboard to it), three times in all, and never once
+      // they have typed, picked or pressed something here. UB_KEEP goes along in the tab's own history: what this page has counted, and the example's answer, so
+      // that nothing is counted or asked a second time.
+      if (!/[?&]mark=1\b/.test(location.search)) return;
+      window.UB_KEEP = { counted: {}, demo: null, loads: 0 };
+      try { if (history.state && history.state.ubKeep) { UB_KEEP = history.state.ubKeep; history.replaceState(null, ''); } } catch (x) { /* a first load, then */ }
+      var left = 0, used = false;
+      ['input', 'change', 'click'].forEach(function (k) {
+        document.addEventListener(k, function (e) { if (k !== 'click' || (e.target.closest && e.target.closest('button'))) used = true; }, true);
+      });
+      function leave() { left = left || Date.now(); h1.setAttribute('aria-live', 'polite'); } // a screen reader then says the new headline by itself
+      function back() {
+        var away = left ? Date.now() - left : 0;
+        left = 0;
+        if (away >= 3000) setTimeout(function () { // two seconds for the mark to come by itself
+          if (used || left || document.hidden || root.hasAttribute('data-underbook') || UB_KEEP.loads >= 3) return;
+          UB_KEEP.loads++;
+          try { history.replaceState({ ubKeep: UB_KEEP }, ''); } catch (x) { return; }
+          location.reload();
+        }, 2000);
+      }
+      document.addEventListener('visibilitychange', function () { if (document.hidden) leave(); else back(); });
+      window.onblur = leave; window.onfocus = back; // written this way because the style sheet's builder takes the event's bare name for a class
     })();
     </script>
 
@@ -223,13 +262,23 @@
     // Counted only when the extension opened this page on a real install (src=install);
     // an unpacked developer or test build opens it with src=dev and is counted apart.
     var src = new URLSearchParams(location.search).get('src');
+    var keep = window.UB_KEEP || { counted: {} }; // Safari's page may have loaded itself again (above): what it had counted once stays counted once
     function ev(name) {
       if (src !== 'install' && src !== 'dev') return;
+      if (!/^welcome_try_/.test(name)) { if (keep.counted[name]) return; keep.counted[name] = 1; }
       var body = JSON.stringify(src === 'dev' ? { ev: name, dev: true } : { ev: name });
       try { if (navigator.sendBeacon && navigator.sendBeacon('https://underbook-backend.underbook.workers.dev/event', body)) return; } catch (x) {}
       try { fetch('https://underbook-backend.underbook.workers.dev/event', { method: 'POST', body: body, keepalive: true }); } catch (x) {}
     }
-    ev('welcome_view');
+    // One install, one welcome_view (2026-12-23): it counts the page being opened. The same tab loading it once more (a reload, the back button, a tab the phone
+    // threw away while its owner was in Settings) counts as welcome_again. The browser says which it was; nothing is stored. One that does not say counts as
+    // opened, as before. Neither counts when Safari's page has loaded itself again.
+    var again = false;
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      again = nav ? nav.type === 'reload' || nav.type === 'back_forward' : performance.navigation.type === 1 || performance.navigation.type === 2;
+    } catch (x) { /* it does not say */ }
+    if (!keep.loads) ev(again ? 'welcome_again' : 'welcome_view');
     // Safari, the rest of the page (UB_SAF, above; i18n.js swaps these lines too): no pin, and on an iPhone no toolbar. Booking.com gives its app /hotel/ and /searchresults
     // (its apple-app-site-association file, read 2026-12-23), so this card's own buttons can open the app, where no extension runs: said beside them.
     if (window.UB_SAF) {
@@ -260,7 +309,8 @@
       box.classList.remove('hidden');
       var p = new URLSearchParams({ hotel: 'Bellagio Las Vegas', checkIn: inS, checkOut: outS, adults: '2', currency: 'USD', gl: 'us', demo: 'welcome' });
       if (src === 'dev') p.set('dev', '1');
-      fetch('https://underbook-backend.underbook.workers.dev/compare?' + p.toString()).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+      (keep.demo ? Promise.resolve(keep.demo) : fetch('https://underbook-backend.underbook.workers.dev/compare?' + p.toString()).then(function (r) { return r.ok ? r.json() : null; })).then(function (a) {
+        keep.demo = a;
         if (!a || a.error || a.none || a.consensus == null) { box.classList.add('hidden'); return; }
         if (/^[A-Z]{3}$/.test(String(a.currency || ''))) CUR = a.currency;
         var c = a.cheapest || {};

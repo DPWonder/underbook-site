@@ -182,7 +182,7 @@
       </div>
       <div class="grid grid-cols-2 gap-3 mt-3 items-center">
         <div class="min-w-0">
-          <label for="hc-other" class="block text-sm font-semibold text-slate-700 mb-1">Lowest other total</label>
+          <label for="hc-other" class="block text-sm font-semibold text-slate-700 mb-1">Other total</label>
           <input id="hc-other" type="text" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="$580" aria-describedby="hc-other-h" class="w-full min-w-0 px-3.5 py-3 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
         </div>
         <p id="hc-other-h" class="text-xs text-slate-500 mt-1 leading-relaxed">Leave it empty: the check below fills it in. Or type a total you found yourself.</p>
@@ -310,7 +310,7 @@
   </script>
 <!-- inline-check:end -->
     <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl">
-      <strong class="text-ink">A hotel credit is worth what the same stay costs elsewhere, less what you still pay on your card&#39;s site after the credit.</strong> If your card&#39;s site asks no more than other sites do, you get the full amount. If it asks more, part of the credit goes into the higher price. An example with made-up numbers: your card&#39;s site asks $712, the lowest other site $580, and the credit is $300. You pay $412 on your card&#39;s site, so the credit is worth $168 to you, not $300.
+      <strong class="text-ink">A hotel credit is worth what the same stay costs elsewhere, less what you still pay on your card&#39;s site after the credit.</strong> If your card&#39;s site asks no more than other sites do, you get the full amount. If it asks more, part of the credit goes into the higher price. An example with made-up numbers: your card&#39;s site asks $712, the same room costs $580 elsewhere, and the credit is $300. You pay $412 on your card&#39;s site, so the credit is worth $168 to you, not $300.
       <!-- ai-answer:end -->
     </p>
     <!-- cited-line:start -->
@@ -358,7 +358,7 @@
   <section class="px-6 py-16 max-w-3xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold mb-6 tracking-tight">Before you book</h2>
     <ol class="space-y-4 text-slate-700 leading-relaxed list-decimal list-inside">
-      <li><strong class="text-ink">Same room, same last day to cancel.</strong> The five credits above all ask for a prepaid stay. Put it next to a prepaid price elsewhere, not next to one you can cancel until the day before.</li>
+      <li><strong class="text-ink">Same room, same last day to cancel.</strong> Our line stands on the hotel&#39;s own price or the lowest one that names its room. A lower price that names no room is shown below it. The five credits above all ask for a prepaid stay. Put it next to a prepaid price elsewhere, not next to one you can cancel until the day before.</li>
       <li><strong class="text-ink">Totals with taxes and fees.</strong> If the hotel collects a resort fee at the desk, count it on both sides or on neither.</li>
       <li><strong class="text-ink">The extras.</strong> By the banks&#39; own pages, a booking through The Edit comes with daily breakfast for two and a $100 credit at the hotel, and a rate from Citi&#39;s The Reserve with breakfast for two and a $100 experience credit; they vary by hotel. Fine Hotels + Resorts has extras of its own. A plain price elsewhere has none of them. We leave them out of the sum, so add what they are worth to you.</li>
       <li><strong class="text-ink">Not on the last evening.</strong> Chase says a purchase that is processed late can fall into the next period, and Citi counts by Eastern Time.</li>
@@ -474,8 +474,9 @@
   // hotel_credit_app.js: the calculator on /hotel-credit-calculator (scripts/hotel_credit_page.py writes it into the page: edit this file).
   //
   // The reader types what the card's own travel site asks and the credit. The page's check box (landing/public/check-inline.js, the same on every page and not
-  // changed for this one) finds the other sites' prices. When its answer is on the page, this script reads the rows a reader sees, takes the lowest one and
-  // says in one line what the credit is worth. What is typed here is never sent anywhere, stored or put in the address.
+  // changed for this one) finds the other sites' prices. When its answer is on the page, this script reads the rows a reader sees and says what the credit is worth
+  // against the lowest price of a room that is named, or the hotel's own. A lower price that names no room is said below it, never left out (2026-12-23: "$72" had
+  // stood on a room nobody named, while the hotel itself and fifteen sites asked $126 more). What is typed here is never sent anywhere, stored or put in the address.
   //
   // The sum, in whole dollars: used = the smaller of credit and total; pay = total - used; worth = other - pay, never more than used, never below nothing.
   (function () {
@@ -483,7 +484,7 @@
     var total = $('hc-total'), credit = $('hc-credit'), other = $('hc-other'), line = $('hc-line'), btn = $('ub-page-btn'), form = $('ub-page-check'), result = $('ub-page-result');
     if (!total || !credit || !other || !line || !btn || !form || !result) return;
     var TWO_NIGHTS = 'The Edit, Chase’s 2026 credit for select hotels and Citi Strata Elite';   // from the page's table: the credits that ask for two nights or more
-    var found = null;   // the last finished check: { kind: 'prices' | 'none' | 'currency', cur, nights, fees, rows: [{ site, sum, room, low }] }
+    var found = null;   // the last finished check: { kind: 'prices' | 'none' | 'currency', cur, nights, fees, rows: [{ site, sum, own, room, low }] }
     var pick = null;    // the row the other total stands for; null when the reader typed it
     var top = null, timer = 0;
 
@@ -515,11 +516,27 @@
         var night = parseInt(price.textContent.replace(/\D/g, ''), 10) || 0, tag = name.querySelector('span');
         if (!night || night < last) { done = true; return; }
         last = night;
-        f.rows.push({ site: (tag ? name.textContent.replace(tag.textContent, '') : name.textContent).trim(), sum: night * f.nights, room: !/No room named/.test(under ? under.textContent : ''), low: !!tag });
+        var bits = (under ? under.textContent : '').split(' · '), own = /^The hotel.s own site$/.test(bits[0].trim()), room = (own ? bits[1] || '' : bits[0]).trim();
+        if (/^(No room named|free cancellation)$/.test(room)) room = '';
+        f.rows.push({ site: (tag ? name.textContent.replace(tag.textContent, '') : name.textContent).trim(), sum: night * f.nights, own: own, room: room.length > 48 ? room.slice(0, 46).trim() + '…' : room, low: !!tag });
       });
       if (f.cur && f.cur !== 'USD') f.kind = 'currency';
       else if (f.cur && f.nights && f.rows.length) f.kind = 'prices';
       return f;
+    }
+
+    // A price a reader can hold against the room on the card's site: the hotel's own, or one that names its room.
+    var sure = function (r) { return r.own || !!r.room; };
+    var ground = function () { return found.rows.filter(sure)[0] || found.rows[0]; };
+    var called = function (r, inside) { return r.own ? (inside ? 'the' : 'The') + ' hotel’s own site' : r.site; };
+    // What the credit is worth when the same stay costs O elsewhere; a check's total can be off by `near`.
+    function worthOf(T, C, O, near) { var used = Math.min(C, T), pay = T - used; return O >= T - near ? used : O <= pay + near ? 0 : O - pay; }
+    // The lower price that names no room: what the credit is worth if it is the same room after all.
+    function maybe(T, C, near) {
+      var low = found && found.rows[0];
+      if (!pick || !low || !sure(pick) || sure(low) || pick.sum - low.sum <= near) return '';
+      var w = worthOf(T, C, low.sum, near);
+      return w >= worthOf(T, C, pick.sum, near) ? '' : (w ? 'As little as ' + usd(w) : 'Nothing') + ' if ' + low.site + '’s ' + usd(low.sum) + ' is for the same room. That price names no room, so check there.';
     }
 
     // ---- what to say ----
@@ -530,27 +547,28 @@
       if (bad) return { head: '', body: ['Type ' + bad[1] + ' as an amount in US dollars, like 712.'] };
       var low = found && found.rows.filter(function (r) { return r.low; })[0], stay = found && found.nights ? (found.nights === 1 ? ' for the night' : ' for the ' + found.nights + ' nights') : '';
       var mine = T && C ? (pay ? 'On your card’s site you pay ' + usd(pay) + ' after the credit.' : 'On your card’s site you pay nothing: the credit covers the stay.') : '';
-      var theirs = !O ? '' : pick ? (pick === low ? 'The lowest other price our check found is ' + usd(O) + stay + ', on ' + pick.site + '.' : pick.site + ' lists ' + usd(O) + stay + '.') : 'Elsewhere you pay ' + usd(O) + '.';
+      var theirs = !O ? '' : pick ? (pick === low ? 'The lowest other price our check found is ' + usd(O) + stay + ', on ' + called(pick, true) : called(pick) + ' lists ' + usd(O) + stay) + (pick.room ? ' (' + pick.room + ')' : '') + '.' : 'Elsewhere you pay ' + usd(O) + '.';
       if (!O) {
-        if (found && found.kind === 'currency') return { head: mine, body: ['The sites answered in ' + found.cur + ', and your credit is in US dollars. Open one of the sites, switch it to US dollars and type its total as the lowest other total.'] };
-        if (found) return { head: mine, body: ['Our check has no other price for this stay. Look at the hotel’s own website, or another site, and type its total as the lowest other total.'] };
+        if (found && found.kind === 'currency') return { head: mine, body: ['The sites answered in ' + found.cur + ', and your credit is in US dollars. Open one of the sites, switch it to US dollars and type its total as the other total.'] };
+        if (found) return { head: mine, body: ['Our check has no other price for this stay. Look at the hotel’s own website, or another site, and type its total as the other total.'] };
         // short on purpose, and in the room the page keeps for it: the box below must not move while somebody types (a press landed beside the button, 2026-12-23)
         return mine ? { head: '', body: [(pay ? 'There you pay ' + usd(pay) + ' after the credit.' : 'There the credit covers the stay.') + ' Now check the hotel below.'] } : { head: '', body: [T || C ? 'Type ' + (T ? 'your credit' : 'your card site’s total') + ' too, then check the hotel below.' : 'Type both, then check the hotel below.'] };
       }
       if (!T || !C) return { head: theirs, body: ['Now type ' + (T ? 'your credit' : C ? 'your card site’s total' : 'your card site’s total and your credit') + ', and we do the rest.'] };
       // The check shows whole dollars a night, so its total can be off by half a dollar a night: that much is "about the same", not a difference.
-      var near = pick ? Math.ceil(found.nights / 2) : 0, worth = O >= T - near ? used : O <= pay + near ? 0 : O - pay, body = [mine, theirs];
+      var near = pick ? Math.ceil(found.nights / 2) : 0, worth = worthOf(T, C, O, near), body = [mine, theirs], more = maybe(T, C, near);
+      var may = pick && !sure(pick);       // nobody names this room: it may be another one
       var open = pick && found.fees;   // the other price may lack taxes or fees: then the credit is worth this much or more, never less
       if (!worth) {
         body.push(O >= pay - near ? 'You pay ' + (O === pay ? '' : 'about ') + 'the same either way, and elsewhere you keep the credit for another stay.' : 'That is ' + usd(pay - O) + ' less, and you keep the credit for another stay.');
-        return { head: 'Your ' + usd(C) + ' credit ' + (open ? 'may be' : 'is') + ' worth nothing on this stay.', body: body, sum: true };
+        return { head: 'Your ' + usd(C) + ' credit ' + (open || may ? 'may be' : 'is') + ' worth nothing on this stay.', body: body, sum: true };
       }
       if (worth === used) {
         body.push(C > T ? 'The stay costs less than the credit, so only ' + usd(T) + ' of it can count.' : 'Your card’s site asks ' + (O > T + near ? 'less even before the credit' : O === T ? 'the same' : 'about the same') + ', so none of it is lost.');
-        return { head: C > T ? 'Your ' + usd(C) + ' credit is worth ' + usd(worth) + ' on this stay.' : 'Your credit is worth its full ' + usd(C) + ' on this stay.', body: body, sum: true, full: true };
+        return { head: C > T ? 'Your ' + usd(C) + ' credit is worth ' + usd(worth) + ' on this stay.' : 'Your credit is worth its full ' + usd(C) + ' on this stay.', more: more, body: body, sum: true, full: true };
       }
       body.push(C > T ? 'The stay costs less than the credit, so only ' + usd(T) + ' of it can count, and ' + usd(used - worth) + ' of that goes into the higher price on your card’s site.' : 'The other ' + usd(used - worth) + ' goes into the higher price on your card’s site.');
-      return { head: 'Your ' + usd(C) + ' credit is worth ' + (pick ? 'about ' : '') + usd(worth) + (open ? ' or more' : '') + ' on this stay.', body: body, sum: true };
+      return { head: 'Your ' + usd(C) + ' credit ' + (may ? 'may be' : 'is') + ' worth ' + (pick ? 'about ' : '') + usd(worth) + (open ? ' or more' : '') + ' on this stay.', more: more, body: body, sum: true };
     }
 
     // ---- on the page ----
@@ -558,6 +576,7 @@
     function put(box, w) {
       box.textContent = '';
       if (w.head) add(box, 'strong', 'block text-lg text-ink leading-snug', w.head);
+      if (w.more) add(box, 'span', 'block mt-1 font-semibold text-slate-800', w.more);
       add(box, 'span', w.head ? 'block mt-1' : '', w.body.join(' '));
     }
     // The same line again where the check box brings the reader: first in its answer, or under its form when it has no price.
@@ -571,9 +590,9 @@
         var row = add(top, 'div', 'flex flex-wrap items-center gap-2 mt-3', ''), lab = add(row, 'label', 'text-sm font-semibold text-slate-700', 'Compare with'), sel = add(row, 'select', 'w-full min-w-0 px-3 py-2 rounded-xl border border-stone-500 text-base bg-white focus:outline-none focus:border-ink', '');
         lab.htmlFor = sel.id = 'hc-with';
         if (!pick) add(sel, 'option', '', 'the price you typed').value = '-1';
-        found.rows.forEach(function (r, i) { var o = add(sel, 'option', '', r.site + ', ' + usd(r.sum)); o.value = String(i); if (r === pick) o.selected = true; });
+        found.rows.forEach(function (r, i) { var o = add(sel, 'option', '', called(r) + ', ' + usd(r.sum) + (sure(r) ? '' : ', no room named')); o.value = String(i); if (r === pick) o.selected = true; });
         sel.addEventListener('change', function () { var r = found.rows[+sel.value]; if (r) { take(r); show(); $('hc-with').focus({ preventScroll: true }); } });
-        if (pick && !pick.room) add(top, 'p', 'text-sm text-amber-800 mt-2', pick.site + ' names no room for this price. Check there that it is the same room, or compare with another site.');
+        if (pick && !sure(pick)) add(top, 'p', 'text-sm text-amber-800 mt-2', pick.site + ' names no room for this price. Check there that it is the same room, or compare with another site.');
       }
       if (found.nights === 1) add(top, 'p', 'text-sm text-amber-800 mt-2', 'One night only: ' + TWO_NIGHTS + ' ask for two nights or more.');
       if (w.sum) add(top, 'p', 'text-xs text-stone-500 mt-2', 'Not counted: breakfast and other extras of a booking through your card, and your points. Both prices should be for the same room, with the same last day to cancel.');
@@ -593,7 +612,7 @@
       var mine = pick ? 0 : num(other);   // a lower total the reader typed stays
       found = $('ub-page-msg').querySelector('button') ? null : read();   // "Did you mean": the reader picks a hotel first
       if (!found) { if (pick) take(null); if (top) top.remove(); put(line, words()); return; }
-      if (found.kind === 'prices') { var low = found.rows.filter(function (r) { return r.low; })[0] || found.rows[0]; if (!mine || low.sum <= mine) take(low); }
+      if (found.kind === 'prices') { var base = ground(); if (!mine || base.sum <= mine) take(base); }
       else if (pick) take(null);          // the last hotel's price is not this hotel's
       show();
     }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });

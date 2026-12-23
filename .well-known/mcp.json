@@ -1,8 +1,8 @@
 {
   "name": "co.underbook/hotel-prices",
-  "title": "Underbook hotel price check",
-  "description": "Hotel prices across booking sites, live, and one link that compares a whole trip. Free, no sign-in.",
-  "version": "1.1.0",
+  "title": "Underbook: compare hotel prices",
+  "description": "Check a hotel's price on Booking.com, Expedia, Agoda and its own site at once, for your dates. Free.",
+  "version": "1.2.0",
   "websiteUrl": "https://underbook.co/mcp",
   "remotes": [
     {
@@ -16,7 +16,7 @@
   "tools": [
     {
       "name": "check_hotel_prices",
-      "description": "One hotel, one stay: each booking site's price per night on Google Hotels, lowest first, with a link to the full result."
+      "description": "One hotel, one stay: each booking site's price per night on Google Hotels, lowest first, the hotel found with its address, and a link that opens the same stay on underbook.co."
     },
     {
       "name": "compare_several_hotels_link",

@@ -224,16 +224,50 @@
     return 'We looked at <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. <a href="https://www.google.com/travel/search?q=' + esc(encodeURIComponent(f.name + (f.address ? ', ' + f.address : ''))) + '" target="_blank" rel="noopener" id="oc-google" class="underline">See it on Google</a>, with the same dates. Not your hotel? Add the town or the street and look again.';
   }
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
-  // The hours Google gives guests on its page about the hotel (the answer's found.in and found.out). At 1 in 100 US hotels on file one of them looks like a
+  // What Google gives guests on its page about the hotel: the address behind its Website button (found.site; for some small hotels it is a stranger's page), and the
+  // hours (found.in and found.out). At 1 in 100 US hotels on file one of them looks like a
   // slip, mostly AM for PM: check-in before 10 AM, check-out before 6 AM or from 4 PM on, or guests who may come before the others have to go.
   function clock(t) { var m = /^(\d{1,2}):(\d\d) ([AP])M$/.exec(t || ''); return m ? +m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; }
   function slip(f) { var a = f && clock(f.in), b = f && clock(f.out); return (a != null && a < 10) || (b != null && (b < 6 || b >= 16)) || (a != null && b != null && a < b); }
   function hours(f) {
-    if (!f || (clock(f.in) == null && clock(f.out) == null)) return '';
-    var a = clock(f.in) != null, b = clock(f.out) != null;
+    var a = !!f && clock(f.in) != null, b = !!f && clock(f.out) != null;
+    if (!f || (!f.site && !a && !b)) return '';
     return '<div class="oc-stay mt-5" id="oc-hours"><p><strong class="text-ink">What Google tells your guests</strong>' + (slip(f) ? '<span class="oc-tag oc-k-out">Look here</span>' : '') + '</p><p>'
-      + (a ? 'Check-in from ' + esc(f.in) : '') + (b ? (a ? ', check-out until ' : 'Check-out until ') + esc(f.out) : '') + '. ' + (slip(f) ? 'That looks like a slip.' : 'Not right?')
-      + ' You can change it free, on a computer: your Google Business Profile, \u201cEdit profile\u201d, \u201cHotel details\u201d.</p></div>';
+      + (f.site ? 'Website: ' + esc(f.site) + '. ' : '') + (a ? 'Check-in from ' + esc(f.in) : '') + (b ? (a ? ', check-out until ' : 'Check-out until ') + esc(f.out) : '') + (a || b ? '. ' : '') + (slip(f) ? 'That looks like a slip.' : 'Not right?')
+      + ' You can change it free, on a computer: your Google Business Profile, \u201cEdit profile\u201d.' + (a || b ? ' The hours are under \u201cHotel details\u201d.' : '') + '</p></div>';
+  }
+  // The report, asked for right under the answer, where the owner is curious (2026-12-22: the form stood twelve phone screens further down). One field, one press, sent
+  // as the page's other forms are (ask.js): four fields to the write-only `words`, and a page id that begins with "for-hotels" reaches us within two minutes. The field
+  // belongs to no form (form="oc-none"): Enter sends it, and "Look it up" never stops at what stands in it.
+  function asker(words) {
+    return '<div id="oc-report" class="mt-4"><p class="text-slate-600 leading-relaxed">' + words + '</p><p class="flex flex-wrap gap-2 mt-3"><input type="email" id="oc-email" form="oc-none" class="oc-field" maxlength="100" autocomplete="email" placeholder="Your email" aria-label="Your email, for the report">'
+      + '<button type="button" id="oc-send" class="oc-btn">Send me the next four weekends</button></p><p id="oc-small" class="text-xs text-slate-500 leading-relaxed mt-2">Free. It comes from hi@underbook.co within two working days. We use your email only to send it and to write to you about it (<a href="/privacy" class="underline">privacy</a>).</p>'
+      + '<p id="oc-sent" class="text-sm text-slate-600 leading-relaxed mt-2" role="status" aria-live="polite" tabindex="-1" style="outline:0"></p></div>';
+  }
+  function wire(f, typed) {
+    var box = $('oc-email'), b = $('oc-send'), note = $('oc-sent'), sending = false, cut = function (s, n) { return String(s || '').replace(/[|\s]+/g, ' ').trim().slice(0, n); };
+    if (!box) return;
+    async function send() {
+      var to = box.value.trim(), hotel = cut(f ? f.name : typed.replace(/,.*$/, ''), 80), town = cut(f && f.address ? f.address : typed.replace(/^[^,]*,?/, ''), 70);
+      if (sending) return;
+      if (!/^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/.test(to)) { note.textContent = 'Type the email address the report should go to.'; box.focus(); return; }
+      sending = true; b.disabled = true; note.textContent = '';
+      var text = 'Hotel name: ' + hotel + (town ? ' | Town: ' + town : '') + ' | Email for the report: ' + to, ctl = window.AbortController ? new AbortController() : null;
+      if (ctl) setTimeout(function () { ctl.abort(); }, 30000);
+      try {
+        var r = await fetch('https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+          body: JSON.stringify({ fields: { text: { stringValue: text }, page: { stringValue: (TEST ? 'test:' : '') + 'for-hotels-lookup' }, lang: { stringValue: String(navigator.language || '').slice(0, 12) }, createdAt: { timestampValue: new Date().toISOString() } } }) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        box.parentNode.remove(); $('oc-small').remove();
+        note.textContent = 'Thank you. The report on ' + hotel + ' comes from hi@underbook.co within two working days. A date you care about? Reply to it and we add it.'; note.focus();
+        tell('report');
+      } catch (x) {
+        sending = false; b.disabled = false;
+        note.innerHTML = 'That did not send. You can email it to <a class="underline" href="mailto:hi@underbook.co?subject=' + esc(encodeURIComponent('First rate report for my hotel')) + '&amp;body=' + esc(encodeURIComponent('Hotel name: ' + hotel + '\r\nTown: ' + town)) + '">hi@underbook.co</a> instead.';
+      }
+    }
+    b.addEventListener('click', send);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
   }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
@@ -247,10 +281,10 @@
         + '<h3 class="font-bold mt-5 mb-2">Free: send this to the company behind your booking page</h3><textarea id="oc-text" readonly rows="9" aria-label="The text for your booking company" class="oc-text"></textarea>'
         + '<p class="flex flex-wrap gap-2 mt-2"><button type="button" id="oc-copy" class="oc-btn">Copy the text</button><a id="oc-mail" class="oc-btn oc-plain">Open it in my email</a></p>'
         + '<p class="text-sm text-slate-600 leading-relaxed mt-3">Not sure who that is, or whether they can? <a href="/hotel-booking-systems-google-free-booking-links" ' + LINK + '>Find your booking system</a>. On innRoad you switch it on yourself.</p>'
-        + '<p class="text-slate-600 leading-relaxed mt-4">' + (kind === 'one' ? 'Want to know on which of your next four weekends it is missing? <a href="#first-report" id="oc-report" ' + LINK + '>The first report is free</a>.'
-          : '<strong class="text-ink">Rather not chase it alone?</strong> We look at Google every working day and tell you what to ask next. $99 for a hotel, once, and only when its own site shows. <a href="/for-hotels#see-it-through" id="oc-fee" ' + LINK + '>How that works</a>.') + '</p>';
+        + (kind === 'one' ? '' : '<p class="text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Rather not chase it alone?</strong> We look at Google every working day and tell you what to ask next. $99 for a hotel, once, and only when its own site shows. <a href="/for-hotels#see-it-through" id="oc-fee" ' + LINK + '>How that works</a>.</p>')
+        + asker(kind === 'one' ? 'Want to know on which of your next four weekends it is missing?' : 'Want to know whether it is missing on your next four weekends too?');
     } else if (kind === 'in') {
-      h += '<p class="text-slate-600 leading-relaxed mt-4">' + (under ? 'Guests who compare can see a lower price than yours. ' : '') + 'Want to know how your next four weekends look, and which sites are below you on each? <a href="#first-report" id="oc-report" ' + LINK + '>The first report is free</a>.</p>';
+      h += asker((under ? 'Guests who compare can see a lower price than yours. ' : '') + 'Want to know how your next four weekends look, and which sites are below you on each?');
     } else if (kind === 'none' || kind === 'few') {
       h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>';
     } else h += '<p class="text-slate-600 leading-relaxed mt-4">Please try again in a minute. ' + MANUAL + '</p>';
@@ -269,7 +303,7 @@
         tell('copy');
       });
     }
-    if ($('oc-report')) $('oc-report').addEventListener('click', function () { tell('report'); });
+    wire(f, typed);
     if ($('oc-google')) $('oc-google').addEventListener('click', function () { tell('google'); });
     fill(f);
     tell(kind); if (slip(f)) tell('hours');

@@ -497,6 +497,12 @@
       else if (pf.source === low.source && pf.allIn === low.allIn) { L = [its].concat(L.slice(1)); low = its; going = from; }
       else if (from) twin = { s: pf.source, p: pf.allIn, room: pf.room, as: from };
     }
+    // At the same price the hotel's own site leads (2026-12-22: $252 on Traveluro, $252 at the hotel, and the button opened Traveluro). The same price = the same whole
+    // figure, both with taxes. Never over a room proven to be the going rate's own, never over a listing that can be cancelled free when the hotel's does not say so.
+    // It holds against every site, Booking.com, the one that can pay us, included: a commission changes no order (/privacy).
+    var mine = a.own && a.engine !== 'makcorps' ? L.filter(function (s) { return s.source === a.own.source; })[0] : null, level = function (s) { return s.allIn != null && low.allIn != null && Math.round(s.allIn) === Math.round(low.allIn); };
+    if (mine && mine !== low && !going && mine.link && level(mine) && !(low.freeCancellation === true && mine.freeCancellation !== true)) { low = mine; L = [mine].concat(L.filter(function (s) { return s !== mine; })); }
+    var direct = !!mine && low.source === mine.source, same = direct ? L.filter(function (s) { return s.source !== low.source && level(s); }).map(function (s) { return esc(s.source); }) : [];
     var fc = low.freeCancellation === true ? null : L.filter(function (s) { return s !== low && s.freeCancellation === true && (s.allIn == null) === (low.allIn == null); })[0];
     var member = function (s) { var m = s.memberPrice; return m ? (s.allIn != null && m.allIn != null ? m.allIn : s.allIn == null ? m.nightly : null) : null; };
     // Sites most travelers know, in the list's own order (price, low to high), never an ad link, never another tax basis.
@@ -511,7 +517,7 @@
     return { cur: a.currency || S.cur, all: low.allIn != null && !a.feesUnverified, p: price(low), s: low.source, l: (plain || low).link || '', room: (low.rooms && low.rooms[0]) || '', same: going,
       free: low.freeCancellation === true, g: a.consensusAllIn != null ? a.consensusAllIn : a.consensus, gAll: a.consensusAllIn != null, gRoom: !going && low.rooms && low.rooms[0] && a.roomMatch && a.roomMatch.goingRoom && a.roomMatch.goingRoom !== low.rooms[0] ? a.roomMatch.goingRoom : '', known: known, list: L, n: Math.max(a.sourceCount || 0, L.length),
       twin: twin, fc: fc ? { s: fc.source, p: price(fc) } : null, member: member(low), of: member, signIn: tn.signIn === true,
-      own: ownLine(a, low.source, low.allIn, a.currency || S.cur), ownAt: a.own && a.engine !== 'makcorps' ? a.own.source : '', ownP: a.own && a.engine !== 'makcorps' ? a.own.allIn : null,
+      direct: direct, own: direct ? (same.length ? same.slice(0, 2).join(same.length === 2 ? ' and ' : ', ') + (same.length > 2 ? ' and ' + (same.length - 2) + ' more list' : same.length === 2 ? ' list' : ' lists') + ' the same price.' : '') : ownLine(a, low.source, low.allIn, a.currency || S.cur), ownAt: a.own && a.engine !== 'makcorps' ? a.own.source : '', ownP: a.own && a.engine !== 'makcorps' ? a.own.allIn : null,
       legit: tn.page || '', legitName: tn.name || '', backup: a.engine === 'makcorps', name: a.engine === 'makcorps' ? String(a.mcName || '') : '', pos: String(a.pointOfSale || a.searchedMarket || '').toUpperCase() };
   }
   function go(link, source) {
@@ -594,7 +600,7 @@
   }
   function resultHtml(r) {
     var a = r.a, P = peers(r), low = P.length > 1 && P.every(function (x) { return x === r || x.a.p > a.p; }) && P.every(function (x) { return x.a.all === a.all && x.a.cur === a.cur; });
-    var h = '<p class="tl-price"><strong>' + fmt(a.p, a.cur) + '</strong> a night' + (a.all ? ', all in,' : '') + ' on ' + esc(a.s) + (low ? ' <span class="tl-tag">lowest of the ' + P.length + ' for these dates</span>' : '') + '</p>';
+    var h = '<p class="tl-price"><strong>' + fmt(a.p, a.cur) + '</strong> a night' + (a.all ? ', all in,' : '') + ' on ' + esc(a.s) + (a.direct ? ', the hotel&#39;s own site' : '') + (low ? ' <span class="tl-tag">lowest of the ' + P.length + ' for these dates</span>' : '') + '</p>';
     var bits = [a.same ? 'Same room name as on ' + esc(a.same) + ': ' + esc(a.room) + '.' : a.room ? 'Room: ' + esc(a.room) + '.' : 'No room named, so check the room before you book.'];
     if (a.free) bits.push('Free cancellation listed.');
     else if (a.fc) bits.push('Lowest with free cancellation: ' + esc(a.fc.s) + ', ' + fmt(a.fc.p, a.cur) + '.');
@@ -610,7 +616,7 @@
     }
     if (a.backup) h += '<p class="tl-sub tl-warn">These prices come from MakCorps, a backup price service, not from Google Hotels' + (a.name ? ', for ' + esc(a.name) : '') + '. It names no rooms and sends no links: check the hotel and the price on a booking site before you book.</p>';
     if (a.pos && a.pos !== gl.toUpperCase() && gl !== 'us') h += '<p class="tl-sub">Listed for a visitor in ' + esc(cc(a.pos)) + '. A site may show you a different price.</p>';
-    var btns = (a.l ? opener(a, a.s, a.p, a.l, 'tl-open', 'Open ' + esc(a.s) + ', ' + fmt(a.p, a.cur)) : '') +
+    var btns = (a.l ? opener(a, a.s, a.p, a.l, 'tl-open', 'Open ' + (a.direct ? 'the hotel&#39;s own site' : esc(a.s)) + ', ' + fmt(a.p, a.cur)) : '') +
       a.known.map(function (k) { return opener(a, k.s, k.p, k.l, 'tl-known', esc(k.s) + ' ' + fmt(k.p, a.cur)); }).join('');
     if (btns) h += '<div class="tl-btns">' + btns + '</div>';
     if (a.list.length > 1) h += '<details class="tl-all"><summary>' + (a.list.length < a.n ? a.list.length + ' of ' + a.n : 'All ' + a.list.length) + ' sites</summary><ul>' + a.list.map(function (s) {
@@ -694,7 +700,7 @@
     var R = S.rows.filter(function (r) { return r.s === 'ok'; }), cur = S.cur;
     return 'Hotel prices checked with Underbook on ' + onDay(Math.min.apply(null, R.map(function (r) { return r.at; }))) + ', a night for ' + S.adults + ' adult' + (S.adults > 1 ? 's' : '') + ', taxes and fees in unless a line says otherwise:\n\n' + R.map(function (r, k) {
       var a = r.a; cur = a.cur;
-      return (k + 1) + '. ' + r.h + ', ' + span(r).replace(/&[^;]+;/g, '').replace(/\u00a0/g, ' ') + '\n   ' + fmtNamed(a.p, a.cur) + ' on ' + a.s + (a.all ? '' : ' (taxes or fees may be missing)') + (a.known.length ? '. Also ' + a.known.map(function (x) { return x.s + ' ' + fmt(x.p, a.cur); }).join(', ') : '') + (a.ownP != null && a.ownAt !== a.s ? '. The hotel\u2019s own site ' + fmt(a.ownP, a.cur) : '');
+      return (k + 1) + '. ' + r.h + ', ' + span(r).replace(/&[^;]+;/g, '').replace(/\u00a0/g, ' ') + '\n   ' + fmtNamed(a.p, a.cur) + ' on ' + a.s + (a.direct ? ', the hotel\u2019s own site' : '') + (a.all ? '' : ' (taxes or fees may be missing)') + (a.known.length ? '. Also ' + a.known.map(function (x) { return x.s + ' ' + fmt(x.p, a.cur); }).join(', ') : '') + (a.ownP != null && a.ownAt !== a.s ? '. The hotel\u2019s own site ' + fmt(a.ownP, a.cur) : '');
     }).join('\n') + '\n\nPrices change, and the booking site shows the final total. The same list with that day\u2019s prices: ' + listUrl();
   }
   async function copy(text, done) {

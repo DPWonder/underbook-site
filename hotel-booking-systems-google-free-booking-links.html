@@ -58,6 +58,14 @@
           "@type": "Answer",
           "text": "Not because of this table. Every system with a row in it had hotels on Google's list, the last one at 6 of 33. Ask yours first what it takes and what it costs. If the answer is that it cannot connect, Google's directory names the companies that can, and some of them work beside the system you already have."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a hotel's own website cheaper than the booking sites?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At small hotels, about half the time. For one weekend in January 2027, taxes and fees included, no other site was more than 1% below the hotel's own at 295 of 606 independent US hotels (49%). At 275 of them (45%) another site was 5% or more below. By booking system it ran from 44 of 48 hotels on ThinkReservations to 3 of 41 on SynXis."
+        }
       }
     ]
   }
@@ -84,6 +92,11 @@
         "@type": "DataDownload",
         "encodingFormat": "text/csv",
         "contentUrl": "https://underbook.co/data/booking-systems-on-google-2026-12-22.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://underbook.co/data/own-site-lowest-by-booking-system-2026-12-23.csv"
       }
     ]
   }
@@ -185,6 +198,45 @@
     </p>
   </section>
 
+  <!-- ───────── IS IT THE LOWEST (X229) ───────── -->
+  <section id="lowest" class="px-6 pb-12 max-w-3xl mx-auto" style="scroll-margin-top:5rem">
+    <h2 class="text-2xl font-bold mb-2 tracking-tight">Once it is there, is it the lowest price?</h2>
+    <p class="text-slate-600 leading-relaxed mb-5">
+      <strong class="text-ink">At 295 of 606 hotels (49%), yes:</strong> no other site was more than 1% below the hotel's own. One weekend in January each, taxes and fees included, with 12 other sites at the middle hotel. By booking system, with 176 hotels we added where we had few:
+    </p>
+    <div class="border border-stone-200 rounded-2xl bg-white px-5 py-2">
+      <dl>
+        <div class="bs-row"><dt>ThinkReservations</dt><dd class="bs-of"><strong class="text-ink">44</strong> of 48 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:92%"></i></dd></div>
+        <div class="bs-row"><dt>rezStream</dt><dd class="bs-of"><strong class="text-ink">8</strong> of 10 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:80%"></i></dd></div>
+        <div class="bs-row"><dt>ResNexus</dt><dd class="bs-of"><strong class="text-ink">45</strong> of 69 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:65%"></i></dd></div>
+        <div class="bs-row"><dt>WebRezPro</dt><dd class="bs-of"><strong class="text-ink">20</strong> of 34 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:59%"></i></dd></div>
+        <div class="bs-row"><dt>innRoad</dt><dd class="bs-of"><strong class="text-ink">11</strong> of 19 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:58%"></i></dd></div>
+        <div class="bs-row"><dt>Cloudbeds</dt><dd class="bs-of"><strong class="text-ink">86</strong> of 156 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:55%"></i></dd></div>
+        <div class="bs-row"><dt>SiteMinder and Little Hotelier</dt><dd class="bs-of"><strong class="text-ink">41</strong> of 89 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:46%"></i></dd></div>
+        <div class="bs-row"><dt>Mews</dt><dd class="bs-of"><strong class="text-ink">22</strong> of 50 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:44%"></i></dd></div>
+        <div class="bs-row"><dt>OpenHotel</dt><dd class="bs-of"><strong class="text-ink">4</strong> of 12 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:33%"></i></dd></div>
+        <div class="bs-row"><dt>ASI WebRes</dt><dd class="bs-of"><strong class="text-ink">9</strong> of 28 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:32%"></i></dd></div>
+        <div class="bs-row"><dt>eZee</dt><dd class="bs-of"><strong class="text-ink">4</strong> of 13 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:31%"></i></dd></div>
+        <div class="bs-row"><dt>SHR Windsurfer</dt><dd class="bs-of"><strong class="text-ink">6</strong> of 23 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:26%"></i></dd></div>
+        <div class="bs-row"><dt>Amadeus iHotelier</dt><dd class="bs-of"><strong class="text-ink">2</strong> of 20 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:10%"></i></dd></div>
+        <div class="bs-row"><dt>INNsight</dt><dd class="bs-of"><strong class="text-ink">1</strong> of 10 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:10%"></i></dd></div>
+        <div class="bs-row"><dt>SynXis (Sabre)</dt><dd class="bs-of"><strong class="text-ink">3</strong> of 41 hotels</dd><dd class="bs-bar" aria-hidden="true"><i style="width:7%"></i></dd></div>
+      </dl>
+    </div>
+    <p class="text-slate-600 leading-relaxed mt-5">
+      At the middle hotel on ThinkReservations the own site asked 15% less than the lowest other site. At the middle hotel on SynXis another site was 19% lower. We do not know why. Many of the ThinkReservations hotels here are inns and bed and breakfasts, and a bigger hotel may sell rooms to more companies that pass them on.
+    </p>
+    <div class="border border-stone-200 rounded-2xl bg-white p-6 mt-6">
+      <h3 class="text-lg font-bold mb-2 tracking-tight">Is yours the lowest? Let your guests see it</h3>
+      <p class="text-slate-600 leading-relaxed">
+        We write one line for your booking page. It opens the price on every booking site Google lists for your hotel, lowest first, with your own site named. It is free, needs no script, and no link behind it pays us. On a day when another site is lower, it shows that too. Write to <a href="mailto:hi@underbook.co?subject=A%20line%20for%20our%20booking%20page&amp;body=Hotel%20name%3A%0ATown%3A" class="underline">hi@underbook.co</a> with your hotel's name and town.
+      </p>
+    </div>
+    <p class="text-sm text-slate-500 leading-relaxed mt-4">
+      Every system with 10 or more such hotels. <a href="#method" class="underline">How we counted</a>, and <a href="/data/own-site-lowest-by-booking-system-2026-12-23.csv" class="underline">these figures as a file</a>.
+    </p>
+  </section>
+
   <!-- ───────── WHAT TO DO ───────── -->
   <section id="what-to-do" class="px-6 py-12 bg-white border-y border-stone-200" style="scroll-margin-top:5rem">
     <div class="max-w-2xl mx-auto">
@@ -280,16 +332,19 @@ Thank you,
       <strong class="text-ink">Listed or missing.</strong> Listed means the hotel's own site was in Google's price list on at least one of those stays. Missing means it was there on none, while booking sites had a price.
     </p>
     <p class="text-slate-600 leading-relaxed mb-4">
+      <strong class="text-ink">The lowest price.</strong> Only hotels whose own site had a price in the list, with at least three other sites beside it: 606 of the 959. One look each: January 29 to 31, 2027 for the random count, January 8 to 10 for the others (a later January weekend at 8). A price counts when the listing states it before and with taxes and fees. Prices for members only are left out. Within 1% counts as the same. The rows by system also hold 176 of the hotels we looked up on purpose, by the same rules and with prices from our second supplier. 24 hotels were asked at both suppliers for the same weekend, and both gave the same verdict at all 24. The rules are those of <a href="/book-direct-study" class="text-ink underline decoration-accent decoration-2 underline-offset-2">our study of booking direct</a>, which looked mostly at bigger hotels.
+    </p>
+    <p class="text-slate-600 leading-relaxed mb-4">
       <strong class="text-ink">What this does not say.</strong> It does not say why a site is missing. A hotel can have the connection switched off, or can have turned down a fee. So this is a count of hotels, not a test of the companies. Few hotels also mean a wide range: 6 of 33 can stand for anything from about 9% to 34%.
     </p>
     <p class="text-slate-600 leading-relaxed">
-      <strong class="text-ink">Do you work at one of these companies?</strong> Tell us what we have wrong, or how a hotel switches it on: <a href="mailto:hi@underbook.co?subject=Your%20booking%20system%20table" class="text-ink underline decoration-accent decoration-2 underline-offset-2">hi@underbook.co</a>. We look again and print what we find. Use the figures freely with a link to this page.
+      <strong class="text-ink">Do you work at one of these companies?</strong> Tell us what we have wrong, or how a hotel switches it on: <a href="mailto:hi@underbook.co?subject=Your%20booking%20system%20table" class="text-ink underline decoration-accent decoration-2 underline-offset-2">hi@underbook.co</a>. We look again and print what we find. We can also send you the list of your hotels behind these figures. Use the figures freely with a link to this page.
     </p>
   </section>
 
-  <!-- ───────── THREE QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <!-- ───────── FOUR QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
   <section class="px-6 pb-20 max-w-2xl mx-auto">
-    <h2 class="text-xl font-bold mb-4 tracking-tight">Three questions hotels ask</h2>
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Four questions hotels ask</h2>
     <h3 class="font-semibold mb-2">Which booking systems put a hotel's own site on Google most often?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
       We looked up 1,474 independent US hotels in December 2026. Among systems with 20 or more of them: ASI WebRes (31 of 31 hotels), Cloudbeds (166 of 173 hotels), Amadeus iHotelier (19 of 20 hotels), ThinkReservations (55 of 59 hotels), ResNexus (76 of 88 hotels) and SynXis (Sabre) (40 of 49 hotels). Among the 959 we had not picked by their system it was 667, or 70%.
@@ -299,8 +354,12 @@ Thank you,
       The connection can be on or off hotel by hotel. innRoad's help page tells the hotel to switch it on itself, and SHR's describes it as a setting of each hotel. Your prices may also reach Google for some nights and not for others. From outside we cannot see which it is. Your booking company can, so send it the request on this page.
     </p>
     <h3 class="font-semibold mb-2">Do I have to change my booking system?</h3>
-    <p class="text-slate-600 leading-relaxed">
+    <p class="text-slate-600 leading-relaxed mb-6">
       Not because of this table. Every system with a row in it had hotels on Google's list, the last one at 6 of 33. Ask yours first what it takes and what it costs. If the answer is that it cannot connect, Google's directory names the companies that can, and some of them work beside the system you already have.
+    </p>
+    <h3 class="font-semibold mb-2">Is a hotel's own website cheaper than the booking sites?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      At small hotels, about half the time. For one weekend in January 2027, taxes and fees included, no other site was more than 1% below the hotel's own at 295 of 606 independent US hotels (49%). At 275 of them (45%) another site was 5% or more below. By booking system it ran from 44 of 48 hotels on ThinkReservations to 3 of 41 on SynXis.
     </p>
   </section>
 

@@ -159,8 +159,10 @@
   function read(got, typed, s) {
     var a = got.a, x = { i: s.i, o: s.o };
     if (got.status === 429) { x.k = 'limit'; return x; }
-    if (!a || a.error || got.status >= 400 || a.engine === 'makcorps') { x.k = 'error'; return x; }
+    if (!a || a.error || got.status >= 400 || a.engine === 'makcorps' || a.engine === 'brightdata') { x.k = 'error'; return x; }
     x.found = a.found || null;
+    // Only Google's own answer says which hotel it is about and marks the hotel's own site. A standby source does neither, so it may never call a site missing.
+    if (!a.none && !x.found) { x.k = 'error'; return x; }
     if (!a.none && (a.otherCountryOnly || a.consensus == null)) { x.k = 'error'; return x; }   // prices for travelers in another country only
     if (a.none) {
       x.sugg = Array.isArray(a.suggestions) ? a.suggestions.slice(0, 4) : [];

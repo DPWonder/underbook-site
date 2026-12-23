@@ -43,7 +43,7 @@
  },
  "mainEntityOfPage": "https://underbook.co/how-underbook-works",
  "datePublished": "2026-10-01",
- "dateModified": "2026-12-14",
+ "dateModified": "2026-12-23",
  "about": {
   "@type": "SoftwareApplication",
   "@id": "https://underbook.co/#extension",
@@ -127,7 +127,7 @@
 
   <!-- ───────── HERO ───────── -->
   <section class="px-6 pt-16 md:pt-24 pb-12 max-w-4xl mx-auto">
-    <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Why trust Underbook? Updated December 22, 2026</p>
+    <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Why trust Underbook? Updated December 23, 2026</p>
     <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">How Underbook works, and how to check us</h1>
     <p class="text-xl text-slate-600 leading-relaxed">Underbook compares the price of a hotel stay across the booking sites Google Hotels lists: on the hotel page you are looking at, with the browser extension for Chrome, Edge or Firefox, or on the web, with the <a href="/hotel-price-checker" class="underline">price checker</a>. This page says where the prices come from, what the words on a result mean, how often we measured them to hold, what we never do and how we make money. Each point names where you can check it: our <a href="/privacy" class="underline">privacy policy</a>, our <a href="/hotel-price-dispersion-study" class="underline">price study</a> or our <a href="/corrections" class="underline">corrections log</a>.</p>
     <!-- chatgpt-lines-1111:start -->
@@ -190,9 +190,9 @@
       <p class="text-lg text-slate-700 leading-relaxed mb-4">For most listings Google Hotels gives two figures: the price per night with taxes and fees as the booking site reports them, and the price before taxes. Underbook calls the first one all-in and compares on it when it can.</p>
       <ul class="space-y-3 text-lg text-slate-700 leading-relaxed list-disc pl-6">
         <li>When no site at that hotel reports a before-tax price, we cannot tell whether taxes and fees are in the numbers. The result then says "listed rate" and "Resort/property fees may not be included, verify at checkout." In the first snapshot of our study that was the case at 31% of hotels.</li>
-        <li>Some sites show a price before taxes on their own page and add taxes at checkout. When the lower listing has a before-tax price, the banner shows it too, per night and, for a stay of more than one night, for the whole stay (Booking.com shows the stay's total). Sites split taxes and fees in their own way, so a site's before-tax figure can differ from the one we show while the total with taxes matches. The total at checkout is the one to compare.</li>
+        <li>Some sites show a price before taxes on their own page and add taxes at checkout. When the lower listing has a before-tax price, the extension's per-night card shows it too, per night and, for a stay of more than one night, for the whole stay (Booking.com shows the stay's total). From version 0.5.92 the price list's fine print names instead the before-tax price of the site you are on, so you can find that rate on its page. Sites split taxes and fees in their own way, so a site's before-tax figure can differ from the one we show while the total with taxes matches. The total at checkout is the one to compare.</li>
         <li>All-in is what the sites report. We have not checked prices on a checkout page (see <a href="#accuracy" class="underline">what we checked</a>), so the final total is always the one on the booking site.</li>
-        <li>Prices are per room per night, for the number of adults on the page or in the form. Every result says which currency its figures are in. In the extension that is the currency of the booking site you are on, not one taken from your location.</li>
+        <li>Prices are per room, for the number of adults on the page or in the form: per night on the web checker, and for your whole stay on the extension's price list (from version 0.5.92). Every result says which currency its figures are in. In the extension that is the currency of the booking site you are on, not one taken from your location.</li>
       </ul>
     </div>
   </section>
@@ -206,20 +206,24 @@
         <dd class="mt-1">For that hotel and dates, the most common nightly price (before taxes, where the site reports it) among the listings that name a room or offer free cancellation (among all listings if none do), with ties going to the lower price. It is the usual price, not the lowest one.</dd>
       </div>
       <div>
-        <dt class="font-bold text-ink">A lower rate, and "~$X/night lower"</dt>
-        <dd class="mt-1">A site whose nightly price (before taxes, when the site reports it) is more than 5% under the going rate. The "lower" figure is the gap between the price for the site you are on (or the going rate, when that site is not in the list) and the lower listing, all-in when the sites report it. It is the difference between two listed prices at the time of the check, not a promise. Earlier versions of the extension showed it as "Save ~$X/night".</dd>
+        <dt class="font-bold text-ink">A lower rate, and "$X lower on &lt;site&gt;"</dt>
+        <dd class="mt-1">A site whose nightly price (before taxes, when the site reports it) is more than 5% under the going rate. The "lower" figure is the gap between the price for the site you are on (or the going rate, when that site is not in the list) and the lower listing, all-in when the sites report it. From version 0.5.92 the extension gives it for your whole stay; earlier versions and the web checker give it per night. A "~" marks a figure we worked out, or the going rate. It is the difference between two listed prices at the time of the check, not a promise. Earlier versions of the extension showed it as "Save ~$X/night".</dd>
+      </div>
+      <div>
+        <dt class="font-bold text-ink">The price list on the card</dt>
+        <dd class="mt-1">From version 0.5.92 the extension shows a lower price as a short list for your whole stay. First comes the site you are on, with the lowest rate it lists for your dates (or the going rate, when that site is not in the list). Under it up to three lines each open one site: the lower price in black; then the lowest price at a site more travelers know, or the lowest price of all when the black line is the one with a matching room name; and the hotel's own site, when Google Hotels has its price and a link. When one of the two prices comes without taxes, the card stays as it was, per night.</dd>
       </div>
       <div>
         <dt class="font-bold text-ink">All-in, or listed rate</dt>
-        <dd class="mt-1">"All-in" (taxes and fees as each site reports them; a resort or destination fee may be extra) when the sites report a before-tax price we can compare it with. "Listed rate" when none does, with a reminder to check the total at checkout.</dd>
+        <dd class="mt-1">"All-in" (taxes and fees as each site reports them; a resort or destination fee may be extra) when the sites report a before-tax price we can compare it with. "Listed rate" when none does, with a reminder to check the total at checkout. The extension's price list writes "with taxes and fees" instead of "all-in".</dd>
       </div>
       <div>
         <dt class="font-bold text-ink">Same room name</dt>
-        <dd class="mt-1">Shown only when a room on a listing more than 5% under the going rate has a name that matches, under strict rules, a room sold at the going rate. A dorm bed against a private room, the bed type and number, the room category, its grade, view, bathroom, smoking and accessibility must not conflict, and every detail one name states must also be stated on the other. The result names the matched room. A matching name is strong evidence, not proof (<a href="#room-test" class="underline">our tests</a>), so check the room before you book.</dd>
+        <dd class="mt-1">Shown only when a room on a listing more than 5% under the going rate has a name that matches, under strict rules, a room sold at the going rate. A dorm bed against a private room, the bed type and number, the room category, its grade, view, bathroom, smoking and accessibility must not conflict, and every detail one name states must also be stated on the other. The result names the matched room. The extension's price list says it as "Room name matches", and only when the site you are on is the one that lists the matching room. A matching name is strong evidence, not proof (<a href="#room-test" class="underline">our tests</a>), so check the room before you book.</dd>
       </div>
       <div>
-        <dt class="font-bold text-ink">Check the room</dt>
-        <dd class="mt-1">The lower listing names no room, or names one that does not match the room at the going rate. The web checker, and the extension from version 0.5.29, say which: "&lt;site&gt; doesn't name the room. Check it before you book.", "Different room.", "Similar, but not proof." or "Not clear it is the same room." Earlier versions of the extension say "Different room type possible, check before booking." and name the room the lower price is for when the site states it. This is common: in our study, at 2,505 of the 4,181 hotels with a listing 5% or more below the going rate (59.9%), no such listing named a room at all.</dd>
+        <dt class="font-bold text-ink">"May be for a different room", or check the room</dt>
+        <dd class="mt-1">The lower listing names no room, or names one that does not match the room at the going rate. The extension's price list (from version 0.5.92) says so on the line itself: "May be for a different room", "may differ from the room on this page" or "different room". The web checker, and the extension from version 0.5.29 to 0.5.91, say it in a sentence: "&lt;site&gt; doesn't name the room. Check it before you book.", "Different room.", "Similar, but not proof." or "Not clear it is the same room." Earlier versions of the extension say "Different room type possible, check before booking." and name the room the lower price is for when the site states it. This is common: in our study, at 2,505 of the 4,181 hotels with a listing 5% or more below the going rate (59.9%), no such listing named a room at all.</dd>
       </div>
       <div>
         <dt class="font-bold text-ink">"Already lists the lowest price we found" and "No site we checked lists it 5% or more below &lt;site&gt; right now"</dt>
@@ -227,7 +231,7 @@
       </div>
       <div>
         <dt class="font-bold text-ink">Free cancellation listed</dt>
-        <dd class="mt-1">Google Hotels showed a free-cancellation label for that listing. Deadlines and terms are on the booking site; read them before you pay.</dd>
+        <dd class="mt-1">Google Hotels showed a free-cancellation label for that listing. Deadlines and terms are on the booking site; read them before you pay. Where that label is missing, the extension's price list says "May be nonrefundable": Google Hotels shows the label or nothing, so we cannot tell whether you could cancel.</dd>
       </div>
       <div>
         <dt class="font-bold text-ink">Checked N booking sites</dt>

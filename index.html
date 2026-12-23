@@ -448,12 +448,13 @@
         </div>
       </div>
 
-      <!-- right: a real capture of the card, computers only (2026-11-30, outside review LOOK.md change 2: the drawn
-           "Preview" box and its made-up figures are gone). Source: data/ios/2026-11-13/store-0572/mac/01-booking-denver-lower-0.5.72.png,
-           the shipped card on the live Booking.com page with a saved Google Hotels answer of 2026-10-12 (saved-answers.json). -->
+      <!-- right: the card, computers only. 2026-12-22 (0.5.92, the price list): drawn by the extension's own code (content-ota.js,
+           banner.css) from the answer Google Hotels gave on 2026-12-21 for this stay, beside a drawn hotel page; the same hotel, card
+           and prices as the first picture of the store listings. It took the place of a capture of the card before 0.5.92 (Sonesta
+           Denver Downtown, prices of 2026-10-12): card-booking-denver-900.webp and -1500.webp stay on the server for cached pages. -->
       <figure class="ub-desk-only">
-        <img src="/assets/images/card-booking-denver-900.webp" srcset="/assets/images/card-booking-denver-900.webp 900w, /assets/images/card-booking-denver-1500.webp 1500w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="708" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-stone-200 shadow-xl shadow-stone-200/60" alt="The Underbook card on Booking.com's page for Sonesta Denver Downtown: Booking.com about $135 a night all-in, Vio.com $104 a night all-in, and a note that Vio.com does not name the room" />
-        <figcaption class="text-xs text-slate-500 mt-3 leading-relaxed">A real capture, not a drawing: the card on Booking.com's page for Sonesta Denver Downtown, Dec 9 to 13, 2 adults. Prices as Google Hotels listed them on Oct 12, 2026; captured Nov 13, 2026.</figcaption>
+        <img src="/assets/images/card-price-list-900.webp" srcset="/assets/images/card-price-list-900.webp 900w, /assets/images/card-price-list-1500.webp 1500w" sizes="(min-width: 1024px) 560px, 90vw" width="900" height="708" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-stone-200 shadow-xl shadow-stone-200/60" alt="The Underbook card beside a hotel page: $146 USD lower on Super.com, for 2 nights and 2 adults, with taxes and fees. Booking.com $725 with free cancellation. Super.com $579, may be for a different room, or nonrefundable. Expedia.com $643, may be for a different room, free cancellation. The hotel's own site $685, may be for a different room, or nonrefundable" />
+        <figcaption class="text-xs text-slate-500 mt-3 leading-relaxed">The extension's own card, with the prices Google Hotels listed on December 21, 2026 for The Lauderdale Boutique Hotel, Fort Lauderdale, Jan 29 to 31, 2027, 2 adults. The hotel page behind it is drawn.</figcaption>
         <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=home&amp;utm_campaign=card" target="_blank" rel="noopener" data-cta="preview" class="ub-install mt-4 block text-center w-full bg-ink text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-ink/90 transition">Add the Chrome extension, free</a>
       </figure>
     </div>
@@ -468,29 +469,31 @@
         Same dates. <span class="text-emerald-600">A lower listed rate.</span>
       </h2>
       <!-- home-demo:start -->
-      <!-- Written by scripts/home_demo.py from data/dispersion/r2_week_later (Rosen Shingle Creek): change the script or its data, not this block. -->
-      <div id="demo-example" data-stay-in="2026-10-30" data-stay-out="2026-11-01">
-        <p id="demo-subhead" class="text-center text-slate-600 mb-8 leading-relaxed"><strong class="text-ink">Rosen Shingle Creek, Orlando</strong><br /><span id="demo-measured">Measured October 2, 2026 for Oct 30 to Nov 1, 2 adults; prices change daily.</span><span id="demo-past" hidden> These dates are no longer ahead, so the button below checks a later stay.</span></p>
+      <!-- Written by scripts/home_demo.py from data/site/home_demo.json (Omni Shoreham Hotel Washington D.C.): change the script or its data, not this block. -->
+      <div id="demo-example" data-stay-in="2027-01-29" data-stay-out="2027-01-31">
+        <p id="demo-subhead" class="text-center text-slate-600 mb-8 leading-relaxed"><strong class="text-ink">Omni Shoreham Hotel, Washington, D.C.</strong><br /><span id="demo-measured">Measured December 21, 2026 for Jan 29 to Jan 31, 2027, 2 adults; prices change daily.</span><span id="demo-past" hidden> These dates are no longer ahead, so the button below checks a later stay.</span></p>
 
         <div id="demo-widget" class="max-w-sm mx-auto rounded-2xl border border-stone-200 bg-white shadow-xl shadow-stone-200/60 overflow-hidden text-left">
           <div class="flex items-center gap-2 px-5 py-3 border-b border-stone-100">
             <span class="w-6 h-6 rounded-md bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
             <span class="font-bold text-ink">Underbook</span>
+            <span class="text-xs text-stone-500">on Booking.com&#x27;s page</span>
           </div>
           <div class="px-5 py-4">
-            <p data-banner="headline" class="font-semibold text-ink leading-snug mb-3">~$8 USD/night lower on Hotels.com, same room name as on Expedia.com</p>
-            <p data-banner="row" class="flex flex-wrap items-baseline justify-between gap-x-3 py-1"><span class="text-stone-700 font-medium">Going rate</span><span class="text-ink">~$130 USD/night all-in</span></p>
-            <p data-banner="row" class="flex flex-wrap items-baseline justify-between gap-x-3 py-1"><span class="text-stone-700 font-medium">Hotels.com</span><span class="text-lg font-extrabold text-ink">$122/night all-in</span></p>
-            <p data-banner="allin" class="text-xs text-stone-600 leading-relaxed mt-1 mb-3">Hotels.com before taxes: about $109/night, $218 for 2 nights. Sites split taxes &amp; fees differently, so compare the total at checkout.</p>
-            <p data-banner="evidence" class="rounded-lg bg-amber-50 text-amber-800 text-sm font-medium leading-snug px-3 py-2 mb-3">Same room name: &#x27;Standard Room, 2 Queen Beds&#x27; on Hotels.com and &#x27;Standard Room, 2 Queen Beds&#x27; on Expedia.com. This page&#x27;s room was not compared, so check it before you book.</p>
-            <p data-banner="lowest" class="text-sm text-stone-700 leading-snug mb-3">Lowest: $93/night all-in on Vio.com (no room named).</p>
-            <p data-banner="meta" class="text-xs text-stone-500 leading-relaxed border-t border-stone-100 pt-3">All-in = taxes and fees as each site reports them; a resort or destination fee may be extra. You book on the site you choose. All figures in USD. Checked 36 booking sites. These are each site&#x27;s own links; Underbook earns nothing from them, and it never changes which prices it shows.</p>
+            <p data-banner="headline" class="font-semibold text-ink leading-snug">$70 USD lower on Expedia.com</p>
+            <p data-banner="stay" class="text-xs text-stone-500 leading-relaxed mb-3">2 nights · 2 adults · with taxes and fees</p>
+            <p data-banner="base" class="flex items-baseline justify-between gap-x-3"><span class="text-stone-700 font-medium">Booking.com</span><span class="text-lg font-extrabold text-ink whitespace-nowrap">$507</span></p>
+            <p data-banner="basenote" class="text-xs text-stone-500 leading-relaxed">Room: Deluxe Room 1 King Bed</p>
+            <p data-banner="pick" class="border-t border-stone-100 mt-3 pt-3"><span class="flex items-baseline justify-between gap-x-3"><span class="font-semibold text-ink">Expedia.com</span><span class="text-lg font-extrabold text-ink whitespace-nowrap">$437</span></span><span class="block text-xs leading-relaxed"><span class="text-emerald-700 font-medium">✓ Room name matches: Deluxe Room, 1 King Bed · </span><span class="text-amber-800">May be nonrefundable</span></span></p>
+            <p data-banner="pick" class="border-t border-stone-100 mt-3 pt-3"><span class="flex items-baseline justify-between gap-x-3"><span class="font-semibold text-ink">Super.com</span><span class="text-lg font-extrabold text-ink whitespace-nowrap">$368</span></span><span class="block text-xs leading-relaxed"><span class="text-stone-600">Lowest price · </span><span class="text-amber-800">May be for a different room, or nonrefundable</span></span></p>
+            <p data-banner="pick" class="border-t border-stone-100 mt-3 pt-3"><span class="flex items-baseline justify-between gap-x-3"><span class="font-semibold text-ink">The hotel&#x27;s own site</span><span class="text-lg font-extrabold text-ink whitespace-nowrap">$437</span></span><span class="block text-xs leading-relaxed"><span class="text-amber-800">May be for a different room, or nonrefundable</span></span></p>
+            <p data-banner="meta" class="text-xs text-stone-500 leading-relaxed border-t border-stone-100 mt-3 pt-3">Same room name: &#x27;Deluxe Room, 1 King Bed&#x27; on Expedia.com and &#x27;Deluxe Room 1 King Bed&#x27; here. Taxes and fees are as each site reports them; a resort or destination fee may be extra. You book on the site you choose. All figures in USD. Checked 27 booking sites. These are each site&#x27;s own links; Underbook earns nothing from them, and it never changes which prices it shows.</p>
           </div>
         </div>
 
         <div class="max-w-sm mx-auto mt-6 text-center">
-          <a id="demo-check" href="/hotel-price-checker?hotel=Rosen+Shingle+Creek&amp;in=2026-11-06&amp;out=2026-11-08&amp;adults=2" data-later-in="2026-11-06" data-later-out="2026-11-08" class="block w-full bg-ink text-white font-semibold py-3 rounded-lg hover:bg-ink/90 transition">Check this hotel&#39;s price now</a>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">For a later stay, <span id="demo-later">Fri, Nov 6 to Sun, Nov 8, 2026</span>, 2 adults, with today&#39;s prices. You can change the dates there.</p>
+          <a id="demo-check" href="/hotel-price-checker?hotel=Omni+Shoreham+Hotel+Washington+D.C.&amp;in=2027-02-05&amp;out=2027-02-07&amp;adults=2" data-later-in="2027-02-05" data-later-out="2027-02-07" class="block w-full bg-ink text-white font-semibold py-3 rounded-lg hover:bg-ink/90 transition">Check this hotel&#39;s price now</a>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">For a later stay, <span id="demo-later">Fri, Feb 5 to Sun, Feb 7, 2027</span>, 2 adults, with today&#39;s prices. You can change the dates there.</p>
         </div>
         <!-- The block is a record of one day's prices for one stay. Once that stay is no longer ahead, the label says so;
              the button's stay moves forward by whole weeks (same weekdays and length) until it is at least 21 days
@@ -520,7 +523,7 @@
       </div>
 
       <p class="text-center text-xs text-slate-500 mt-6" id="demo-note">
-        One hotel from our <a href="/hotel-price-dispersion-study" class="underline">price study</a>, priced by the same engine the extension uses and worded the way its banner words it.
+        One hotel from our <a href="/book-direct-study" class="underline">book direct study</a>, priced by the same engine the extension uses and worded the way its card words it.
       </p>
       <!-- home-demo:end -->
       <p class="text-center text-sm text-slate-600 mt-6 max-w-2xl mx-auto leading-relaxed">On November 16, 2026, at each of the 11 stays Google Hotels priced out of 12 we checked, the same site&#39;s price with taxes and fees was 9% to 28% above the first number Google showed: <a href="/google-hotels-price-accuracy-study" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">is Google Hotels accurate?</a>.</p>

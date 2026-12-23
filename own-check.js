@@ -239,12 +239,13 @@
   // The report, asked for right under the answer, where the owner is curious (2026-12-22: the form stood twelve phone screens further down). One field, one press, sent
   // as the page's other forms are (ask.js): four fields to the write-only `words`, and a page id that begins with "for-hotels" reaches us within two minutes. The field
   // belongs to no form (form="oc-none"): Enter sends it, and "Look it up" never stops at what stands in it.
-  function asker(words) {
+  // `hand` (2026-12-22, the operator's idea): no answer, no such hotel or the day's looks used up. An owner who came from a letter must not leave with nothing.
+  function asker(words, hand) {
     return '<div id="oc-report" class="mt-4"><p class="text-slate-600 leading-relaxed">' + words + '</p><p class="flex flex-wrap gap-2 mt-3"><input type="email" id="oc-email" form="oc-none" class="oc-field" maxlength="100" autocomplete="email" placeholder="Your email" aria-label="Your email, for the report">'
-      + '<button type="button" id="oc-send" class="oc-btn">Send me the next four weekends</button></p><p id="oc-small" class="text-xs text-slate-500 leading-relaxed mt-2">Free. It comes from hi@underbook.co within two working days. We use your email only to send it and to write to you about it (<a href="/privacy" class="underline">privacy</a>).</p>'
+      + '<button type="button" id="oc-send" class="oc-btn">' + (hand ? 'Look it up for me' : 'Send me the next four weekends') + '</button></p><p id="oc-small" class="text-xs text-slate-500 leading-relaxed mt-2">Free. ' + (hand ? 'We look by hand, and the answer comes from hi@underbook.co by the next working day.' : 'It comes from hi@underbook.co within two working days.') + ' We use your email only to send it and to write to you about it (<a href="/privacy" class="underline">privacy</a>).</p>'
       + '<p id="oc-sent" class="text-sm text-slate-600 leading-relaxed mt-2" role="status" aria-live="polite" tabindex="-1" style="outline:0"></p></div>';
   }
-  function wire(f, typed) {
+  function wire(f, typed, hand) {
     var box = $('oc-email'), b = $('oc-send'), note = $('oc-sent'), sending = false, cut = function (s, n) { return String(s || '').replace(/[|\s]+/g, ' ').trim().slice(0, n); };
     if (!box) return;
     async function send() {
@@ -256,10 +257,10 @@
       if (ctl) setTimeout(function () { ctl.abort(); }, 30000);
       try {
         var r = await fetch('https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
-          body: JSON.stringify({ fields: { text: { stringValue: text }, page: { stringValue: (TEST ? 'test:' : '') + 'for-hotels-lookup' }, lang: { stringValue: String(navigator.language || '').slice(0, 12) }, createdAt: { timestampValue: new Date().toISOString() } } }) });
+          body: JSON.stringify({ fields: { text: { stringValue: text }, page: { stringValue: (TEST ? 'test:' : '') + 'for-hotels-lookup' + (hand ? '-by-hand' : '') }, lang: { stringValue: String(navigator.language || '').slice(0, 12) }, createdAt: { timestampValue: new Date().toISOString() } } }) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         box.parentNode.remove(); $('oc-small').remove();
-        note.textContent = 'Thank you. The report on ' + hotel + ' comes from hi@underbook.co within two working days. A date you care about? Reply to it and we add it.'; note.focus();
+        note.textContent = hand ? 'Thank you. We look by hand; the answer on ' + hotel + ' comes from hi@underbook.co by the next working day.' : 'Thank you. The report on ' + hotel + ' comes from hi@underbook.co within two working days. A date you care about? Reply to it and we add it.'; note.focus();
         tell('report');
       } catch (x) {
         sending = false; b.disabled = false;
@@ -269,6 +270,8 @@
     b.addEventListener('click', send);
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
   }
+  // Our own test look (?ubask=test) asks with dev=1: when the hour's searches are used up it gets no paid standby, so it can say "no answer" where a visitor has one.
+  function mark() { return TEST ? '<p class="text-xs text-slate-500 leading-relaxed mt-4" translate="no">Test mark: nobody is counted, and the paid standby source is off. A visitor may get an answer where this look has none.</p>' : ''; }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
     var under = R.filter(function (x) { return x.k === 'in' && x.own && x.low && x.own.t === x.low.t && Math.round(x.low.p) < Math.round(x.own.p); }).length;
@@ -286,9 +289,10 @@
     } else if (kind === 'in') {
       h += asker((under ? 'Guests who compare can see a lower price than yours. ' : '') + 'Want to know how your next four weekends look, and which sites are below you on each?');
     } else if (kind === 'none' || kind === 'few') {
-      h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>';
-    } else h += '<p class="text-slate-600 leading-relaxed mt-4">Please try again in a minute. ' + MANUAL + '</p>';
+      h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>' + asker('Want us to look at your next four weekends?');
+    } else h += '<p class="text-slate-600 leading-relaxed mt-4">Please try again in a minute. ' + MANUAL + '</p>' + asker('No time to try again? Leave your email.', true);
     if (!slip(f)) h += hours(f);   // plain hours come last: the list is what was asked
+    h += mark();
     out.innerHTML = h; out.hidden = false;
     var ta = $('oc-text');
     if (ta) {
@@ -303,7 +307,7 @@
         tell('copy');
       });
     }
-    wire(f, typed);
+    wire(f, typed, kind === 'error');
     if ($('oc-google')) $('oc-google').addEventListener('click', function () { tell('google'); });
     fill(f);
     tell(kind); if (slip(f)) tell('hours');
@@ -322,8 +326,8 @@
     var S = []; R.forEach(function (x) { (x.sugg || []).forEach(function (s) { if (S.indexOf(s) < 0) S.push(s); }); });
     out.innerHTML = '<h2 class="text-xl font-bold tracking-tight mb-2" tabindex="-1" id="oc-head">' + (S.length ? 'Which one is yours?' : 'We could not find that hotel on Google.') + '</h2>'
       + (S.length ? '<p class="flex flex-wrap gap-2">' + S.slice(0, 4).map(function (s) { return '<button type="button" class="oc-btn oc-plain" data-name="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</p>' : '')
-      + '<p class="text-sm text-slate-600 leading-relaxed mt-3">' + (S.length ? 'None of them? ' : '') + 'Type the name as Google shows it, then a comma and the town. ' + MANUAL + '</p>';
-    out.hidden = false;
+      + '<p class="text-sm text-slate-600 leading-relaxed mt-3">' + (S.length ? 'None of them? ' : '') + 'Type the name as Google shows it, then a comma and the town. ' + MANUAL + '</p>' + asker('Still not there? Leave your email.', true) + mark();
+    out.hidden = false; wire(null, typed, true);
     [].forEach.call(out.querySelectorAll('[data-name]'), function (b) { b.addEventListener('click', function () { field.value = b.getAttribute('data-name') + (/,/.test(b.getAttribute('data-name')) ? '' : typed.replace(/^[^,]*/, '')); run(true); }); });
     tell('which');
     return S.length ? 'Which one is yours?' : 'We could not find that hotel on Google.';
@@ -342,11 +346,11 @@
     try {
       var R = await Promise.all(S.map(function (s) { return look(h, s, apart === true); }));
       if (R.some(function (x) { return x.k === 'limit'; })) {
-        out.innerHTML = '<p class="text-slate-600 leading-relaxed">This connection has used its free look-ups for today, 40 stays. Come back tomorrow. ' + MANUAL + '</p>'; end = 'Today\u2019s free look-ups are used up.'; tell('limit');
+        out.innerHTML = '<p class="text-slate-600 leading-relaxed">This connection has used its free look-ups for today, 40 stays. Come back tomorrow. ' + MANUAL + '</p>' + asker('Rather not wait? Leave your email.', true) + mark(); wire(null, h, true); end = 'Today\u2019s free look-ups are used up.'; tell('limit');
       } else if (R.every(function (x) { return x.k === 'which' || x.k === 'error'; }) && R.some(function (x) { return x.k === 'which'; })) end = which(R, h);
       else { R.forEach(function (x) { if (x.k === 'which') x.k = 'error'; }); end = show(R, h); }
     } catch (x) {
-      out.innerHTML = '<p class="text-slate-600 leading-relaxed">We could not read Google\u2019s list just now. Please try again in a minute. ' + MANUAL + '</p>'; end = 'That did not work. Please try again.';
+      out.innerHTML = '<p class="text-slate-600 leading-relaxed">We could not read Google\u2019s list just now. Please try again in a minute. ' + MANUAL + '</p>' + asker('No time to try again? Leave your email.', true) + mark(); wire(null, h, true); end = 'That did not work. Please try again.';
     }
     busy = false; btn.disabled = false; btn.textContent = LABEL;
     speak(end);

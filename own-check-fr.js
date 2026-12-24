@@ -269,6 +269,7 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
   }
   function mark() { return TEST ? '<p class="text-xs text-slate-500 leading-relaxed mt-4" translate="no">Essai de notre part\u00a0: personne n\'est compté, et la source de secours est coupée. Un visiteur peut avoir une réponse là où cet essai n\'en a pas.</p>' : ''; }
+  function toBox(R, typed) { var x = R.filter(function (r) { return r.own && r.low; })[0]; return '/price-comparison-widget-for-hotels?hotel=' + encodeURIComponent(typed) + (x ? '&in=' + x.i + '&out=' + x.o : ''); }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
     var under = R.filter(function (x) { return (x.below || []).length; }).length;
@@ -286,7 +287,7 @@
         + asker(kind === 'one' ? 'Voulez-vous savoir pour lesquels des quatre prochains week-ends votre site est absent\u00a0?' : 'Voulez-vous savoir si votre site est dans la liste pour les quatre prochains week-ends\u00a0?') + next;
     } else if (kind === 'in') {
       h += asker('Voulez-vous savoir ce qu\'il en est pour les quatre prochains week-ends, et quels sites affichent moins que vous\u00a0?') + next
-        + (proud ? '<p class="text-slate-600 leading-relaxed mt-4" id="oc-proud"><strong class="text-ink">Montrez-le à vos clients.</strong> <a href="/price-comparison-widget-for-hotels?hotel=' + esc(encodeURIComponent(typed)) + '#make" id="oc-box" ' + LINK + '>Affichez votre prix à côté des leurs sur votre propre site</a>, gratuitement, avec une seule ligne de code (page en anglais, encadré en français).</p>' : '');
+        + (proud ? '<p class="text-slate-600 leading-relaxed mt-4" id="oc-proud"><strong class="text-ink">Montrez-le à vos clients.</strong> <a href="' + esc(toBox(R, typed)) + '" id="oc-box" ' + LINK + '>Affichez votre prix à côté des leurs sur votre propre site</a>, gratuitement, avec une seule ligne de code (page en anglais, encadré en français).</p>' : '');
     } else if (kind === 'none' || kind === 'few') {
       h += '<p class="text-slate-600 leading-relaxed mt-4">Fermé ou complet à ces dates\u00a0? Choisissez un autre mois, puis relancez la vérification.' + (kind === 'none' ? ' Vous êtes ouvert et il vous reste des chambres\u00a0? Alors votre système n\'envoie sans doute pas vos prix à Google\u00a0: <a href="#message" ' + LINK + '>voici ce qu\'il faut demander à votre prestataire</a>.' : '') + '</p>' + asker('Voulez-vous la même vérification pour les quatre prochains week-ends\u00a0?');
     } else h += '<p class="text-slate-600 leading-relaxed mt-4">Réessayez dans une minute. ' + MANUAL + '</p>' + asker('Pas le temps de réessayer\u00a0? Laissez-nous votre adresse e-mail.', true);

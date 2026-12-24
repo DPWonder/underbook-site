@@ -316,6 +316,9 @@
   }
   // Our own test look (?ubask=test) asks with dev=1: when the hour's searches are used up it gets no paid standby, so it can say "no answer" where a visitor has one.
   function mark() { return TEST ? '<p class="text-xs text-slate-500 leading-relaxed mt-4" translate="no">Test mark: nobody is counted, and the paid standby source is off. A visitor may get an answer where this look has none.</p>' : ''; }
+  // The maker opens on this hotel's finished box, for the stay the owner has just seen (2026-12-24). The address for "Book direct" is left to the owner: what stands
+  // behind Google's Website button is now and then a stranger's page.
+  function toBox(R, typed) { var x = R.filter(function (r) { return r.own && r.low; })[0]; return '/price-comparison-widget-for-hotels?hotel=' + encodeURIComponent(typed) + (x ? '&in=' + x.i + '&out=' + x.o : ''); }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
     var under = R.filter(function (x) { return (x.below || []).length; }).length;
@@ -335,7 +338,7 @@
         + asker(kind === 'one' ? 'Want to know on which of your next four weekends it is missing?' : 'Want to know whether it is missing on your next four weekends too?') + next;
     } else if (kind === 'in') {
       h += asker('Want to know how your next four weekends look, and which sites are below you on each?') + next
-        + (proud ? '<p class="text-slate-600 leading-relaxed mt-4" id="oc-proud"><strong class="text-ink">Let your guests see that.</strong> <a href="/price-comparison-widget-for-hotels?hotel=' + esc(encodeURIComponent(typed)) + '#make" id="oc-box" ' + LINK + '>Put your price next to theirs on your own website</a>, free, with one line.</p>' : '');
+        + (proud ? '<p class="text-slate-600 leading-relaxed mt-4" id="oc-proud"><strong class="text-ink">Let your guests see that.</strong> <a href="' + esc(toBox(R, typed)) + '" id="oc-box" ' + LINK + '>Put your price next to theirs on your own website</a>, free, with one line.</p>' : '');
     } else if (kind === 'none' || kind === 'few') {
       h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>' + asker('Want us to look at your next four weekends?');
     } else h += '<p class="text-slate-600 leading-relaxed mt-4">Please try again in a minute. ' + MANUAL + '</p>' + asker('No time to try again? Leave your email.', true);

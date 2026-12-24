@@ -66,6 +66,14 @@
           "@type": "Answer",
           "text": "Yes. Your own WordPress takes it in a Custom HTML block, Wix as an embedded site, GoDaddy in an HTML section. Squarespace takes it in a code block from its Core plan on, and WordPress.com on a paid plan."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Who makes it, and what if you stop one day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Underbook makes it, and Underbook is run by DPWonder Software. Write to hi@underbook.co and a person answers. If our address ever stops answering, the line shows nothing and your page stays as it is; the version without a script leaves a gap. To take the box out, delete the line."
+        }
       }
     ]
   }
@@ -190,6 +198,7 @@
       <p id="bm-said" role="status" aria-live="polite" class="text-slate-600 leading-relaxed mt-4" hidden></p>
     </div>
     <div id="bm-done" class="border border-stone-200 rounded-2xl bg-white p-5 mt-6" hidden>
+      <p class="mb-5"><button type="button" id="bm-give" class="oc-btn oc-plain">Send it to whoever looks after your website</button></p>
       <h2 class="text-xl font-bold tracking-tight mb-1">Your line to paste</h2>
       <p class="text-slate-600 leading-relaxed mb-3">Put it where the box should stand. It is made for this house alone: if Google ever answers with another hotel, the box shows no prices.</p>
       <textarea id="bm-code" readonly rows="4" class="oc-text" aria-label="The line to paste into your website"></textarea>
@@ -206,7 +215,7 @@
            hidden></div></div>
     </div>
     <noscript><p class="text-slate-600 leading-relaxed">The maker needs JavaScript. Without it, write to <a href="mailto:hi@underbook.co?subject=Price%20box" class="underline">hi@underbook.co</a> with your hotel's name and town, and we send you the line.</p></noscript>
-    <script src="/price-box-maker.js?v=1f03b28efd" defer></script>
+    <script src="/price-box-maker.js?v=1d939683d5" defer></script>
     <script src="/ask.js?v=20261130c" defer></script>
   </section>
 
@@ -301,9 +310,9 @@
     </p>
   </section>
 
-  <!-- ───────── FOUR QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
+  <!-- ───────── FIVE QUESTIONS (the same words are in the FAQPage block in the head) ───────── -->
   <section class="px-6 pb-20 max-w-2xl mx-auto">
-    <h2 class="text-xl font-bold mb-4 tracking-tight">Four questions hotels ask</h2>
+    <h2 class="text-xl font-bold mb-4 tracking-tight">Five questions hotels ask</h2>
     <h3 class="font-semibold mb-2">Is there a free widget that shows guests my hotel's price next to Booking.com and Expedia?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
       Yes. Underbook's price box is free for any hotel, for up to 60 comparisons a day. You make it on this page: type your hotel, try the box, paste one line into your website. There is no account and no sales call. One line under the box says that Underbook reads the prices.
@@ -317,8 +326,12 @@
       The true list, lowest first, with your own price marked where it stands. You can add one sentence that appears only then, for example that you match a lower price when a guest calls. No site is left out.
     </p>
     <h3 class="font-semibold mb-2">Can I use it on Wix, Squarespace or WordPress?</h3>
-    <p class="text-slate-600 leading-relaxed">
+    <p class="text-slate-600 leading-relaxed mb-6">
       Yes. Your own WordPress takes it in a Custom HTML block, Wix as an embedded site, GoDaddy in an HTML section. Squarespace takes it in a code block from its Core plan on, and WordPress.com on a paid plan.
+    </p>
+    <h3 class="font-semibold mb-2">Who makes it, and what if you stop one day?</h3>
+    <p class="text-slate-600 leading-relaxed">
+      Underbook makes it, and Underbook is run by DPWonder Software. Write to hi@underbook.co and a person answers. If our address ever stops answering, the line shows nothing and your page stays as it is; the version without a script leaves a gap. To take the box out, delete the line.
     </p>
   </section>
 
@@ -329,7 +342,7 @@
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
       <div class="flex items-center gap-2">
         <span class="inline-block w-6 h-6 rounded bg-ink text-white grid place-items-center text-xs font-extrabold" aria-hidden="true">U</span>
-        <span><strong class="text-ink">Underbook</strong>. Your hotel, double-checked.</span>
+        <span><strong class="text-ink">Underbook</strong>. Your hotel, double-checked. Run by DPWonder Software.</span>
       </div>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href="/" class="hover:text-ink transition">Home</a>
@@ -340,6 +353,7 @@
         <a href="/book-direct-study" class="hover:text-ink transition">Price study</a>
         <a href="/help" class="hover:text-ink transition">Help</a>
         <a href="/privacy" class="hover:text-ink transition">Privacy</a>
+        <a href="mailto:hi@underbook.co" class="hover:text-ink transition">hi@underbook.co</a>
       </div>
     </div>
   </footer>

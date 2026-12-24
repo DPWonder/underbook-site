@@ -9,7 +9,7 @@
   var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })(), frame = null, now = null, filled = '', signed = false, alone = false;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var one = function (s, n) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n); };
-  var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
+  var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"', PLAIN = 584;
 
   // One anonymous line for a press here, as the look-up for hotels counts its own (scripts/outreach_opens.py reads them). Never the hotel.
   function tell(what) {
@@ -44,7 +44,9 @@
     if (!now || !now.z && !now.w) return;
     var q = esc(query(true).toString()), name = esc(now.h.replace(/,.*$/, ''));
     $('bm-code').value = '<script async src="https://underbook.co/box.js" data-box="' + q + '"><\/script>';
-    $('bm-iframe').value = '<iframe src="https://underbook.co/box?' + q + '" title="' + name + '" loading="lazy" style="display:block;width:100%;max-width:36rem;height:560px;border:0"></iframe>';
+    // The plain frame keeps one height, so it asks for a short list (r=3; the plugin and the line never do) and has room for the hotel's own sentence:
+    // until 2026-12-24 the button "Book direct" was cut in half on a phone.
+    $('bm-iframe').value = '<iframe src="https://underbook.co/box?' + q + '&amp;r=3" title="' + name + '" loading="lazy" style="display:block;width:100%;max-width:36rem;height:' + (PLAIN + 30 * Math.ceil(one($('bm-match').value, 140).length / 36)) + 'px;border:0"></iframe>';
     $('bm-done').hidden = false;
     // "Shall we write to you when it does?" below the line starts with this hotel and its town; what the owner typed there stays.
     var f = document.querySelector('[data-ub-ask="for-hotels-box"] input[aria-label^="Hotel"]');
@@ -58,6 +60,16 @@
       var q = new URLSearchParams(), d = frame.contentDocument; q.set('hotel', one($('bm-hotel').value, 120)); if (now.b) q.set('book', now.b);
       q.set('in', d.getElementById('in').value); q.set('out', d.getElementById('out-day').value); if (/[?&]ubask=test\b/.test(location.search)) q.set('ubask', 'test');
       history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/%2C/g, ','));
+    } catch (x) { /* it stays as it was */ }
+    follow();
+  }
+  // Safari's own share button hands on the page's canonical address, and that names no hotel: the other side would get an empty maker. So it follows the
+  // box, for a person only (it runs after a press or the first sign of one, never for a program that opens the page).
+  function follow() {
+    try {
+      var c = document.querySelector('link[rel="canonical"]'), u = new URL(location.href); u.hash = '';
+      ['o', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { u.searchParams.delete(k); });
+      if (c) c.setAttribute('href', u.href.replace(/%2C/g, ','));
     } catch (x) { /* it stays as it was */ }
   }
 
@@ -121,7 +133,7 @@
     }
     function sign(e) {
       if (e.type === 'pointermove' && ++moves < 4) return;
-      hear(window, SIGNS, false); hear(mine.contentWindow, INSIDE, false); want = signed = true; read();
+      hear(window, SIGNS, false); hear(mine.contentWindow, INSIDE, false); want = signed = true; follow(); read();
     }
     start(true); mine = frame; if (!mine) return;
     mine.addEventListener('load', function () {
@@ -144,6 +156,17 @@
       try { await navigator.clipboard.writeText(t.value); ok = true; } catch (x) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (y) { ok = false; } }
       b.textContent = ok ? 'Copied' : 'Press Ctrl or \u2318 and C'; setTimeout(function () { b.textContent = w; }, 4000); tell(c[2]);
     });
+  });
+  // Many owners read this on a phone and somebody else looks after the website (2026-12-24, a walk as strangers). One press hands over the address of this page,
+  // which opens on this very box, and the line: the phone's own share sheet, else an email; at a computer the message is copied, as not everybody has a mail program there.
+  var TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), give = $('bm-give'), GIVE = TOUCH ? 'Send it to whoever looks after your website' : 'Copy a message for whoever looks after your website';
+  give.textContent = GIVE; if (TOUCH) give.classList.remove('oc-plain');
+  give.addEventListener('click', async function () {
+    var head = 'A price box for our website', t = 'Can you put this price box on our website? Here it is, with our hotel in it:\n' + location.href + '\n\nThis line goes where the box should stand:\n' + $('bm-code').value + '\n\nIt is free and needs no account. The page also has a WordPress plugin, and a version without a script for Wix.';
+    tell('send');
+    if (TOUCH && navigator.share) { try { await navigator.share({ title: head, text: t }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+    if (!TOUCH) { try { await navigator.clipboard.writeText(t); give.textContent = 'Copied. Paste it into an email to them'; setTimeout(function () { give.textContent = GIVE; }, 6000); return; } catch (x) { /* then by email */ } }
+    var a = document.createElement('a'); a.href = 'mailto:?subject=' + encodeURIComponent(head) + '&body=' + encodeURIComponent(t); a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
   });
   [].forEach.call(document.querySelectorAll('a[href$="/underbook-price-box.zip"]'), function (a) { a.addEventListener('click', function () { tell('plugin'); }); });
   var P = new URLSearchParams(location.search), hq = one(P.get('hotel'), 120), bq = one(P.get('book'), 600);

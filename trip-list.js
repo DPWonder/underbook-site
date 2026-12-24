@@ -572,6 +572,10 @@
     var queue = which.filter(ready), total = queue.length, done = 0;
     queue.forEach(function (r) { r.s = 'wait'; r.edit = false; });
     drawAll(); say('Checking ' + total + (total === 1 ? ' hotel' : ' hotels') + '. Each takes about 5 to 15 seconds.');
+    // The button stands below the list: without this the first hotel's name and price end up behind the page's fixed header (2026-12-24, seen by a stranger's walk).
+    var first = queue[0] && $('tl-row-' + queue[0].id), lid = document.querySelector('nav');
+    var above = first ? first.getBoundingClientRect().top - (lid ? lid.getBoundingClientRect().bottom : 0) - 8 : 0;
+    if (above < 0) window.scrollBy(0, above);
     var next = async function () {
       while (queue.length && !stopNow && !capped) { await check(queue.shift()); done++; bar(done, total); }
     };

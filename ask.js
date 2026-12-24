@@ -83,7 +83,8 @@
       thanks = UBI18N.t('Thank you. We read every line.');
       failText = UBI18N.t(failText);
     }
-    if (!TEST && store('ub_ask_' + id)) return;
+    // A form with fields is drawn every time: whoever looks after several hotels asks for each of them (until 2026-12-24 one form was all a device ever got).
+    if (!TEST && !fields.length && store('ub_ask_' + id)) return;
 
     var box = el('div', 'border:1px solid #e7e5e4;background:#fff;border-radius:16px;padding:16px 20px;max-width:42rem;margin:0 auto;');
     var p = el('p', 'margin:0 0 10px;color:#334155;font-weight:600;', q);
@@ -107,10 +108,9 @@
     // ?hotel= (2026-12-01, Lighthouse teardown play 1): the checker's line for the hotel itself hands over the hotel it
     // checked, so a field whose name starts with "Hotel" starts filled with it (the visitor can change it). Nothing is sent
     // until the visitor presses the button, the same as before.
-    try {
-      var hq = (new URLSearchParams(location.search).get('hotel') || '').replace(/\s+/g, ' ').trim().slice(0, 100);
-      if (hq) for (var hi = 0; hi < boxes.length; hi++) { if (/^hotel/i.test(fields[hi]) && !boxes[hi].value) boxes[hi].value = hq; }
-    } catch (x) {}
+    // ?town= too since 2026-12-24: the look-up for hotels hands over both.
+    function linked(k) { try { return (new URLSearchParams(location.search).get(k || 'hotel') || '').replace(/\s+/g, ' ').trim().slice(0, 100); } catch (x) { return ''; } }
+    for (var hi = 0; hi < boxes.length; hi++) { if (!boxes[hi].value) boxes[hi].value = /^hotel/i.test(fields[hi]) ? linked() : /^town/i.test(fields[hi]) ? linked('town') : ''; }
     var btn = el('button', 'padding:10px 18px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:600;font-size:16px;cursor:pointer;', btnText);
     btn.type = 'submit';
     var small = el('p', 'margin:8px 0 0;font-size:12px;color:#64748b;');
@@ -178,14 +178,33 @@
     host.hidden = false;
 
     var busy = false;
+    // After a form with fields: the address it goes to, to see a slip in it, and the form once more, for that slip or for the next hotel. On the price box's page
+    // the address names the hotel of the box that stands there now, so that one is filled in.
+    function again(mail, was) {
+      var b = el('button', 'margin:10px 0 0;padding:9px 14px;min-height:44px;border:1px solid #78716c;border-radius:12px;background:#fff;color:#0f172a;font-weight:600;font-size:15px;cursor:pointer;text-align:left;',
+        /^hotel/i.test(fields[0]) ? 'Wrong address, or another hotel? Fill it in again' : 'Something to correct? Write again');
+      if (mail) msg.textContent = thanks + ' The address you gave: ' + mail + '.';
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var now = linked();
+        if (now && now !== was && /^hotel/i.test(fields[0])) boxes[0].value = now;
+        b.remove(); msg.textContent = ''; busy = false; btn.disabled = false;
+        box.insertBefore(form, msg); box.insertBefore(small, msg); boxes[0].focus();
+      });
+      box.appendChild(b);
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = (input.value || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      var mail = '', was = boxes.length ? linked() : '';
       if (boxes.length) {
         var parts = [];
         for (var fi = 0; fi < boxes.length; fi++) {
-          var v = (boxes[fi].value || '').replace(/\s+/g, ' ').trim();
-          if (v.length < 2) { boxes[fi].focus(); return; }
+          // 2026-12-24 (two walks as strangers): "ana@icloud" was thanked for, and no answer could ever have reached it. An empty field only took the focus, without a word.
+          var v = (boxes[fi].value || '').replace(/\s+/g, ' ').trim(), isMail = boxes[fi].type === 'email';
+          var off = v.length < 2 ? 'Still missing: ' + fields[fi] + '.' : isMail && !/^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/.test(v) ? 'That email address is not complete. Please look at it once more.' : '';
+          if (off) { msg.style.color = '#b45309'; msg.textContent = off; boxes[fi].focus(); return; }
+          if (isMail) mail = v;
           parts.push(fields[fi] + ': ' + v);
         }
         text = parts.join(' | ').slice(0, 300);
@@ -210,7 +229,9 @@
           store('ub_ask_' + id, '1');
           form.remove();
           small.remove();
+          msg.style.color = '#047857';
           msg.textContent = thanks;
+          if (boxes.length) again(mail, was);
         })
         .catch(function () {
           busy = false;

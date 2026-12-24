@@ -318,6 +318,8 @@
   function mark() { return TEST ? '<p class="text-xs text-slate-500 leading-relaxed mt-4" translate="no">Test mark: nobody is counted, and the paid standby source is off. A visitor may get an answer where this look has none.</p>' : ''; }
   // The maker opens on this hotel's finished box, for the stay the owner has just seen (2026-12-24). The address for "Book direct" is left to the owner: what stands
   // behind Google's Website button is now and then a stranger's page.
+  // The form of the paid help starts with the hotel and the town just looked up (2026-12-24, a walk as strangers: both had to be typed again).
+  function toForm(typed) { var m = /^([^,]*),?\s*(.*)$/.exec(typed); return '/for-hotels?hotel=' + encodeURIComponent(m[1].trim()) + (m[2] ? '&town=' + encodeURIComponent(m[2].trim()) : '') + '#see-it-through'; }
   function toBox(R, typed) { var x = R.filter(function (r) { return r.own && r.low; })[0]; return '/price-comparison-widget-for-hotels?hotel=' + encodeURIComponent(typed) + (x ? '&in=' + x.i + '&out=' + x.o : ''); }
   function show(R, typed) {
     var H = headline(R), kind = H[0], f = R.map(function (x) { return x.found; }).filter(Boolean)[0], name = f ? f.name + (f.address ? ', ' + f.address : '') : typed;
@@ -334,7 +336,7 @@
         + '<h3 class="font-bold mt-5 mb-2">Free: send this to the company behind your booking page</h3><textarea id="oc-text" readonly rows="9" aria-label="The text for your booking company" class="oc-text"></textarea>'
         + '<p class="flex flex-wrap gap-2 mt-2"><button type="button" id="oc-copy" class="oc-btn">Copy the text</button><a id="oc-mail" class="oc-btn oc-plain">Open it in my email</a></p>'
         + '<p class="text-sm text-slate-600 leading-relaxed mt-3">Not sure who that is, or whether they can? <a href="/hotel-booking-systems-google-free-booking-links" ' + LINK + '>Find your booking system</a>. On innRoad you switch it on yourself.</p>'
-        + (kind === 'one' ? '' : '<p class="text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Rather not chase it alone?</strong> We look at Google every working day and tell you what to ask next. $99 for a hotel, once, and only when its own site shows. <a href="/for-hotels#see-it-through" id="oc-fee" ' + LINK + '>How that works</a>.</p>')
+        + (kind === 'one' ? '' : '<p class="text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Rather not chase it alone?</strong> We look at Google every working day and tell you what to ask next. $99 for a hotel, once, and only when its own site shows. <a href="' + toForm(typed) + '" id="oc-fee" ' + LINK + '>How that works</a>.</p>')
         + asker(kind === 'one' ? 'Want to know on which of your next four weekends it is missing?' : 'Want to know whether it is missing on your next four weekends too?') + next;
     } else if (kind === 'in') {
       h += asker('Want to know how your next four weekends look, and which sites are below you on each?') + next

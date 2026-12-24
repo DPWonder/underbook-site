@@ -104,7 +104,7 @@
   // stands. Nothing is asked before a press, nothing is kept in the browser, no booking site is linked, and a lower price is never left out.
   var Q = new URLSearchParams(location.search), get = function (k, n) { return (Q.get(k) || '').replace(/\s+/g, ' ').trim().slice(0, n); };
   var HOTEL = get('h', 120), MARK = get('z', 60), SITE = get('w', 80).toLowerCase(), MAKER = Q.get('t') === '1';
-  var TEST = /[?&]ubask=test\b/.test(location.search), FRAMED = window.top !== window.self, MATCH = FRAMED ? get('m', 140) : '', NAME = HOTEL.replace(/,.*$/, '').trim();
+  var TEST = /[?&]ubask=test\b/.test(location.search), FRAMED = window.top !== window.self, MATCH = FRAMED ? get('m', 140) : '', NAME = HOTEL.replace(/,.*$/, '').trim(), SHORT = get('r', 1) === '3';   // SHORT: the plain frame, which keeps one height
 
   // ---- words ----
   // The voice is the hotel's: the box stands on its page. {n} booking sites, {k} of them lower, {s} a site's name, {d} money, {a} adults, {w} when.
@@ -223,7 +223,8 @@
   }
   function table(x) {
     var rows = x.less.map(function (r) { return [r.s, r.p]; }).concat([[null, x.own.p]], x.list.slice(x.less.length).map(function (r) { return [r.s, r.p]; }));
-    var mine = x.less.length, first = rows.length > 6 ? 5 : rows.length, h = '';
+    // SHORT: three rows in all, the hotel's own always among them, so that the button "Book direct" under the list stays inside the frame.
+    var mine = x.less.length, first = SHORT ? (rows.length > 4 ? (mine > 2 ? 2 : 3) : rows.length) : rows.length > 6 ? 5 : rows.length, h = '';
     rows.forEach(function (r, i) {
       var hide = i >= first && i !== mine;
       h += '<tr class="' + (i === mine ? 'us' : '') + '"' + (hide ? ' hidden' : '') + '><th scope="row">' + (r[0] == null ? say('us') : esc(r[0])) + '</th><td>' + esc(fmt(r[1], x.cur)) + '</td></tr>';

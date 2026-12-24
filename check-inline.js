@@ -851,8 +851,31 @@
     if (!a || !stay) return;
     a.setAttribute('href', '/hotel-price-checker?' + new URLSearchParams({ hotel: stay.hotel, in: stay.checkIn, out: stay.checkOut, adults: String(stay.adults), cur: stay.currency, alert: '1' }).toString());
   };
+  // 2026-12-24 (a walk as strangers): a page about one booking site says what that very site asks for this stay. "Is Prestigia legit?" offered three sites one
+  // knows and left Prestigia's own price in the closed list. Not on the two pages about Super.com before January 4, 2027 (X182 is read then).
+  var ABOUT = { 'is-prestigia-legit': ['Prestigia'], 'is-expedia-legit': ['Expedia'], 'is-guest-reservations-legit': ['Guest Reservations'], 'is-kayak-legit': ['KAYAK'], 'is-momondo-legit': ['momondo'],
+    'is-priceline-legit': ['Priceline'], 'is-traveluro-legit': ['Traveluro'], 'is-trip-com-legit': ['Trip.com'], 'does-kayak-show-prices-with-taxes-and-fees': ['KAYAK'], 'genius-discount-worth-it': ['Booking.com'],
+    'does-booking-com-show-taxes-and-fees-upfront': ['Booking.com'], 'booking-com-vs-hotel-direct': ['Booking.com'], 'how-to-check-if-booking-com-has-the-lowest-price': ['Booking.com'],
+    'why-is-booking-com-cheaper-than-the-hotel-website': ['Booking.com'], 'expedia-vs-booking-com': ['Expedia', 'Booking.com'], 'hotels-com-vs-booking-com': ['Hotels.com', 'Booking.com'],
+    'is-vio-com-cheaper-than-booking-com': ['Vio.com', 'Booking.com'] }[location.pathname.replace(/^\/|(\.html|\/)$/g, '')] || [];
+  function asked(a, cur) {
+    var h = $('verdict').querySelector('h2'), tie = $('verdict').querySelector('#ub-tie-note'), open = $('verdict').querySelector('#ub-open'), key = function (s) { return String(s || '').toLowerCase().replace(/\s*\([^)]*\)\s*$/, '').replace(/\.(com|net|co)$/, '').replace(/[^a-z0-9]/g, ''); };
+    if (!ABOUT.length || L10N || !h || a.engine === 'makcorps') return;
+    var rows = (a.sources || []).concat(a.more || [], a.noTaxes || []).filter(function (r) { return r && !r.country && (r.allIn != null || r.nightly != null); }), abroad = (a.otherCountry || []).map(function (r) { return key(r.source); }), seen = {};
+    (a.sources || []).concat(a.more || [], a.noTaxes || [], a.otherCountry || []).forEach(function (r) { seen[String((r && r.source) || '').trim().toLowerCase()] = 1; });
+    var all = !(a.sourceCount > Object.keys(seen).length);   // a private rate is counted and not shown: then nothing is said about a site we do not see
+    var out = ABOUT.map(function (name) {
+      var mine = rows.filter(function (r) { return key(r.source) === key(name); }).sort(function (x, y) { return (x.allIn == null) - (y.allIn == null) || (x.allIn != null ? x.allIn - y.allIn : x.nightly - y.nightly); })[0];
+      // Silent where the page says it already: the main button opens this very site, or a sentence above names it with this price.
+      var says = function (e) { return !!e && e.textContent.indexOf(name) >= 0 && (!mine || e.textContent.indexOf(fmt(mine.allIn != null ? mine.allIn : mine.nightly, cur)) >= 0); };
+      if (says(h) || says(h.nextElementSibling) || says(tie) || open && key(open.getAttribute('data-site')) === key(name)) return '';
+      if (!mine) return !all || abroad.indexOf(key(name)) >= 0 ? '' : 'Google&#39;s list has no price from ' + esc(name) + ' for these dates.';
+      return '<strong class="text-ink">' + esc(name) + ' lists ' + fmt(mine.allIn != null ? mine.allIn : mine.nightly, cur) + '</strong> a night' + (mine.allIn == null ? ' before taxes' : a.feesUnverified ? '' : ' all in') + (mine.freeCancellation === true ? ', with free cancellation' : '') + '.';
+    }).filter(Boolean).join(' ');
+    if (out) h.insertAdjacentHTML('afterend', '<p id="ub-asked" class="text-sm text-slate-700 mt-2">' + out + '</p>');
+  }
   var drawPlain = render, otherPlain = renderOther;
-  render = function (a, cur) { drawPlain(a, cur); full(); };
+  render = function (a, cur) { drawPlain(a, cur); asked(a, cur); full(); };
   renderOther = function (a, cur) { otherPlain(a, cur); full(); };
   window.UBAnswerCheck = {
     // A person's submit of the box: true when the check runs here, false when the box should open the checker instead.

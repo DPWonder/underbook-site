@@ -313,7 +313,7 @@
       </div>
       <div>
         <h3 class="text-base font-semibold text-ink">How do I find the lowest price for a hotel online?</h3>
-        <p class="mt-1 text-sm leading-relaxed">Check that one hotel for your own dates on all the sites at once, which is what the form above does (a median of 17 sites per hotel in our data). Compare the totals with taxes and fees, for the same room and the same cancellation terms, and look at the hotel&#39;s own site too. If you book a rate with free cancellation, check again before it ends.</p>
+        <p class="mt-1 text-sm leading-relaxed">Check that one hotel for your own dates on all the sites at once, which is what the form above does (a median of 17 sites per hotel in our data). Compare the totals with taxes and fees, for the same room and the same cancellation terms, and look at the hotel&#39;s own site too; <a href="/compare-hotel-prices-across-booking-sites" class="text-ink underline decoration-accent decoration-2 underline-offset-2">comparing the same room across booking sites</a> says what to look for. If you book a rate with free cancellation, check again before it ends.</p>
       </div>
       <div>
         <h3 class="text-base font-semibold text-ink">How do I track a hotel price across several booking sites?</h3>
@@ -321,7 +321,7 @@
       </div>
       <div>
         <h3 class="text-base font-semibold text-ink">Is Expedia or Booking.com cheaper for hotels?</h3>
-        <p class="mt-1 text-sm leading-relaxed">Usually neither. Where Google Hotels listed both on the same tax footing (3,056 hotels, September 25 to October 1, 2026), their lowest prices were within $2 a night of each other at 59%; when they differed, Expedia was the lower one about 3.5 times as often. For your own stay, the list above shows both when both are listed: <a href="/expedia-vs-booking-com" class="text-ink underline decoration-accent decoration-2 underline-offset-2">all the figures</a>.</p>
+        <p class="mt-1 text-sm leading-relaxed">Usually neither. Where Google Hotels listed both on the same tax footing (3,056 hotels, September 25 to October 1, 2026), their lowest prices were within $2 a night of each other at 59%; when they differed, Expedia was the lower one about 3.5 times as often. For your own stay, the list above shows both when both are listed: <a href="/expedia-vs-booking-com" class="text-ink underline decoration-accent decoration-2 underline-offset-2">all the figures</a>, and <a href="/hotel-booking-sites-compared" class="text-ink underline decoration-accent decoration-2 underline-offset-2">18 pairs of booking sites</a> measured the same way.</p>
       </div>
       <div>
         <h3 class="text-base font-semibold text-ink">Can I get an alert if my hotel gets cheaper after I booked?</h3>
@@ -1721,7 +1721,7 @@
         // A total typed as a price per night: said and offered, never changed by itself.
         var per = v / n, r = Math.round(per * 100) / 100;
         paidSay(n > 1 && v > lowAllIn && !paidOdd(per) ? '<p>Is that the total for your ' + n + ' nights? Then it is ' + fmt(per, cur) + ' a night. <button type="button" id="paidPer" class="font-semibold text-ink underline">Use ' + fmt(per, cur) + '</button></p>' : '');
-        if ($('paidPer')) $('paidPer').addEventListener('click', function () { $('paidNight').value = String(r); paidCheck(); paidAnswer(); });
+        if ($('paidPer')) $('paidPer').addEventListener('click', function () { $('paidNight').value = String(r); if ($('paidForm') && $('paidForm').value) $('paidForm').value = String(r); paidCheck(); paidAnswer(); });
         return;
       }
       var line = v - Math.max(v * 0.05, FLOOR[cur] || 5), by = function (x, y) { return x.allIn - y.allIn; };
@@ -2041,7 +2041,7 @@
       $('watchMsg').insertAdjacentHTML('afterend', '<p id="bookedMore" translate="no" class="text-sm text-slate-600">More bookings on this trip? <button type="button" class="font-semibold text-ink underline">Add another booking</button></p>');
       $('bookedMore').querySelector('button').addEventListener('click', function () {
         bookedStart();
-        $('hotel').value = '';
+        $('hotel').value = ''; if ($('paidForm')) $('paidForm').value = '';
         try { $('stay').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { $('stay').scrollIntoView(); }
         try { $('hotel').focus({ preventScroll: true }); } catch (x) { $('hotel').focus(); }
       });
@@ -2063,11 +2063,31 @@
       h.textContent = 'Already booked? Get an email if your hotel gets cheaper.';
       if (p && p.tagName === 'P') p.textContent = 'For a booking you can cancel for free. Type the hotel and the dates you booked, then tell us what you paid. We check once a day and email you if a listed rate is at least 5% lower, so you can rebook. No account.';
       $('bookedTop').classList.add('hidden');
+      // 2026-12-23: this visitor has one question, "is it cheaper than what I paid?". The price field stood 2,069 px down on a phone, under
+      // the whole answer. It stands in the form now, and what it says about that price is the first line under the button.
+      $('checkBtn').insertAdjacentHTML('beforebegin', '<div id="paidFormRow" translate="no"><label for="paidForm" class="block text-sm font-semibold mb-1">Price you paid per night, all-in <span class="font-normal text-stone-500">(optional)</span></label>' +
+        '<input id="paidForm" type="number" inputmode="decimal" step="any" min="0" aria-describedby="paidFormHint" class="w-36 px-3 py-2.5 rounded-xl border border-stone-500 text-base focus:outline-none focus:border-ink" />' +
+        '<p id="paidFormHint" class="text-xs text-stone-500 mt-1">With taxes and fees, in the currency above. We tell you at once if a lower price is listed now.</p></div>');
       if (!$('booked').checked) { $('booked').checked = true; syncBooked(); }
       bookedPlace();
     }
+    function paidPlace(first) {
+      var box = $('paidAnswer'), v = $('verdict');
+      if (first && v && v.parentNode) { v.parentNode.insertBefore(box, v); box.className = box.className.replace('mt-2 text-sm', 'mb-4 text-base'); }
+      else if (box.previousElementSibling !== $('paidHint')) { $('paidHint').parentNode.insertBefore(box, $('paidHint').nextSibling); box.className = box.className.replace('mb-4 text-base', 'mt-2 text-sm'); }
+    }
+    function bookedPaid(a) {
+      var f = $('paidForm'), v = f ? Number(f.value) : 0, cur = boxCur(), chosen = $('currency').value || 'USD';
+      if (!(v > 0) || !watchStay) { paidPlace(false); return; }
+      paidPlace(true);
+      if (cur !== chosen) { paidSay('<p>These prices came back in ' + esc(cur) + ', not in ' + esc(chosen) + '. Enter what you paid a night in ' + esc(cur) + ' below, and we compare it at once.</p>'); return; }
+      $('paidNight').value = f.value; paidCheck(); paidAnswer();
+      // A price typed in the form always gets a word, also when today's prices cannot be compared with it.
+      if (!paidRows.length) paidSay('<p>We cannot compare today&#39;s prices with the ' + fmt(v, cur) + ' a night you paid: ' + (a && Array.isArray(a.otherCountry) && a.otherCountry.length && !(a.sources || []).length ? 'they were listed for travelers in another country' : 'the sites did not say whether taxes and fees are included') + '. Leave your email below and we look again every day.</p>');
+    }
+    $('paidNight').addEventListener('input', function () { paidPlace(false); });
     var bookedRender = render;
-    render = function (a, cur) { bookedRender(a, cur); bookedPlace(); };
+    render = function (a, cur) { bookedRender(a, cur); bookedPlace(); bookedPaid(a); };
     if (q.get('booked') === '1') bookedStart();
     else if (!L10N && landNow() === 'ai' && !q.get('hotel')) $('bookedTop').classList.remove('hidden');
     $('bookedTopLink').addEventListener('click', function (e) {

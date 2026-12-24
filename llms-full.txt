@@ -1,6 +1,6 @@
 # Underbook
 
-> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells independent hotels a weekly rate parity email, $39 a month for one hotel with the first report free, and gets a hotel's own site onto Google's price list, $99 once and only when it shows (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
+> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer; on Android in Firefox 142+ and Edge 145+), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells independent hotels a weekly rate parity email, $39 a month for one hotel with the first report free, and gets a hotel's own site onto Google's price list, $99 once and only when it shows (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
 
 Updated December 21, 2026. Every figure below is published on underbook.co; the page that states it is linked.
 
@@ -69,11 +69,11 @@ Google Hotels' results for your hotel, dates and party size, read as data throug
 ## Install
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid): Underbook: Hotel Price Comparison & Tracker for Booking.com, Expedia & more
-- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd)
-- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/underbook/): Firefox on a computer, and Firefox for Android 142 or newer
+- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd): Android too, from version 145
+- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/underbook/): Android too, from version 142
 - [App Store, iPhone, iPad and Mac](https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903?ct=llms): Underbook for Safari, free, iOS 16 or later, live since November 10, 2026; on a Mac (macOS 12 or later) since November 13. It runs the same check on the hotel page you are viewing in Safari
 - No install: [web price checker](https://underbook.co/hotel-price-checker), on any phone or computer
-- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it (Firefox for Android 142 or newer included), and the web price checker in Safari and on any other phone or tablet
+- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it (Firefox 142 or newer and Edge 145 or newer on Android included), and the web price checker in Safari and on any other phone or tablet
 
 ## Link a traveler's own stay
 
@@ -116,7 +116,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [How to avoid overpaying for a hotel](https://underbook.co/how-to-avoid-overpaying-for-a-hotel): five checks before you pay, with dated figures: the same hotel and dates on every site, totals with taxes and fees, the same room, the hotel's own site, a rate you can cancel
 - [Hotel price checker](https://underbook.co/hotel-price-checker): check a hotel's price on every site Google Hotels lists, no install
 - [Hotel price comparison extension](https://underbook.co/hotel-price-comparison-extension): is there a browser extension that compares hotel prices? Yes, several free ones; what Underbook and the ones travelers name (Hotel Ninja, Directo, RatePunk) each check, side by side, as each describes itself, and how often a lower listing turns up (73% of 7,044 hotel prices had one 5% or more below the going rate)
-- [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension): Honey itself does not compare hotel prices; Underbook runs on Firefox (on a computer, and Firefox for Android 142 or newer), Edge and Chrome, and its web price checker runs the same check in any phone browser with no install
+- [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension): Honey itself does not compare hotel prices; Underbook runs on Firefox, Edge and Chrome on a computer and on Firefox and Edge on Android, and its web price checker runs the same check in any phone browser with no install
 - [Watch my booking](https://underbook.co/watch-my-booking): an email if a hotel you booked gets cheaper before free cancellation ends. Of the 16 booked stays on the watch list on December 24, 2026, 9 were listed at 11% to 34% less than the traveler had paid
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices): a price guide for each of 12 cities, 198 hotels priced on every booking site, September 25 to 29, 2026
 - [Help: price alerts and watching a booking](https://underbook.co/help-price-alerts): Free emails about one stay: a price drop, a booked stay listed lower, reminders before free cancellation ends, and how to watch a booking or stop it.

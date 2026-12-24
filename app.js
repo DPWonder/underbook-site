@@ -365,13 +365,30 @@ const ubFxAndroid = (() => {
     return /\bAndroid\b/.test(ua) && !!m && Number(m[1]) >= UB_FIREFOX_ANDROID.minVersion;
   } catch { return false; }
 })();
+// Edge and Vivaldi on Android phones (X239, docs/EDGE_PHONES_2026-12-23.md). Two more switches, off until the store in question serves the
+// phone version (0.5.94); off, every page is what it was. brains/jobs-1223/out13/patch.py turns them (--on edge, --on vivaldi) and with them
+// the words that are written into a page, not drawn: get.html, /compare-hotel-prices-on-your-phone and, through scripts/help_pages.py, the
+// help answers. engine/fx-android-site-e2e.mjs fails if those words and these switches differ.
+// Edge says EdgA/<major>. From 145 on its extension hub has the search field (menu, Extensions, search), the way Microsoft supports. Our page in
+// Edge's store, opened in a tab, says "Not compatible with your browser" until the app leads on into that hub, which it sometimes does
+// not do (MicrosoftEdge-Extensions issues 959 and 841). So wherever Edge gets a button, the way through the menu stands beside it in words.
+// Vivaldi (8.2 and newer, from Chrome's store) sends Chrome's own user agent: nobody can tell it from Chrome, so it is only named.
+const UB_EDGE_ANDROID = { live: true, minVersion: 145 };
+const UB_VIVALDI_ANDROID = { live: false };
+const ubEdgeAndroid = (() => {
+  try {
+    const ua = navigator.userAgent || '', m = ua.match(/\bEdgA\/(\d+)/);
+    return UB_EDGE_ANDROID.live === true && /\bAndroid\b/.test(ua) && !!m && Number(m[1]) >= UB_EDGE_ANDROID.minVersion;
+  } catch { return false; }
+})();
+const ubAndroidNames = [['Firefox', UB_FIREFOX_ANDROID], ['Edge', UB_EDGE_ANDROID], ['Vivaldi', UB_VIVALDI_ANDROID]].filter((x) => x[1].live === true).map((x) => x[0]);
 // X76 (2026-11-09, daily-users owner, docs/EXPERIMENTS.md): an Android visitor in any other browser (Chrome, Samsung Internet,
 // Edge, an older Firefox) is told the one way Underbook runs on an Android phone, Firefox for Android, with the Firefox Add-ons
 // listing. Since 2026-12-23 only in the /get note below (nobody pressed it in the home and result cards, which now ask for one
 // thing that works in the browser at hand); the page's store buttons stay checker links. Nothing new is sent or counted (a tap
-// is a site_install, as every store tap).
+// is a site_install, as every store tap). X239: with its switches on, the line names those browsers too.
 const ubAndroidOther = (() => {
-  try { return UB_FIREFOX_ANDROID.live === true && !ubFxAndroid && /\bAndroid\b/.test(navigator.userAgent || ''); } catch { return false; }
+  try { return ubAndroidNames.length > 0 && !ubFxAndroid && !ubEdgeAndroid && /\bAndroid\b/.test(navigator.userAgent || ''); } catch { return false; }
 })();
 // X70 (2026-11-08, docs/EXPERIMENTS.md): Safari on a Mac cannot add a Chrome, Edge or Firefox extension (and until 2026-11-13
 // there was no Mac version for Safari), so a store button there opens a page it cannot install from. /get and the checker already treat it so. On
@@ -417,6 +434,7 @@ const ubIOS = (() => { try { return ubIPad || /\b(iPhone|iPod)\b/.test(navigator
 const ubEnglishPage = (() => {
   try { return /^en\b/i.test((window.UBI18N && window.UBI18N.lang) || document.documentElement.lang || 'en'); } catch { return true; }
 })();
+const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone, on a page app.js may add its (English) words to
 // App Store in the page's language (2026-11-13, branch appstore-l10n): the 16 languages of the language pages and of the
 // checker translated by i18n.js. The page's language is ubEnglishPage's source (i18n.js's, else <html lang>), lower case.
 // label: the page button (Apple's badge wording in that language); nav: the checker's nav button; iphone, ipad, mac: the
@@ -571,6 +589,7 @@ if (ubEnglishPage && (ubAppStore || (isHandheld && !ubFxAndroid))) {
     }
     const or = (/^or /i.exec(t) || [''])[0], end = (/, free$| \u2192$/.exec(t) || [''])[0];
     a.textContent = t === 'Chrome extension' ? 'extension for your computer' : `${or}${or || t[0] !== 'A' ? 'get' : 'Get'} the extension for your computer${end}`;
+    if (ubEdgeAndroid) a.textContent = t.replace(/\bChrome\b/g, 'Edge'); // X239: here on the phone, and the /get note says how
     a.href = `/get?${new URLSearchParams({ utm_source: 'underbook.co', utm_medium: med || 'guide', utm_campaign: camp || 'text_link' })}`;
     a.removeAttribute('target');
     a.classList.remove('ub-install');
@@ -603,7 +622,8 @@ if ((isHandheld || ubMacSafari || ubAppStore === 'mac') && (ubAppStore === 'mac'
     }
     // Firefox for Android with the switch on: the page's store buttons open Firefox Add-ons (the Firefox block below);
     // the nav keeps the phone's one "Check a price" button, so the nav stays one row as on every phone.
-    if (ubFxAndroid && !inNav) return;
+    // X239: so do Edge's on a phone (its own block below).
+    if ((ubFxAndroid || ubEdgePhonePage) && !inNav) return;
     a.textContent = inNav ? 'Check a price' : 'Check a hotel\u2019s price, free \u2192';
     a.href = '/hotel-price-checker';
     a.removeAttribute('target');
@@ -747,6 +767,7 @@ if (ubAppStore === 'mac' && window.MutationObserver) {
 // "allow extensions from other stores" step. On desktop Edge every store link goes to the Edge
 // listing and says Edge instead of Chrome. Same click counting (site_install).
 const UB_EDGE_URL = 'https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd';
+const UB_EDGE_MENU = 'menu <span aria-hidden="true">≡</span>, Extensions, search for Underbook.'; // X239: said wherever Edge on a phone gets a button
 const isEdge = (() => {
   try {
     const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
@@ -764,6 +785,24 @@ if (isEdge && !isHandheld) {
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       n.nodeValue = n.nodeValue.replace(/Chrome Web Store/g, 'Edge Add-ons').replace(/\bChrome\b/g, 'Edge');
     }
+  });
+}
+// X239: Edge on a phone, English pages. The page's big buttons, which the phone block above leaves alone for it, open Edge's store and say Edge, and
+// right under each stands the way through the menu. The help pages' big button is marked for Chrome's store, which adds nothing on this phone, so it
+// turns with the others; text links that name a store keep their address and their words here too.
+if (ubEdgePhonePage) {
+  document.querySelectorAll('a[href^="https://chromewebstore.google.com/detail/"]').forEach((a) => {
+    if (!/\bbg-accent\b/.test(a.className) || a.closest('nav')) return;
+    a.href = UB_EDGE_URL;
+    const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      n.nodeValue = n.nodeValue.replace(/Chrome Web Store/g, 'Edge Add-ons').replace(/\bChrome\b/g, 'Edge');
+    }
+    const way = document.createElement('span'); // no colour of its own: some of these buttons stand on black
+    way.className = 'block text-sm mt-2';
+    way.setAttribute('data-ub-edge-way', '');
+    way.innerHTML = `In Edge on this phone: ${UB_EDGE_MENU}`;
+    a.insertAdjacentElement('afterend', way);
   });
 }
 
@@ -1097,6 +1136,8 @@ if (ubPhoneEls.length) {
   // the checker's computer offer (X1) and the homepage already use.
   const COPY = {
     get: '<strong class="text-ink">The Underbook extension runs on computers</strong> (Chrome, Edge or Firefox). On your computer, open {get}. Here on your phone, check a hotel&#39;s price below.',
+    // X239: the /get note in Edge on a phone, under Edge's own way (English; a translated checker keeps the line above, which it has in its language).
+    getEdge: '<strong class="text-ink">On a computer too:</strong> open {get} there. Here on your phone, you can also check a hotel&#39;s price below.',
     // The /get note on an iPhone or iPad with the App Store on: it also runs in Safari there (the App Store line follows).
     getIOS: (ubAsL && ubAsL.getIOS) || '<strong class="text-ink">Underbook runs on a computer (Chrome, Edge, Firefox) and in Safari on iPhone, iPad and Mac.</strong> On your computer, open {get}. Here, check a hotel&#39;s price below.',
   };
@@ -1108,6 +1149,21 @@ if (ubPhoneEls.length) {
   const bigBtn = 'flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition';
   const addonAsk = (place) => '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
     + `<p class="mt-3"><a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install ${bigBtn}">Add it from Firefox Add-ons</a></p>`;
+  // X239: Edge on a phone. First the way Microsoft supports, in words, then the short one, a button: our page in Edge's store, and what that page may
+  // say before the app leads on.
+  const edgeAsk = (place) => `<p class="text-sm text-slate-700"><strong class="text-ink">In Edge on this phone:</strong> ${UB_EDGE_MENU} It then runs ${place === 'get' ? 'the same check' : 'this check'} by itself on the hotel pages you open in Edge. Free, no account.</p>`
+    + `<p class="${place === 'next' ? 'mt-2' : 'mt-3'}"><a href="${UB_EDGE_URL}" target="_blank" rel="noopener" data-ub-edge="${place}" class="ub-install ${place === 'next' ? 'inline-flex items-center gap-1.5 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition' : bigBtn}">Add it from Edge Add-ons</a></p>`
+    + '<p class="text-xs text-stone-500 mt-2">If the page that opens says “Not compatible with your browser”, wait a moment or use the menu.</p>';
+  // Any other Android browser, in the /get note: where Underbook runs on this phone. X76's sentence as it was while that is Firefox alone, and on a translated checker
+  // always (more English than that pushes its form off a phone's first screen). With X239's switches on, the browsers by name, that Chrome cannot do it, and the way in
+  // each. Somebody in Vivaldi reads this too, because Vivaldi calls itself Chrome.
+  const otherAndroid = (place) => {
+    const amo = (words) => `<a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">${words}</a>`;
+    if (ubAndroidNames.join() === 'Firefox' || (!ubEnglishPage && UB_FIREFOX_ANDROID.live === true)) return `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. ${amo('Get it from Firefox Add-ons')}</p>`;
+    const way = { Firefox: amo('get it from Firefox Add-ons'), Edge: UB_EDGE_MENU, Vivaldi: 'Extensions button on the address bar, Open Chrome Web Store, search for Underbook, Add to Vivaldi.' };
+    return `<p class="text-sm text-slate-700"><strong class="text-ink">On Android:</strong> Underbook runs in ${ubAndroidNames.join(', ').replace(/, (\w+)$/, ' and $1')}. Chrome on a phone cannot add extensions.</p>`
+      + `<ul class="list-disc pl-5 mt-1 mb-3 space-y-1 text-sm text-slate-700">${ubAndroidNames.map((n) => `<li>In ${n}: ${way[n]}</li>`).join('')}</ul>`;
+  };
   const bookedAsk = (place) => `<p class="text-base font-semibold text-ink leading-snug">Already booked? Get an email if ${place === 'home' ? 'your hotel' : 'this stay'} gets cheaper before free cancellation ends.</p>`
     + `<p class="mt-3"><a href="/hotel-price-checker?booked=1" data-ub-booked${place === 'home' ? ' data-wmb="home"' : UB_CHECKER.test(location.pathname) ? '' : ' data-wmb="guide"'} class="${bigBtn}">Watch my booking</a></p>`
     + (ubEnglishPage ? '<p class="text-xs text-stone-500 mt-2">Free, no account. We do not need your booking number.</p>' : '');
@@ -1165,11 +1221,11 @@ if (ubPhoneEls.length) {
     // Every other phone (2026-12-23): its one ask. data-ub-android is the mark by which the checker and the guide pages' box
     // (phoneShown) draw the card directly under the answer, where the App Store card stands on an iPhone.
     if (place !== 'get' && !ubMacSafari) {
-      const addon = ubFxAndroid && ubEnglishPage;
-      el.innerHTML = addon ? addonAsk(place) : bookedAsk(place);
+      const addon = (ubFxAndroid && ubEnglishPage) || ubEdgePhonePage;
+      el.innerHTML = addon ? (ubEdgePhonePage ? edgeAsk(place) : addonAsk(place)) : bookedAsk(place);
       if (place === 'result') el.setAttribute('data-ub-android', '1');
       el.setAttribute('data-ub-ready', '1');
-      const press = el.querySelector(addon ? '[data-ub-amo]' : '[data-ub-booked]');
+      const press = el.querySelector(addon ? '[data-ub-amo], [data-ub-edge]' : '[data-ub-booked]');
       // The add-on: a store click, counted as the store buttons are: site_install (here, since this link is drawn after those
       // buttons got their listener) and, on the homepage, home_install (its listener reads the ub-install class at click time).
       if (addon) press.addEventListener('click', ubInstallClick);
@@ -1183,11 +1239,14 @@ if (ubPhoneEls.length) {
     }
     const copy = ubMacSafari
       ? '<strong class="text-ink">Have Chrome, Edge or Firefox on this Mac too?</strong> The free Underbook extension runs this check by itself on the hotel pages you open there. It does not run in Safari. In one of those browsers, open {get}.'
-      : ubAppStore === 'ios' && place === 'get' ? COPY.getIOS : COPY[place];
+      : ubAppStore === 'ios' && place === 'get' ? COPY.getIOS : ubEdgePhonePage && place === 'get' ? COPY.getEdge : COPY[place];
     if (!copy) return;
     const url = linkFor(place), id = `ub-phone-url-${i}`;
     el.innerHTML = (ubFxAndroid ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs the same check on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Add it from Firefox Add-ons</a></p>` : '')
-      + (ubAndroidOther ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Get it from Firefox Add-ons</a></p>` : '')
+      // X239: Edge's own way; on a translated checker one line of English, no longer than the one it takes the place of.
+      + (ubEdgePhonePage ? `<div class="mb-4 pb-4 border-b border-stone-200">${edgeAsk(place)}</div>`
+        : ubEdgeAndroid ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">In Edge on this phone:</strong> ${UB_EDGE_MENU}</p>` : '')
+      + (ubAndroidOther ? otherAndroid(place) : '')
       + `<p class="text-sm text-slate-700">${copy.replace('{get}', '<strong class="text-ink whitespace-nowrap">underbook.co/get</strong>')}</p>`
       + '<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">'
       + `<button type="button" data-ub-phone-send class="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white hover:border-ink transition">${ICON} ${ubMacSafari ? 'Copy the link' : 'Send the link to myself'}</button>`
@@ -1202,7 +1261,7 @@ if (ubPhoneEls.length) {
     // on the homepage); phone_appstore_click comes from the document listener above.
     const store = el.querySelector('[data-ub-appstore]');
     if (store) store.addEventListener('click', ubInstallClick);
-    const amo = el.querySelector('[data-ub-amo]');
+    const amo = el.querySelector('[data-ub-amo], [data-ub-edge]');
     // A store click, counted as the store buttons are: site_install (here, since this link is drawn after those buttons
     // got their listener) and, on the homepage, home_install (its listener reads the ub-install class at click time).
     if (amo) amo.addEventListener('click', ubInstallClick);
@@ -1218,18 +1277,20 @@ if (ubPhoneEls.length) {
   // Read on 12/11 and 12/12: phone_link_start, phone_link_done and site_install against 12/04 to 12/10.
   // 2026-12-23: the send button came off (0 presses in 14 days). Firefox for Android keeps its step; on every other phone the
   // one-tap question follows the form's note.
-  const homeForm = ubFxAndroid && ubEnglishPage
+  // X239: Edge on a phone gets the same step in its own words, and the note above it stops saying that the extension is for Firefox on Android.
+  const homeForm = (ubFxAndroid || ubEdgeAndroid) && ubEnglishPage
     && (location.pathname === '/' || location.pathname === '/index.html') ? document.getElementById('ub-home-check') : null;
   if (homeForm && !document.querySelector('[data-ub-phone-next]')) {
     try {
       const note = homeForm.nextElementSibling;
       const next = document.createElement('div');
       next.className = 'mt-4';
-      next.setAttribute('data-ub-phone-next', 'amo');
-      next.innerHTML = '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
+      next.setAttribute('data-ub-phone-next', ubEdgeAndroid ? 'edge' : 'amo');
+      if (ubEdgeAndroid && note && note.matches('p.text-xs')) note.textContent = 'Free, no install, works on your phone.';
+      next.innerHTML = ubEdgeAndroid ? edgeAsk('next') : '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
         + `<p class="mt-2"><a href="${amoFor('home_top')}" target="_blank" rel="noopener" data-ub-amo="next" class="ub-install inline-flex items-center gap-1.5 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">Add it from Firefox Add-ons</a></p>`;
       ((note && note.matches('p.text-xs')) ? note : homeForm).insertAdjacentElement('afterend', next);
-      next.querySelector('[data-ub-amo]').addEventListener('click', ubInstallClick);
+      next.querySelector('[data-ub-amo], [data-ub-edge]').addEventListener('click', ubInstallClick);
     } catch { /* the page stays as written */ }
   }
   // The "get" note: only on a visit that came from /get. The result card then stays put for this page view (one card).

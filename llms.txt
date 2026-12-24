@@ -1,6 +1,6 @@
 # Underbook
 
-> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer, and Firefox for Android 142 or newer), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells independent hotels a weekly rate parity email, $39 a month for one hotel with the first report free, and gets a hotel's own site onto Google's price list, $99 once and only when it shows (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
+> Underbook is a free browser extension for Google Chrome, Microsoft Edge and Mozilla Firefox (on a computer; on Android in Firefox 142+ and Edge 145+), a free app for iPhone and iPad (Underbook for Safari, on the App Store since November 10, 2026, iOS 16 or later) and for Safari on a Mac (the Mac version is on the Mac App Store, free, same listing, macOS 12 or later), and a free web price checker at underbook.co. Separately, it sells independent hotels a weekly rate parity email, $39 a month for one hotel with the first report free, and gets a hotel's own site onto Google's price list, $99 once and only when it shows (https://underbook.co/for-hotels). For a hotel and dates, it shows the price each booking site lists on Google Hotels, the going rate (the most common price among listings that name a room or offer free cancellation), and whether a lower listing names a room that matches the room at the going rate. You always book on the site you choose.
 
 Full text: [llms-full.txt](https://underbook.co/llms-full.txt) has the summary of every guide, the research figures and the answers in other languages. This file lists the pages.
 
@@ -70,11 +70,11 @@ Google Hotels' results for your hotel, dates and party size, read as data throug
 ## Install
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid): Underbook: Hotel Price Comparison & Tracker for Booking.com, Expedia & more
-- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd)
-- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/underbook/): Firefox on a computer, and Firefox for Android 142 or newer
+- [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd): Android too, from version 145
+- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/underbook/): Android too, from version 142
 - [App Store, iPhone, iPad and Mac](https://apps.apple.com/us/app/underbook-hotel-price-checker/id6818661903?ct=llms): Underbook for Safari, free, iOS 16 or later, live since November 10, 2026; on a Mac (macOS 12 or later) since November 13. It runs the same check on the hotel page you are viewing in Safari
 - No install: [web price checker](https://underbook.co/hotel-price-checker), on any phone or computer
-- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it (Firefox for Android 142 or newer included), and the web price checker in Safari and on any other phone or tablet
+- One link for any browser: https://underbook.co/get opens the Chrome Web Store, Edge Add-ons or Firefox Add-ons for the browser that follows it (Firefox 142 or newer and Edge 145 or newer on Android included), and the web price checker in Safari and on any other phone or tablet
 
 ## Link a traveler's own stay
 

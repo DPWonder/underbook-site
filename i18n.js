@@ -21,7 +21,7 @@
 // Nothing leaves the browser for this: the dictionary is a static file of this site, and no count is sent from here.
 (function () {
   'use strict';
-  var VERSION = '20261117i';
+  var VERSION = '20261117j';
   var script = document.currentScript;
   var page = (script && script.getAttribute('data-page')) || '';
   var HAS = Object.prototype.hasOwnProperty;

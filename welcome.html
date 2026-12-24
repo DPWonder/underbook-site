@@ -17,7 +17,7 @@
        (docs/WELCOME_16_2026-11-13.md) he, ru, ar, th, uk, cs, el, hu, ro, da, fi, nb, sk, bg, hr, ms (this page only;
        Arabic and Hebrew right to left); strings from
        /i18n/welcome.<lang>.json; English browsers get this page as it is, nothing fetched or waited for. -->
-  <script src="/i18n.js?v=20261117i" data-page="welcome"></script>
+  <script src="/i18n.js?v=20261117j" data-page="welcome"></script>
 </head>
 <body class="font-sans bg-stone-50 text-ink antialiased">
   <nav class="border-b border-stone-200 bg-stone-50/80 backdrop-blur">
@@ -60,6 +60,10 @@
       if (!/\bSafari\//.test(u) || /Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(u)) return '';
       return /\b(iPhone|iPod|iPad)\b/.test(u) || (mac && navigator.maxTouchPoints > 1) ? 'ios' : mac ? 'mac' : '';
     })();
+    // An Android phone (2026-12-23, docs/EDGE_PHONES_2026-12-23.md): Firefox and Edge there install Underbook from their stores, and there is no F5, no toolbar and no
+    // puzzle piece. The rest of it is further down, beside Safari's. In 32 languages like the rest; engine/welcome-e2e.mjs --local, part A.
+    window.UB_DROID = /\bAndroid\b/.test(navigator.userAgent || '');
+    if (UB_DROID) document.getElementById('own-how').textContent = 'Switch to that tab. Nothing there? Pick your dates or reload the tab. In another browser? Open the hotel in this one.';
     if (UB_SAF) (function () {
       var own = document.getElementById('own-step'), how = document.getElementById('own-how'), ios = UB_SAF === 'ios', h1 = document.querySelector('main h1'), over = h1.previousElementSibling;
       var said = [h1.textContent, over.textContent];
@@ -289,6 +293,11 @@
       } else tip.textContent = 'On other hotel pages, click the Underbook button in Safari\u2019s toolbar.';
       document.getElementById('know-tap').textContent = saf ? 'If it does not appear on a hotel you are looking at, tap the page menu button in the address bar (on an iPad: the puzzle piece at its right) and choose Underbook.'
         : 'If it does not appear on a hotel you are looking at, click the Underbook button in Safari\u2019s toolbar to check that page.';
+    }
+    if (window.UB_DROID) {
+      document.getElementById('toolbar-tip').remove();
+      document.getElementById('trip-what').insertAdjacentHTML('afterend', '<p id="droid-app" class="text-slate-700 mb-2">It works in this browser, not inside the booking sites\u2019 own apps. If an app opens, come back to this browser and type the address, for example booking.com.</p>');
+      document.getElementById('know-tap').textContent = 'If it does not appear on a hotel you are looking at, open this browser\u2019s menu, tap Extensions and choose Underbook.';
     }
     // A try is counted once per page view (welcome_try) and on every example click (welcome_try_ex).
     var tried = false;

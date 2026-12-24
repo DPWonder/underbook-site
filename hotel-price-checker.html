@@ -142,7 +142,7 @@
          price). Phones lost the 72px on 10/06 (docs/PHONE_CLICKS_2026-10-06.md); a result now stops just under the nav everywhere. -->
     <section id="result" class="hidden mt-5" aria-label="Result">
       <!-- 2026-12-14 (web-checks; outside review fix 3): one proof line above the result; the same claims as this page. -->
-      <p id="ub-proof-checker" class="text-sm font-semibold text-ink mb-2">Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge and Firefox, or Safari on iPhone and iPad.</p>
+      <p id="ub-proof-checker" class="text-sm font-semibold text-ink mb-2">Free. No sign-up. The same check runs on the hotel page itself with the extension for Chrome, Edge, Firefox and Safari (iPhone, iPad, Mac).</p>
       <div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div id="verdict"></div>
         <!-- 2026-10-01 (docs/HOTEL_PAGE_FUNNEL_2026-10-01.md): the extension offer moved up from the end of the result section
@@ -264,6 +264,9 @@
             <p class="text-xs text-stone-500">Don't include your booking number or your name. We don't need them, and we never see your payment details.</p>
           </div>
         </div>
+        <div id="allRow" class="hidden">
+          <label class="flex items-start gap-2 py-1 text-sm font-semibold cursor-pointer"><input id="watchAll" type="checkbox" class="w-4 h-4 mt-1 accent-emerald-600" /> <span id="allWord"></span></label>
+        </div>
         <div id="watchRow">
           <label for="email" class="block text-sm font-semibold mb-1">Your email</label>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -300,6 +303,7 @@
         <li><strong>Same room or not.</strong> We compare the room each site names. "Same room name" only when the names match (strong evidence, not proof); otherwise we show you which room the lower price is for, so you can judge. Many cheap listings name no room at all. <a href="/hotel-price-dispersion-study" class="underline">We measured how often, on 7,044 hotel prices.</a></li>
         <li><strong>All-in prices</strong> include taxes and fees as each site reports them; a resort or destination fee may be extra. When no site shows a before-tax rate, we say fees may be missing.</li>
         <li>We never book anything and never see payment details. You book on the site you choose.</li>
+        <li id="linkLine" translate="no"><strong>A link for one stay.</strong> This page opens filled in when the hotel, its town and your dates stand in the address, like <a href="/hotel-price-checker?hotel=Hilton+Garden+Inn+Times+Square+Central+New+York&amp;in=2027-03-12&amp;out=2027-03-14&amp;adults=2" class="underline break-all">underbook.co/hotel-price-checker?hotel=Hilton+Garden+Inn+Times+Square+Central+New+York&amp;in=2027-03-12&amp;out=2027-03-14&amp;adults=2</a></li>
       </ul>
     </section>
 
@@ -393,7 +397,7 @@
     var list = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR', 'JPY', 'MXN', 'BRL', 'PLN', 'TRY', 'AED', 'SGD', 'THB', 'UAH',
       'ILS', 'CZK', 'HUF', 'RON', 'DKK', 'NOK', 'SEK', 'CHF', 'MYR', 'KRW', 'IDR', 'VND', 'TWD', 'HKD', 'SAR', 'MAD', 'QAR', 'NZD', 'ZAR', 'PHP', 'COP', 'CLP'];
     list.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; $('currency').appendChild(o); });
-    if (L10N) $('manyLine').remove(); else $('manyLine').classList.remove('hidden');
+    if (L10N) { $('manyLine').remove(); $('linkLine').remove(); } else $('manyLine').classList.remove('hidden');
     if (L10N) $('asked').remove(); // X236: English only
     $('currency').value = CUR[gl];
     var fmt = function (n, cur) { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch (e) { return cur + ' ' + Math.round(n); } };
@@ -1675,6 +1679,13 @@
       try { fetch(API + '/event', { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
     }
     var watchStarted = false;
+    // X228 (2026-12-24): the other stays checked in this tab (ub_stays, stayList above), for one watch over all of them (/watch-list). English page only, like the list.
+    var others = [], unit = 'hotel';  // 'stay' when one hotel is in it twice, for other dates
+    function stayRest() {
+      var L = [], t = ymd(new Date()), one = (String(stay.hotel).replace(/\s+/g, ' ').trim() + ',' + stay.checkIn + ',' + stay.checkOut).toLowerCase();
+      try { L = JSON.parse(sessionStorage.getItem('ub_stays') || '[]'); } catch (x) { L = []; }
+      return (Array.isArray(L) ? L : []).map(function (x) { var m = /^(.+),(\d{4}-\d\d-\d\d),(\d{4}-\d\d-\d\d)$/.exec(String(x)); return m && m[0].toLowerCase() !== one && m[2] >= t ? { hotel: m[1], checkIn: m[2], checkOut: m[3] } : null; }).filter(Boolean).slice(-29);
+    }
     // Watch your booking (2026-10-01, docs/WATCH_BOOKING_PLAN.md). The box keeps the visitor's tick across results; each
     // result refreshes the prices the typed one is compared with (all-in prices only, never a listed rate without fees) and the
     // date limits. The worker checks every field again and answers in sentences this box shows as they are.
@@ -1683,6 +1694,7 @@
       ILS: 15, CZK: 100, HUF: 1500, RON: 25, DKK: 35, NOK: 50, SEK: 50, CHF: 5, MYR: 20, KRW: 7000, IDR: 100000, VND: 130000, TWD: 150, HKD: 40, SAR: 20,
       MAD: 50, QAR: 20, NZD: 10, ZAR: 80, PHP: 300, COP: 20000, CLP: 5000 };
     var RULE_PLAIN = $('watchRule').textContent, HEAD_PLAIN = $('watchHead').textContent, BTN_PLAIN = $('watchBtn').textContent;
+    var PRIV = $('watchPrivacy').firstChild, PRIV_PLAIN = PRIV.nodeValue, privAll = false; // the small print before its link; written only when the tick of X228 changes, so never on a translated page
     var bookedOpened = false, lowAllIn = null;
     // Where a booked watch set on this visit came from (2026-10-01, docs/WATCH_PROMOTION_2026-10-01.md): a hotel or city
     // page's "Watch your booking" button (booked=1 with src=hotel), a link with booked=1 from another of our pages (the
@@ -1694,9 +1706,13 @@
       var on = $('booked').checked, cur = boxCur();
       $('bookedFields').classList.toggle('hidden', !on);
       $('paidNight').disabled = !on; $('cancelBy').disabled = !on; // disabled fields are left out of the browser's form checks
-      $('watchHead').textContent = on ? 'Already booked? Get an email if this stay gets cheaper before free cancellation ends.' : HEAD_PLAIN;
+      $('allRow').classList.toggle('hidden', on || !others.length);
+      var all = !on && others.length > 0 && $('watchAll').checked;
+      $('watchHead').textContent = on ? 'Already booked? Get an email if this stay gets cheaper before free cancellation ends.' : all ? (others.length === 1 ? 'Get one email when either of these two ' + unit + 's gets cheaper.' : 'Get one email when any of your ' + (others.length + 1) + ' ' + unit + 's gets cheaper.') : HEAD_PLAIN;
       $('watchRule').textContent = on ? T('For a booking you can cancel for free. We check once a day until your free-cancellation date, or until check-in if you leave it empty. If a listed rate is at least 5% lower than what you paid (and at least {floor} a night lower) on two daily checks in a row, we email you so you can rebook. Check the room before you rebook.', { floor: fmt(FLOOR[cur] || 5, cur) }) : RULE_PLAIN;
-      $('watchBtn').textContent = on ? 'Watch my booking' : BTN_PLAIN;
+      if (all) $('watchRule').textContent = 'Each ' + unit + ' is looked up about once a week, every three days from three months before check-in, and every day in the last month. When a going rate is at least 5% lower on two checks in a row, the email names it: at most one email a day, for all of them together. Every email has a link that stops it.';
+      $('watchBtn').textContent = on ? 'Watch my booking' : all ? (others.length === 1 ? 'Watch both ' : 'Watch all ' + (others.length + 1) + ' ') + unit + 's' : BTN_PLAIN;
+      if (all !== privAll) { privAll = all; PRIV.nodeValue = all ? 'Emails about these ' + unit + 's only, at most one a day. No account. Every email has a link that stops them all. We store only your email and these ' + unit + 's with their dates. ' : PRIV_PLAIN; }
     }
     function bookedOpen() { if (bookedOpened) return; bookedOpened = true; wev('web_watch_booked_open'); }
     // The price paid (2026-12-23): it came filled with the lowest price listed now. Left like that, the alert compared with the wrong
@@ -1757,6 +1773,12 @@
         esc(stay.hotel) + ' · ' + esc(stayText(stay)) + ' · ' + (ad > 1 ? T('{n} adults', { n: ad }) : T('{n} adult', { n: ad })) + '</span>' +
         (sample ? '<span class="block text-amber-800 mt-1">These dates came with the link, not from you. Change them above so the alert follows your stay.</span>' : '');
       $('watchRow').classList.remove('hidden');
+      others = sample || L10N ? [] : stayRest(); $('watchAll').checked = false;
+      if (others.length) {
+        var names = {}; [stay].concat(others).forEach(function (x) { names[String(x.hotel).toLowerCase().trim()] = 1; }); unit = Object.keys(names).length > others.length ? 'hotel' : 'stay';
+        $('allWord').textContent = 'Also watch ' + (others.length === 1 ? 'the other ' + unit + ' I checked: ' + others[0].hotel + (unit === 'stay' ? ', ' + dayShow(others[0].checkIn) + ' to ' + dayShow(others[0].checkOut) : '') : 'the other ' + others.length + ' ' + unit + 's I checked') + '. One email when any of them gets cheaper.';
+        wev('web_watch_all_shown');
+      }
       $('bookedBox').classList.remove('hidden');
       $('bookedJump').classList.remove('hidden'); linkSent = false;
       $('watchBtn').disabled = false; $('email').disabled = false;
@@ -1782,6 +1804,7 @@
     };
     $('email').addEventListener('focus', function () { if (watchStarted) return; watchStarted = true; wev('web_watch_start'); });
     $('booked').addEventListener('change', function () { syncBooked(); if ($('booked').checked) bookedOpen(); });
+    $('watchAll').addEventListener('change', syncBooked);
     $('paidNight').addEventListener('focus', bookedOpen);
     $('cancelBy').addEventListener('focus', bookedOpen);
     $('paidNight').addEventListener('input', paidCheck);
@@ -1818,7 +1841,7 @@
       $('email').removeAttribute('aria-invalid');
       if (!watchStay) return;
       var st = watchStay; // the stay this form shows; a new check in flight must not change what is watched
-      var isBooked = $('booked').checked, paid = null, cancelBy = '', cur = boxCur();
+      var isBooked = $('booked').checked, paid = null, cancelBy = '', cur = boxCur(), all = !isBooked && others.length > 0 && $('watchAll').checked, rest = others;
       if (isBooked) {
         paid = Number($('paidNight').value);
         // The ceiling per currency (BOOKED_PAID_MAX_CUR in worker.js, 2026-11-12): 100000 unless that is under about 1,000 US dollars.
@@ -1843,7 +1866,8 @@
       // A booked watch is priced in the market and currency of this check (gl and the currency the prices came back in).
       if (isBooked) { req.booked = true; req.paidNight = paid; if (cancelBy) req.cancelBy = cancelBy; }
       try {
-        var r = await timed(API + '/watch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+        if (all) { req.stays = [{ hotel: st.hotel, checkIn: st.checkIn, checkOut: st.checkOut }].concat(rest); delete req.hotel; delete req.checkIn; delete req.checkOut; }
+        var r = await timed(API + (all ? '/watch-list' : '/watch'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
         var a = await r.json();
         if (!r.ok || a.error) {
           // The worker's booked-watch errors are sentences written for this box ("Free cancellation has already ended,
@@ -1856,11 +1880,17 @@
         // A booked watch the worker set (new, upgraded from a price-drop watch, or updated), by the entry this visit came in
         // through. "Already watching" with nothing changed is not a new one.
         if (isBooked && bookedVia && (!a.already || a.updated)) wev('web_booked_set_' + bookedVia);
+        if (all && a.added) wev('web_watch_all_set');
         if (st !== stay) return; // the visitor already moved on to another check; that result has its own box
-        $('watchRow').classList.add('hidden');
+        $('watchRow').classList.add('hidden'); $('allRow').classList.add('hidden');
         $('bookedBox').classList.add('hidden');
         $('bookedJump').classList.add('hidden');
         var where = esc(st.hotel) + ', ' + esc(stayText(st));
+        if (all) {
+          $('watchMsg').innerHTML = '<span class="font-semibold text-emerald-700">' + (a.already ? 'You already watch these ' + unit + 's. ' : a.added ? 'Watching ' + a.n + ' ' + unit + 's. ' : 'Your list is full. ') + (a.left ? a.left + ' did not fit: one address can watch 30 ' + unit + 's. ' : '') + 'We will email ' + esc(email) + ' when any of them is at least 5% lower on two checks in a row, at most once a day.</span>' + spamHint(!a.confirmationSent);
+          keepFocus($('watchMsg'));
+          return;
+        }
         if (isBooked || a.booked) {
           // a.upgraded: this email had a price-drop watch on this stay, and the worker turned it into this booking watch.
           // a.already: a booking watch was already running on this stay (a.updated: with another price or date, now replaced).

@@ -58,6 +58,31 @@ try { sessionStorage.setItem('ub_s', SOURCE); sessionStorage.setItem('ub_o', OFF
 const UB_BOT = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|^$|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\/|\bFleetQA\b/i;
 const UB_IS_BOT = (() => { try { return UB_BOT.test(navigator.userAgent || '') || navigator.webdriver === true; } catch { return false; } })();
 
+// Our own looks (2026-12-24). An address of ours with utm_source=fleet-check marks this tab as ours until it is closed
+// (sessionStorage ub_ours). Until then only Chrome's store page knew that mark, and a colleague's look at the checker was
+// counted as a visitor's. For such a tab, and only for it: a price check is sent with dev=1 (the server counts it apart and
+// takes it from our own daily allowance), no count leaves the page, and the screen shows exactly what a visitor sees.
+const UB_OURS = (() => {
+  try {
+    if (new URLSearchParams(location.search).get('utm_source') === 'fleet-check') sessionStorage.setItem('ub_ours', '1');
+    return sessionStorage.getItem('ub_ours') === '1';
+  } catch { return false; }
+})();
+if (UB_OURS) {
+  try {
+    const api = 'https://underbook-backend.underbook.workers.dev', realFetch = window.fetch.bind(window);
+    const realBeacon = navigator.sendBeacon ? navigator.sendBeacon.bind(navigator) : null;
+    const isCount = (u) => String(u).startsWith(`${api}/event`);
+    window.fetch = (u, o) => {
+      if (isCount(u)) return Promise.resolve(new Response(null, { status: 204 }));
+      if (typeof u === 'string' && u.startsWith(`${api}/compare?`) && !/[?&]dev=1(&|$)/.test(u)) u += '&dev=1';
+      return realFetch(u, o);
+    };
+    if (realBeacon) navigator.sendBeacon = (u, d) => (isCount(u) ? true : realBeacon(u, d));
+    console.info('Underbook: this tab is marked as our own look. It is not counted.');
+  } catch { /* the look is then counted like a visit, as before */ }
+}
+
 // Person-started checks (2026-10-01, docs/CHECKER_CRAWLER_GUARD_2026-10-01.md). The web checker runs a check by itself
 // on load only when a person asked for it; a crawler that renders a hotel page and opens its check form's URL never did.
 // A person's submit of a check form that goes to the checker (the ~6,000 hotel and city pages' "Check today's price"),
@@ -193,13 +218,15 @@ const ubAiPage = (path) => {
   } catch { return 'other'; }
 };
 // Which page of ours, by its name (2026-11-29, the worker's aiLandSample): with the kind, pg, this page's own path as a
-// short name (home, help-price-alerts, hotels.wichita), from location.pathname only: never the query, the tags, the full
-// address or the referrer. A name that is not one of our plain page paths is not sent.
+// short name (home, help-price-alerts, hotels.wichita), from location.pathname: never the query, the tags, the full
+// address or the referrer; on the price checker also whether a hotel stood in the address (yes or no). A name that is not one of our plain page paths is not sent.
 const ubAiPg = (path) => {
   try {
     const p = String(path || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
     const n = p === '/' || p === '/index' ? 'home' : p.slice(1).replace(/\//g, '.');
-    return /^[a-z0-9][a-z0-9.-]{0,79}$/.test(n) && !n.includes('..') ? n : '';
+    // 2026-12-24: on the price checker, ".filled" says that the address already held a hotel: only yes or no, never which.
+    const f = n === 'hotel-price-checker' && typeof location !== 'undefined' && /[?&]hotel=[^&]/.test(location.search) ? '.filled' : '';
+    return /^[a-z0-9][a-z0-9.-]{0,79}$/.test(n) && !n.includes('..') ? n + f : '';
   } catch { return ''; }
 };
 { const ai = ubAiLanding(); if (ai) { ubSiteEvent(`ai_landing:${ai}`); ubSiteEvent(`ai_landing_page:${ubAiPage(location.pathname)}`, ubAiPg(location.pathname)); } }
@@ -258,7 +285,7 @@ const ubLand = (() => {
 })();
 
 async function logEvent(type) {
-  if (UB_IS_BOT) return;
+  if (UB_IS_BOT || UB_OURS) return;
   try { await fsAdd('events', { type, source: SOURCE, offer: OFFER }); } // + createdAt, set by Firestore
   catch (err) { console.warn('[underbook] event log failed', err); }
 }
@@ -346,8 +373,8 @@ const ubFxAndroid = (() => {
 const ubAndroidOther = (() => {
   try { return UB_FIREFOX_ANDROID.live === true && !ubFxAndroid && /\bAndroid\b/.test(navigator.userAgent || ''); } catch { return false; }
 })();
-// X70 (2026-11-08, docs/EXPERIMENTS.md): Safari on a Mac cannot add a Chrome, Edge or Firefox extension, and there is no Mac
-// Safari version, so a store button there opens a page it cannot install from. /get and the checker already treat it so. On
+// X70 (2026-11-08, docs/EXPERIMENTS.md): Safari on a Mac cannot add a Chrome, Edge or Firefox extension (and until 2026-11-13
+// there was no Mac version for Safari), so a store button there opens a page it cannot install from. /get and the checker already treat it so. On
 // English pages its store buttons become checker links, as on phones. The test is index.html's <head> test: change the two
 // together. Language pages keep their own words (X27, X59). It stays a computer for every count (home_view_computer).
 // ubSafariMac: Safari on a Mac on any page (the App Store's Mac test, ubAppStore below); ubMacSafari: on an English page.
@@ -374,7 +401,8 @@ const ubMacSafari = (() => {
 //              under each check (engine/checker-e2e.mjs L11: no English left on a translated page).
 //   'ios+mac'  the Mac version is live too. Safari on a Mac (ubSafariMac; a language page too) also gets the App Store button in
 //              place of every Chrome, Edge or Firefox store button, the checker's nav and result offer included, and the
-//              homepage card offers it instead of the copy-link line. Every other visitor is unchanged.
+//              homepage card offers it instead of the copy-link line; since 2026-12-23 also the one ask under the headline of
+//              the homepage and the checker, like an iPhone (X131 below, English pages). Every other visitor is unchanged.
 // Each link carries ct=<place> (App Store Connect's campaign token; no pt, it is not ours) and counts as every store click
 // does: site_install and site_install_land:<word> (ub-install, a person's click), home_install on the homepage; and, once
 // per page view, the worker's existing phone_appstore_click (any click on this listing's link). No new event, no worker
@@ -400,67 +428,67 @@ const ubEnglishPage = (() => {
 const UB_AS_L10N = {
   de: { label: 'Underbook for Safari im App Store laden', nav: 'Laden im App Store', iphone: 'Auf diesem iPhone:', ipad: 'Auf diesem iPad:', mac: 'In Safari auf diesem Mac:',
     body: 'Underbook for Safari führt denselben Vergleich auf den Hotelseiten durch, die Sie in Safari öffnen. Die App ist kostenlos im App Store und zeigt Ihnen, wie Sie sie einschalten.',
-    getIOS: '<strong class="text-ink">Underbook läuft auf dem Computer in Chrome, Edge oder Firefox und auf iPhone und iPad in Safari.</strong> Öffnen Sie auf Ihrem Computer {get}. Hier können Sie unten den Preis eines Hotels prüfen.',
+    getIOS: '<strong class="text-ink">Underbook läuft auf dem Computer in Chrome, Edge oder Firefox und auf iPhone, iPad und Mac in Safari.</strong> Öffnen Sie auf Ihrem Computer {get}. Hier können Sie unten den Preis eines Hotels prüfen.',
     eu: ' (im App Store in EU-Ländern noch nicht verfügbar)' },
   es: { label: 'Descarga Underbook for Safari en el App Store', nav: 'Descárgalo en el App Store', iphone: 'En este iPhone:', ipad: 'En este iPad:', mac: 'En Safari en este Mac:',
     body: 'Underbook for Safari hace la misma comprobación en las páginas de hoteles que abres en Safari. Es gratis en el App Store, y la app te muestra cómo activarla.',
-    getIOS: '<strong class="text-ink">Underbook funciona en Chrome, Edge o Firefox en un ordenador, y en Safari en iPhone y iPad.</strong> En tu ordenador, abre {get}. Aquí, consulta abajo el precio de un hotel.',
+    getIOS: '<strong class="text-ink">Underbook funciona en Chrome, Edge o Firefox en un ordenador, y en Safari en iPhone, iPad y Mac.</strong> En tu ordenador, abre {get}. Aquí, consulta abajo el precio de un hotel.',
     eu: ' (aún no disponible en el App Store en los países de la UE)' },
   fr: { label: 'Télécharger Underbook for Safari dans l’App Store', nav: 'Télécharger dans l’App Store', iphone: 'Sur cet iPhone :', ipad: 'Sur cet iPad :', mac: 'Dans Safari sur ce Mac :',
     body: 'Underbook for Safari fait la même vérification sur les pages d’hôtels que vous ouvrez dans Safari. L’app est gratuite sur l’App Store et vous montre comment l’activer.',
-    getIOS: '<strong class="text-ink">Underbook fonctionne dans Chrome, Edge ou Firefox sur un ordinateur, et dans Safari sur iPhone et iPad.</strong> Sur votre ordinateur, ouvrez {get}. Ici, vérifiez le prix d’un hôtel ci-dessous.',
+    getIOS: '<strong class="text-ink">Underbook fonctionne dans Chrome, Edge ou Firefox sur un ordinateur, et dans Safari sur iPhone, iPad et Mac.</strong> Sur votre ordinateur, ouvrez {get}. Ici, vérifiez le prix d’un hôtel ci-dessous.',
     eu: ' (pas encore sur l’App Store dans les pays de l’UE)' },
   it: { label: 'Scarica Underbook for Safari su App Store', nav: 'Scarica su App Store', iphone: 'Su questo iPhone:', ipad: 'Su questo iPad:', mac: 'In Safari su questo Mac:',
     body: 'Underbook for Safari esegue lo stesso controllo sulle pagine degli hotel che apri in Safari. È gratis su App Store e l’app ti mostra come attivarla.',
-    getIOS: '<strong class="text-ink">Underbook funziona in Chrome, Edge o Firefox su un computer, e in Safari su iPhone e iPad.</strong> Sul tuo computer, apri {get}. Qui sotto puoi controllare il prezzo di un hotel.',
+    getIOS: '<strong class="text-ink">Underbook funziona in Chrome, Edge o Firefox su un computer, e in Safari su iPhone, iPad e Mac.</strong> Sul tuo computer, apri {get}. Qui sotto puoi controllare il prezzo di un hotel.',
     eu: ' (non ancora su App Store nei Paesi dell’UE)' },
   ja: { label: 'Underbook for SafariをApp Storeからダウンロード', parts: ['Underbook for Safariを', 'App Storeからダウンロード'], sep: '', nav: 'App Storeからダウンロード', iphone: 'このiPhoneで：', ipad: 'このiPadで：', mac: 'このMacのSafariで：',
     body: 'Underbook for Safariは、Safariでひらいたホテルのページで同じ比較を行います。App Storeで無料で入手でき、オンにする方法はアプリが案内します。',
-    getIOS: '<strong class="text-ink">Underbookは、パソコンではChrome、Edge、Firefoxで、iPhoneとiPadではSafariで動きます。</strong>パソコンで{get}をひらいてください。ここでは、下でホテルの料金を確認できます。',
+    getIOS: '<strong class="text-ink">Underbookは、パソコンではChrome、Edge、Firefoxで、iPhone、iPad、MacではSafariで動きます。</strong>パソコンで{get}をひらいてください。ここでは、下でホテルの料金を確認できます。',
     eu: '（EU加盟国のApp Storeではまだ配信されていません）' },
   ko: { label: 'App Store에서 Underbook for Safari 다운로드', parts: ['App Store에서', 'Underbook for Safari 다운로드'], sep: ' ', nav: 'App Store에서 다운로드', iphone: '이 iPhone에서:', ipad: '이 iPad에서:', mac: '이 Mac의 Safari에서:',
     body: 'Underbook for Safari는 Safari에서 여는 호텔 페이지에서 같은 비교를 해 줍니다. App Store에서 무료로 받을 수 있으며, 켜는 방법은 앱에서 안내합니다.',
-    getIOS: '<strong class="text-ink">Underbook은 컴퓨터의 Chrome, Edge, Firefox와 iPhone 및 iPad의 Safari에서 작동합니다.</strong> 컴퓨터에서 {get}을 여세요. 여기서는 아래에서 호텔 가격을 확인할 수 있습니다.',
+    getIOS: '<strong class="text-ink">Underbook은 컴퓨터의 Chrome, Edge, Firefox와 iPhone, iPad, Mac의 Safari에서 작동합니다.</strong> 컴퓨터에서 {get}을 여세요. 여기서는 아래에서 호텔 가격을 확인할 수 있습니다.',
     eu: ' (EU 국가의 App Store에서는 아직 제공되지 않음)' },
   nl: { label: 'Download Underbook for Safari in de App Store', nav: 'Download in de App Store', iphone: 'Op deze iPhone:', ipad: 'Op deze iPad:', mac: 'In Safari op deze Mac:',
     body: 'Underbook for Safari doet dezelfde vergelijking op de hotelpagina’s die je in Safari opent. De app is gratis in de App Store en laat zien hoe je hem aanzet.',
-    getIOS: '<strong class="text-ink">Underbook werkt in Chrome, Edge of Firefox op een computer, en in Safari op iPhone en iPad.</strong> Open op je computer {get}. Hieronder kun je de prijs van een hotel controleren.',
+    getIOS: '<strong class="text-ink">Underbook werkt in Chrome, Edge of Firefox op een computer, en in Safari op iPhone, iPad en Mac.</strong> Open op je computer {get}. Hieronder kun je de prijs van een hotel controleren.',
     eu: ' (nog niet in de App Store in EU-landen)' },
   pl: { label: 'Pobierz Underbook for Safari z App Store', nav: 'Pobierz z App Store', iphone: 'Na tym iPhonie:', ipad: 'Na tym iPadzie:', mac: 'W Safari na tym Macu:',
     body: 'Underbook for Safari wykonuje to samo porównanie na stronach hoteli, które otwierasz w Safari. Aplikacja jest bezpłatna w App Store i pokazuje, jak ją włączyć.',
-    getIOS: '<strong class="text-ink">Underbook działa w Chrome, Edge lub Firefoksie na komputerze oraz w Safari na iPhonie i iPadzie.</strong> Na komputerze otwórz {get}. Tutaj, poniżej, sprawdzisz cenę hotelu.',
+    getIOS: '<strong class="text-ink">Underbook działa w Chrome, Edge lub Firefoksie na komputerze oraz w Safari na iPhonie, iPadzie i Macu.</strong> Na komputerze otwórz {get}. Tutaj, poniżej, sprawdzisz cenę hotelu.',
     eu: ' (jeszcze niedostępne w App Store w krajach UE)' },
   'pt-br': { label: 'Baixe o Underbook for Safari na App Store', nav: 'Baixar na App Store', iphone: 'Neste iPhone:', ipad: 'Neste iPad:', mac: 'No Safari deste Mac:',
     body: 'O Underbook for Safari faz a mesma verificação nas páginas de hotéis que você abre no Safari. É grátis na App Store, e o app mostra como ativá-lo.',
-    getIOS: '<strong class="text-ink">O Underbook funciona no Chrome, Edge ou Firefox no computador, e no Safari no iPhone e iPad.</strong> No seu computador, abra {get}. Aqui, confira abaixo o preço de um hotel.',
+    getIOS: '<strong class="text-ink">O Underbook funciona no Chrome, Edge ou Firefox no computador, e no Safari no iPhone, iPad e Mac.</strong> No seu computador, abra {get}. Aqui, confira abaixo o preço de um hotel.',
     eu: ' (ainda não disponível na App Store nos países da UE)' },
   'pt-pt': { label: 'Descarregue o Underbook for Safari na App Store', nav: 'Descarregar na App Store', iphone: 'Neste iPhone:', ipad: 'Neste iPad:', mac: 'No Safari deste Mac:',
     body: 'O Underbook for Safari faz a mesma verificação nas páginas de hotéis que abre no Safari. É gratuito na App Store, e a app mostra como o ativar.',
-    getIOS: '<strong class="text-ink">O Underbook funciona no Chrome, Edge ou Firefox num computador, e no Safari no iPhone e iPad.</strong> No seu computador, abra {get}. Aqui, verifique abaixo o preço de um hotel.',
+    getIOS: '<strong class="text-ink">O Underbook funciona no Chrome, Edge ou Firefox num computador, e no Safari no iPhone, iPad e Mac.</strong> No seu computador, abra {get}. Aqui, verifique abaixo o preço de um hotel.',
     eu: ' (ainda não disponível na App Store nos países da UE)' },
   sv: { label: 'Hämta Underbook for Safari i App Store', nav: 'Hämta i App Store', iphone: 'På den här iPhonen:', ipad: 'På den här iPaden:', mac: 'I Safari på den här Macen:',
     body: 'Underbook for Safari gör samma jämförelse på hotellsidorna du öppnar i Safari. Appen är gratis i App Store och visar hur du slår på den.',
-    getIOS: '<strong class="text-ink">Underbook fungerar i Chrome, Edge eller Firefox på en dator, och i Safari på iPhone och iPad.</strong> Öppna {get} på din dator. Här nedanför kan du kolla ett hotells pris.',
+    getIOS: '<strong class="text-ink">Underbook fungerar i Chrome, Edge eller Firefox på en dator, och i Safari på iPhone, iPad och Mac.</strong> Öppna {get} på din dator. Här nedanför kan du kolla ett hotells pris.',
     eu: ' (ännu inte i App Store i EU-länder)' },
   tr: { label: 'Underbook for Safari’yi App Store’dan indirin', nav: 'App Store’dan indirin', iphone: 'Bu iPhone’da:', ipad: 'Bu iPad’de:', mac: 'Bu Mac’te Safari’de:',
     body: 'Underbook for Safari, Safari’de açtığınız otel sayfalarında aynı karşılaştırmayı yapar. App Store’da ücretsizdir ve nasıl açacağınızı uygulama gösterir.',
-    getIOS: '<strong class="text-ink">Underbook, bilgisayarda Chrome, Edge veya Firefox’ta, iPhone ve iPad’de ise Safari’de çalışır.</strong> Bilgisayarınızda {get} adresini açın. Burada, aşağıda bir otelin fiyatını kontrol edebilirsiniz.',
+    getIOS: '<strong class="text-ink">Underbook, bilgisayarda Chrome, Edge veya Firefox’ta, iPhone, iPad ve Mac’te ise Safari’de çalışır.</strong> Bilgisayarınızda {get} adresini açın. Burada, aşağıda bir otelin fiyatını kontrol edebilirsiniz.',
     eu: ' (AB ülkelerinde henüz App Store’da yok)' },
   vi: { label: 'Tải Underbook for Safari trên App Store', nav: 'Tải về trên App Store', iphone: 'Trên iPhone này:', ipad: 'Trên iPad này:', mac: 'Trong Safari trên máy Mac này:',
     body: 'Underbook for Safari thực hiện cùng phép so sánh trên các trang khách sạn bạn mở trong Safari. Ứng dụng miễn phí trên App Store và sẽ hướng dẫn bạn cách bật.',
-    getIOS: '<strong class="text-ink">Underbook chạy trong Chrome, Edge hoặc Firefox trên máy tính, và trong Safari trên iPhone và iPad.</strong> Trên máy tính, hãy mở {get}. Tại đây, bạn có thể kiểm tra giá một khách sạn ở bên dưới.',
+    getIOS: '<strong class="text-ink">Underbook chạy trong Chrome, Edge hoặc Firefox trên máy tính, và trong Safari trên iPhone, iPad và Mac.</strong> Trên máy tính, hãy mở {get}. Tại đây, bạn có thể kiểm tra giá một khách sạn ở bên dưới.',
     eu: ' (chưa có trên App Store tại các nước EU)' },
   id: { label: 'Unduh Underbook for Safari di App Store', nav: 'Unduh di App Store', iphone: 'Di iPhone ini:', ipad: 'Di iPad ini:', mac: 'Di Safari pada Mac ini:',
     body: 'Underbook for Safari menjalankan pemeriksaan yang sama di halaman hotel yang Anda buka di Safari. Gratis di App Store, dan aplikasinya menunjukkan cara mengaktifkannya.',
-    getIOS: '<strong class="text-ink">Underbook berjalan di Chrome, Edge, atau Firefox di komputer, dan di Safari di iPhone dan iPad.</strong> Di komputer Anda, buka {get}. Di sini, periksa harga hotel di bawah.',
+    getIOS: '<strong class="text-ink">Underbook berjalan di Chrome, Edge, atau Firefox di komputer, dan di Safari di iPhone, iPad, dan Mac.</strong> Di komputer Anda, buka {get}. Di sini, periksa harga hotel di bawah.',
     eu: ' (belum tersedia di App Store di negara-negara UE)' },
   'zh-cn': { label: '在 App Store 下载 Underbook for Safari', parts: ['在 App Store 下载', 'Underbook for Safari'], sep: ' ', nav: '在 App Store 下载', iphone: '在这台 iPhone 上：', ipad: '在这台 iPad 上：', mac: '在这台 Mac 的 Safari 中：',
     body: 'Underbook for Safari 会在您用 Safari 打开的酒店页面上进行同样的比价。它在 App Store 免费提供，App 会告诉您如何启用。',
-    getIOS: '<strong class="text-ink">Underbook 可在电脑上的 Chrome、Edge 或 Firefox 中运行，也可在 iPhone 和 iPad 上的 Safari 中运行。</strong>请在电脑上打开 {get}。在这里，您可以在下方查询酒店价格。',
+    getIOS: '<strong class="text-ink">Underbook 可在电脑上的 Chrome、Edge 或 Firefox 中运行，也可在 iPhone、iPad 和 Mac 上的 Safari 中运行。</strong>请在电脑上打开 {get}。在这里，您可以在下方查询酒店价格。',
     eu: '（在欧盟国家的 App Store 尚未上架）' },
   'zh-tw': { label: '在 App Store 下載 Underbook for Safari', parts: ['在 App Store 下載', 'Underbook for Safari'], sep: ' ', nav: '在 App Store 下載', iphone: '在這台 iPhone 上：', ipad: '在這台 iPad 上：', mac: '在這台 Mac 的 Safari 中：',
     body: 'Underbook for Safari 會在您用 Safari 開啟的飯店頁面上進行同樣的比價。它在 App Store 免費提供，App 會告訴您如何啟用。',
-    getIOS: '<strong class="text-ink">Underbook 可在電腦上的 Chrome、Edge 或 Firefox 中執行，也可在 iPhone 和 iPad 上的 Safari 中執行。</strong>請在電腦上開啟 {get}。在這裡，您可以在下方查詢飯店價格。',
+    getIOS: '<strong class="text-ink">Underbook 可在電腦上的 Chrome、Edge 或 Firefox 中執行，也可在 iPhone、iPad 和 Mac 上的 Safari 中執行。</strong>請在電腦上開啟 {get}。在這裡，您可以在下方查詢飯店價格。',
     eu: '（在歐盟國家的 App Store 尚未上架）' },
 };
 // ubLang: 'de', 'pt-br', 'zh-tw'...; ubAsL: this page's App Store words, or null on an English page or a language not above.
@@ -671,7 +699,14 @@ if (ubAppStore === 'ios' && ubEnglishPage && !ubAsL) {
 // So the button also sits under the page's H1 there ([data-ub-ios-top], hidden as written; only where the App Store is
 // offered: ubAppStore 'ios'). The check form follows it, still in the first screen. ct=<ubAsTag>_top; counted as every
 // store click (.ub-install, drawn before the listener below is attached: site_install; phone_appstore_click).
-if (ubAppStore === 'ios') {
+// 2026-12-23: Safari on a Mac gets the same block on the English homepage and checker (ct=mac_home_top, ct=mac_checker_top). Until
+// then its first App Store ask besides the small nav button stood 991 px down on a 1280x720 screen.
+// The check button stays on the first screen (engine/x70-mac-safari-e2e.mjs).
+const ubMacTop = ubAppStore === 'mac' && ubEnglishPage;
+// Both steps in Safari's settings. The app of 0.5.85 names only the tick, and with the tick alone no hotel page shows a card (seen in Safari 27.2,
+// 2026-12-23); from 0.5.93 on the app's own window names both.
+const UB_MAC_STEPS = 'In Safari’s settings, under Extensions, tick Underbook, then click “Always Allow on Every Website…”.';
+if (ubAppStore === 'ios' || ubMacTop) {
   document.querySelectorAll('[data-ub-ios-top]').forEach((el) => {
     try {
       // 2026-11-26 (the owner chat, the founder's 11/25 "read the presses tomorrow"): on 11/25 this button got 0 person
@@ -681,8 +716,10 @@ if (ubAppStore === 'ios') {
       // Read on 11/27: phone_appstore_top against home_view_phone.
       // 2026-12-23: read again, 11/26 to 12/23: 9 of the 15 App Store presses by people were on this button, so it stays on top;
       // its sentence takes two lines, not three, so that the check button below is on an iPhone's first screen (664 px) again.
-      el.innerHTML = (ubAsL ? '' : `<span class="block text-sm text-slate-600 mb-2 leading-relaxed">On an ${ubIPad ? 'iPad' : 'iPhone'}? Underbook checks the prices on hotel pages in Safari by itself. No account.</span>`)
-        + `<a href="${ubAppStoreHref(`${ubAsTag}_top`)}" target="_blank" rel="noopener" data-ub-appstore="top" class="ub-install inline-flex items-center text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">${ubAsL ? ubAsLabelHtml : 'Get it free on the App Store'}</a>`;
+      el.innerHTML = (ubAsL ? '' : `<span class="block text-sm text-slate-600 mb-2 leading-relaxed">On ${ubMacTop ? 'a Mac' : ubIPad ? 'an iPad' : 'an iPhone'}? Underbook checks the prices on hotel pages in Safari by itself. No account.</span>`)
+        + `<a href="${ubAppStoreHref(ubMacTop ? (UB_CHECKER.test(location.pathname) ? 'mac_checker_top' : 'mac_home_top') : `${ubAsTag}_top`)}" target="_blank" rel="noopener" data-ub-appstore="top" class="ub-install inline-flex items-center text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">${ubAsL ? ubAsLabelHtml : 'Get it free on the App Store'}</a>`;
+      // This page stays open behind the App Store: whoever comes back to it reads what to do next.
+      if (ubMacTop) el.querySelector('a').addEventListener('click', () => { el.querySelector('span').textContent = `Installed? ${UB_MAC_STEPS}`; });
       el.hidden = false;
     } catch { /* the page stays as written */ }
   });
@@ -909,13 +946,27 @@ document.addEventListener('click', (e) => {
   // clicks (site_install), so it cannot say whether people press. The same click by a person (looksHuman, as
   // site_install) is also phone_appstore_person, and on X131's button under the H1 (data-ub-appstore="top") also
   // phone_appstore_top. Event names only, once per page view, like the rest.
-  if (looksHuman()) {
+  // 2026-12-23: in Safari on a Mac the same press is mac_appstore_person and none of the three: until then a Mac's presses stood
+  // among the phones' (X131 and X233 are read from those), and the Mac had no number of its own.
+  if (looksHuman() && ubSafariMac) ubSiteEvent('mac_appstore_person');
+  else if (looksHuman()) {
     ubSiteEvent('phone_appstore_person');
     if (a.getAttribute('data-ub-appstore') === 'top') ubSiteEvent('phone_appstore_top');
     // 2026-12-23 (X237): and on the homepage's phone card, so that X233's presses, under an answer, read alone.
     if (a.getAttribute('data-ub-appstore') === 'home') ubSiteEvent('phone_appstore_home');
   }
 }, true);
+// X238 (2026-12-23): how many people see the ask under the headline in Safari on a Mac (homepage and checker), once per page load, at the
+// first moment they behave like a person (looksHuman above, the test the presses use). mac_appstore_person is read against it.
+if (ubMacTop) {
+  const ubMacSeen = () => {
+    const el = looksHuman() && document.querySelector('[data-ub-ios-top]');
+    if (!el || !el.getClientRects().length) return;
+    ['pointermove', 'keydown'].forEach((t) => removeEventListener(t, ubMacSeen));
+    ubSiteEvent('mac_top_view');
+  };
+  ['pointermove', 'keydown'].forEach((t) => addEventListener(t, ubMacSeen, { passive: true }));
+}
 
 // Homepage first screen (2026-10-01, docs/HOMEPAGE_2026-10-01.md), as anonymous daily totals in the worker's /stats: only
 // {"ev": <name>} is sent, never the page, a referrer, the hotel or the dates. The homepage shows one action per device
@@ -1010,7 +1061,7 @@ if (ubPhoneEls.length) {
   // On a translated checker, in the page's language (UB_AS_L10N; i18n.js has no key for these words).
   const appLead = ubAsL ? (ubAppStore === 'mac' ? ubAsL.mac : ubIPad ? ubAsL.ipad : ubAsL.iphone)
     : `${ubAppStore === 'mac' ? 'In Safari on this Mac' : `On this ${ubIPad ? 'iPad' : 'iPhone'}`}:`;
-  const appBody = ubAsL ? ubAsL.body : 'Underbook for Safari runs the same check on the hotel pages you open in Safari. It is free on the App Store, and the app shows how to switch it on.';
+  const appBody = ubAsL ? ubAsL.body : `Underbook for Safari runs the same check on the hotel pages you open in Safari. It is free on the App Store${ubAppStore === 'mac' ? `. To switch it on: ${UB_MAC_STEPS[0].toLowerCase()}${UB_MAC_STEPS.slice(1)}` : ', and the app shows how to switch it on.'}`;
   const appLine = (place) => `<p class="text-sm text-slate-700"><strong class="text-ink">${appLead}</strong> ${appBody}</p>`
     + `<p class="mt-3"><a href="${ubAppStoreHref(`${ubAsTag}_${place}`)}" target="_blank" rel="noopener" data-ub-appstore="${place}" class="ub-install inline-flex items-center text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">${ubAsLabelHtml}</a></p>`;
   // This tab came from /get: the mark is read once, on the checker, and deleted whatever its age.
@@ -1047,7 +1098,7 @@ if (ubPhoneEls.length) {
   const COPY = {
     get: '<strong class="text-ink">The Underbook extension runs on computers</strong> (Chrome, Edge or Firefox). On your computer, open {get}. Here on your phone, check a hotel&#39;s price below.',
     // The /get note on an iPhone or iPad with the App Store on: it also runs in Safari there (the App Store line follows).
-    getIOS: (ubAsL && ubAsL.getIOS) || '<strong class="text-ink">Underbook runs in Chrome, Edge or Firefox on a computer, and in Safari on iPhone and iPad.</strong> On your computer, open {get}. Here, check a hotel&#39;s price below.',
+    getIOS: (ubAsL && ubAsL.getIOS) || '<strong class="text-ink">Underbook runs on a computer (Chrome, Edge, Firefox) and in Safari on iPhone, iPad and Mac.</strong> On your computer, open {get}. Here, check a hotel&#39;s price below.',
   };
   // One ask per phone (2026-12-23, the header above): the two cards of a phone that is offered no App Store. Firefox for Android
   // 142+ can add Underbook itself. Any other phone can add nothing; what works there is the check, which already stands first

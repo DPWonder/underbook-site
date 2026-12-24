@@ -141,7 +141,7 @@
   var isKnown = function (source) { var k = siteKey(source); return !!k && KNOWN_SITES.indexOf(' ' + k + ' ') >= 0; };
   // ---- this page's own side (scripts/trip_list_app.js) ----
   var MAX = 30, FRESH = 30 * 60 * 1000, KEY = 'ub_list', KEEP = 180 * 864e5;
-  var isAuto = false;
+  var isAuto = false, byMail = false, watchSet = '';
   try { isAuto = navigator.webdriver === true || CRAWLER_UA.test(navigator.userAgent || ''); } catch (x) { isAuto = false; }
   // A person's own press: a trusted event within five seconds of a tap, click or key (the checker's rule).
   var lastInput = 0;
@@ -672,6 +672,18 @@
     if (on) $('tl-guestsaid').innerHTML = '<strong>' + (n === 1 ? 'One hotel is' : n + ' hotels are') + ' in this list' + (sameNights(R) ? (n === 1 ? '' : ', all') + ' for ' + esc(dayFmt(R[0].i)) + ' to ' + esc(dayFmt(R[0].o)) : '') +
       '.</strong> One press shows the lowest price listed today for ' + (n === 1 ? 'it' : 'each') + ', and which booking site has it. Free, no account.';
   }
+  // One address for the whole list (X228, 2026-12-24): offered after a run with two or more prices, never to somebody who came by the list's own email.
+  function watchable() { return S.rows.filter(function (r) { return ready(r) && !long(r); }); }
+  function listKey(R) { return R.map(same).sort().join('\n') + S.adults + S.cur; }
+  function watchBox() {
+    var R = watchable(), on = !byMail && !running && R.length > 1 && S.rows.filter(function (r) { return r.s === 'ok'; }).length > 1;
+    if (!running) $('tl-watch').hidden = !on;
+    if (!on) return;
+    var set = watchSet === listKey(R);
+    $('tl-watchrow').hidden = set; if (!set && watchSet) { $('tl-watchsaid').textContent = ''; watchSet = ''; }
+    $('tl-watchgo').textContent = R.length === 2 ? 'Watch both hotels' : 'Watch all ' + R.length + ' hotels';
+    count('list_watch_shown');
+  }
   function drawAll() {
     $('tl-rows').innerHTML = S.rows.map(function (r) { return '<li id="tl-row-' + r.id + '" data-id="' + r.id + '" class="tl-card' + (r.edit ? ' tl-editing' : '') + '">' + cardHtml(r) + '</li>'; }).join('');
     $('tl-adults').value = String(S.adults); $('tl-cur').value = S.cur;
@@ -679,7 +691,7 @@
     goWords();
     goBtn.disabled = running; $('tl-stop').hidden = !running; $('tl-adults').disabled = $('tl-cur').disabled = running;   // one party and one currency for the whole run
     ['tl-same', 'tl-next', 'tl-paste'].forEach(function (id) { $(id).disabled = running || S.rows.length >= MAX; });
-    $('tl-note').innerHTML = running ? '' : note; $('tl-note').hidden = running || !note; sums();
+    $('tl-note').innerHTML = running ? '' : note; $('tl-note').hidden = running || !note; sums(); watchBox();
     $('tl-share').hidden = !full; $('tl-copy').hidden = !any; greet();
     $('tl-old').hidden = !(S.old && S.old.length);
     if (S.old && S.old.length) $('tl-oldn').textContent = S.old.length === 1 ? 'Your earlier list of 1 hotel is kept.' : 'Your earlier list of ' + S.old.length + ' hotels is kept.';
@@ -819,6 +831,22 @@
   $('tl-adults').addEventListener('change', function () { S.adults = Math.min(6, Math.max(1, parseInt(this.value, 10) || 2)); S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-cur').addEventListener('change', function () { S.cur = this.value; S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-copy').addEventListener('click', function () { copy(listText(), 'Copied, with the prices and the day they were checked.'); });
+  $('tl-watch').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var mine = human(e), field = $('tl-email'), btn = $('tl-watchgo'), said = $('tl-watchsaid'), email = field.value.trim(), R = watchable(), a = null, ok = false;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { field.setAttribute('aria-invalid', 'true'); said.textContent = 'Enter a valid email.'; field.focus(); return; }
+    field.removeAttribute('aria-invalid'); btn.disabled = true; said.textContent = 'Setting up your watch\u2026';
+    var body = { email: email, adults: S.adults, currency: S.cur, gl: (R[0].as && R[0].as.g) || gl, stays: R.map(function (r) { return { hotel: r.h, checkIn: r.i, checkOut: r.o }; }) };
+    if (S.card) body.ext = 1;   // the extension sent this list here: its emails earn nothing
+    try { var r = await fetch(API + '/watch-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); a = await r.json(); ok = r.ok && a && !a.error; } catch (x) { ok = false; }
+    btn.disabled = false;
+    if (!ok) { said.textContent = a && typeof a.error === 'string' && /\.$/.test(a.error) ? a.error : 'Could not set the watch. Try again.'; return; }
+    watchSet = listKey(R); if (mine && a.added) count('list_watch_set');
+    $('tl-watchrow').hidden = true;
+    said.innerHTML = '<strong>' + (a.already ? 'You already watch these hotels.' : a.added ? 'Watching ' + a.n + ' hotels.' : 'Your list is full.') + '</strong> ' + (a.left ? a.left + ' did not fit: one address can watch 30 hotels. ' : '') + (a.already ? '' : 'We write to ' + esc(email) + ' when one of them gets cheaper, at most once a day. ') +
+      (a.confirmationSent ? 'A confirmation is on its way from alerts@underbook.co. If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam.' : 'Your confirmation came from alerts@underbook.co: every email from there has a link that stops the watch.');
+    said.setAttribute('tabindex', '-1'); try { said.focus({ preventScroll: true }); } catch (x) { /* the words stand there */ }
+  });
   if (canSend) $('tl-link').textContent = 'Send this list';
   $('tl-link').addEventListener('click', send);
   $('tl-clear').addEventListener('click', function () { if (running) return; S.rows = []; S.seen = {}; S.old = null; S.guest = false; S.card = false; S.team = false; note = ''; start(); try { localStorage.removeItem(KEY); } catch (x) { /* nothing kept */ } $('tl-copied').textContent = ''; drawAll(); });
@@ -846,7 +874,8 @@
   if (given.length || q.get('team') === '1') S.team = q.get('team') === '1';
   if (sent.length > MAX) note = 'This link has ' + sent.length + ' hotels and a list holds ' + MAX + ', so the last ' + (sent.length - MAX) + ' are not here.';
   if (given.length) {
-    if (ext) S.card = true;
+    if (ext || q.get('via') === 'ext') S.card = true;
+    byMail = q.get('src') === 'mail';
     var mine = S.rows.map(same), theirs = given.map(function (r) { return same(r); });
     // Every stay of the link is in the visitor's own list already (a reload after adding more): that list stays.
     if (!theirs.every(function (k) { return mine.indexOf(k) >= 0; })) {
@@ -860,6 +889,7 @@
     count('list_link'); if (S.team) count('list_link_team');
     if (q.get('src') === 'checker') count('list_from_checker');
     if (q.get('src') === 'ext') count('list_from_ext');
+    if (byMail) count('list_from_mail');
   }
   if (!given.length && q.get('team') === '1') count('list_team');
   if (!S.rows.length) start();

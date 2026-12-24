@@ -218,9 +218,9 @@
              "I already booked this stay" box and brings the box into view; the box states the rule. -->
         <p id="bookedJump" class="mt-3 text-center text-sm text-slate-600">Already booked this stay? <button id="bookedJumpBtn" type="button" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Watch your booking</button></p>
         <!-- Phone path (2026-10-06, docs/PHONE_PATH_2026-10-06.md): on a phone or tablet, where the offer above is left out,
-             the extension in one line and a button that hands the visitor the link to open on their computer (app.js,
-             data-ub-phone; phone_link_start / _done). Under the share and watch lines, above the site list. Shown with a
-             result by the script below; never on computers, on a visit from the install's welcome page, or when the
+             one ask that works on that phone (2026-12-23; app.js, data-ub-phone): the app on an iPhone or iPad, the add-on in
+             Firefox for Android, on every other phone an email if a stay already booked gets cheaper. Drawn directly under
+             the answer by the script below; never on computers, on a visit from the install's welcome page, or when the
              note above the form (data-ub-phone="get") was shown on this page view. -->
         <div id="phoneLink" data-ub-phone="result" class="hidden mt-4 border border-stone-200 bg-stone-50 rounded-xl p-4"></div>
         <div id="sites" class="mt-4"></div>
@@ -569,8 +569,8 @@
     // a computer's offer sits, above the question, the share line and "Already booked"; it ended 868px to 952px into the
     // result on an iPhone, below the first screen. Every other card, and a result priced for another country (the list
     // sits under the answer there), keeps the place in the markup, under "Already booked". 2026-12-09 (D3,
-    // android-up-1209): an Android card that leads with "Send the link to myself" (app.js sets data-ub-android on the
-    // result's X76 card) is drawn under the answer too; it began just below the first screen at 412x915.
+    // android-up-1209): an Android card (app.js sets data-ub-android on it; since 2026-12-23 on every phone's card without
+    // the App Store line, one ask each) is drawn under the answer too; it began just below the first screen at 412x915.
     // 2026-11-17 (inline-x95-1117): the guide pages' check box runs this same function (check-inline.js) and has no
     // "Already booked" (its $('bookedJump') is a detached spare): there the card stays where the box's markup puts it,
     // which on a phone is already directly under the answer. Without at.parentNode an Android card or any phone's
@@ -2011,18 +2011,19 @@
     // ---- end the computer offer joins the answer ----
 
     // X141 (2026-11-28, docs/owners/web-checks.md B25): the phone card on a no-price result. On a phone or tablet the card
-    // (#phoneLink: the App Store line on an iPhone or iPad, the link to open on a computer elsewhere) sat inside #result,
+    // (#phoneLink: the App Store line on an iPhone or iPad, the add-on in Firefox for Android) sat inside #result,
     // which a no-price answer, or a check the search ration refused, keeps hidden, so such a visitor saw no way to install
     // at all while a computer got X40's offer in X5's block. It now moves into X5's block (#noneNext), after the two
     // searches; the next priced result moves it back (phoneShown). Counted as before
     // (phone_appstore_click, site_install). Written apart from the pieces scripts/answer_check_20261026.py lifts, so the
-    // guide pages' box is unchanged.
+    // guide pages' box is unchanged. 2026-12-23: the booking ask of the other phones stays away here: its box compares the
+    // price paid with the prices of an answer, and this one has none.
     if (pl) {
       var x141None = noneShow;
       noneShow = function (st) {
         x141None(st);
         var nn = $('noneNext');
-        if (!nn || !pl) return;
+        if (!nn || !pl || pl.querySelector('[data-ub-booked]')) return;
         nn.appendChild(pl);
         if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
       };
@@ -2072,7 +2073,10 @@
       bookedPlace();
     }
     function paidPlace(first) {
-      var box = $('paidAnswer'), v = $('verdict');
+      var box = $('paidAnswer'), v = $('verdict'), vs = $('paidVs'), h = v ? v.querySelector('h2') : null;
+      // Two figures for one stay ("$65 a night less" than paid, "$38 a night less" than the going rate): the second says what it compares with.
+      if (vs) vs.remove();
+      if (first && h && h.id !== 'ub-other') h.insertAdjacentHTML('beforebegin', '<p id="paidVs" translate="no" class="text-sm text-slate-600 mt-3">Compared with today&#39;s going rate, not with the price you paid:</p>');
       if (first && v && v.parentNode) { v.parentNode.insertBefore(box, v); box.className = box.className.replace('mt-2 text-sm', 'mb-4 text-base'); }
       else if (box.previousElementSibling !== $('paidHint')) { $('paidHint').parentNode.insertBefore(box, $('paidHint').nextSibling); box.className = box.className.replace('mb-4 text-base', 'mt-2 text-sm'); }
     }
@@ -2098,6 +2102,36 @@
       $('stayMsg').textContent = 'Already booked? Enter the hotel and your dates, then check. You can watch your booking under the result.';
       try { $('hotel').focus({ preventScroll: true }); } catch (x) { $('hotel').focus(); }
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
+    });
+
+    // One ask per phone (2026-12-23, docs/EXPERIMENTS.md; app.js, data-ub-booked): under an answer the card of a phone without the
+    // App Store or the Firefox add-on asks "Already booked? Get an email if this stay gets cheaper before free cancellation
+    // ends." with one button, on translated pages too. A press opens the booking's box in the card's own place, the cursor in the
+    // price paid. "Already booked this stay?" says the same, so it steps aside while the card stands, and the card steps aside
+    // once the box is open. Counted as that line: web_booked_link once per answer, a watch set from it web_booked_set_link
+    // (a watch from a ?booked=1 link stays web_booked_set_page). Written apart from the pieces
+    // scripts/answer_check_20261026.py lifts: on a guide page the card's link opens this page with the stay and booked=1.
+    function askPlace() {
+      if (!pl || pl.hasAttribute('data-ub-skip') || !pl.querySelector('[data-ub-booked]')) return;
+      (bookedMode ? pl : $('bookedJump')).classList.add('hidden');
+    }
+    var askRender = render, askOther = renderOther;
+    render = function (a, cur) { askRender(a, cur); askPlace(); };
+    renderOther = function (a, cur) { askOther(a, cur); askPlace(); };
+    if (pl) pl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-ub-booked]')) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // a new tab opens the same path by its address
+      e.preventDefault();
+      if (e.isTrusted !== false && !linkSent) { linkSent = true; wev('web_booked_link'); }
+      if (!bookedVia) bookedVia = 'link';
+      bookedStart(); // on the English page the heading names the wish too
+      if (!$('booked').checked) { $('booked').checked = true; syncBooked(); }
+      bookedOpen();
+      bookedMode = true; bookedPlace(); askPlace();
+      // The box under the nav, as a result on a phone: its own 72px margin comes on top of the page's.
+      var nav = document.querySelector('nav'), top = $('watch').getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12;
+      try { window.scrollTo({ top: top, behavior: reduceMotion() ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, top); }
+      try { $('paidNight').focus({ preventScroll: true }); } catch (x) { $('paidNight').focus(); }
     });
 
     // Auto-run only when it is plausibly a person (2026-10-01, docs/CHECKER_CRAWLER_GUARD_2026-10-01.md). 9/29: crawler

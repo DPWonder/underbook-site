@@ -340,8 +340,9 @@ const ubFxAndroid = (() => {
 })();
 // X76 (2026-11-09, daily-users owner, docs/EXPERIMENTS.md): an Android visitor in any other browser (Chrome, Samsung Internet,
 // Edge, an older Firefox) is told the one way Underbook runs on an Android phone, Firefox for Android, with the Firefox Add-ons
-// listing. Only in the phone card below; the page's store buttons stay checker links. Nothing new is sent or counted (a tap is
-// a site_install, as every store tap).
+// listing. Since 2026-12-23 only in the /get note below (nobody pressed it in the home and result cards, which now ask for one
+// thing that works in the browser at hand); the page's store buttons stay checker links. Nothing new is sent or counted (a tap
+// is a site_install, as every store tap).
 const ubAndroidOther = (() => {
   try { return UB_FIREFOX_ANDROID.live === true && !ubFxAndroid && /\bAndroid\b/.test(navigator.userAgent || ''); } catch { return false; }
 })();
@@ -678,7 +679,9 @@ if (ubAppStore === 'ios') {
       // the sentence that says what Underbook does asked for an install before any reason. On an English page it now
       // carries one line first (what it does in Safari, free) and a shorter label; other languages keep their label.
       // Read on 11/27: phone_appstore_top against home_view_phone.
-      el.innerHTML = (ubAsL ? '' : '<span class="block text-sm text-slate-600 mb-2 leading-relaxed">On an iPhone? Underbook for Safari runs this check by itself on the hotel pages you open in Safari. Free, no account.</span>')
+      // 2026-12-23: read again, 11/26 to 12/23: 9 of the 15 App Store presses by people were on this button, so it stays on top;
+      // its sentence takes two lines, not three, so that the check button below is on an iPhone's first screen (664 px) again.
+      el.innerHTML = (ubAsL ? '' : `<span class="block text-sm text-slate-600 mb-2 leading-relaxed">On an ${ubIPad ? 'iPad' : 'iPhone'}? Underbook checks the prices on hotel pages in Safari by itself. No account.</span>`)
         + `<a href="${ubAppStoreHref(`${ubAsTag}_top`)}" target="_blank" rel="noopener" data-ub-appstore="top" class="ub-install inline-flex items-center text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">${ubAsL ? ubAsLabelHtml : 'Get it free on the App Store'}</a>`;
       el.hidden = false;
     } catch { /* the page stays as written */ }
@@ -909,6 +912,8 @@ document.addEventListener('click', (e) => {
   if (looksHuman()) {
     ubSiteEvent('phone_appstore_person');
     if (a.getAttribute('data-ub-appstore') === 'top') ubSiteEvent('phone_appstore_top');
+    // 2026-12-23 (X237): and on the homepage's phone card, so that X233's presses, under an answer, read alone.
+    if (a.getAttribute('data-ub-appstore') === 'home') ubSiteEvent('phone_appstore_home');
   }
 }, true);
 
@@ -974,10 +979,17 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
 // Counted as anonymous daily totals ({"ev": <name>} only, once per page view each, a person's tap only): phone_link_start
 // (the button was pressed) and phone_link_done (the share menu finished or the link was copied); and phone_get_view, the
 // "get" note shown (a phone or tablet that came from /get). Crawlers send nothing.
-// App Store (UB_APP_STORE above, off as committed): with it on, an iPhone or iPad card offers Underbook for Safari first
-// (home, result: the card sits under the check form or the result, so the web check stays the first step) or last (the
-// /get note, above the form); on Safari on a Mac ('ios+mac') the homepage card offers only the App Store. The link is
-// tagged ct=<ios|mac>_<place> and counted as a store click (site_install, home_install, phone_appstore_click).
+// One ask per phone (2026-12-23, docs/EXPERIMENTS.md): the home and result cards no longer speak of a computer. "Send the link
+// to myself" had 0 presses in the 14 days to 12/23 and "Or email me the link" (X145) 0 since 11/30. Each phone is now asked for
+// one thing it can do there and then:
+//   an iPhone or iPad         the app, X233's box (ct=ios_home, ct=ios_result; home, result: under the check form or the
+//                             result, so the web check stays the first step);
+//   Firefox for Android 142+  the add-on, from Firefox Add-ons;
+//   every other phone         an email if a stay already booked gets cheaper: the checker's own booking box, one press away.
+// The send button and its two counts stay where the visitor came for the extension itself: the /get note, and Safari on a Mac
+// while it has no App Store line. App Store (UB_APP_STORE above): the /get note offers it last; on Safari on a Mac ('ios+mac')
+// the homepage card offers only the App Store. The link is tagged ct=<ios|mac>_<place> and counted as a store click
+// (site_install, home_install, phone_appstore_click).
 const UB_GET_LINK = 'https://underbook.co/get';
 const UB_TAG_OK = /^[A-Za-z0-9._~-]{1,60}$/;
 const ubPhoneEls = isHandheld ? [...document.querySelectorAll('[data-ub-phone]')]
@@ -1033,32 +1045,26 @@ if (ubPhoneEls.length) {
   // {get}: the address, in bold. No savings word, no "cheapest", no dash (house style); the extension's job in the words
   // the checker's computer offer (X1) and the homepage already use.
   const COPY = {
-    home: '<strong class="text-ink">Booking on a computer too?</strong> The free Underbook extension for Chrome, Edge or Firefox runs this check by itself on the hotel pages you open there. On your computer, open {get}.',
-    result: '<strong class="text-ink">Get this check on every hotel page.</strong> On a computer, the free Underbook extension for Chrome, Edge or Firefox runs it by itself when you open a hotel with your dates. There, open {get}.',
     get: '<strong class="text-ink">The Underbook extension runs on computers</strong> (Chrome, Edge or Firefox). On your computer, open {get}. Here on your phone, check a hotel&#39;s price below.',
     // The /get note on an iPhone or iPad with the App Store on: it also runs in Safari there (the App Store line follows).
     getIOS: (ubAsL && ubAsL.getIOS) || '<strong class="text-ink">Underbook runs in Chrome, Edge or Firefox on a computer, and in Safari on iPhone and iPad.</strong> On your computer, open {get}. Here, check a hotel&#39;s price below.',
   };
-  // X124 (2026-11-23, docs/EXPERIMENTS.md): a visit that began at an AI assistant (ubLand 'ai'), on the English homepage or
-  // the English checker, reads a first line about the other hotels on the visitor's list; the body says "each hotel page"
-  // so that line reads on. A translated page, Safari on a Mac, the /get note and every other visit keep the lines above.
-  // Nothing new is stored or sent; installs from these visits are counted as before (site_install_land:ai).
-  if (ubLand === 'ai' && ubEnglishPage && (UB_CHECKER.test(location.pathname) || location.pathname === '/' || location.pathname === '/index.html')) {
-    COPY.home = '<strong class="text-ink">Checking the other hotels on your list?</strong> The free Underbook extension for Chrome, Edge or Firefox runs this check by itself on each hotel page you open there. On your computer, open {get}.';
-    COPY.result = '<strong class="text-ink">Checking the other hotels on your list?</strong> On a computer, the free Underbook extension for Chrome, Edge or Firefox runs this check by itself on each hotel page you open with your dates. There, open {get}.';
-  }
-  // X145 (2026-11-30, the operator's one question): about half of the 95 ChatGPT arrivals in 11/23 to 11/29 opened the
-  // homepage on a phone (home_view_phone 50), where the extension cannot be added, and "Send the link to myself" was
-  // pressed 0 times ever. The phone card (home and result, English pages, not Safari on a Mac) also offers one email with
-  // the /get link to the address typed (worker /remind-link: no list, the address never stored, once a month per address).
-  // 2026-11-30 (owner chat; checker-e2e L11 in 11 languages): the email form's words are English only, and on the checker
-  // translated by i18n.js <html lang> is still "en" when this runs, so the test is ubEnglishPage (i18n.js's language first).
-  const remindOk = (place) => !ubMacSafari && (place === 'home' || place === 'result') && ubEnglishPage;
+  // One ask per phone (2026-12-23, the header above): the two cards of a phone that is offered no App Store. Firefox for Android
+  // 142+ can add Underbook itself. Any other phone can add nothing; what works there is the check, which already stands first
+  // on both pages, and one email if a stay already booked gets cheaper: every price alert set on this site in the 14 days to
+  // 12/23 was for such a stay. Under an answer the sentence and the button are the ones the checker's own box carries, so they
+  // read in all 16 languages (i18n.js); the add-on's words are English only, so a translated page asks for the booking there too.
+  const bigBtn = 'flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition';
+  const addonAsk = (place) => '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
+    + `<p class="mt-3"><a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install ${bigBtn}">Add it from Firefox Add-ons</a></p>`;
+  const bookedAsk = (place) => `<p class="text-base font-semibold text-ink leading-snug">Already booked? Get an email if ${place === 'home' ? 'your hotel' : 'this stay'} gets cheaper before free cancellation ends.</p>`
+    + `<p class="mt-3"><a href="/hotel-price-checker?booked=1" data-ub-booked${place === 'home' ? ' data-wmb="home"' : UB_CHECKER.test(location.pathname) ? '' : ' data-wmb="guide"'} class="${bigBtn}">Watch my booking</a></p>`
+    + (ubEnglishPage ? '<p class="text-xs text-stone-500 mt-2">Free, no account. We do not need your booking number.</p>' : '');
   const ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   let started = false, done = false;
   const sent = () => { if (!done) { done = true; ubSiteEvent('phone_link_done'); } };
-  // One send button's work, shared by the cards and the homepage's next step below (phone_link_start and phone_link_done
-  // stay once per page view across all of them): the share menu, else the clipboard, else the link shown selected.
+  // The send button's work, in the /get note and on Safari on a Mac (phone_link_start and phone_link_done once per page view):
+  // the share menu, else the clipboard, else the link shown selected.
   const wireSend = (btn, url, msg, box, field) => {
     field.value = url;
     field.addEventListener('copy', sent);
@@ -1094,13 +1100,34 @@ if (ubPhoneEls.length) {
     // X233 (2026-12-23, docs/EXPERIMENTS.md): under an answer an iPhone or iPad gets one ask, the app, and nothing about a
     // computer: "Send the link to myself" had 0 presses in the 14 days to 12/23 and "Or email me the link" 0 since 11/30,
     // while both stood between the answer and the site list. The words fit an answer without a price too (X141 moves the card there).
-    if (ubAppStore === 'ios' && place === 'result') {
+    // Since 2026-12-23 the homepage's card is the same box with the same button (ct=ios_home, data-ub-appstore="home"). No check has
+    // run there yet, so its line speaks of the hotels a visitor looks at, not of "other" hotels or "this check".
+    if (ubAppStore === 'ios' && (place === 'result' || place === 'home')) {
       el.innerHTML = ubAsL ? appLine(place)
-        : `<p class="text-sm text-slate-700"><strong class="text-ink">${ubLand === 'ai' ? 'Checking the other hotels on your list?' : 'Looking at other hotels too?'}</strong> Open them in Safari with your dates, on Booking.com, Expedia, Hotels.com or Agoda, and Underbook runs this check on the page by itself.</p>`
+        : `<p class="text-sm text-slate-700"><strong class="text-ink">${place === 'home' ? `Looking at hotels on this ${ubIPad ? 'iPad' : 'phone'}?` : ubLand === 'ai' ? 'Checking the other hotels on your list?' : 'Looking at other hotels too?'}</strong> Open them in Safari with your dates, on Booking.com, Expedia, Hotels.com or Agoda, and Underbook ${place === 'home' ? 'compares the other sites' : 'runs this check'} on the page by itself.</p>`
           + `<p class="mt-3"><a href="${ubAppStoreHref(`${ubAsTag}_${place}`)}" target="_blank" rel="noopener" data-ub-appstore="${place}" class="ub-install flex items-center justify-center w-full text-base font-semibold bg-ink text-white px-5 py-3 rounded-lg hover:bg-stone-800 transition">Get Underbook for Safari, free</a></p>`
           + '<p class="text-xs text-stone-500 mt-2">On the App Store, no account. The app shows how to switch it on.</p>';
       el.setAttribute('data-ub-ready', '1');
       el.querySelectorAll('[data-ub-appstore]').forEach((x) => x.addEventListener('click', ubInstallClick));
+      return;
+    }
+    // Every other phone (2026-12-23): its one ask. data-ub-android is the mark by which the checker and the guide pages' box
+    // (phoneShown) draw the card directly under the answer, where the App Store card stands on an iPhone.
+    if (place !== 'get' && !ubMacSafari) {
+      const addon = ubFxAndroid && ubEnglishPage;
+      el.innerHTML = addon ? addonAsk(place) : bookedAsk(place);
+      if (place === 'result') el.setAttribute('data-ub-android', '1');
+      el.setAttribute('data-ub-ready', '1');
+      const press = el.querySelector(addon ? '[data-ub-amo]' : '[data-ub-booked]');
+      // The add-on: a store click, counted as the store buttons are: site_install (here, since this link is drawn after those
+      // buttons got their listener) and, on the homepage, home_install (its listener reads the ub-install class at click time).
+      if (addon) press.addEventListener('click', ubInstallClick);
+      // The booking, under an answer in a guide page's box: the link takes that stay along (#ub-page-full holds it), and the
+      // checker runs it and opens the booking's box under its answer. On the checker the page's own script takes the press.
+      else if (place === 'result') press.addEventListener('click', (e) => {
+        const full = document.getElementById('ub-page-full'), stay = (full && full.getAttribute('href')) || '';
+        if (/[?&]hotel=/.test(stay)) { press.href = `${stay}&booked=1`; ubMarkCheck(e); }
+      });
       return;
     }
     const copy = ubMacSafari
@@ -1108,68 +1135,16 @@ if (ubPhoneEls.length) {
       : ubAppStore === 'ios' && place === 'get' ? COPY.getIOS : COPY[place];
     if (!copy) return;
     const url = linkFor(place), id = `ub-phone-url-${i}`;
-    // 2026-12-09 (D3, android-up-1209, docs/EXPERIMENTS.md): phones ran 44 of 105 web checks in 12/02 to 12/08, and on an
-    // Android phone the result's card began below the first screen and led with Firefox for Android, a browser most of them
-    // do not use. On the checker's result (place 'result') an X76 card now leads with "Send the link to myself" and keeps
-    // the Firefox for Android line, same words and link, as the second choice at its end; data-ub-android tells the
-    // checker's script to draw it directly under the answer, as X95 does for the App Store card. The homepage card, the
-    // /get note and Firefox for Android 142+ (whose first line installs on this phone) are unchanged.
-    const andLast = ubAndroidOther && place === 'result';
-    const andLine = (cls) => `<p class="text-sm text-slate-700${cls}"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Get it from Firefox Add-ons</a></p>`;
-    const ios = ubAppStore === 'ios' ? appLine(place) : '';
-    el.innerHTML = (ios && place !== 'get' ? `${ios}<div class="mt-4 pt-4 border-t border-stone-200">` : '')
-      + (ubFxAndroid ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs the same check on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Add it from Firefox Add-ons</a></p>` : '')
-      + (ubAndroidOther && !andLast ? andLine(' mb-3') : '')
+    el.innerHTML = (ubFxAndroid ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs the same check on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Add it from Firefox Add-ons</a></p>` : '')
+      + (ubAndroidOther ? `<p class="text-sm text-slate-700 mb-3"><strong class="text-ink">On Android:</strong> Underbook runs in Firefox for Android, on the hotel pages you open in Firefox. <a href="${amoFor(place)}" target="_blank" rel="noopener" data-ub-amo class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Get it from Firefox Add-ons</a></p>` : '')
       + `<p class="text-sm text-slate-700">${copy.replace('{get}', '<strong class="text-ink whitespace-nowrap">underbook.co/get</strong>')}</p>`
       + '<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">'
       + `<button type="button" data-ub-phone-send class="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white hover:border-ink transition">${ICON} ${ubMacSafari ? 'Copy the link' : 'Send the link to myself'}</button>`
       + '<span data-ub-phone-msg class="text-sm text-stone-500" role="status" aria-live="polite"></span></div>'
       + `<div data-ub-phone-copy class="hidden mt-2"><label for="${id}" class="block text-xs text-stone-500 mb-1">${ubMacSafari ? "Link to open in that browser" : "Link to open on your computer"}</label>`
       + `<input id="${id}" type="text" readonly class="w-full min-w-0 px-3 py-2 rounded-lg border border-stone-500 bg-stone-50 text-base" /></div>`
-      + (remindOk(place) ? `<form data-ub-remind class="mt-4" novalidate><label for="${id}-em" class="block text-sm text-slate-700 mb-1.5"><strong class="text-ink">Or email me the link</strong> for my computer</label>`
-        + `<div class="flex gap-2"><input id="${id}-em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" class="flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-stone-300 bg-white text-base" />`
-        + '<button type="submit" class="shrink-0 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">Email me</button></div>'
-        + '<p data-ub-remind-msg class="text-xs text-stone-500 mt-1.5" role="status" aria-live="polite">One email with the link. No list, nothing else.</p></form>' : '')
-      + (andLast ? `<div class="mt-4 pt-4 border-t border-stone-200">${andLine('')}</div>` : '')
-      + (ios && place !== 'get' ? '</div>' : '')
-      + (ios && place === 'get' ? `<div class="mt-4 pt-4 border-t border-stone-200">${ios}</div>` : '');
-    if (andLast) el.setAttribute('data-ub-android', '1');
+      + (ubAppStore === 'ios' ? `<div class="mt-4 pt-4 border-t border-stone-200">${appLine(place)}</div>` : '');
     el.setAttribute('data-ub-ready', '1');
-    const rf = el.querySelector('[data-ub-remind]');
-    if (rf) {
-      const rmsg = rf.querySelector('[data-ub-remind-msg]'), rbtn = rf.querySelector('button');
-      rf.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!e.isTrusted || rbtn.disabled) return;
-        const email = String(rf.elements.email.value || '').trim();
-        if (!/^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"().]{2,}$/.test(email)) { rmsg.textContent = 'Type the email address you open on your computer.'; return; }
-        rbtn.disabled = true; rmsg.textContent = 'Sending...';
-        // 2026-12-22: no answer within 30 seconds counts as not sent (the button stayed grey for ever before)
-        const stop = window.AbortController ? new AbortController() : null;
-        if (stop) setTimeout(() => stop.abort(), 30000);
-        try {
-          const r = await fetch('https://underbook-backend.underbook.workers.dev/remind-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, place }), signal: stop ? stop.signal : undefined });
-          const j = await r.json().catch(() => ({}));
-          if (r.ok) { rmsg.textContent = j.repeat ? 'We already sent the link to that address. Look for an email from Underbook.' : 'Sent. Open the email on your computer and add Underbook there.'; rf.elements.email.value = '';
-            // 2026-12-05 (web-checks; list line "asked, right under the Sent line"): the home-phone box heard 0 strangers in
-            // 7 days, so its own fail rule asks the same question here, at the moment the visitor has just acted. Filed as
-            // page remind-home / remind-result (ask.js, words_read.py); on home the box under the card hides, so it is asked once.
-            try {
-              const aid = 'remind-' + place;
-              if (!rf.parentNode.querySelector('[data-ub-ask="' + aid + '"]')) {
-                const ah = document.createElement('div');
-                ah.className = 'mt-4'; ah.setAttribute('data-ub-ask', aid); ah.setAttribute('data-ub-ask-wait', '');
-                ah.setAttribute('data-q', 'What were you hoping to find here? One line helps us fix this page.');
-                ah.setAttribute('data-ph', 'What you hoped to find');
-                rf.after(ah);
-                if (window.ubAsk && window.ubAsk(aid)) { const hp = document.querySelector('[data-ub-ask="home-phone"]'); if (hp && place === 'home') hp.hidden = true; }
-              }
-            } catch {}
-          }
-          else { rmsg.textContent = (j && j.error) || 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
-        } catch { rmsg.textContent = 'The email did not go out. On your computer, open underbook.co/get.'; rbtn.disabled = false; }
-      });
-    }
     const box = el.querySelector('[data-ub-phone-copy]');
     wireSend(el.querySelector('[data-ub-phone-send]'), url, el.querySelector('[data-ub-phone-msg]'), box, box.querySelector('input'));
     // The App Store link is a store click (site_install here, drawn after those buttons got their listener; home_install
@@ -1190,31 +1165,20 @@ if (ubPhoneEls.length) {
   // counted as the cards' phone_link_start and phone_link_done), or, in Firefox for Android 142+, the Firefox Add-ons
   // listing (utm_campaign=fx_android_home_top; site_install and home_install, as every store tap). The card is unchanged.
   // Read on 12/11 and 12/12: phone_link_start, phone_link_done and site_install against 12/04 to 12/10.
-  // Undo: git revert of this commit (the step is drawn only here; nothing else reads it).
-  const homeForm = isHandheld && !ubMacSafari && ubAppStore !== 'ios' && ubEnglishPage
+  // 2026-12-23: the send button came off (0 presses in 14 days). Firefox for Android keeps its step; on every other phone the
+  // one-tap question follows the form's note.
+  const homeForm = ubFxAndroid && ubEnglishPage
     && (location.pathname === '/' || location.pathname === '/index.html') ? document.getElementById('ub-home-check') : null;
   if (homeForm && !document.querySelector('[data-ub-phone-next]')) {
     try {
       const note = homeForm.nextElementSibling;
       const next = document.createElement('div');
       next.className = 'mt-4';
-      next.setAttribute('data-ub-phone-next', ubFxAndroid ? 'amo' : 'send');
-      const btnCls = 'inline-flex items-center gap-1.5 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition';
-      next.innerHTML = ubFxAndroid
-        ? '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
-          + `<p class="mt-2"><a href="${amoFor('home_top')}" target="_blank" rel="noopener" data-ub-amo="next" class="ub-install ${btnCls}">Add it from Firefox Add-ons</a></p>`
-        : '<p class="text-sm text-slate-700"><strong class="text-ink">Booking on a computer too?</strong> Send yourself the link and add the free extension there.</p>'
-          + '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">'
-          + `<button type="button" data-ub-next-send class="${btnCls}">${ICON} Send the link to myself</button>`
-          + '<span data-ub-next-msg class="text-sm text-stone-500" role="status" aria-live="polite"></span></div>'
-          + '<div data-ub-next-copy class="hidden mt-2"><label for="ub-phone-url-next" class="block text-xs text-stone-500 mb-1">Link to open on your computer</label>'
-          + '<input id="ub-phone-url-next" type="text" readonly class="w-full min-w-0 px-3 py-2 rounded-lg border border-stone-500 bg-stone-50 text-base" /></div>';
+      next.setAttribute('data-ub-phone-next', 'amo');
+      next.innerHTML = '<p class="text-sm text-slate-700"><strong class="text-ink">In Firefox on this phone:</strong> Underbook runs this check by itself on the hotel pages you open in Firefox. Free, no account.</p>'
+        + `<p class="mt-2"><a href="${amoFor('home_top')}" target="_blank" rel="noopener" data-ub-amo="next" class="ub-install inline-flex items-center gap-1.5 text-sm font-semibold bg-ink text-white px-4 py-2.5 rounded-lg hover:bg-stone-800 transition">Add it from Firefox Add-ons</a></p>`;
       ((note && note.matches('p.text-xs')) ? note : homeForm).insertAdjacentElement('afterend', next);
-      if (ubFxAndroid) next.querySelector('[data-ub-amo]').addEventListener('click', ubInstallClick);
-      else {
-        const box = next.querySelector('[data-ub-next-copy]');
-        wireSend(next.querySelector('[data-ub-next-send]'), linkFor('home_top'), next.querySelector('[data-ub-next-msg]'), box, box.querySelector('input'));
-      }
+      next.querySelector('[data-ub-amo]').addEventListener('click', ubInstallClick);
     } catch { /* the page stays as written */ }
   }
   // The "get" note: only on a visit that came from /get. The result card then stays put for this page view (one card).

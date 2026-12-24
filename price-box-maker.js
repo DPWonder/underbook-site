@@ -6,7 +6,7 @@
   var form = document.getElementById('box-maker'); if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
   // Our own look: ?ubask=test, or a tab opened with utm_source=fleet-check, until it is closed (app.js and ask.js know the same mark). Asked with dev=1, never counted.
-  var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })(), frame = null, now = null, filled = '';
+  var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })(), frame = null, now = null, filled = '', signed = false, alone = false;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var one = function (s, n) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n); };
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
@@ -69,6 +69,8 @@
     if (!frame || e.source !== frame.contentWindow || !e.data || e.data.ub !== 'box') return;
     if (e.data.h > 60 && e.data.h < 5000) frame.style.height = Math.ceil(e.data.h) + 'px';
     var r = e.data.r; if (!r || !now) return;
+    // After a press the box moves the focus to its first sentence. Read without a press, it leaves the reader where they are.
+    if (alone) { alone = false; try { frame.contentDocument.activeElement.blur(); } catch (x) { /* ignore */ } }
     $('bm-said').innerHTML = tellOwner(r); $('bm-said').hidden = false;
     [].forEach.call($('bm-said').querySelectorAll('[data-name]'), function (b) { b.addEventListener('click', function () { var t = $('bm-hotel').value.replace(/^[^,]*/, ''), n = b.getAttribute('data-name'); $('bm-hotel').value = n + (/,/.test(n) ? '' : t); start(); }); });
     if (r.k !== 'low' && r.k !== 'lower' && r.k !== 'alone') return;
@@ -78,15 +80,47 @@
     code();
   });
 
-  function start() {
+  // `quiet`: from a link that names the hotel, not from a press. Then the box is that house's, and nothing moves by itself.
+  function start(quiet) {
     var h = one($('bm-hotel').value, 120), b = page($('bm-book').value), bad = h.length < 3 ? 'Type the hotel\u2019s name, a comma and its town.' : b === null ? 'That is no web address. Copy it from your own booking page, or leave it empty.' : '';
     $('bm-bad').textContent = bad; $('bm-bad').hidden = !bad;
     if (bad) { $(h.length < 3 ? 'bm-hotel' : 'bm-book').focus(); return; }
     now = { h: h, b: b, z: '', w: '' };
-    $('bm-done').hidden = true; $('bm-said').hidden = true; preview(); tell('start');
+    $('bm-h').textContent = quiet ? 'The box for ' + h.replace(/,.*$/, '') : 'Try it as your guest would';
+    $('bm-p').textContent = quiet ? 'The real one, with the prices of this minute. Change the stay as a guest would.' : 'Pick a stay and press the button in the box. It is the real one, with the prices of this minute.';
+    $('bm-done').hidden = true; $('bm-said').hidden = true; preview();
+    if (quiet) return;
+    tell('start');
     var y = $('bm-try').getBoundingClientRect(); if (y.top < 0 || y.top > window.innerHeight * 0.6) $('bm-try').scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); start(); });
+
+  // A link that names the hotel (in a letter or an answer of ours) opens on its finished box, for the stay the letter speaks of (?in=, ?out=) while that
+  // lies ahead. It reads the prices at the first sign of a person: a finger, a key, the wheel, a pointer that moves. A program that only opens the page
+  // asks for nothing. The frame is a page of ours, so its own button is pressed, once, and never after the reader has pressed it. What moves over
+  // the frame is told to the frame alone: it is listened to as well, but a press in it is the reader's own.
+  function fromLink(i, o) {
+    var mine = null, want = false, over = false, moves = 0, DAY = /^\d{4}-\d\d-\d\d$/, SIGNS = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'pointermove'], INSIDE = ['touchmove', 'wheel', 'pointermove'];
+    function hear(w, L, on) { try { L.forEach(function (s) { w[on ? 'addEventListener' : 'removeEventListener'](s, sign, { capture: true, passive: true }); }); } catch (x) { /* ignore */ } }
+    function at(id) { try { return mine.contentDocument.getElementById(id); } catch (x) { return null; } }
+    function read() {
+      if (over || frame !== mine) { over = true; return; }
+      var go = at('go'); if (!go || !at('stay') || at('stay').hidden) return;
+      over = true; if (go.disabled || !at('out').hidden) return;
+      alone = true; tell('filled'); go.click();
+    }
+    function sign(e) {
+      if (e.type === 'pointermove' && ++moves < 4) return;
+      hear(window, SIGNS, false); hear(mine.contentWindow, INSIDE, false); want = signed = true; read();
+    }
+    start(true); mine = frame; if (!mine) return;
+    mine.addEventListener('load', function () {
+      var a = at('in'), z = at('out-day');
+      if (a && z && DAY.test(i) && DAY.test(o) && i >= a.min && o > i && o <= z.max) { a.value = i; z.value = o; }
+      if (want) read(); else if (!navigator.webdriver) hear(mine.contentWindow, INSIDE, true);
+    });
+    if (!navigator.webdriver) hear(window, SIGNS, true);
+  }
   // The words for a lower price, the color and the language can change after the first look: the code and the frame follow, the house stays confirmed.
   // The sentence follows half a second after the last letter and never while the owner is in the frame: a field that has changed says so only when it is
   // left, so the press on the box's button would have put a new frame under the pointer and been lost.
@@ -101,7 +135,14 @@
       b.textContent = ok ? 'Copied' : 'Press Ctrl or \u2318 and C'; setTimeout(function () { b.textContent = w; }, 4000); tell(c[2]);
     });
   });
-  try { var P = new URLSearchParams(location.search), hq = one(P.get('hotel'), 120), bq = one(P.get('book'), 600); if (hq) $('bm-hotel').value = hq; if (bq && page(bq)) $('bm-book').value = bq; } catch (x) { /* ignore */ }
+  var P = new URLSearchParams(location.search), hq = one(P.get('hotel'), 120), bq = one(P.get('book'), 600);
+  if (hq) $('bm-hotel').value = hq;
+  if (bq && page(bq)) $('bm-book').value = bq;
   form.hidden = false;
-  if (location.hash === '#make') $('make').scrollIntoView();
+  if (hq.length > 2) fromLink(P.get('in') || '', P.get('out') || '');
+  // A link that names the hotel opens on the box. It needs no #make: with one, the browser glides there by itself when the page has loaded, a screen above.
+  if (frame || location.hash === '#make') {
+    var to = $(frame ? 'bm-try' : 'make'), view = { block: 'start', behavior: 'instant' }; to.scrollIntoView(view);
+    if (frame && location.hash) window.addEventListener('load', function () { [60, 400].forEach(function (t) { setTimeout(function () { if (!signed) to.scrollIntoView(view); }, t); }); });
+  }
 })();

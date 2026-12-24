@@ -84,7 +84,7 @@
   var heure = function (t) { var m = /^(\d{1,2}):(\d\d) ([AP])M$/.exec(t || ''); return m ? (+m[1] % 12 + (m[3] === 'P' ? 12 : 0)) + '\u00a0h' + (m[2] === '00' ? '' : '\u00a0' + m[2]) : ''; };
   // ---- scripts/own_check_app.js, in French ----
   var field = $('oc-hotel'), btn = $('oc-go'), month = $('oc-month'), out = $('oc-out'), said = $('oc-said'), busy = false, LABEL = btn.textContent;
-  var TEST = /[?&]ubask=test\b/.test(location.search);
+  var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })();
   var MANUAL = 'Vous pouvez aussi <a href="#check-yours" class="underline">vérifier vous-même sur Google, en une minute</a>.';
 
   function plus(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); }

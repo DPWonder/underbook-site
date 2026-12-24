@@ -98,7 +98,8 @@
   // whether the hotel's own site stands in Google's price list. "Not in the list" is said only when three or more booking sites had a price
   // for that stay: the rule of our own count (listed-1222/count.py), and a row that carries the hotel's own name counts as its site there too.
   var field = $('oc-hotel'), btn = $('oc-go'), month = $('oc-month'), out = $('oc-out'), said = $('oc-said'), busy = false, LABEL = btn.textContent;
-  var TEST = /[?&]ubask=test\b/.test(location.search);
+  // Our own look: ?ubask=test, or a tab opened with utm_source=fleet-check, until it is closed (app.js and ask.js know the same mark). Asked with dev=1, never counted.
+  var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })();
   var MANUAL = 'You can also <a href="#check-yours" class="underline">look on Google yourself in a minute</a>.';
 
   // ---- the two stays ----

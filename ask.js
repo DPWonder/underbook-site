@@ -40,6 +40,9 @@
 (function () {
   var URL = 'https://firestore.googleapis.com/v1/projects/underbook-prod/databases/(default)/documents/words';
   var TEST = /[?&]ubask=test\b/.test(location.search);
+  // A tab opened with utm_source=fleet-check is our own look until it is closed (app.js marks it the same way). It sees what every visitor
+  // sees, but is not counted, and a line sent from it is filed under "test:" as well (2026-12-24).
+  var OURS = (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })(), FILED = TEST || OURS ? 'test:' : '';
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (x) { return null; } }
 
@@ -136,7 +139,7 @@
           tapped = true;
           var body = JSON.stringify({ fields: {
             text: { stringValue: ('tap: ' + c).slice(0, 300) },
-            page: { stringValue: (TEST ? 'test:' : '') + id },
+            page: { stringValue: FILED + id },
             lang: { stringValue: String(navigator.language || '').slice(0, 12) },
             createdAt: { timestampValue: new Date().toISOString() },
           } });
@@ -194,7 +197,7 @@
       var lang = String(navigator.language || '').slice(0, 12);
       var body = JSON.stringify({ fields: {
         text: { stringValue: text },
-        page: { stringValue: (TEST ? 'test:' : '') + id },
+        page: { stringValue: FILED + id },
         lang: { stringValue: lang },
         createdAt: { timestampValue: new Date().toISOString() },
       } });
@@ -253,8 +256,8 @@
 
   // 2026-12-22: the hotel pages carry no app.js, so a hotel that came from one of our letters was never seen there. This is the same anonymous page view app.js
   // writes on every other page (/privacy: the campaign tag and the time), once per page and tab, only where a hotel form stands (its name starts with
-  // "for-hotels"), never from a browser that says it is automated or a crawler. Read with scripts/outreach_opens.py.
-  function robot() { return navigator.webdriver || /bot|crawl|spider|headless|preview|scan|monitor|python|curl|wget|inspectiontool/i.test(navigator.userAgent || ''); }
+  // "for-hotels"), never from a browser that says it is automated or a crawler, never from a look of our own (TEST and OURS; until 2026-12-24 both were counted). Read with scripts/outreach_opens.py.
+  function robot() { return TEST || OURS || navigator.webdriver || /bot|crawl|spider|headless|preview|scan|monitor|python|curl|wget|inspectiontool/i.test(navigator.userAgent || ''); }
   function seen() {
     try {
       if (robot()) return;

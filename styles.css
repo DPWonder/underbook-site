@@ -189,3 +189,11 @@ footer .text-slate-400 {
   .ub-stack tr > :first-child { font-size: 1.0625rem; font-weight: 700; color: #0a0a0a; }
   .ub-stack [data-l]::before { content: attr(data-l); display: block; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; color: #57534e; }
 }
+
+/* ───────── Link lists under a thumb (2026-12-24) ─────────
+   Languages, related guides, the line under a button: these links were 15 to 20 px tall in rows 28 to 32 px apart (238 pages
+   measured). The padding lets the whole row answer; on a link inside a line it moves nothing. A link drawn with a border or
+   with a padding of its own keeps its look (:where gives this rule no weight at all). */
+@media (pointer: coarse) {
+  :where(nav li > a, footer li > a, ul > li > a:only-child, p > a:only-child):where(:not([class*="border"])) { padding-block: 0.375rem; }
+}

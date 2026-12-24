@@ -5,7 +5,8 @@
 (function () {
   var form = document.getElementById('box-maker'); if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
-  var TEST = /[?&]ubask=test\b/.test(location.search), frame = null, now = null, filled = '';
+  // Our own look: ?ubask=test, or a tab opened with utm_source=fleet-check, until it is closed (app.js and ask.js know the same mark). Asked with dev=1, never counted.
+  var TEST = /[?&]ubask=test\b/.test(location.search) || (function () { try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); return sessionStorage.getItem('ub_ours') === '1'; } catch (x) { return false; } })(), frame = null, now = null, filled = '';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var one = function (s, n) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n); };
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';

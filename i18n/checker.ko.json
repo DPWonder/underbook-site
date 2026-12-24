@@ -146,7 +146,6 @@
   "Result: these prices were listed for travelers in {country}.": "결과: {in_country} 여행자 기준으로 게시된 가격입니다.",
   "For a booking you can cancel for free. We check once a day until your free-cancellation date, or until check-in if you leave it empty. If a listed rate is at least 5% lower than what you paid (and at least {floor} a night lower) on two daily checks in a row, we email you so you can rebook. Check the room before you rebook.": "무료로 취소할 수 있는 예약에 해당합니다. 무료 취소 마감일까지(비워 두면 체크인까지) 하루 한 번 확인합니다. 연속 두 번의 확인에서 모두 게시 요금이 결제하신 가격보다 5% 이상(그리고 박당 {floor} 이상) 낮으면, 다시 예약할 수 있도록 이메일을 보내 드립니다. 다시 예약하기 전에 객실을 확인하세요.",
   "Check this number: the lowest price listed now is {price} a night. Enter the price per night with taxes and fees, not the total for the stay.": "이 금액을 확인하세요. 현재 게시된 가장 낮은 가격은 박당 {price}입니다. 숙박 전체 총액이 아니라 세금과 수수료를 포함한 박당 가격을 입력하세요.",
-  "We filled in the lowest price listed now. Change it to what you paid.": "현재 게시된 가장 낮은 가격을 미리 입력했습니다. 결제하신 가격으로 바꾸세요.",
   "Enter the price per night with taxes and fees, from your confirmation.": "예약 확인서에 있는 세금과 수수료 포함 박당 가격을 입력하세요.",
   "check-in": "체크인",
   "Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.": "예약 가격 추적을 업데이트했습니다: {where}. 이제 게시 요금을 결제하신 가격(박당 {paid})과 비교합니다. 이전 확인 이메일은 그대로 유효합니다.",

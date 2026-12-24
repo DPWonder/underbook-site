@@ -146,7 +146,6 @@
   "Result: these prices were listed for travelers in {country}.": "結果：這些價格是針對位於{in_country}的旅客列出的。",
   "For a booking you can cancel for free. We check once a day until your free-cancellation date, or until check-in if you leave it empty. If a listed rate is at least 5% lower than what you paid (and at least {floor} a night lower) on two daily checks in a row, we email you so you can rebook. Check the room before you rebook.": "適用於可免費取消的訂房。我們每天查看一次，直到您的免費取消截止日；如果您沒有填寫，就查看到入住日為止。如果連續兩次每日檢查中，某個網站列出的價格都比您支付的價格低至少5%（且每晚至少低 {floor}），我們會寄信通知您，讓您可以重新訂房。重新訂房前請先確認房間。",
   "Check this number: the lowest price listed now is {price} a night. Enter the price per night with taxes and fees, not the total for the stay.": "請確認這個數字：目前網站列出的最低價格為每晚 {price}。請輸入含稅費的每晚價格，而不是整趟住宿的總額。",
-  "We filled in the lowest price listed now. Change it to what you paid.": "我們已填入目前網站列出的最低價格。請改成您實際支付的價格。",
   "Enter the price per night with taxes and fees, from your confirmation.": "請依您的訂房確認，輸入含稅費的每晚價格。",
   "check-in": "入住日",
   "Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.": "已更新您的訂房追蹤：{where}。我們現在會將網站列出的價格與您支付的每晚 {paid} 進行比較。您先前收到的確認信仍然有效。",

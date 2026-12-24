@@ -146,7 +146,6 @@
   "Result: these prices were listed for travelers in {country}.": "結果：これらは{in_country}の旅行者向けに掲載された価格です。",
   "For a booking you can cancel for free. We check once a day until your free-cancellation date, or until check-in if you leave it empty. If a listed rate is at least 5% lower than what you paid (and at least {floor} a night lower) on two daily checks in a row, we email you so you can rebook. Check the room before you rebook.": "無料でキャンセルできる予約が対象です。無料キャンセルの期限まで（未入力の場合はチェックインまで）一日一回確認します。毎日の確認で二回続けて、支払った料金より掲載料金が5%以上（かつ1泊あたり{floor}以上）低かった場合は、予約し直せるようメールでお知らせします。予約し直す前に部屋を確認してください。",
   "Check this number: the lowest price listed now is {price} a night. Enter the price per night with taxes and fees, not the total for the stay.": "この金額を確認してください：現在掲載されている最も低い価格は1泊あたり{price}です。滞在全体の合計ではなく、税金・手数料込みの1泊あたりの料金を入力してください。",
-  "We filled in the lowest price listed now. Change it to what you paid.": "現在掲載されている最も低い価格を入力しました。実際に支払った金額に変更してください。",
   "Enter the price per night with taxes and fees, from your confirmation.": "予約確認に記載された、税金・手数料込みの1泊あたりの料金を入力してください。",
   "check-in": "チェックイン",
   "Updated your booking watch at {where}. We now compare listed rates with the {paid} a night you paid. Your earlier confirmation still applies.": "ご予約の見守りを更新しました：{where}。今後は、支払った1泊あたり{paid}と掲載料金を比較します。以前の確認メールは引き続き有効です。",

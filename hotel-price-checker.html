@@ -254,6 +254,7 @@
                 <span id="paidCur" class="text-sm font-semibold text-stone-600">USD</span>
               </div>
               <p id="paidHint" class="text-xs text-stone-500 mt-1" aria-live="polite"></p>
+              <div id="paidAnswer" translate="no" class="hidden mt-2 text-sm text-slate-700 space-y-2" role="status" aria-live="polite"></div>
             </div>
             <div>
               <label for="cancelBy" class="block text-sm font-semibold mb-1">Free cancellation until <span class="font-normal text-stone-500">(optional)</span></label>
@@ -1648,8 +1649,8 @@
     }
     var watchStarted = false;
     // Watch your booking (2026-10-01, docs/WATCH_BOOKING_PLAN.md). The box keeps the visitor's tick across results; each
-    // result refreshes the price prefill (the lowest all-in price shown, never a listed rate without fees) and the date
-    // limits. The worker checks every field again and answers in sentences this box shows as they are.
+    // result refreshes the prices the typed one is compared with (all-in prices only, never a listed rate without fees) and the
+    // date limits. The worker checks every field again and answers in sentences this box shows as they are.
     // The worker's per-night floor (BOOKED_FLOOR in worker.js): a listed rate must also be at least this much lower.
     var FLOOR = { USD: 5, EUR: 5, GBP: 5, CAD: 5, AUD: 5, SGD: 5, JPY: 500, INR: 400, BRL: 25, MXN: 100, THB: 150, PLN: 20, TRY: 200, AED: 20, UAH: 200,
       ILS: 15, CZK: 100, HUF: 1500, RON: 25, DKK: 35, NOK: 50, SEK: 50, CHF: 5, MYR: 20, KRW: 7000, IDR: 100000, VND: 130000, TWD: 150, HKD: 40, SAR: 20,
@@ -1671,15 +1672,53 @@
       $('watchBtn').textContent = on ? 'Watch my booking' : BTN_PLAIN;
     }
     function bookedOpen() { if (bookedOpened) return; bookedOpened = true; wev('web_watch_booked_open'); }
-    function paidCheck() {
-      var v = Number($('paidNight').value), cur = boxCur(), t;
-      if (lowAllIn != null && v > 0 && (v < lowAllIn / 2 || v > lowAllIn * 2)) {
-        t = T('Check this number: the lowest price listed now is {price} a night. Enter the price per night with taxes and fees, not the total for the stay.', { price: fmt(lowAllIn, cur) });
-      } else {
-        t = lowAllIn != null ? T('We filled in the lowest price listed now. Change it to what you paid.') : T('Enter the price per night with taxes and fees, from your confirmation.');
-      }
-      if ($('paidHint').textContent !== t) $('paidHint').textContent = t;
+    // The price paid (2026-12-23): it came filled with the lowest price listed now. Left like that, the alert compared with the wrong
+    // price from its first day; and of 15 bookings watched so far, 11 stood 12% or more above the lowest price of the last check while
+    // this box only asked for an email. It starts empty now, and a typed price is answered at once (English page), by the rules of the
+    // alert email (bookedLine and cancelLine in worker.js): all-in prices only, 5% and the floor, a listing with free cancellation
+    // first, a room whose own name says non-refundable never offered as one that can be cancelled.
+    var paidRows = [], paidTimer = 0, paidSent = {};
+    var NO_REFUND = /non[\s-]?refund|no refund|nicht (?:erstattbar|stornierbar|rückerstattbar)|non[\s-]?remboursable|non[\s-]?rimborsabil|no reembolsable|n[ãa]o[\s-]?reembols|niet[\s-]?restitueerbaar|返金不可|キャンセル不可|不可退款|환불\s?불가/i;
+    function paidOdd(v) { return lowAllIn != null && v > 0 && (v < lowAllIn / 2 || v > lowAllIn * 2); }
+    function paidSay(html, ev) {
+      var box = $('paidAnswer');
+      if (box.innerHTML !== html) box.innerHTML = html;
+      box.classList.toggle('hidden', !html);
+      if (ev && !paidSent[ev]) { paidSent[ev] = 1; wev(ev); }
     }
+    function paidAnswer() {
+      var v = Number($('paidNight').value), cur = boxCur();
+      if (L10N || !watchStay || !(v > 0) || !paidRows.length) return;
+      var n = nightsOf(watchStay.checkIn, watchStay.checkOut);
+      if (paidOdd(v)) {
+        // A total typed as a price per night: said and offered, never changed by itself.
+        var per = v / n, r = Math.round(per * 100) / 100;
+        paidSay(n > 1 && v > lowAllIn && !paidOdd(per) ? '<p>Is that the total for your ' + n + ' nights? Then it is ' + fmt(per, cur) + ' a night. <button type="button" id="paidPer" class="font-semibold text-ink underline">Use ' + fmt(per, cur) + '</button></p>' : '');
+        if ($('paidPer')) $('paidPer').addEventListener('click', function () { $('paidNight').value = String(r); paidCheck(); paidAnswer(); });
+        return;
+      }
+      var line = v - Math.max(v * 0.05, FLOOR[cur] || 5), by = function (x, y) { return x.allIn - y.allIn; };
+      var low = paidRows.slice().sort(by)[0];
+      var free = paidRows.filter(function (s) { return s.freeCancellation === true && !(s.rooms || []).some(function (r) { return NO_REFUND.test(String(r)); }); }).sort(by)[0];
+      var pick = free && free.allIn <= line ? free : low.allIn <= line ? low : null;
+      if (!pick) { paidSay('<p>Nothing listed now is 5% or more below the ' + fmt(v, cur) + ' a night you paid. We check again every day; leave your email below.</p>', 'web_paid_none'); return; }
+      var less = v - pick.allIn, link = goHref(pick.link, pick.source), site = esc(pick.source);
+      paidSay('<div class="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 space-y-2"><p class="font-bold text-emerald-800">' + (pick === free ? 'A lower price with free cancellation is listed now' : 'A lower price is listed now') + '</p>' +
+        '<p>You paid ' + fmt(v, cur) + ' a night. ' + site + ' lists ' + fmt(pick.allIn, cur) + ', all in: ' + fmt(less, cur) + ' a night less' + (n > 1 ? ', about ' + fmt(less * n, cur) + ' for your ' + n + ' nights' : '') + '.' +
+        (pick === free ? '' : (pick.rooms || []).some(function (r) { return NO_REFUND.test(String(r)); }) ? ' Its own name says it cannot be refunded.' : ' It does not say it has free cancellation.') + '</p>' +
+        '<p>Check the room and the terms first, and cancel your old booking only after the new one is confirmed.</p>' +
+        (link ? '<p><a id="paidGo" href="' + esc(link) + '" target="_blank" rel="noopener sponsored" data-site="' + site + '" class="font-semibold text-ink underline">See it on ' + site + '</a></p>' : '') + '</div>', 'web_paid_lower');
+    }
+    function paidCheck() {
+      var v = Number($('paidNight').value), cur = boxCur();
+      var t = paidOdd(v) ? T('Check this number: the lowest price listed now is {price} a night. Enter the price per night with taxes and fees, not the total for the stay.', { price: fmt(lowAllIn, cur) })
+        : T('Enter the price per night with taxes and fees, from your confirmation.');
+      if ($('paidHint').textContent !== t) $('paidHint').textContent = t;
+      // The answer waits for the end of the typing: "2" and "26" on the way to "269" are no prices.
+      clearTimeout(paidTimer); paidSay('');
+      if (v > 0) paidTimer = setTimeout(paidAnswer, 600);
+    }
+    $('paidAnswer').addEventListener('click', function (e) { if (e.isTrusted !== false && e.target.closest && e.target.closest('#paidGo') && !paidSent.go) { paidSent.go = 1; wev('web_paid_go'); } });
     function watchReset(sample, low) {
       // 2026-12-15 (fifth outside read): a free-cancellation date belongs to one booking. It stayed filled when another hotel
       // or other dates were checked (it was cleared only when it no longer fit), so a second booked watch could go out with
@@ -1697,7 +1736,8 @@
       $('watchMsg').textContent = '';
       lowAllIn = low != null && low > 0 ? low : null;
       $('paidCur').textContent = boxCur();
-      $('paidNight').value = lowAllIn != null ? String(Math.round(lowAllIn)) : '';
+      paidRows = []; paidSent = {};
+      if (newStay) $('paidNight').value = ''; // the same stay checked again keeps what was typed
       var t = ymd(new Date()), cb = $('cancelBy');
       cb.min = t; cb.max = stay.checkIn;
       if (cb.value && (newStay || cb.value < t || cb.value > stay.checkIn)) cb.value = '';
@@ -1706,6 +1746,13 @@
       wev('web_watch_shown');
       wev('web_watch_booked_offered');
     }
+    // The answer's all-in prices reach the box apart from render(), which scripts/answer_check_20261026.py lifts, so the guide pages'
+    // box is unchanged. watchReset() (inside render) has emptied the list and set lowAllIn, which is null where fees are not known.
+    var paidRender = render;
+    render = function (a, cur) {
+      paidRender(a, cur);
+      if (lowAllIn != null) paidRows = sitesDedup((a.sources || []).concat(a.more || [])).filter(function (s) { return s.allIn != null; });
+    };
     $('email').addEventListener('focus', function () { if (watchStarted) return; watchStarted = true; wev('web_watch_start'); });
     $('booked').addEventListener('change', function () { syncBooked(); if ($('booked').checked) bookedOpen(); });
     $('paidNight').addEventListener('focus', bookedOpen);
@@ -1748,7 +1795,7 @@
       if (isBooked) {
         paid = Number($('paidNight').value);
         // The ceiling per currency (BOOKED_PAID_MAX_CUR in worker.js, 2026-11-12): 100000 unless that is under about 1,000 US dollars.
-        if (!(paid > 0 && paid < ({ HUF: 10000000, KRW: 40000000, IDR: 500000000, VND: 800000000, COP: 100000000, CLP: 30000000 }[cur] || 100000))) { $('watchMsg').textContent = 'Enter the price you paid per night, with taxes and fees.'; return; }
+        if (!(paid > 0 && paid < ({ HUF: 10000000, KRW: 40000000, IDR: 500000000, VND: 800000000, COP: 100000000, CLP: 30000000 }[cur] || 100000))) { $('watchMsg').textContent = 'Enter the price you paid per night, with taxes and fees.'; $('paidNight').focus(); return; }
         cancelBy = $('cancelBy').value || '';
       }
       if (!watchStarted) { watchStarted = true; wev('web_watch_start'); }

@@ -73,9 +73,12 @@
     <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6">
       Booked already? We'll tell you if it gets cheaper<span class="text-emerald-600"> before free cancellation ends.</span>
     </h1>
-    <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl">
-      Booked with free cancellation? Tell us what you paid. We check once a day until your free cancellation ends and email you if a listed
-      rate is at least 5% lower on two daily checks in a row, so you can rebook in time.
+    <p class="text-lg text-slate-600 mb-5 leading-relaxed max-w-2xl">
+      Tell us what you paid. We check the stay once a day and email you if it is listed for at least 5% less.
+    </p>
+    <!-- 2026-12-24: counted from the watch list itself; how, and what is left out, stands under #checked. Count again before changing the date. -->
+    <p id="counted" class="mb-6 max-w-2xl border-l-4 border-accent pl-4 text-base text-slate-700 leading-relaxed">
+      Of the 16 booked stays on our watch list on December 24, 2026, <strong class="text-ink">9 were listed at 11% to 34% less than the traveler had paid</strong>. <a href="#checked" class="text-ink underline decoration-accent decoration-2 underline-offset-2">How we counted</a>
     </p>
     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
       <a href="/hotel-price-checker?booked=1" data-wmb="page" class="bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition text-center">
@@ -106,7 +109,7 @@
         <li class="bg-stone-50 border border-stone-200 rounded-xl p-6">
           <span class="inline-grid w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 place-items-center font-extrabold mb-3">3</span>
           <p class="font-semibold text-lg mb-2">We check once a day</p>
-          <p class="text-slate-600 text-sm leading-relaxed">If a listed rate is at least 5% lower than what you paid on two daily checks in a row, we email you once. You get the site and the price, so you can rebook before your deadline.</p>
+          <p class="text-slate-600 text-sm leading-relaxed">We check until your free cancellation ends. If a listed rate is at least 5% lower than what you paid on two daily checks in a row, we email you once. You get the site and the price, so you can rebook before your deadline.</p>
         </li>
       </ol>
     </div>
@@ -141,6 +144,13 @@
         <p class="text-slate-600 leading-relaxed">We need two checks in a row. A rate that first drops on your deadline day itself comes too late for an alert.</p>
       </li>
     </ul>
+  </section>
+
+  <!-- 2026-12-24: the count said at the top, how it was made and what it leaves out (r36/booked_proof.py holds the numbers). -->
+  <section id="checked" class="px-6 pt-4 pb-12 max-w-3xl mx-auto scroll-mt-24">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight">How often does a booked stay get cheaper?</h2>
+    <p class="text-slate-700 leading-relaxed mb-3">On December 24, 2026 our watch list held 16 booked stays, from 7 travelers. At 11 of them a rate at least 5% below the price typed in was listed on two daily checks in a row, so an email went out. We count 9: at the other two the typed price was more than twice the listed one, so it may have been for the whole stay.</p>
+    <p class="text-slate-700 leading-relaxed">The 9 were listed at 11%, 13%, 14%, 14%, 15%, 16%, 21%, 23% and 34% less a night, taxes and fees included. It is a small count, so read it as an example, not as a rate. We compare prices, not rooms, and we do not know how many of these travelers rebooked.</p>
   </section>
 
 <!-- tool-facts-1104:start -->

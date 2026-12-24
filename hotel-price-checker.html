@@ -267,6 +267,8 @@
         <div id="allRow" class="hidden">
           <label class="flex items-start gap-2 py-1 text-sm font-semibold cursor-pointer"><input id="watchAll" type="checkbox" class="w-4 h-4 mt-1 accent-emerald-600" /> <span id="allWord"></span></label>
         </div>
+        <!-- 2026-12-24: the count on /watch-my-booking, where the email is asked for; only for a stay already booked, English page. -->
+        <p id="bookedProof" translate="no" class="hidden text-sm text-slate-700">Of the 16 booked stays on our watch list on December 24, 2026, 9 were listed at 11% to 34% less than the traveler had paid. We sent an email for each.</p>
         <div id="watchRow">
           <label for="email" class="block text-sm font-semibold mb-1">Your email</label>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -1705,6 +1707,7 @@
     function syncBooked() {
       var on = $('booked').checked, cur = boxCur();
       $('bookedFields').classList.toggle('hidden', !on);
+      $('bookedProof').classList.toggle('hidden', !on || !!L10N);
       $('paidNight').disabled = !on; $('cancelBy').disabled = !on; // disabled fields are left out of the browser's form checks
       $('allRow').classList.toggle('hidden', on || !others.length);
       var all = !on && others.length > 0 && $('watchAll').checked;

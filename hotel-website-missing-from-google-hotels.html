@@ -43,7 +43,7 @@
         "name": "How do I check whether my hotel's own site is in Google's price list?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them has the lowest price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words \"Official Site\" below it."
+          "text": "Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them are below your own price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words \"Official Site\" below it."
         }
       },
       {
@@ -142,6 +142,15 @@
     #oc-head { outline: 0; }
     .oc-stay { border-top: 1px solid #e7e5e4; padding: 0.75rem 0; font-size: 0.95rem; line-height: 1.55; color: #475569; }
     .oc-stay p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; margin-bottom: 0.15rem; }
+    .oc-below { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.25rem; font-variant-numeric: tabular-nums; }
+    .oc-below th, .oc-below td { padding: 0.35rem 0; border-top: 1px solid #f5f5f4; font-weight: 400; text-align: left; vertical-align: top; }
+    .oc-below th { overflow-wrap: anywhere; }
+    .oc-below td, .oc-below thead th + th { text-align: right; white-space: nowrap; padding-left: 0.75rem; }
+    .oc-below tbody th, .oc-below tbody td:last-child { color: #0a0a0a; font-weight: 600; }
+    .oc-below thead th { border-top: 0; font-size: 0.8rem; color: #57534e; }
+    .oc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); column-gap: 2rem; }
+    .oc-q { display: block; font-size: 0.8rem; font-weight: 400; color: #57534e; }
+    .oc-more { padding: 0.35rem 0; min-height: 2.75rem; background: none; border: 0; color: #0a0a0a; font-weight: 600; text-decoration: underline; text-decoration-color: #10b981; text-decoration-thickness: 2px; text-underline-offset: 2px; cursor: pointer; }
     .oc-tag { display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #f5f5f4; color: #44403c; }
     .oc-k-out { background: #fee2e2; color: #991b1b; }
     .oc-k-in { background: #d1fae5; color: #065f46; }
@@ -157,7 +166,7 @@
         <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
         Underbook <span class="text-stone-500 font-semibold text-base">for hotels</span>
       </a>
-      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Get the first report<span class="hidden sm:inline"> free</span></a>
+      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink text-right leading-tight">Get the first report<span class="hidden sm:inline"> free</span></a>
     </div>
   </nav>
 
@@ -172,7 +181,7 @@
       <strong class="text-ink">At 176 of 566 independent US hotels (31%) it was.</strong> On both January stays we looked up, booking sites had a price for the hotel and its own site was not one of the choices. Of 196 chain hotels in the same count, 2 (1%) were missing on both stays.
     </p>
     <form id="own-check" class="border border-stone-200 rounded-2xl bg-white p-5 mb-6" style="scroll-margin-top:5rem" hidden>
-      <label for="oc-hotel" class="block text-lg font-bold mb-2">Is yours there? Look it up, free</label>
+      <label for="oc-hotel" class="block text-lg font-bold mb-2">Is yours there, and who is below you? Look it up, free</label>
       <div class="flex flex-wrap gap-2">
         <input id="oc-hotel" type="text" maxlength="120" autocomplete="off" placeholder="Hotel name, town" class="oc-field" />
         <button id="oc-go" type="submit" class="oc-btn">Look it up</button>
@@ -181,9 +190,9 @@
       <div id="oc-out" hidden></div>
       <p id="oc-said" class="sr-only" role="status" aria-live="polite"></p>
     </form>
-    <script src="/own-check.js?v=7173a41d91" defer></script>
+    <script src="/own-check.js?v=6681c32e2c" defer></script>
     <p class="mt-5 mb-6 border-l-4 border-accent pl-5 text-slate-700 leading-relaxed break-words">
-      To check whether your hotel's own website shows on Google Hotels, type its name and town into Underbook's free look-up for hotels: for a weeknight and a weekend it says whether your site is in the price list, how many booking sites are, and which is lowest: <a href="#own-check" class="text-ink font-semibold underline decoration-accent decoration-2 underline-offset-2">https://underbook.co/hotel-website-missing-from-google-hotels</a>.
+      To check whether your hotel's own website shows on Google Hotels, type its name and town into Underbook's free look-up for hotels: for a weeknight and a weekend it says whether your site is in the price list, and names every booking site that shows your hotel below your own price: <a href="#own-check" class="text-ink font-semibold underline decoration-accent decoration-2 underline-offset-2">https://underbook.co/hotel-website-missing-from-google-hotels</a>.
     </p>
     <p class="text-sm text-slate-500 mb-6 leading-relaxed">
       A hotel in France? The same look-up in French, with the prices in euros that a guest in France sees: <a href="/fr/site-officiel-google-hotels" hreflang="fr" lang="fr" class="underline">Votre hôtel est sur Google Hotels. Votre site y est-il&nbsp;?</a>
@@ -299,7 +308,7 @@
     <h2 class="text-xl font-bold mb-4 tracking-tight">Five questions hotels ask</h2>
     <h3 class="font-semibold mb-2">How do I check whether my hotel's own site is in Google's price list?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">
-      Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them has the lowest price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words "Official Site" below it.
+      Type the hotel's name and town into the box at the top of this page. It looks at a weeknight and a weekend in Google's price list and says for each whether your own site is there, how many booking sites are, and which of them are below your own price. It is free and needs no account. By hand: open Google Hotels, type the hotel's name and town, pick the dates and look for your hotel's name with the words "Official Site" below it.
     </p>
     <h3 class="font-semibold mb-2">Why is my hotel's own website not on Google's price list?</h3>
     <p class="text-slate-600 leading-relaxed mb-6">

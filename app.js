@@ -1269,3 +1269,41 @@ if (intakeForm) {
 // ---- honest counter: NO fabricated number (was base 1247 + random). ----
 // Reads are disabled on the waitlist for privacy, so we don't display a live count.
 // The element is left with truthful static copy in the HTML.
+
+// Comparison tables on a phone read as cards (2026-12-24). A wordy table of three or more columns ran off the side of a
+// 390 px screen, or stood in columns two words wide with cells up to 23 lines tall. Such a table is drawn row by row, each
+// cell under the name of its column (styles.css, .ub-stack). Tables of figures stay tables: short cells are compared side by side.
+// engine/phone-tables-e2e.mjs reads the pages at phone and computer width.
+(function () {
+  var narrow = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null, tries = 0;
+  function stack() {
+    if (!narrow.matches) return;
+    // A page that is still being translated: its column names are not in yet.
+    if (document.documentElement.classList.contains('ub-i18n-wait') && tries++ < 40) { setTimeout(stack, 100); return; }
+    [].forEach.call(document.querySelectorAll('table:not(.ub-stack)'), function (t) {
+      var head = t.rows[0], names = head ? [].map.call(head.cells, function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); }) : [];
+      var rows = [].slice.call(t.rows, 1), box = t.parentElement, words = 0;
+      if (names.length < 3 || rows.length < 2 || !t.offsetWidth || t.querySelector('[colspan], [rowspan]')) return;
+      // It fits, and no row is taller than 150 px (a cell of about seven lines).
+      if (t.offsetWidth <= box.clientWidth + 1 && document.documentElement.scrollWidth <= window.innerWidth && !rows.some(function (r) { return r.offsetHeight > 150; })) return;
+      rows.forEach(function (r) { [].forEach.call(r.cells, function (x) { words += x.textContent.trim().split(/\s+/).length; }); });
+      if (words / (rows.length * names.length) <= 4) return;
+      // Drawn as blocks a table loses its meaning for a screen reader, so the roles say it.
+      t.setAttribute('role', 'table'); head.setAttribute('role', 'row'); head.classList.add('ub-stack-head');
+      [].forEach.call(t.querySelectorAll('thead, tbody'), function (x) { x.setAttribute('role', 'rowgroup'); });
+      [].forEach.call(head.cells, function (x) { x.setAttribute('role', 'columnheader'); });
+      rows.forEach(function (r) {
+        r.setAttribute('role', 'row');
+        [].forEach.call(r.cells, function (x, i) {
+          x.setAttribute('role', x.tagName === 'TH' ? 'rowheader' : 'cell');
+          if (i && names[i] && x.textContent.trim()) x.setAttribute('data-l', names[i]);
+        });
+      });
+      t.classList.add('ub-stack');
+    });
+  }
+  if (!narrow) return;
+  stack();
+  if (narrow.addEventListener) narrow.addEventListener('change', stack);
+  document.addEventListener('toggle', stack, true); // a table inside a closed <details>
+})();

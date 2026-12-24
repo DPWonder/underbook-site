@@ -176,3 +176,16 @@ footer .text-slate-400 {
   bottom: 0;
   left: 0;
 }
+
+/* ───────── Comparison tables on a phone: one card a row (2026-12-24) ─────────
+   app.js puts .ub-stack on a wordy table of three or more columns that does not fit a phone, or only with very tall rows,
+   and each cell's column name in data-l. Wider screens never see these rules, so a phone turned on its side has its table back. */
+@media (max-width: 640px) {
+  .ub-stack, .ub-stack thead, .ub-stack tbody, .ub-stack tr, .ub-stack th, .ub-stack td { display: block; width: auto; min-width: 0; }
+  .ub-stack .ub-stack-head { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ub-stack tr { padding: 1rem; border-top: 1px solid #e7e5e4; border-bottom: 0; }
+  .ub-stack th, .ub-stack td { position: static; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .ub-stack tr > * + * { margin-top: 0.75rem; }
+  .ub-stack tr > :first-child { font-size: 1.0625rem; font-weight: 700; color: #0a0a0a; }
+  .ub-stack [data-l]::before { content: attr(data-l); display: block; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; color: #57534e; }
+}

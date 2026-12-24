@@ -77,6 +77,14 @@
   },
   {
    "@type": "Question",
+   "name": "I set an alert but got no email. Where is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look in your spam or junk folder for an email from alerts@underbook.co: in our own tests it arrived in the inbox at Gmail, but in spam or junk at Outlook.com, iCloud, Yahoo and AOL. If it is there, mark it as not junk and add alerts@underbook.co to your contacts, so the price email has a better chance of reaching your inbox. The first email is a confirmation. It is sent when you set the alert, and its subject starts with \"✓ Watching\". If you set the same alert a second time, no second confirmation is sent. After the confirmation, no email usually means no lower price: the alert is sent only when the stay is listed at least 5% lower on two daily checks in a row (how alerts work). If you find no confirmation anywhere, the address may have a typo: set the alert again, or write to hi@underbook.co and we will look for it."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "How do I stop price alerts?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -144,7 +152,7 @@
     <p class="text-base text-slate-700 mb-8 leading-relaxed max-w-2xl">Is there a hotel price tracker that emails you when the price drops? Yes, Underbook&#39;s, free and with no account: type your email in the price-drop box on the web price checker or the extension&#39;s banner, and Underbook checks the going rate for that stay once a day and emails you if it is at least 5% lower on two daily checks in a row. Are the lower prices real? In a check on November 5, 2026, 17 of the 20 lower prices Underbook showed were the same price on the booking site about 40 hours later (within 5%). Set one for your stay: <a href="/hotel-price-checker" class="text-ink underline decoration-accent decoration-2 underline-offset-2">underbook.co/hotel-price-checker</a>.</p>
     <!-- chatgpt-lines-1105:end -->
     <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center mb-6" data-ub-help-cta>
-      <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=other&amp;utm_campaign=help_hero" data-store="chrome" data-cta="help_hero" class="ub-install bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition w-full sm:w-auto text-center">+ Add to Chrome, free</a>
+      <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=other&amp;utm_campaign=help_hero" data-cta="help_hero" class="ub-install bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition w-full sm:w-auto text-center">+ Add to Chrome, free</a>
       <a href="/hotel-price-checker" class="text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">or check a hotel&#39;s price without installing &rarr;</a>
     </div>
     <p data-ub-stores class="text-sm text-slate-600 -mt-3 mb-0">Also free for <a href="https://microsoftedge.microsoft.com/addons/detail/hdpeoddhbhihjmmhpidnfnochdeekicd" data-store="edge" data-cta="help_hero" class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Edge</a> and <a href="https://addons.mozilla.org/firefox/addon/underbook/?utm_source=underbook.co&amp;utm_medium=other&amp;utm_campaign=help_hero" data-store="firefox" data-cta="help_hero" class="ub-install font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">Firefox</a>. No account.</p>
@@ -157,6 +165,7 @@
           <li><a href="#watch-booking" class="underline">Can Underbook watch a hotel I already booked?</a></li>
           <li><a href="#confirmation-page" class="underline">Why does Underbook offer to watch my booking on the confirmation page?</a></li>
           <li><a href="#cancellation-reminders" class="underline">Will Underbook remind me before my free cancellation ends?</a></li>
+          <li><a href="#email-missing" class="underline">I set an alert but got no email. Where is it?</a></li>
           <li><a href="#stop-alerts" class="underline">How do I stop price alerts?</a></li>
       </ul>
     </div>
@@ -234,6 +243,19 @@
           <li>None after a price alert, because that email already names your free-cancellation date, and none after your free cancellation has ended.</li>
           <li>The reminder names your free-cancellation date, as it was on your booking page: check the exact time on your confirmation, since it may be in the hotel's time zone. Underbook cannot cancel or change a booking; if your plans have changed, cancel on the site you booked on.</li>
           <li>To stop them: click Unsubscribe at the bottom of any email about that booking, or write to <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>. That stops the whole watch, its reminders and its price alert together, and deletes it; there is no way to stop only the reminders. Removing the extension does not stop them (<a href="#stop-alerts" class="underline">how to stop alerts</a>).</li>
+        </ul>
+      </div>
+    </div>
+    <div id="email-missing" class="ub-qa pt-8 pb-8 border-t border-stone-200" style="scroll-margin-top:72px">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">I set an alert but got no email. Where is it?</h2>
+      <div class="ub-answer space-y-4 text-lg text-slate-700 leading-relaxed">
+        <p>Look in your spam or junk folder for an email from alerts@underbook.co: in our own tests it arrived in the inbox at Gmail, but in spam or junk at Outlook.com, iCloud, Yahoo and AOL.</p>
+        <ul class="space-y-3 list-disc pl-6">
+          <li>If it is there, mark it as not junk and add alerts@underbook.co to your contacts, so the price email has a better chance of reaching your inbox.</li>
+          <li>The first email is a confirmation. It is sent when you set the alert, and its subject starts with "✓ Watching".</li>
+          <li>If you set the same alert a second time, no second confirmation is sent.</li>
+          <li>After the confirmation, no email usually means no lower price: the alert is sent only when the stay is listed at least 5% lower on two daily checks in a row (<a href="#price-drop-alerts" class="underline">how alerts work</a>).</li>
+          <li>If you find no confirmation anywhere, the address may have a typo: set the alert again, or write to <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a> and we will look for it.</li>
         </ul>
       </div>
     </div>

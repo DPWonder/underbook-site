@@ -54,6 +54,7 @@
     .os-table td.n { font-variant-numeric: tabular-nums; }
     .os-table tr.os-big { background: #fafaf9; }
     .os-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 480px) { .os-wrap { padding-left: 0.5rem; padding-right: 0.5rem; } .os-table th, .os-table td { padding-left: 0.375rem; padding-right: 0.375rem; } .os-table thead th { font-size: 0.6875rem; letter-spacing: 0; text-transform: none; } }
   </style>
 </head>
 <body class="font-sans bg-stone-50 text-ink antialiased">
@@ -65,7 +66,7 @@
         <span class="inline-block w-7 h-7 rounded-md bg-ink text-white grid place-items-center text-base font-extrabold" aria-hidden="true">U</span>
         Underbook <span class="text-stone-500 font-semibold text-base">for hotels</span>
       </a>
-      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink whitespace-nowrap">Get the first report<span class="hidden sm:inline"> free</span></a>
+      <a href="#first-report" class="text-sm font-semibold text-stone-600 hover:text-ink text-right leading-tight">Get the first report<span class="hidden sm:inline"> free</span></a>
     </div>
   </nav>
 
@@ -83,7 +84,7 @@
     <p class="text-lg text-slate-600 leading-relaxed">
       We read Google Hotels' full price list for 632 hotels whose own website Google itself marks as the official site, 936 lists in all over three weekends. In 702 of them (75%), at least one other site showed the same dates 5% or more below the hotel's own site, taxes and fees included, typically 18% below. For the 284 independent hotels it was 306 of 432 lists (71%), typically 19% below.
     </p>
-    <!-- own-line:start (scripts/own_site_missing_page.py) --><p class="text-lg text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Before the price: is your own site there at all?</strong> At 31% of 566 independent US hotels we looked up on December 21, 2026, Google's price list had booking sites and not the hotel's own site. <a href="/hotel-website-missing-from-google-hotels" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check yours, and what puts it there</a>.</p><!-- own-line:end -->
+    <!-- own-line:start (scripts/own_site_missing_page.py) --><p class="text-lg text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Before the price: is your own site there at all?</strong> At 31% of 566 independent US hotels we looked up on December 21, 2026, Google's price list had booking sites and not the hotel's own site. <a href="/hotel-website-missing-from-google-hotels#own-check" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Look yours up, free</a>: whether it is there, and every booking site below your own price.</p><!-- own-line:end -->
 <!-- direct-1221:start -->
     <p class="text-lg text-slate-600 leading-relaxed mt-4"><strong class="text-ink">December 21, 2026: Super.com is now below chain hotels too.</strong> We read 93 chain hotels in both months, every price with taxes and fees. In October Super.com was 5% or more below the chain&#39;s own site in 23% of their price lists. In December it was at 92% of the same hotels. Hotels In America, the same company&#39;s second site, moved the same way, from 17% to 75%. <a href="/book-direct-study" class="text-ink underline decoration-accent decoration-2 underline-offset-2">The December study, site by site</a>.</p>
 <!-- direct-1221:end -->
@@ -95,7 +96,7 @@
     <p class="text-slate-600 leading-relaxed mb-5">
       Each row counts the price lists where that site appeared next to the hotel's own site, and how many of those had it 5% or more below the own site's lowest price for the same dates.
     </p>
-    <div class="os-wrap border border-stone-200 rounded-2xl bg-white px-4 py-2">
+    <div class="os-wrap border border-stone-200 rounded-2xl bg-white px-4 py-2" tabindex="0" role="region" aria-label="Booking sites below the hotel’s own site, by share">
       <table class="os-table">
         <thead>
           <tr><th scope="col">Site</th><th scope="col">Shown with the own site</th><th scope="col">5% or more below it</th><th scope="col">Share</th></tr>

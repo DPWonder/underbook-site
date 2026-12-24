@@ -80,15 +80,25 @@
     <p id="counted" class="mb-6 max-w-2xl border-l-4 border-accent pl-4 text-base text-slate-700 leading-relaxed">
       Of the 16 booked stays on our watch list on December 24, 2026, <strong class="text-ink">9 were listed at 11% to 34% less than the traveler had paid</strong>. <a href="#checked" class="text-ink underline decoration-accent decoration-2 underline-offset-2">How we counted</a>
     </p>
-    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-      <a href="/hotel-price-checker?booked=1" data-wmb="page" class="bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition text-center">
-        Watch my booking
-      </a>
-      <a href="#how" class="text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700 text-center sm:text-left">How watching works</a>
-    </div>
-    <p class="text-xs text-slate-500 mt-4">
-      Free · no account · <strong class="text-slate-600">we never see your booking number or payment details</strong>.
-    </p>
+    <!-- 2026-12-24: the stay is typed right here (it was a button to the checker's empty form: 4 openings by people in 14 days, 0 presses). A plain GET form, it
+         works without scripts; the checker opens with the stay filled in and "I already booked this stay" ticked. Sent = wmb_click, like the button below. -->
+    <form id="watch" action="/hotel-price-checker" method="get" class="bg-white border border-stone-200 rounded-2xl p-6 max-w-2xl">
+      <input type="hidden" name="booked" value="1" />
+      <label for="wb-hotel" class="block text-sm font-semibold text-ink mb-1">The hotel you booked, and its town</label>
+      <input id="wb-hotel" name="hotel" type="text" required maxlength="120" autocomplete="off" placeholder="For example: Hotel Astoria, Lisbon" class="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-base text-ink" />
+      <div class="grid sm:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label for="wb-in" class="block text-sm font-semibold text-ink mb-1">Check-in</label>
+          <input id="wb-in" name="in" type="date" required class="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-base text-ink" />
+        </div>
+        <div>
+          <label for="wb-out" class="block text-sm font-semibold text-ink mb-1">Check-out</label>
+          <input id="wb-out" name="out" type="date" required class="w-full bg-white border border-stone-300 rounded-lg px-4 py-3 text-base text-ink" />
+        </div>
+      </div>
+      <button type="submit" class="w-full sm:w-auto bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition text-center mt-5">Watch my booking</button>
+      <p class="text-sm text-slate-600 mt-4 leading-relaxed">Next you type what you paid and your email. Free, no account. <strong class="text-slate-600">We never see your booking number or payment details.</strong> <a href="#how" class="text-ink underline decoration-accent decoration-2 underline-offset-2">How watching works</a></p>
+    </form>
   </section>
 
   <!-- ───────── HOW IT WORKS ───────── -->
@@ -99,12 +109,12 @@
         <li class="bg-stone-50 border border-stone-200 rounded-xl p-6">
           <span class="inline-grid w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 place-items-center font-extrabold mb-3">1</span>
           <p class="font-semibold text-lg mb-2">Check your stay</p>
-          <p class="text-slate-600 text-sm leading-relaxed">Type the hotel and your dates into the price checker. You see the price on every booking site for that stay.</p>
+          <p class="text-slate-600 text-sm leading-relaxed">Type the hotel and your dates in the form above. You see the price on every booking site for that stay.</p>
         </li>
         <li class="bg-stone-50 border border-stone-200 rounded-xl p-6">
           <span class="inline-grid w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 place-items-center font-extrabold mb-3">2</span>
           <p class="font-semibold text-lg mb-2">Tell us what you paid</p>
-          <p class="text-slate-600 text-sm leading-relaxed">Tick "I already booked this stay". Enter the price you paid per night, with taxes and fees, and the last day you can cancel for free. Then your email.</p>
+          <p class="text-slate-600 text-sm leading-relaxed">"I already booked this stay" is ticked already. Enter the price you paid per night, with taxes and fees, and the last day you can cancel for free. Then your email.</p>
         </li>
         <li class="bg-stone-50 border border-stone-200 rounded-xl p-6">
           <span class="inline-grid w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 place-items-center font-extrabold mb-3">3</span>
@@ -189,6 +199,25 @@
   </section>
 
   </main>
+
+  <script>
+  (function () {
+    var form = document.getElementById('watch'), a = document.getElementById('wb-in'), b = document.getElementById('wb-out'), sent = false, ours = false;
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function next(s) { var d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + 1); return iso(d); }
+    var today = iso(new Date());
+    a.min = today; b.min = next(today);
+    a.addEventListener('change', function () { if (!a.value || a.value < today) return; b.min = next(a.value); if (b.value && b.value < b.min) b.value = b.min; });
+    // The same anonymous daily total as the button at the end of this page (app.js, data-wmb="page"): once per opening, never from a tab of ours, never the hotel.
+    form.addEventListener('submit', function (e) {
+      try { ours = sessionStorage.getItem('ub_ours') === '1'; } catch (x) { ours = false; }
+      if (sent || ours || navigator.webdriver || e.isTrusted === false) return;
+      sent = true;
+      var url = 'https://underbook-backend.underbook.workers.dev/event', body = JSON.stringify({ ev: 'wmb_click' });
+      try { if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* counting never blocks the page */ }
+    });
+  })();
+  </script>
 
   <!-- ───────── FOOTER ───────── -->
   <footer class="px-4 sm:px-6 py-10 border-t border-stone-200">

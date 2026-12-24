@@ -49,6 +49,16 @@
     // "Shall we write to you when it does?" below the line starts with this hotel and its town; what the owner typed there stays.
     var f = document.querySelector('[data-ub-ask="for-hotels-box"] input[aria-label^="Hotel"]');
     if (f && (!f.value || f.value === filled)) { f.value = one(now.h, 100); filled = f.value; }
+    address();
+  }
+  // The page's address follows the box, so the owner of the hotel, a partner or a client can be sent it: it opens on this hotel's box, for this stay (fromLink()).
+  // A letter's code does not travel along; our own mark does.
+  function address() {
+    try {
+      var q = new URLSearchParams(), d = frame.contentDocument; q.set('hotel', one($('bm-hotel').value, 120)); if (now.b) q.set('book', now.b);
+      q.set('in', d.getElementById('in').value); q.set('out', d.getElementById('out-day').value); if (/[?&]ubask=test\b/.test(location.search)) q.set('ubask', 'test');
+      history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/%2C/g, ','));
+    } catch (x) { /* it stays as it was */ }
   }
 
   // What the owner has just seen, in one or two sentences, and what to do about it.
@@ -135,6 +145,7 @@
       b.textContent = ok ? 'Copied' : 'Press Ctrl or \u2318 and C'; setTimeout(function () { b.textContent = w; }, 4000); tell(c[2]);
     });
   });
+  [].forEach.call(document.querySelectorAll('a[href$="/underbook-price-box.zip"]'), function (a) { a.addEventListener('click', function () { tell('plugin'); }); });
   var P = new URLSearchParams(location.search), hq = one(P.get('hotel'), 120), bq = one(P.get('book'), 600);
   if (hq) $('bm-hotel').value = hq;
   if (bq && page(bq)) $('bm-book').value = bq;

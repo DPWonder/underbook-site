@@ -156,6 +156,8 @@
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Si en unos minutos no está en tu bandeja de entrada, busca en la carpeta de spam o correo no deseado e indica que no es spam, para que también te llegue la alerta de precio.",
   "Your earlier confirmation came from alerts@underbook.co.": "Tu confirmación anterior llegó de alerts@underbook.co.",
   "If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Si no la encuentras, busca en la carpeta de spam o correo no deseado e indica que no es spam, para que también te llegue la alerta de precio.",
+  "One more step: in our own tests, {mail} put this email into the spam or junk folder. Look there now and mark it as not spam, so the price alert reaches you too.": "Un paso más: en nuestras propias pruebas, {mail} puso este correo en la carpeta de spam o correo no deseado. Búscalo ahí ahora e indica que no es spam, para que también te llegue la alerta de precio.",
+  "Open {mail}": "Abrir {mail}",
   "Already watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Ya estamos haciendo el seguimiento: {where}. Escribiremos a {email} si, en dos consultas diarias seguidas, el precio habitual está al menos un 5% más bajo.",
   "Your earlier confirmation still applies.": "Tu confirmación anterior sigue siendo válida.",
   "Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Seguimiento activado: {where}. Escribiremos a {email} si, en dos consultas diarias seguidas, el precio habitual está al menos un 5% más bajo.",

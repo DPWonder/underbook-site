@@ -156,6 +156,8 @@
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Nếu sau vài phút bạn chưa thấy trong hộp thư đến, hãy xem thư mục spam hoặc thư rác và đánh dấu là không phải spam, để bạn cũng nhận được cảnh báo giá.",
   "Your earlier confirmation came from alerts@underbook.co.": "Email xác nhận trước đó của bạn được gửi từ alerts@underbook.co.",
   "If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Nếu bạn không tìm thấy, hãy xem thư mục spam hoặc thư rác và đánh dấu là không phải spam, để bạn cũng nhận được cảnh báo giá.",
+  "One more step: in our own tests, {mail} put this email into the spam or junk folder. Look there now and mark it as not spam, so the price alert reaches you too.": "Thêm một bước nữa: trong các thử nghiệm của chúng tôi, {mail} đã đưa email này vào thư mục spam hoặc thư rác. Hãy xem ở đó ngay bây giờ và đánh dấu là không phải spam, để bạn cũng nhận được cảnh báo giá.",
+  "Open {mail}": "Mở {mail}",
   "Already watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Kỳ lưu trú này đã được theo dõi từ trước: {where}. Chúng tôi sẽ gửi email đến {email} nếu giá thị trường thấp hơn ít nhất 5% trong hai lần kiểm tra hằng ngày liên tiếp.",
   "Your earlier confirmation still applies.": "Xác nhận trước đó của bạn vẫn có hiệu lực.",
   "Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Đang theo dõi: {where}. Chúng tôi sẽ gửi email đến {email} nếu giá thị trường thấp hơn ít nhất 5% trong hai lần kiểm tra hằng ngày liên tiếp.",

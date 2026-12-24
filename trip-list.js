@@ -831,6 +831,14 @@
   $('tl-adults').addEventListener('change', function () { S.adults = Math.min(6, Math.max(1, parseInt(this.value, 10) || 2)); S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-cur').addEventListener('change', function () { S.cur = this.value; S.rows.forEach(function (r) { r.s = ''; r.a = null; r.was = null; }); save(); drawAll(); });
   $('tl-copy').addEventListener('click', function () { copy(listText(), 'Copied, with the prices and the day they were checked.'); });
+  // The confirmation goes into spam or junk at these four (the checker page holds the same table and says why; engine/trip-list-e2e.mjs compares them).
+  var MAILS = [[/@(outlook|hotmail|live|msn)\.[a-z.]+$/i, 'Outlook', 'Junk Email', 'https://outlook.live.com/mail/0/junkemail'], [/@(yahoo\.(?!co\.jp$)[a-z.]+|ymail\.com|rocketmail\.com)$/i, 'Yahoo Mail', 'Spam', 'https://mail.yahoo.com/d/folders/6'], [/@(aol\.[a-z.]+|aim\.com)$/i, 'AOL Mail', 'Spam', 'https://mail.aol.com/d/folders/6'], [/@(icloud|me|mac)\.com$/i, 'iCloud Mail', 'Junk', 'https://www.icloud.com/mail/']];
+  function junkStep(email) {
+    var m = MAILS.filter(function (x) { return x[0].test(email); })[0]; if (!m) return ' If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam.';
+    count('web_junk_shown');
+    return '<span id="tl-junk" class="tl-junk"><strong>One more step:</strong> in our own tests, ' + m[1] + ' put this email into its ' + m[2] + ' folder. Look there now and mark it as not ' + (m[2] === 'Spam' ? 'spam' : 'junk') + ', so the price alert reaches you too. <a id="tl-junkgo" class="ub-desk-only" href="' + m[3] + '" target="_blank" rel="noopener noreferrer">Open ' + m[1] + '</a></span>';
+  }
+  $('tl-watchsaid').addEventListener('click', function (e) { if (e.target.id === 'tl-junkgo') count('web_junk_open'); });
   $('tl-watch').addEventListener('submit', async function (e) {
     e.preventDefault();
     var mine = human(e), field = $('tl-email'), btn = $('tl-watchgo'), said = $('tl-watchsaid'), email = field.value.trim(), R = watchable(), a = null, ok = false;
@@ -844,7 +852,7 @@
     watchSet = listKey(R); if (mine && a.added) count('list_watch_set');
     $('tl-watchrow').hidden = true;
     said.innerHTML = '<strong>' + (a.already ? 'You already watch these hotels.' : a.added ? 'Watching ' + a.n + ' hotels.' : 'Your list is full.') + '</strong> ' + (a.left ? a.left + ' did not fit: one address can watch 30 hotels. ' : '') + (a.already ? '' : 'We write to ' + esc(email) + ' when one of them gets cheaper, at most once a day. ') +
-      (a.confirmationSent ? 'A confirmation is on its way from alerts@underbook.co. If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam.' : 'Your confirmation came from alerts@underbook.co: every email from there has a link that stops the watch.');
+      (a.confirmationSent ? 'A confirmation is on its way from alerts@underbook.co.' + junkStep(email) : 'Your confirmation came from alerts@underbook.co: every email from there has a link that stops the watch.');
     said.setAttribute('tabindex', '-1'); try { said.focus({ preventScroll: true }); } catch (x) { /* the words stand there */ }
   });
   if (canSend) $('tl-link').textContent = 'Send this list';

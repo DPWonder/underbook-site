@@ -1676,6 +1676,7 @@
     // Anonymous daily totals: the box shown with a result, started (the field focused), submitted. No id, no cookie,
     // never the email (see /privacy); the worker counts crawler user agents apart.
     function wev(name) {
+      try { if (sessionStorage.getItem('ub_ours') === '1') return; } catch (x) { /* storage blocked: a visitor like any other */ }  // our own looks (app.js UB_OURS) are never counted
       var body = JSON.stringify({ ev: name });
       try { if (navigator.sendBeacon && navigator.sendBeacon(API + '/event', body)) return; } catch (x) { /* fall through */ }
       try { fetch(API + '/event', { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
@@ -1832,11 +1833,24 @@
     // read it in the inbox at Gmail but in spam or junk at Outlook.com, Yahoo, AOL and iCloud. A new watch: the worker sends
     // a confirmation now. Already watching (a.already, also an updated booking watch): the worker sends none
     // (confirmationSent: false), so the line points to the earlier one instead of promising another.
-    function spamHint(already) {
-      return '<span id="watchSpam" class="block mt-1">' + (already
-        ? T('Your earlier confirmation came from alerts@underbook.co.') + SEP + T('If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.')
-        : T('A confirmation is on its way from alerts@underbook.co.') + SEP + T('If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.')) + '</span>';
+    // 2026-12-24: at four mail services that email went into spam or junk in each of three tests (placement_2026-11-14, -17, -21), and
+    // 8 of the 11 alerts running this day belong to mailboxes outside Gmail. There the page no longer says "if": it names the service and
+    // its folder, and on a computer it opens the mailbox. One press on "not junk" sends every later email from us to the inbox (Apple
+    // says so in support.apple.com/en-us/102376). Yahoo Japan is another company, never tested. trip_list_app.js holds the same table.
+    var MAILS = [[/@(outlook|hotmail|live|msn)\.[a-z.]+$/i, 'Outlook', 'Junk Email', 'https://outlook.live.com/mail/0/junkemail'], [/@(yahoo\.(?!co\.jp$)[a-z.]+|ymail\.com|rocketmail\.com)$/i, 'Yahoo Mail', 'Spam', 'https://mail.yahoo.com/d/folders/6'], [/@(aol\.[a-z.]+|aim\.com)$/i, 'AOL Mail', 'Spam', 'https://mail.aol.com/d/folders/6'], [/@(icloud|me|mac)\.com$/i, 'iCloud Mail', 'Junk', 'https://www.icloud.com/mail/']];
+    function mailOf(email) { for (var i = 0; i < MAILS.length; i++) if (MAILS[i][0].test(email)) return MAILS[i]; return null; }
+    function spamHint(already, email) {
+      var m = mailOf(email), first = already ? T('Your earlier confirmation came from alerts@underbook.co.') : T('A confirmation is on its way from alerts@underbook.co.');
+      if (!m) return '<span id="watchSpam" class="block mt-1">' + first + SEP + (already
+        ? T('If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.')
+        : T('If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.')) + '</span>';
+      wev('web_junk_shown');
+      return '<span id="watchSpam" class="block mt-1">' + first + '</span><span id="watchJunk" class="block mt-2 px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 text-ink">' +
+        (L10N ? T('One more step: in our own tests, {mail} put this email into the spam or junk folder. Look there now and mark it as not spam, so the price alert reaches you too.', { mail: m[1] })
+          : '<strong>One more step:</strong> in our own tests, ' + m[1] + ' put this email into its ' + m[2] + ' folder. Look there now and mark it as not ' + (m[2] === 'Spam' ? 'spam' : 'junk') + ', so the price alert reaches you too.') +
+        ' <a id="watchJunkGo" href="' + m[3] + '" target="_blank" rel="noopener noreferrer" class="ub-desk-only inline-block mt-1 font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-amber-300 bg-white hover:border-ink">' + T('Open {mail}', { mail: m[1] }) + '</a></span>';
     }
+    $('watchMsg').addEventListener('click', function (e) { if (e.target.id === 'watchJunkGo') wev('web_junk_open'); });
     $('watch').addEventListener('submit', async function (e) {
       e.preventDefault();
       var email = $('email').value.trim();
@@ -1890,7 +1904,7 @@
         $('bookedJump').classList.add('hidden');
         var where = esc(st.hotel) + ', ' + esc(stayText(st));
         if (all) {
-          $('watchMsg').innerHTML = '<span class="font-semibold text-emerald-700">' + (a.already ? 'You already watch these ' + unit + 's. ' : a.added ? 'Watching ' + a.n + ' ' + unit + 's. ' : 'Your list is full. ') + (a.left ? a.left + ' did not fit: one address can watch 30 ' + unit + 's. ' : '') + 'We will email ' + esc(email) + ' when any of them is at least 5% lower on two checks in a row, at most once a day.</span>' + spamHint(!a.confirmationSent);
+          $('watchMsg').innerHTML = '<span class="font-semibold text-emerald-700">' + (a.already ? 'You already watch these ' + unit + 's. ' : a.added ? 'Watching ' + a.n + ' ' + unit + 's. ' : 'Your list is full. ') + (a.left ? a.left + ' did not fit: one address can watch 30 ' + unit + 's. ' : '') + 'We will email ' + esc(email) + ' when any of them is at least 5% lower on two checks in a row, at most once a day.</span>' + spamHint(!a.confirmationSent, email);
           keepFocus($('watchMsg'));
           return;
         }
@@ -1905,7 +1919,7 @@
             // 2026-12-15 (fifth outside read): the floor too, as the rule above the form and the worker's emails say it; without
             // it, a booking under 20 times the floor (100 dollars a night) was promised an email at a 5% drop the worker does not send.
             : T('Watching your booking at {where}. We will email {email} if a listed rate is at least 5% lower than the {paid} a night you paid (and at least {floor} a night lower) on two daily checks in a row, until {until}.', bv) +
-              (a.upgraded ? SEP + T('This replaces the price-drop watch you had on this stay.') : '')) + '</span>' + spamHint(a.already);
+              (a.upgraded ? SEP + T('This replaces the price-drop watch you had on this stay.') : '')) + '</span>' + spamHint(a.already, email);
           keepFocus($('watchMsg'));
           if (isBooked) bookedMore();
           return;
@@ -1915,7 +1929,7 @@
         var wv2 = { where: where, email: esc(email) };
         $('watchMsg').innerHTML = '<span class="font-semibold text-emerald-700">' + (a.already
           ? T('Already watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.', wv2) + SEP + T('Your earlier confirmation still applies.')
-          : T('Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.', wv2)) + '</span>' + spamHint(a.already);
+          : T('Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.', wv2)) + '</span>' + spamHint(a.already, email);
         keepFocus($('watchMsg'));
       } catch (err) { $('watchBtn').disabled = false; $('watchMsg').textContent = 'Could not set the watch. Try again.'; keepFocus($('watchBtn')); }
     });

@@ -156,6 +156,8 @@
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "如果几分钟后收件箱里还没有，请查看垃圾邮件文件夹，并将它标记为“非垃圾邮件”，这样价格提醒也能送达您。",
   "Your earlier confirmation came from alerts@underbook.co.": "您之前收到的确认邮件来自 alerts@underbook.co。",
   "If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "如果找不到，请查看垃圾邮件文件夹，并将它标记为“非垃圾邮件”，这样价格提醒也能送达您。",
+  "One more step: in our own tests, {mail} put this email into the spam or junk folder. Look there now and mark it as not spam, so the price alert reaches you too.": "还差一步：在我们自己的测试中，{mail} 把这封邮件放进了垃圾邮件文件夹。请现在去那里查看，并将它标记为“非垃圾邮件”，这样价格提醒也能送达您。",
+  "Open {mail}": "打开 {mail}",
   "Already watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "已在追踪：{where}。如果连续两次每日检查都显示通行价格下降了至少5%，我们会发邮件到 {email}。",
   "Your earlier confirmation still applies.": "您之前收到的确认仍然有效。",
   "Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "正在追踪：{where}。如果连续两次每日检查都显示通行价格下降了至少5%，我们会发邮件到 {email}。",

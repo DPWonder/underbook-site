@@ -156,6 +156,8 @@
   "If it is not in your inbox in a few minutes, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Jika dalam beberapa menit email itu belum ada di kotak masuk Anda, periksa folder spam atau sampah dan tandai sebagai bukan spam, agar notifikasi harga juga sampai kepada Anda.",
   "Your earlier confirmation came from alerts@underbook.co.": "Konfirmasi sebelumnya dikirim dari alerts@underbook.co.",
   "If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.": "Jika Anda tidak menemukannya, periksa folder spam atau sampah dan tandai sebagai bukan spam, agar notifikasi harga juga sampai kepada Anda.",
+  "One more step: in our own tests, {mail} put this email into the spam or junk folder. Look there now and mark it as not spam, so the price alert reaches you too.": "Satu langkah lagi: dalam pengujian kami sendiri, {mail} memasukkan email ini ke folder spam atau sampah. Periksa folder itu sekarang dan tandai sebagai bukan spam, agar notifikasi harga juga sampai kepada Anda.",
+  "Open {mail}": "Buka {mail}",
   "Already watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Sudah dipantau: {where}. Kami akan mengirim email ke {email} jika harga pasaran setidaknya 5% lebih rendah dalam dua pemeriksaan harian berturut-turut.",
   "Your earlier confirmation still applies.": "Konfirmasi sebelumnya tetap berlaku.",
   "Watching {where}. We will email {email} if the going rate is at least 5% lower on two daily checks in a row.": "Sedang dipantau: {where}. Kami akan mengirim email ke {email} jika harga pasaran setidaknya 5% lebih rendah dalam dua pemeriksaan harian berturut-turut.",

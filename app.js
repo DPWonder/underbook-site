@@ -1221,7 +1221,9 @@ if (ubPhoneEls.length) {
     // Every other phone (2026-12-23): its one ask. data-ub-android is the mark by which the checker and the guide pages' box
     // (phoneShown) draw the card directly under the answer, where the App Store card stands on an iPhone.
     if (place !== 'get' && !ubMacSafari) {
-      const addon = (ubFxAndroid && ubEnglishPage) || ubEdgePhonePage;
+      // 2026-12-24: not on the homepage. There the add-on already has the step right under the form (data-ub-phone-next, below), and
+      // Firefox and Edge on Android showed the same hint twice within one screen: this card asks the other question instead.
+      const addon = place !== 'home' && ((ubFxAndroid && ubEnglishPage) || ubEdgePhonePage);
       el.innerHTML = addon ? (ubEdgePhonePage ? edgeAsk(place) : addonAsk(place)) : bookedAsk(place);
       if (place === 'result') el.setAttribute('data-ub-android', '1');
       el.setAttribute('data-ub-ready', '1');

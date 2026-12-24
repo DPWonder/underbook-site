@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} tidak menyebutkan harga ini untuk kamar yang mana.",
   "Prices are close: no site is 5% or more below the going rate.": "Harga-harganya berdekatan: tidak ada situs dengan harga 5% atau lebih di bawah harga pasaran.",
   "No site is cheaper than the going rate.": "Tidak ada situs dengan harga di bawah harga pasaran.",
+  "{site} lists the lowest price here: {price} a night.": "{site} mencantumkan harga terendah di sini: {price} per malam.",
+  "{site} lists {price} a night.": "Di {site}: {price} per malam.",
   "The lowest listed price is about {price} a night.": "Harga terendah yang tercantum sekitar {price} per malam.",
   "The lowest listed price is about {price} a night, all in.": "Harga terendah yang tercantum sekitar {price} per malam, termasuk pajak dan biaya.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "Ini adalah harga yang dicantumkan situs untuk pengunjung {in_country}, ditampilkan dalam {cur}. Google Hotels, sumber harga kami, menentukan negara yang dipakai untuk setiap pencarian; kami meminta harga untuk pengunjung {in_home}, sesuai pengaturan browser Anda. Situs mungkin menampilkan harga yang berbeda kepada Anda.",

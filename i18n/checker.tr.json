@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} bu fiyatın hangi oda için olduğunu belirtmiyor.",
   "Prices are close: no site is 5% or more below the going rate.": "Fiyatlar birbirine yakın: hiçbir site piyasa fiyatının %5 veya daha fazla altında değil.",
   "No site is cheaper than the going rate.": "Hiçbir sitenin fiyatı piyasa fiyatından düşük değil.",
+  "{site} lists the lowest price here: {price} a night.": "Buradaki en düşük fiyat {site} sitesinde: gecelik {price}.",
+  "{site} lists {price} a night.": "{site} sitesinde gecelik {price}.",
   "The lowest listed price is about {price} a night.": "Listelenen en düşük fiyat gecelik yaklaşık {price}.",
   "The lowest listed price is about {price} a night, all in.": "Listelenen en düşük fiyat gecelik yaklaşık {price}, vergiler ve ücretler dahil.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "Bunlar, sitelerin {in_country} bulunan bir ziyaretçi için listelediği fiyatlardır ve {cur} cinsinden gösterilir. Fiyatlarımızın geldiği Google Hotels, her aramanın hangi ülke için fiyatlandırılacağına kendisi karar verir; biz tarayıcı ayarlarınıza göre {in_home} bulunan bir ziyaretçi için fiyat istedik. Bir site size farklı bir fiyat gösterebilir.",

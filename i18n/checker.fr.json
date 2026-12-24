@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} n'indique pas à quelle chambre correspond ce prix.",
   "Prices are close: no site is 5% or more below the going rate.": "Les prix sont proches\u00a0: aucun site ne propose de prix 5\u00a0% ou plus en dessous du prix courant.",
   "No site is cheaper than the going rate.": "Aucun site ne propose de prix inférieur au prix courant.",
+  "{site} lists the lowest price here: {price} a night.": "{site} affiche ici le prix le plus bas : {price} par nuit.",
+  "{site} lists {price} a night.": "Sur {site}, c'est {price} par nuit.",
   "The lowest listed price is about {price} a night.": "Le prix affiché le plus bas est d'environ {price} par nuit.",
   "The lowest listed price is about {price} a night, all in.": "Le prix affiché le plus bas est d'environ {price} par nuit, taxes et frais compris.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "Ce sont les prix que les sites affichent pour un visiteur {in_country}, en {cur}. Google Hotels, d'où viennent nos prix, choisit pour quel pays chaque recherche est calculée\u00a0; nous avons demandé les prix pour un visiteur {in_home}, d'après les réglages de votre navigateur. Un site peut vous afficher un autre prix.",

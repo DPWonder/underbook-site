@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} 未说明此价格对应哪个房型。",
   "Prices are close: no site is 5% or more below the going rate.": "价格接近：没有网站的价格比通行价格低5%或以上。",
   "No site is cheaper than the going rate.": "没有网站的价格低于通行价格。",
+  "{site} lists the lowest price here: {price} a night.": "这里价格最低的是 {site}：每晚 {price}。",
+  "{site} lists {price} a night.": "{site} 上的价格是每晚 {price}。",
   "The lowest listed price is about {price} a night.": "列出的最低价格约为每晚 {price}。",
   "The lowest listed price is about {price} a night, all in.": "列出的最低价格约为每晚 {price}，含税费。",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "这些是各网站向{in_country}访客列出的价格，以 {cur} 显示。Google Hotels（我们的价格来源）会为每次搜索决定按哪个国家计价；我们按您的浏览器设置请求的是面向{in_home}访客的价格。网站向您显示的价格可能不同。",

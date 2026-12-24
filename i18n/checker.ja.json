@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site}は、この価格がどの部屋のものかを示していません。",
   "Prices are close: no site is 5% or more below the going rate.": "各サイトの価格は近い水準です：相場より5%以上低い価格を掲載しているサイトはありません。",
   "No site is cheaper than the going rate.": "相場より低い価格を掲載しているサイトはありません。",
+  "{site} lists the lowest price here: {price} a night.": "この中で最も低い価格は、{site}の1泊あたり{price}です。",
+  "{site} lists {price} a night.": "{site}では1泊あたり{price}です。",
   "The lowest listed price is about {price} a night.": "掲載されている最も低い価格は、1泊あたり約{price}です。",
   "The lowest listed price is about {price} a night, all in.": "掲載されている最も低い価格は、税金・手数料込みで1泊あたり約{price}です。",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "これらは、各サイトが{in_country}からの訪問者向けに掲載している価格で、{cur}で表示しています。料金の取得元であるGoogle Hotelsは、検索ごとにどの国向けの価格にするかを決めています。私たちはブラウザの設定に合わせて、{in_home}からの訪問者向けの価格を依頼しました。サイトでは、別の価格が表示される場合があります。",

@@ -400,6 +400,17 @@
         h = save ? T('Prices are close: no site is 5% or more below the going rate.') : T('No site is cheaper than the going rate.');
         var lv = { price: fmt(cheapAll != null ? cheapAll : base, cur) };
         sub = '<p class="text-sm text-slate-600 mt-2">' + (a.feesUnverified ? T('The lowest listed price is about {price} a night.', lv) : T('The lowest listed price is about {price} a night, all in.', lv)) + '</p>';
+        var dear = a.feesUnverified || !lowRow || lowRow.country || price(lowRow) == null ? null : ['booking.com', 'expedia', 'hotels.com', 'agoda', 'priceline', 'trip.com'].map(function (n) {
+          return shown.filter(function (s) {
+            return !s.country && s.source !== lowRow.source && String(s.source).toLowerCase().indexOf(n) === 0 && (s.allIn != null) === (lowRow.allIn != null) && price(s) >= price(lowRow) * 1.05;
+          })[0];
+        }).filter(Boolean)[0];
+        if (dear) {
+          h = T('{site} lists the lowest price here: {price} a night.', { site: esc(lowRow.source), price: fmt(price(lowRow), cur) });
+          sub = '<p class="text-sm text-slate-600 mt-2">' + T('{site} lists {price} a night.', { site: esc(dear.source), price: fmt(price(dear), cur) }) + '</p><p class="text-sm text-slate-600 mt-1">' +
+            (lowRow.rooms && lowRow.rooms.length ? T('{site}&#39;s price is for: <strong>{room}</strong>.', { site: esc(lowRow.source), room: esc(lowRow.rooms[0]) })
+              : T('{site} does not say which room this price is for.', { site: esc(lowRow.source) })) + '</p>';
+        }
       }
       var homeCc = gl.toUpperCase();
       var askedCc = /^[A-Za-z]{2}$/.test(a.searchedMarket || '') ? String(a.searchedMarket).toUpperCase() : '';
@@ -419,7 +430,7 @@
       }
       var awayLow = shown.filter(function (s) { return s.country && price(s) != null && cheapAll != null && price(s) < cheapAll; })[0];
       if (awayLow) {
-        if (verdict === 'PARITY') h = T('No site priced for you is 5% or more below the going rate.');
+        if (verdict === 'PARITY' && !dear) h = T('No site priced for you is 5% or more below the going rate.');
         sub += '<p id="ub-away" class="text-sm text-amber-800 mt-2">' + T('{site} lists {price} a night on another country&#39;s site, priced for travelers in {country}. It may not be your price, so it is not counted here.',
           { site: esc(awayLow.source), price: fmt(price(awayLow), cur), country: esc(countryName(awayLow.country)), in_country: L10N ? esc(L10N.inCountry(awayLow.country)) : '' }) + '</p>';
       }
@@ -838,7 +849,7 @@
   var full = function () {
     var a = document.getElementById('ub-page-full');
     if (!a || !stay) return;
-    a.setAttribute('href', '/hotel-price-checker?' + new URLSearchParams({ hotel: stay.hotel, in: stay.checkIn, out: stay.checkOut, adults: String(stay.adults), cur: stay.currency }).toString());
+    a.setAttribute('href', '/hotel-price-checker?' + new URLSearchParams({ hotel: stay.hotel, in: stay.checkIn, out: stay.checkOut, adults: String(stay.adults), cur: stay.currency, alert: '1' }).toString());
   };
   var drawPlain = render, otherPlain = renderOther;
   render = function (a, cur) { drawPlain(a, cur); full(); };

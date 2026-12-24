@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site}에서는 이 가격이 어떤 객실의 가격인지 밝히지 않습니다.",
   "Prices are close: no site is 5% or more below the going rate.": "가격이 비슷합니다. 일반 시세보다 5% 이상 낮은 사이트가 없습니다.",
   "No site is cheaper than the going rate.": "일반 시세보다 낮은 가격을 올린 사이트가 없습니다.",
+  "{site} lists the lowest price here: {price} a night.": "여기서 가장 낮은 가격은 {site}의 박당 {price}입니다.",
+  "{site} lists {price} a night.": "{site}에서는 박당 {price}입니다.",
   "The lowest listed price is about {price} a night.": "게시된 가장 낮은 가격은 박당 약 {price}입니다.",
   "The lowest listed price is about {price} a night, all in.": "게시된 가장 낮은 가격은 세금 및 수수료 포함 박당 약 {price}입니다.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "이 가격은 사이트들이 {in_country} 방문자에게 게시하는 가격이며, {cur} 기준으로 표시됩니다. 저희 가격 출처인 Google Hotels는 검색마다 어느 국가 기준으로 가격을 매길지 직접 정합니다. 저희는 브라우저 설정에 따라 {in_home} 방문자 기준 가격을 요청했습니다. 사이트에서 직접 보시는 가격은 다를 수 있습니다.",

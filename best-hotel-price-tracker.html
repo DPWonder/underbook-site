@@ -152,7 +152,7 @@
       Here's the part the "top 10 trackers" lists skip: <strong class="text-ink">no tracker makes a hotel cheaper</strong>. It just surfaces the drop so you can rebook, and that only pays off if you booked a refundable rate to begin with. This is an honest look at the real options and what actually separates a useful one from a gimmick.
     </p>
     <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-      <a href="/hotel-price-checker" class="bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition w-full sm:w-auto text-center">
+      <a href="/hotel-price-checker?alert=1" class="bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition w-full sm:w-auto text-center">
         Watch a hotel price, free, no install
       </a>
       <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=hero_link" class="ub-install text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">or compare live prices with the Chrome extension →</a>
@@ -253,7 +253,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=de1f4dfb0e';
+        s.src = '/check-inline.js?v=df210f1010';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -524,7 +524,7 @@
       Once you've picked a hotel, <strong class="text-ink">watch its price by email</strong>, no install needed. Type the hotel and your dates into the free checker, then add your email: Underbook rechecks the going rate for those dates once a day, across the booking sites, and emails you when it drops at least 5% on two daily checks in a row, so you can rebook a refundable rate at the lower number. The watch follows the typical nightly rate for your hotel and dates (before taxes where the sites report it), not one specific room, so check the room and the all-in total before you rebook.
     </p>
     <div class="flex flex-col sm:flex-row gap-3 items-center justify-center">
-      <a href="/hotel-price-checker" class="inline-block bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition">
+      <a href="/hotel-price-checker?alert=1" class="inline-block bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition">
         Watch a hotel price, free
       </a>
       <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=article_link" class="ub-install inline-block text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">or add the extension to compare live →</a>
@@ -607,7 +607,7 @@
     <div class="max-w-2xl mx-auto">
       <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">Stop refreshing the booking page.</h2>
       <p class="text-lg text-stone-300 mb-10">Underbook checks your hotel's going rate for your dates once a day and emails you if it is at least 5% lower on two daily checks in a row, so a refundable booking can catch the lower rate. Free, and you always book where you choose.</p>
-      <a href="/hotel-price-checker" class="inline-block bg-accent text-ink font-bold px-8 py-4 rounded-lg hover:bg-accent/90 transition">
+      <a href="/hotel-price-checker?alert=1" class="inline-block bg-accent text-ink font-bold px-8 py-4 rounded-lg hover:bg-accent/90 transition">
         Watch a hotel price, free
       </a>
       <p class="text-xs text-stone-400 mt-6">or <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=footer_link" class="ub-install underline hover:text-white">add the Chrome extension to compare live →</a></p>

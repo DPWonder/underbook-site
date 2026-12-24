@@ -1047,6 +1047,20 @@
         h = save ? T('Prices are close: no site is 5% or more below the going rate.') : T('No site is cheaper than the going rate.');
         var lv = { price: fmt(cheapAll != null ? cheapAll : base, cur) };
         sub = '<p class="text-sm text-slate-600 mt-2">' + (a.feesUnverified ? T('The lowest listed price is about {price} a night.', lv) : T('The lowest listed price is about {price} a night, all in.', lv)) + '</p>';
+        // 2026-12-24 (nine strangers walked this page): with Expedia open at $86 a night a person read "no site is cheaper" over a list with
+        // Agoda at $71, because Agoda's price was the going rate too. When a site most people know is 5% or more above the lowest row, the
+        // two prices are the answer.
+        var dear = a.feesUnverified || !lowRow || lowRow.country || price(lowRow) == null ? null : ['booking.com', 'expedia', 'hotels.com', 'agoda', 'priceline', 'trip.com'].map(function (n) {
+          return shown.filter(function (s) {
+            return !s.country && s.source !== lowRow.source && String(s.source).toLowerCase().indexOf(n) === 0 && (s.allIn != null) === (lowRow.allIn != null) && price(s) >= price(lowRow) * 1.05;
+          })[0];
+        }).filter(Boolean)[0];
+        if (dear) {
+          h = T('{site} lists the lowest price here: {price} a night.', { site: esc(lowRow.source), price: fmt(price(lowRow), cur) });
+          sub = '<p class="text-sm text-slate-600 mt-2">' + T('{site} lists {price} a night.', { site: esc(dear.source), price: fmt(price(dear), cur) }) + '</p><p class="text-sm text-slate-600 mt-1">' +
+            (lowRow.rooms && lowRow.rooms.length ? T('{site}&#39;s price is for: <strong>{room}</strong>.', { site: esc(lowRow.source), room: esc(lowRow.rooms[0]) })
+              : T('{site} does not say which room this price is for.', { site: esc(lowRow.source) })) + '</p>';
+        }
       }
       // Whose prices these are (2026-10-02, docs/INTERNATIONAL_2026-10-02.md): outside the US, the worker names the country
       // Google priced the answer for when it is not this browser's (pointOfSale). Every German and Indian check read on
@@ -1080,7 +1094,7 @@
       // A lower price on another country's site (2026-10-01): named, and said why it is not the deal.
       var awayLow = shown.filter(function (s) { return s.country && price(s) != null && cheapAll != null && price(s) < cheapAll; })[0];
       if (awayLow) {
-        if (verdict === 'PARITY') h = T('No site priced for you is 5% or more below the going rate.');
+        if (verdict === 'PARITY' && !dear) h = T('No site priced for you is 5% or more below the going rate.');
         sub += '<p id="ub-away" class="text-sm text-amber-800 mt-2">' + T('{site} lists {price} a night on another country&#39;s site, priced for travelers in {country}. It may not be your price, so it is not counted here.',
           { site: esc(awayLow.source), price: fmt(price(awayLow), cur), country: esc(countryName(awayLow.country)), in_country: L10N ? esc(L10N.inCountry(awayLow.country)) : '' }) + '</p>';
       }
@@ -1840,6 +1854,7 @@
     var MAILS = [[/@(outlook|hotmail|live|msn)\.[a-z.]+$/i, 'Outlook', 'Junk Email', 'https://outlook.live.com/mail/0/junkemail'], [/@(yahoo\.(?!co\.jp$)[a-z.]+|ymail\.com|rocketmail\.com)$/i, 'Yahoo Mail', 'Spam', 'https://mail.yahoo.com/d/folders/6'], [/@(aol\.[a-z.]+|aim\.com)$/i, 'AOL Mail', 'Spam', 'https://mail.aol.com/d/folders/6'], [/@(icloud|me|mac)\.com$/i, 'iCloud Mail', 'Junk', 'https://www.icloud.com/mail/']];
     function mailOf(email) { for (var i = 0; i < MAILS.length; i++) if (MAILS[i][0].test(email)) return MAILS[i]; return null; }
     function spamHint(already, email) {
+      alertSet = stayKey(); if ($('notYet')) $('notYet').remove(); // an alert is set
       var m = mailOf(email), first = already ? T('Your earlier confirmation came from alerts@underbook.co.') : T('A confirmation is on its way from alerts@underbook.co.');
       if (!m) return '<span id="watchSpam" class="block mt-1">' + first + SEP + (already
         ? T('If you cannot find it, look in your spam or junk folder and mark it as not spam, so the price alert reaches you too.')
@@ -1943,7 +1958,7 @@
     // matched to the answer by site name and the all-in figure shown. One line, once per result, says why the two can
     // differ. English pages, and a translated page only once its dictionary has the three sentences (none has yet).
     // Written apart from render(), which scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
-    var PRE = { main: '{all} a night with taxes and fees · {pre} before taxes', row: '{pre} before taxes', why: 'Some sites, Google Hotels among them, show the before-tax number first.',
+    var PRE = { main: '{site}: {all} a night with taxes and fees · {pre} before taxes', row: '{pre} before taxes', why: 'Some sites, Google Hotels among them, show the before-tax number first.',
       first: 'By that number {site} would come first here, at {pre}. With taxes and fees it is {all}.' };
     var preOn = !L10N || [PRE.main, PRE.row, PRE.why].every(function (k) { return T(k) !== k; });
     function preTax(a, cur) {
@@ -1961,7 +1976,7 @@
           var line = document.createElement('p');
           line.id = 'ub-pretax';
           line.className = 'text-sm text-slate-700 mt-2';
-          line.innerHTML = T(PRE.main, { all: '<strong>' + fmt(hit.allIn, cur) + '</strong>', pre: fmt(hit.beforeTax, cur) });
+          line.innerHTML = T(PRE.main, { site: esc(hit.source), all: '<strong>' + fmt(hit.allIn, cur) + '</strong>', pre: fmt(hit.beforeTax, cur) }); // named since 2026-12-24: it stood under another site's price
           var why = document.createElement('p');
           why.id = 'ub-pretax-why';
           why.className = 'text-xs text-stone-500 mt-1';
@@ -2081,7 +2096,7 @@
     // the booking's box stood under the whole site list. Now the heading and the first sentence name the wish, the App Store
     // button of a phone steps aside, and the box follows the answer. The line above the form (#bookedTop) starts the same path
     // without a new page; a person's press counts web_booked_link, a watch set on it web_booked_set_page (bookedVia).
-    var bookedMode = false;
+    var bookedMode = false, alertMode = false, alertSet = '';
     // Three of the five people who set a booked alert here by 12/23 entered 2 to 4 bookings of one trip: the next one is one press away.
     // The email stays in its field; the hotel is emptied, the dates wait at the last ones.
     function bookedMore() {
@@ -2097,9 +2112,9 @@
     function bookedPlace() {
       var v = $('verdict'), w = $('watch');
       if ($('bookedMore')) $('bookedMore').remove(); // a new answer: its own box, its own next step
-      if (!bookedMode || !v || !w) return;
+      if (!(bookedMode || alertMode) || !v || !w) return;
       if (v.nextElementSibling !== w) v.parentNode.insertBefore(w, v.nextSibling);
-      $('bookedJump').classList.add('hidden');
+      if (bookedMode) $('bookedJump').classList.add('hidden');
     }
     function bookedStart() {
       if (L10N || bookedMode) return;
@@ -2121,16 +2136,40 @@
     }
     function paidPlace(first) {
       var box = $('paidAnswer'), v = $('verdict'), vs = $('paidVs'), h = v ? v.querySelector('h2') : null;
-      // Two figures for one stay ("$65 a night less" than paid, "$38 a night less" than the going rate): the second says what it compares with.
+      // Two figures for one stay ("$65 a night less" than paid, "$38 a night less" than the going rate): the second says what it compares with. Since
+      // 2026-12-24 also before a price is typed: a stranger read "$56 less" as less than they had paid.
       if (vs) vs.remove();
-      if (first && h && h.id !== 'ub-other') h.insertAdjacentHTML('beforebegin', '<p id="paidVs" translate="no" class="text-sm text-slate-600 mt-3">Compared with today&#39;s going rate, not with the price you paid:</p>');
+      if (bookedMode && h && h.id !== 'ub-other') h.insertAdjacentHTML('beforebegin', '<p id="paidVs" translate="no" class="text-sm text-slate-600 mt-3">Compared with today&#39;s going rate, not with the price you paid:</p>');
       if (first && v && v.parentNode) { v.parentNode.insertBefore(box, v); box.className = box.className.replace('mt-2 text-sm', 'mb-4 text-base'); }
       else if (box.previousElementSibling !== $('paidHint')) { $('paidHint').parentNode.insertBefore(box, $('paidHint').nextSibling); box.className = box.className.replace('mb-4 text-base', 'mt-2 text-sm'); }
     }
+    // 2026-12-24 (nine strangers): after "Watch my booking" the answer filled a phone's screen and nothing said that the booking is not
+    // watched yet; "$56 less" read as less than they paid. The same line for whoever pressed "set an alert". It goes when the alert is
+    // set (spamHint) and stays away for that stay.
+    function stayKey() { return watchStay ? JSON.stringify([watchStay.hotel, watchStay.checkIn, watchStay.checkOut, watchStay.adults]) : ''; }
+    function bookedAsk(typed) {
+      var v = $('verdict'), h = v ? v.querySelector('h2') : null;
+      if ($('notYet')) $('notYet').remove();
+      if (!(bookedMode || (alertMode && !L10N)) || !watchStay || !h || !v.parentNode || alertSet === stayKey()) return;
+      if (!bookedMode) typed = true; // only the email is missing
+      v.insertAdjacentHTML('beforebegin', '<p id="notYet" translate="no" class="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-base text-ink"><strong>' + (bookedMode ? 'Your booking is not watched yet.' : 'No alert is set yet.') + '</strong> <button type="button" class="font-semibold text-ink underline">' +
+        (typed ? 'Leave your email</button>' : 'Tell us what you paid</button> and your email') + ', and we check it once a day.</p>');
+      $('notYet').querySelector('button').addEventListener('click', function () {
+        var f = $(typed ? 'email' : 'paidNight');
+        if (!typed && !$('booked').checked) { $('booked').checked = true; syncBooked(); } // the field stands only under the tick
+        try { f.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); f.focus({ preventScroll: true }); } catch (x) { f.focus(); }
+      });
+    }
+    // Super.com can offer a second, lower price on its own page, and that one starts a paid trial (read there on December 21, 2026;
+    // /is-super-com-legit). People follow our button there, so the answer says it before they go. English pages, like that page.
+    function trialNote() {
+      var l = $('ub-legit'), t = $('ub-trust');
+      if (!L10N && l && t && l.getAttribute('href') === '/is-super-com-legit') t.insertAdjacentHTML('afterend', '<p id="ub-trial" translate="no" class="text-sm text-slate-600 mt-1">If Super.com shows you a second, lower price: that one starts a Super+ trial, 5 days free and then $15 a month until you cancel (read December 21).</p>');
+    }
     function bookedPaid(a) {
       var f = $('paidForm'), v = f ? Number(f.value) : 0, cur = boxCur(), chosen = $('currency').value || 'USD';
-      if (!(v > 0) || !watchStay) { paidPlace(false); return; }
-      paidPlace(true);
+      if (!(v > 0) || !watchStay) { paidPlace(false); bookedAsk(false); return; }
+      paidPlace(true); bookedAsk(cur === chosen);
       if (cur !== chosen) { paidSay('<p>These prices came back in ' + esc(cur) + ', not in ' + esc(chosen) + '. Enter what you paid a night in ' + esc(cur) + ' below, and we compare it at once.</p>'); return; }
       $('paidNight').value = f.value; paidCheck(); paidAnswer();
       // A price typed in the form always gets a word, also when today's prices cannot be compared with it.
@@ -2138,8 +2177,12 @@
     }
     $('paidNight').addEventListener('input', function () { paidPlace(false); });
     var bookedRender = render;
-    render = function (a, cur) { bookedRender(a, cur); bookedPlace(); bookedPaid(a); };
+    render = function (a, cur) { bookedRender(a, cur); trialNote(); bookedPlace(); bookedPaid(a); };
     if (q.get('booked') === '1') bookedStart();
+    else if (q.get('alert') === '1') { // 2026-12-24: "Watch a hotel price", "Set one before I book": the box stood under all the sites, five to six screens down
+      alertMode = true;
+      if (!L10N) $('bookedTop').insertAdjacentHTML('afterend', '<p id="alertTop" translate="no" class="mb-4 text-base text-slate-600"><strong class="text-ink">Set a price alert:</strong> check the hotel and your dates, then leave your email right under the answer. One email when the stay gets at least 5% cheaper. No account.</p>');
+    }
     else if (!L10N && landNow() === 'ai' && !q.get('hotel')) $('bookedTop').classList.remove('hidden');
     $('bookedTopLink').addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // a new tab opens the same path by its address
@@ -2204,6 +2247,10 @@
     var hold = function (noteSays) {
       $('checkBtn').textContent = 'Check prices';
       if (!noteSays) $('stayMsg').textContent = 'Your hotel and dates are filled in. Press Check prices to see every booking site.';
+      // 2026-12-24: on an iPhone the button stood under the first screen, and the only one in sight was the App Store's.
+      // Once the page stands (its top block comes in while it loads), and never after the person has moved it.
+      var see = function () { if (window.scrollY < 1) { try { $('stayMsg').scrollIntoView({ block: 'nearest' }); } catch (x) { /* ignore */ } } };
+      if (document.readyState === 'complete') see(); else window.addEventListener('load', function () { setTimeout(see, 60); });
       wev('web_autorun_held');
     };
     // Watch your booking from a hotel or city page (2026-10-01, docs/WATCH_PROMOTION_2026-10-01.md). The page's form sends

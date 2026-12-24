@@ -256,7 +256,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=de1f4dfb0e';
+        s.src = '/check-inline.js?v=df210f1010';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -377,7 +377,7 @@
         The tedious part is step 1: opening Hotels.com plus Booking.com plus a few other tabs, scrolling each to checkout to surface the fees, and doing the all-in math. That friction is why most people just book the first rate they see.
       </p>
       <p class="text-slate-600 leading-relaxed mb-8">
-        <strong class="text-ink">Underbook</strong> is a free browser extension that runs that comparison while you shop. When you're viewing a hotel, it checks other booking sites for the same hotel and dates and shows the <strong class="text-ink">prices side by side</strong>: all-in, with taxes and fees, when the booking sites report them (at about 7 in 10 hotels in our price data), otherwise the listed rate, labeled as such, so where the sites report fees, a cheaper-looking rate can't hide one. When the cheaper listing doesn't name the same room, it <a href="/same-room-different-price" class="text-ink underline decoration-accent decoration-2 underline-offset-2">says so plainly</a> instead of inventing a discount. You always book wherever you choose: Hotels.com, Booking.com, or direct. Prefer not to install anything? You can <a href="/hotel-price-checker" class="text-ink underline decoration-accent decoration-2 underline-offset-2">check one hotel&#39;s price and watch it by email</a> and get pinged when it drops.
+        <strong class="text-ink">Underbook</strong> is a free browser extension that runs that comparison while you shop. When you're viewing a hotel, it checks other booking sites for the same hotel and dates and shows the <strong class="text-ink">prices side by side</strong>: all-in, with taxes and fees, when the booking sites report them (at about 7 in 10 hotels in our price data), otherwise the listed rate, labeled as such, so where the sites report fees, a cheaper-looking rate can't hide one. When the cheaper listing doesn't name the same room, it <a href="/same-room-different-price" class="text-ink underline decoration-accent decoration-2 underline-offset-2">says so plainly</a> instead of inventing a discount. You always book wherever you choose: Hotels.com, Booking.com, or direct. Prefer not to install anything? You can <a href="/hotel-price-checker?alert=1" class="text-ink underline decoration-accent decoration-2 underline-offset-2">check one hotel&#39;s price and watch it by email</a> and get pinged when it drops.
       </p>
       <div class="text-center">
         <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=compare&amp;utm_campaign=article" class="ub-install inline-block bg-accent text-ink font-bold px-6 py-3.5 rounded-lg hover:bg-accent/90 transition">

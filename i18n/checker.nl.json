@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} zegt niet voor welke kamer deze prijs geldt.",
   "Prices are close: no site is 5% or more below the going rate.": "De prijzen liggen dicht bij elkaar: geen enkele site zit 5% of meer onder de gangbare prijs.",
   "No site is cheaper than the going rate.": "Geen enkele site zit onder de gangbare prijs.",
+  "{site} lists the lowest price here: {price} a night.": "{site} heeft hier de laagste prijs: {price} per nacht.",
+  "{site} lists {price} a night.": "Op {site} is het {price} per nacht.",
   "The lowest listed price is about {price} a night.": "De laagste vermelde prijs is ongeveer {price} per nacht.",
   "The lowest listed price is about {price} a night, all in.": "De laagste vermelde prijs is ongeveer {price} per nacht, inclusief belastingen en toeslagen.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "Dit zijn de prijzen die de sites vermelden voor een bezoeker {in_country}, weergegeven in {cur}. Google Hotels, waar onze prijzen vandaan komen, bepaalt per zoekopdracht voor welk land de prijzen gelden; wij vroegen om de prijzen voor een bezoeker {in_home}, op basis van je browserinstellingen. Een site kan jou een andere prijs tonen.",

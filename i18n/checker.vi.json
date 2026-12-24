@@ -102,6 +102,8 @@
   "{site} does not say which room this price is for.": "{site} không cho biết mức giá này là cho phòng nào.",
   "Prices are close: no site is 5% or more below the going rate.": "Các mức giá gần nhau: không trang nào có giá thấp hơn giá thị trường từ 5% trở lên.",
   "No site is cheaper than the going rate.": "Không trang nào có giá thấp hơn giá thị trường.",
+  "{site} lists the lowest price here: {price} a night.": "{site} có giá thấp nhất ở đây: {price} mỗi đêm.",
+  "{site} lists {price} a night.": "Trên {site} là {price} mỗi đêm.",
   "The lowest listed price is about {price} a night.": "Mức giá niêm yết thấp nhất là khoảng {price} mỗi đêm.",
   "The lowest listed price is about {price} a night, all in.": "Mức giá niêm yết thấp nhất là khoảng {price} mỗi đêm, đã gồm thuế và phí.",
   "These are the prices the sites list for a visitor in {country}, shown in {cur}. Google Hotels, where our prices come from, decides which country each search is priced for; we asked for a visitor in {home}, from your browser settings. A site may show you a different price.": "Đây là giá các trang niêm yết cho khách truy cập {in_country}, hiển thị bằng {cur}. Google Hotels, nơi chúng tôi lấy giá, tự quyết định mỗi lần tìm kiếm được tính giá cho quốc gia nào; chúng tôi đã yêu cầu giá cho khách truy cập {in_home}, theo cài đặt trình duyệt của bạn. Một trang có thể hiển thị cho bạn mức giá khác.",

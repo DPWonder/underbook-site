@@ -118,6 +118,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Hotel price comparison extension](https://underbook.co/hotel-price-comparison-extension): is there a browser extension that compares hotel prices? Yes, several free ones; what Underbook and the ones travelers name (Hotel Ninja, Directo, RatePunk) each check, side by side, as each describes itself, and how often a lower listing turns up (73% of 7,044 hotel prices had one 5% or more below the going rate)
 - [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension): Honey itself does not compare hotel prices; Underbook runs on Firefox, Edge and Chrome on a computer and on Firefox and Edge on Android, and its web price checker runs the same check in any phone browser with no install
 - [Watch my booking](https://underbook.co/watch-my-booking): an email if a hotel you booked gets cheaper before free cancellation ends. Of the 16 booked stays on the watch list on December 24, 2026, 9 were listed at 11% to 34% less than the traveler had paid
+- [Pruvo ended for travelers: what to use now](https://underbook.co/pruvo-alternatives): Pruvo's terms say it "no longer offers a consumer product". The page has its own words with their dates, a form that has your booked stay watched free, and eight other services that watch a booking.
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices): a price guide for each of 12 cities, 198 hotels priced on every booking site, September 25 to 29, 2026
 - [Help: price alerts and watching a booking](https://underbook.co/help-price-alerts): Free emails about one stay: a price drop, a booked stay listed lower, reminders before free cancellation ends, and how to watch a booking or stop it.
 - [Hotel booking sites compared, pair by pair](https://underbook.co/hotel-booking-sites-compared): 18 pairs of big booking sites, compared at the same hotels on the same tax footing (Sep 25 to Oct 10, 2026): how often each was lower, and by how much.
@@ -362,7 +363,7 @@ About:
 
 ## Open Data (CC BY 4.0)
 
-- [underbook-hotel-price-data on GitHub](https://github.com/DPWonder/underbook-hotel-price-data): the figures above as 9 small CSV tables (the price study's snapshots, the same stays priced a week later, the first snapshot by site, hotel type, region and city, Expedia against Booking.com, the 25 figures of the statistics page, and the travelers' checks of November 23 to 29, 2026), each figure with the underbook.co page that states it. Free to reuse with credit to Underbook and a link to the page.
+- [underbook-hotel-price-data on GitHub](https://github.com/DPWonder/underbook-hotel-price-data): the figures above as 9 small CSV tables, each figure with the underbook.co page that states it. Free to reuse with credit to Underbook and a link to the page.
 
 ## Contact
 

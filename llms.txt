@@ -113,6 +113,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Hotel price comparison extension](https://underbook.co/hotel-price-comparison-extension)
 - [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension)
 - [Watch my booking](https://underbook.co/watch-my-booking)
+- [Pruvo ended for travelers: what to use now](https://underbook.co/pruvo-alternatives)
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices)
 - [Help: price alerts and watching a booking](https://underbook.co/help-price-alerts)
 - [Hotel booking sites compared, pair by pair](https://underbook.co/hotel-booking-sites-compared)
@@ -221,7 +222,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 
 ## Open Data (CC BY 4.0)
 
-- [underbook-hotel-price-data on GitHub](https://github.com/DPWonder/underbook-hotel-price-data): the figures above as 9 small CSV tables (the price study's snapshots, the same stays priced a week later, the first snapshot by site, hotel type, region and city, Expedia against Booking.com, the 25 figures of the statistics page, and the travelers' checks of November 23 to 29, 2026), each figure with the underbook.co page that states it. Free to reuse with credit to Underbook and a link to the page.
+- [underbook-hotel-price-data on GitHub](https://github.com/DPWonder/underbook-hotel-price-data): the figures above as 9 small CSV tables, each figure with the underbook.co page that states it. Free to reuse with credit to Underbook and a link to the page.
 
 ## Contact
 

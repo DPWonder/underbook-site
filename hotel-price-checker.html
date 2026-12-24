@@ -302,6 +302,32 @@
         <li>We never book anything and never see payment details. You book on the site you choose.</li>
       </ul>
     </section>
+
+    <!-- X236 (2026-12-23): when ChatGPT holds this page it links it (15 of 15 answers, November 28 to December 23), but for three of its four hotel price
+         questions it never found it (0 of 51 answers): the questions were answered on our guides only. English only, removed on a translated page. -->
+    <section id="asked" translate="no" class="mt-10 space-y-4 text-slate-700">
+      <h2 class="text-xl font-bold text-ink">Questions this check answers</h2>
+      <div>
+        <h3 class="text-base font-semibold text-ink">How do I know if Booking.com has the lowest price for my hotel?</h3>
+        <p class="mt-1 text-sm leading-relaxed">Type the hotel and your dates above. Booking.com&#39;s price then stands in one list with every other site Google Hotels lists for that stay, the lowest first, and the answer says whether a lower one names the same room. In our 14 price snapshots of September 25 to October 1, 2026, Booking.com was at or below every other site at 846 of 4,729 hotels (18%): <a href="/does-booking-com-have-the-lowest-prices" class="text-ink underline decoration-accent decoration-2 underline-offset-2">how we counted</a>.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-ink">How do I find the lowest price for a hotel online?</h3>
+        <p class="mt-1 text-sm leading-relaxed">Check that one hotel for your own dates on all the sites at once, which is what the form above does (a median of 17 sites per hotel in our data). Compare the totals with taxes and fees, for the same room and the same cancellation terms, and look at the hotel&#39;s own site too. If you book a rate with free cancellation, check again before it ends.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-ink">How do I track a hotel price across several booking sites?</h3>
+        <p class="mt-1 text-sm leading-relaxed">Check the hotel above and leave an email address under the answer. Underbook then looks once a day at the sites Google Hotels lists for that stay, and writes to you once, when the going rate is at least 5% lower on two daily checks in a row. Free, no account.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-ink">Is Expedia or Booking.com cheaper for hotels?</h3>
+        <p class="mt-1 text-sm leading-relaxed">Usually neither. Where Google Hotels listed both on the same tax footing (3,056 hotels, September 25 to October 1, 2026), their lowest prices were within $2 a night of each other at 59%; when they differed, Expedia was the lower one about 3.5 times as often. For your own stay, the list above shows both when both are listed: <a href="/expedia-vs-booking-com" class="text-ink underline decoration-accent decoration-2 underline-offset-2">all the figures</a>.</p>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-ink">Can I get an alert if my hotel gets cheaper after I booked?</h3>
+        <p class="mt-1 text-sm leading-relaxed">Yes, free. <a href="/hotel-price-checker?booked=1" class="text-ink underline decoration-accent decoration-2 underline-offset-2">Check your booked stay</a> and enter what you paid a night: the page says at once whether a lower price is listed now. Leave an email address and Underbook looks once a day until your free cancellation ends, and writes to you once, when a listed rate is at least 5% (and at least $5 a night) below what you paid on two daily checks in a row.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="px-4 sm:px-6 py-10 border-t border-stone-200">
@@ -368,6 +394,7 @@
       'ILS', 'CZK', 'HUF', 'RON', 'DKK', 'NOK', 'SEK', 'CHF', 'MYR', 'KRW', 'IDR', 'VND', 'TWD', 'HKD', 'SAR', 'MAD', 'QAR', 'NZD', 'ZAR', 'PHP', 'COP', 'CLP'];
     list.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; $('currency').appendChild(o); });
     if (L10N) $('manyLine').remove(); else $('manyLine').classList.remove('hidden');
+    if (L10N) $('asked').remove(); // X236: English only
     $('currency').value = CUR[gl];
     var fmt = function (n, cur) { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch (e) { return cur + ' ' + Math.round(n); } };
     // One price, one currency mark (2026-10-05, extension 0.5.42, docs/RELEASE_QA_0.5.42.md). fmt writes an amount the way

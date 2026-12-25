@@ -174,6 +174,8 @@
   if (bq && page(bq)) $('bm-book').value = bq;
   form.hidden = false;
   if (hq.length > 2) fromLink(P.get('in') || '', P.get('out') || '');
+  // The hotel's own box is on the screen: the example with made-up prices right below it would be read as the hotel's (2026-12-24), so it goes.
+  if (frame && $('what-guests-see')) $('what-guests-see').hidden = true;
   // A link that names the hotel opens on the box. It needs no #make: with one, the browser glides there by itself when the page has loaded, a screen above.
   if (frame || location.hash === '#make') {
     var to = $(frame ? 'bm-try' : 'make'), view = { block: 'start', behavior: 'instant' }; to.scrollIntoView(view);

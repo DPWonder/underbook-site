@@ -46,6 +46,7 @@
     .oc-below { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.25rem; font-variant-numeric: tabular-nums; }
     .oc-below th, .oc-below td { padding: 0.35rem 0; border-top: 1px solid #f5f5f4; font-weight: 400; text-align: left; vertical-align: top; }
     .oc-below th { overflow-wrap: anywhere; }
+    .oc-below td:last-child { @media (max-width: 345px) { white-space: normal; overflow-wrap: normal; } }
     .oc-below td, .oc-below thead th + th { text-align: right; white-space: nowrap; padding-left: 0.75rem; }
     .oc-below tbody th, .oc-below tbody td:last-child { color: #0a0a0a; font-weight: 600; }
     .oc-below thead th { border-top: 0; font-size: 0.8rem; color: #57534e; }
@@ -90,7 +91,7 @@
       <div id="oc-out" hidden></div>
       <p id="oc-said" class="sr-only" role="status" aria-live="polite"></p>
     </form>
-    <script src="/own-check.js?v=1554744e73" defer></script>
+    <script src="/own-check.js?v=f5bb911033" defer></script>
     <script>
     (function () {
       var q = new URLSearchParams(location.search).get('hotel'), form = document.getElementById('own-check'), t0 = Date.now(), moves = 0, over = false;

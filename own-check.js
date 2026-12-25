@@ -184,7 +184,7 @@
     // More than 1% below, the line our own counts draw. `q`: the hotel's price says what its taxes are and this site's does not, so they may still be added.
     x.below = !x.own ? [] : sites.filter(function (r) { return (r.allIn != null) === x.own.t && price(r) < x.own.p * 0.99 && Math.round(price(r)) < Math.round(x.own.p); })
       .map(function (r) { return { s: r.source, p: price(r), q: own.beforeTax != null && r.beforeTax == null }; });
-    // Lower, but before taxes, beside an own price with taxes in: may be below or not. Said, never compared, and then nobody may read "no booking site is below you".
+    // Lower, but before taxes, beside an own price with taxes in: may be less or not. Said, never compared, and then nobody may read "no booking site undercuts you".
     x.odd = !x.own || !x.own.t ? [] : sites.filter(function (r) { return r.allIn == null && price(r) < x.own.p * 0.99; }).map(function (r) { return { s: r.source, p: price(r) }; });
     return x;
   }
@@ -219,11 +219,12 @@
     if (x.k === 'error') return 'We could not read Google\u2019s list for this stay just now.';
     if (!x.own) return 'Your price stands there in another form than the others, so we do not compare it. ' + (x.low ? sitesWord(x) : '');
     if (!x.low) return 'Your price: ' + money(x, x.own) + ' a night. No booking site has one.';
-    if (x.below.length) return 'Your price: ' + money(x, x.own) + ' a night. ' + (x.n === 1 ? 'The one booking site is below it:' : x.below.length === x.n ? 'All ' + x.n + ' booking sites are below it:' : x.below.length + ' of ' + x.n + ' booking sites' + (x.below.length === 1 ? ' is' : ' are') + ' below it:');
+    if (x.below.length) return 'Your price: ' + money(x, x.own) + ' a night. ' + (x.n === 1 ? 'The one booking site asks less:' : x.below.length === x.n ? 'All ' + x.n + ' booking sites ask less:' : x.below.length + ' of ' + x.n + ' booking sites' + (x.below.length === 1 ? ' asks' : ' ask') + ' less:');
     var d = Math.round(x.own.p) - Math.round(x.low.p);
     return 'Your price: ' + money(x, x.own) + ' a night. ' + (x.own.t !== x.low.t ? 'Lowest booking site: ' + money(x, x.low) + ' (' + esc(x.low.s) + '), one of the two before taxes.'
-      : d > 0 ? 'No booking site is more than 1% below it. The lowest is ' + esc(x.low.s) + ', at ' + money(x, x.low) + '.' : d < 0 ? 'The lowest booking site is ' + fmt(-d, x.cur) + ' above you: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : esc(x.low.s) + ' has the same.');
+      : d > 0 ? 'The lowest booking site asks about the same: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : d < 0 ? 'The lowest booking site asks ' + fmt(-d, x.cur) + ' more than you: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : 'The lowest booking site asks the same: ' + esc(x.low.s) + '.');
   }
+  // "Below it" on a list of prices says the opposite to somebody who reads fast (a second reader of our letters, 2026-12-24): every sentence here says who asks less.
   // The list itself: up to five sites; of more the first three, the rest after a press. With five of ten a stay the field for the free report stood 1,400 px below
   // the headline on a phone; before the list it was 600.
   function belowRow(x, b) {
@@ -233,7 +234,7 @@
   function belowList(x) {
     var L = x.below || []; if (!L.length) return '';
     var k = L.length > 5 ? 3 : L.length, rows = L.map(function (b) { return belowRow(x, b); });
-    return '<table class="oc-below"><thead><tr><th scope="col">Booking site</th><th scope="col">A night</th><th scope="col">Below you</th></tr></thead><tbody>' + rows.slice(0, k).join('') + '</tbody>'
+    return '<table class="oc-below"><thead><tr><th scope="col">Booking site</th><th scope="col">A night</th><th scope="col">Less than you</th></tr></thead><tbody>' + rows.slice(0, k).join('') + '</tbody>'
       + (k < L.length ? '<tbody class="oc-rest" hidden>' + rows.slice(k).join('') + '</tbody>' : '') + '</table>' + (k < L.length ? '<p><button type="button" class="oc-more">Show all ' + L.length + '</button></p>' : '');
   }
   function oddLine(x) {
@@ -246,8 +247,8 @@
     if (o === 2) return ['out', 'Your own site is not in Google\u2019s price list on either stay.'];
     if (o && n) return ['one', 'Your own site is in Google\u2019s price list on one stay and not on the other.'];
     if (o) return ['out', 'Your own site is not in Google\u2019s price list on the stay we could read.'];
-    if (n === 2) return ['in', 'Your own site is in Google\u2019s price list on both stays' + (u === 2 ? ', and booking sites are below your price on both.' : u ? ', and booking sites are below your price on one of them.' : c === 2 ? ', and no booking site is more than 1% below your price.' : '.')];
-    if (n) return ['in', 'Your own site is in Google\u2019s price list on the stay we could read' + (u ? ', and booking sites are below your price.' : c ? ', and no booking site is more than 1% below your price.' : '.')];
+    if (n === 2) return ['in', 'Your own site is in Google\u2019s price list on both stays' + (u === 2 ? ', and booking sites ask less than you on both.' : u ? ', and booking sites ask less than you on one of them.' : c === 2 ? ', and no booking site undercuts you by more than 1%.' : '.')];
+    if (n) return ['in', 'Your own site is in Google\u2019s price list on the stay we could read' + (u ? ', and booking sites ask less than you.' : c ? ', and no booking site undercuts you by more than 1%.' : '.')];
     if (has('few')) return ['few', 'Too few booking sites have a price to say more.'];
     if (has('error') === 2) return ['error', 'We could not read Google\u2019s list just now.'];
     return ['none', 'Nobody has a price for your hotel on these stays, the booking sites neither.'];
@@ -326,7 +327,7 @@
     var under = R.filter(function (x) { return (x.below || []).length; }).length;
     var h = '<h2 class="text-xl font-bold tracking-tight mb-2" tabindex="-1" id="oc-head">' + H[1] + '</h2><p class="text-sm text-slate-600 leading-relaxed mb-3">' + hotelLine(R, typed) + '</p>'
       + '<div' + (under === 2 ? ' class="oc-two"' : '') + '>' + R.map(function (x) { return '<div class="oc-stay"><p><strong class="text-ink">' + day(x) + '</strong><span class="oc-tag oc-k-' + x.k + '">' + LISTS[x.k] + '</span></p><p>' + rowWords(x) + '</p>' + belowList(x) + oddLine(x) + '</div>'; }).join('') + '</div>'
-      + (R.some(function (x) { return x.low; }) ? '<p class="text-xs text-slate-500 leading-relaxed mt-2">A night, 2 adults' + (R.some(function (x) { return x.bare; }) ? ', as each site lists it.' : ', taxes and fees in.') + whose(f, R.some(function (x) { return x.bare; })) + ' Rooms can differ from site to site.' + (under ? ' A price within 1% of yours counts as the same.' : '') + '</p>' : '');
+      + (R.some(function (x) { return x.low; }) ? '<p class="text-xs text-slate-500 leading-relaxed mt-2">A night, 2 adults' + (R.some(function (x) { return x.bare; }) ? ', as each site lists it.' : ', taxes and fees included.') + whose(f, R.some(function (x) { return x.bare; })) + ' Rooms can differ from site to site.' + (under ? ' A price within 1% of yours counts as the same.' : '') + '</p>' : '');
     var next = !under ? '' : '<p class="text-slate-600 leading-relaxed mt-4" id="oc-next">Want to act on one of these prices yourself? Open it on Google first: it only counts when the room, the taxes and the cancellation terms are the same as yours. <a href="/how-to-trace-wholesale-hotel-rate-leaks" id="oc-trace" ' + LINK + '>Where such a price comes from, and whom to ask</a>.</p>';
     // Nobody below on any stay we could compare: the owner has something to show. The price box (X244) puts it on the hotel's own website.
     var proud = kind === 'in' && R.some(function (x) { return x.own && x.low; }) && !R.some(function (x) { return (x.below || []).length || (x.odd || []).length; });
@@ -339,7 +340,7 @@
         + (kind === 'one' ? '' : '<p class="text-slate-600 leading-relaxed mt-4"><strong class="text-ink">Rather not chase it alone?</strong> We look at Google every working day and tell you what to ask next. $99 for a hotel, once, and only when its own site shows. <a href="' + toForm(typed) + '" id="oc-fee" ' + LINK + '>How that works</a>.</p>')
         + asker(kind === 'one' ? 'Want to know on which of your next four weekends it is missing?' : 'Want to know whether it is missing on your next four weekends too?') + next;
     } else if (kind === 'in') {
-      h += asker('Want to know how your next four weekends look, and which sites are below you on each?') + next
+      h += asker('Want to know how your next four weekends look, and which sites ask less than you on each?') + next
         + (proud ? '<p class="text-slate-600 leading-relaxed mt-4" id="oc-proud"><strong class="text-ink">Let your guests see that.</strong> <a href="' + esc(toBox(R, typed)) + '" id="oc-box" ' + LINK + '>Put your price next to theirs on your own website</a>, free, with one line.</p>' : '');
     } else if (kind === 'none' || kind === 'few') {
       h += '<p class="text-slate-600 leading-relaxed mt-4">Closed on those nights? Pick a month when you are open and look again.' + (kind === 'none' ? ' Open, and taking bookings? Then Google gets no price from your booking system either: <a href="#how-to-fix" ' + LINK + '>what to ask it</a>.' : '') + '</p>' + asker('Want us to look at your next four weekends?');

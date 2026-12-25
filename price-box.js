@@ -91,7 +91,7 @@
     // More than 1% below, the line our own counts draw. `q`: the hotel's price says what its taxes are and this site's does not, so they may still be added.
     x.below = !x.own ? [] : sites.filter(function (r) { return (r.allIn != null) === x.own.t && price(r) < x.own.p * 0.99 && Math.round(price(r)) < Math.round(x.own.p); })
       .map(function (r) { return { s: r.source, p: price(r), q: own.beforeTax != null && r.beforeTax == null }; });
-    // Lower, but before taxes, beside an own price with taxes in: may be below or not. Said, never compared, and then nobody may read "no booking site is below you".
+    // Lower, but before taxes, beside an own price with taxes in: may be less or not. Said, never compared, and then nobody may read "no booking site undercuts you".
     x.odd = !x.own || !x.own.t ? [] : sites.filter(function (r) { return r.allIn == null && price(r) < x.own.p * 0.99; }).map(function (r) { return { s: r.source, p: price(r) }; });
     return x;
   }
@@ -112,7 +112,7 @@
     en: { title: 'Compare the price of your stay', arrive: 'Arrive', leave: 'Leave', adults: 'Adults', go: 'Compare prices', busy: 'Reading\u2026', wait: 'Reading prices. This takes 5 to 20 seconds.',
       low: 'Our own price is the lowest. {n} booking sites ask the same or more.', low1: 'Our own price is the lowest. The one booking site with a price asks the same or more.', one: '{s} asks {d} a night less than we do.', more: '{k} of {n} booking sites ask less than we do, {s} the least: {d} a night below us.',
       odd1: '{s} shows a price before taxes, so it is not compared.', odd: '{n} more show a price before taxes, so they are not compared.', us: 'Our own website', book: 'Book direct', all: 'Show all {n}', site: 'Site', night: 'A night',
-      full: 'A night for {a} adults, taxes and fees in.', full1: 'A night for 1 adult, taxes and fees in.', bare: 'A night for {a} adults, as each site lists it: taxes can come on top.', bare1: 'A night for 1 adult, as each site lists it: taxes can come on top.',
+      full: 'A night for {a} adults, taxes and fees included.', full1: 'A night for 1 adult, taxes and fees included.', bare: 'A night for {a} adults, as each site lists it: taxes can come on top.', bare1: 'A night for 1 adult, as each site lists it: taxes can come on top.',
       read: 'Read from Google\u2019s public price list, {w}. Rooms and cancellation terms can differ.', noown: 'Google\u2019s price list has no price from our own website for this stay that can be compared.', alone: 'Only our own website has a price for this stay in Google\u2019s list: {d} a night.',
       none: 'No site has a price for this stay. Try other dates.', far: 'That is too far ahead: Google has no prices for it yet.', lost: 'Our hotel could not be found in Google\u2019s list just now.', error: 'The prices could not be read just now. Please try again in a minute.', limit: 'Today\u2019s price comparisons are used up. Please come back tomorrow.', dates: 'Leaving has to be after arriving, within 30 nights.', by: 'Prices read by Underbook' },
     fr: { title: 'Comparez le prix de votre s\u00e9jour', arrive: 'Arriv\u00e9e', leave: 'D\u00e9part', adults: 'Adultes', go: 'Comparer les prix', busy: 'Lecture\u2026', wait: 'Lecture des prix : 5 \u00e0 20 secondes.',

@@ -76,8 +76,8 @@
   // What the owner has just seen, in one or two sentences, and what to do about it.
   function tellOwner(r) {
     var where = r.name ? 'We looked at <strong class="text-ink">' + esc(r.name) + '</strong>' + (r.address ? ', ' + esc(r.address) : '') + (r.site ? ' (' + esc(r.site) + ')' : '') + '. Not your hotel? Add the street or the town above. ' : '';
-    if (r.k === 'low') return where + 'On this stay nobody is below your own price, and the box says so.';
-    if (r.k === 'lower') return where + (r.less === 1 ? 'On this stay one site is below your own price' : 'On this stay ' + r.less + ' sites are below your own price') + ', and the box says that too: it never leaves a lower price out. Fill in what you tell your guests then, or go to the cause first: <a href="/how-to-trace-wholesale-hotel-rate-leaks" ' + LINK + '>where such a price comes from</a>.';
+    if (r.k === 'low') return where + 'On this stay your own price is the lowest, and the box says so.';
+    if (r.k === 'lower') return where + (r.less === 1 ? 'On this stay one site asks less than you' : 'On this stay ' + r.less + ' sites ask less than you') + ', and the box says that too: it never leaves a lower price out. Fill in what you tell your guests then, or go to the cause first: <a href="/how-to-trace-wholesale-hotel-rate-leaks" ' + LINK + '>where such a price comes from</a>.';
     if (r.k === 'alone') return where + 'Only your own website has a price for this stay. Try another stay to see the list.';
     if (r.k === 'noown') return where + 'Google\u2019s list has no price from your own website for this stay, so the box has nothing to put beside the others. Try another stay. If it stays that way, <a href="/hotel-website-missing-from-google-hotels#own-check" ' + LINK + '>look up why, free</a>: the box works as soon as your site is in the list.';
     if (r.k === 'uneven') return where + 'Your own website is in Google\u2019s list, but its price for this stay cannot be compared with the others. Try another stay.';

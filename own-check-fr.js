@@ -186,7 +186,7 @@
     if (x.below.length) return 'Votre prix\u00a0: ' + money(x, x.own) + ' la nuit. ' + (x.n === 1 ? 'Le seul site de réservation de la liste affiche moins que vous\u00a0:' : x.below.length === x.n ? 'Les ' + x.n + ' sites de réservation affichent tous moins que vous\u00a0:' : 'Sur ' + x.n + ' sites de réservation, ' + x.below.length + (x.below.length === 1 ? ' affiche' : ' affichent') + ' moins que vous\u00a0:');
     var d = Math.round(x.own.p) - Math.round(x.low.p);
     return 'Votre prix\u00a0: ' + money(x, x.own) + ' la nuit. ' + (x.own.t !== x.low.t ? 'Le prix le plus bas des sites de réservation\u00a0: ' + money(x, x.low) + ' (' + esc(x.low.s) + '). L\'un des deux est hors taxes.'
-      : d > 0 ? 'Aucun site de réservation ne descend à plus de 1\u00a0% sous votre prix. Le plus bas est ' + esc(x.low.s) + ', à ' + money(x, x.low) + '.' : d < 0 ? 'Le prix le plus bas des sites de réservation est ' + fmt(-d, x.cur) + ' au-dessus du vôtre\u00a0: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : esc(x.low.s) + ' affiche le même prix.');
+      : d > 0 ? 'Le prix le plus bas des sites de réservation est à peu près le même\u00a0: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : d < 0 ? 'Le prix le plus bas des sites de réservation est ' + fmt(-d, x.cur) + ' au-dessus du vôtre\u00a0: ' + esc(x.low.s) + ', ' + money(x, x.low) + '.' : 'Le prix le plus bas des sites de réservation est le même\u00a0: ' + esc(x.low.s) + '.');
   }
   function belowRow(x, b) {
     var d = Math.round(x.own.p) - Math.round(b.p);

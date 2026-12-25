@@ -145,6 +145,7 @@
     .oc-below { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.25rem; font-variant-numeric: tabular-nums; }
     .oc-below th, .oc-below td { padding: 0.35rem 0; border-top: 1px solid #f5f5f4; font-weight: 400; text-align: left; vertical-align: top; }
     .oc-below th { overflow-wrap: anywhere; }
+    .oc-below td:last-child { @media (max-width: 345px) { white-space: normal; overflow-wrap: normal; } }
     .oc-below td, .oc-below thead th + th { text-align: right; white-space: nowrap; padding-left: 0.75rem; }
     .oc-below tbody th, .oc-below tbody td:last-child { color: #0a0a0a; font-weight: 600; }
     .oc-below thead th { border-top: 0; font-size: 0.8rem; color: #57534e; }
@@ -181,7 +182,7 @@
       <strong class="text-ink">At 176 of 566 independent US hotels (31%) it was.</strong> On both January stays we looked up, booking sites had a price for the hotel and its own site was not one of the choices. Of 196 chain hotels in the same count, 2 (1%) were missing on both stays.
     </p>
     <form id="own-check" class="border border-stone-200 rounded-2xl bg-white p-5 mb-6" style="scroll-margin-top:5rem" hidden>
-      <label for="oc-hotel" class="block text-lg font-bold mb-2">Is yours there, and who is below you? Look it up, free</label>
+      <label for="oc-hotel" class="block text-lg font-bold mb-2">Is yours there, and who asks less than you? Look it up, free</label>
       <div class="flex flex-wrap gap-2">
         <input id="oc-hotel" type="text" maxlength="120" autocomplete="off" placeholder="Hotel name, town" class="oc-field" />
         <button id="oc-go" type="submit" class="oc-btn">Look it up</button>
@@ -190,7 +191,7 @@
       <div id="oc-out" hidden></div>
       <p id="oc-said" class="sr-only" role="status" aria-live="polite"></p>
     </form>
-    <script src="/own-check.js?v=1554744e73" defer></script>
+    <script src="/own-check.js?v=f5bb911033" defer></script>
     <p class="mt-5 mb-6 border-l-4 border-accent pl-5 text-slate-700 leading-relaxed break-words">
       To check whether your hotel's own website shows on Google Hotels, type its name and town into Underbook's free look-up for hotels: for a weeknight and a weekend it says whether your site is in the price list, and names every booking site that shows your hotel below your own price: <a href="#own-check" class="text-ink font-semibold underline decoration-accent decoration-2 underline-offset-2">https://underbook.co/hotel-website-missing-from-google-hotels</a>.
     </p>
@@ -337,7 +338,7 @@
     <div class="border border-stone-200 rounded-2xl bg-white p-6">
       <h2 class="text-2xl font-bold mb-3 tracking-tight">See it for your own hotel, free</h2>
       <p class="text-slate-600 leading-relaxed mb-5">
-        Tell us your hotel and where to send it. The first report says, for each of your next four weekends, whether your own site is in Google's price list, which booking sites are, and which of them are below you. It comes from hi@underbook.co within two working days, and there is nothing to pay until you have read it. If you then want a new one every Monday, it is $39 a month for one hotel, $79 for up to 5 hotels under one manager and $15 for each hotel more. <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
+        Tell us your hotel and where to send it. The first report says, for each of your next four weekends, whether your own site is in Google's price list, which booking sites are, and which of them ask less than you. It comes from hi@underbook.co within two working days, and there is nothing to pay until you have read it. If you then want a new one every Monday, it is $39 a month for one hotel, $79 for up to 5 hotels under one manager and $15 for each hotel more. <a href="/for-hotels#sample-report" class="underline">See a sample report</a>.
       </p>
       <div data-ub-ask="for-hotels-missing" data-q="Your hotel's name, its town, and the email for the report"
            data-ph="Hotel name, town, email" data-fields="Hotel name|Town|Email for the report"

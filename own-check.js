@@ -262,10 +262,26 @@
       'What Google\'s list showed ' + (FROM ? 'guests in ' + the(FROM) + ' ' : '') + 'on ' + dayFmt(ymd(new Date())) + ', for 2 adults:'].concat(gone.map(function (x) { return long(x) + ': ' + x.n + ' booking sites had a price, our own site was not listed.'; }),
       there.map(function (x) { return long(x) + ': our own site was listed.'; }), ['', 'If you cannot connect us, please say so, so that we can ask another company.', '', 'Thank you,', '']).join('\n');
   }
+  // Google's address for one stay (2026-12-25, a walk as strangers: "with the same dates" opened Google without a date). `ts` is Google's own small binary block: two adults,
+  // the two dates, the nights, the currency; read off its address bar and tried that day. With Google's id of the house (found.id) its own price list opens on that stay,
+  // without it the search for its name and address.
+  function ts(a, b, cur) {
+    function v(n) { return n > 127 ? [n & 127 | 128].concat(v(n >> 7)) : [n]; }
+    function f(k, x) { return Array.isArray(x) ? v(k << 3 | 2).concat(v(x.length), x) : v(k << 3).concat(v(x)); }
+    function d(s) { var p = s.split('-'); return f(1, +p[0]).concat(f(2, +p[1]), f(3, +p[2])); }
+    var stay = f(2, f(1, d(a)).concat(f(2, d(b)), f(3, nightsOf(a, b)))).concat(f(6, f(2, 0))), one = f(1, f(1, 3)), money = cur.split('').map(function (c) { return c.charCodeAt(0); });
+    var all = f(1, 1).concat(f(2, one.concat(one, f(2, 0))), f(3, f(1, f(3, [])).concat(f(2, stay))), f(5, f(1, f(7, money))));
+    return btoa(String.fromCharCode.apply(null, all)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function onGoogle(f, x) {
+    var when = 'ts=' + ts(x.i, x.o, x.cur || CUR[gl] || 'USD') + '&hl=en&gl=' + gl;
+    return 'https://www.google.com/travel/' + (f.id ? 'hotels/entity/' + encodeURIComponent(f.id) + '/prices?' + when : 'search?q=' + encodeURIComponent(f.name + (f.address ? ', ' + f.address : '')) + '&' + when);
+  }
+  function brief(s) { return esc(dayFmt(s.i).replace(/^\S+ /, '').replace(/,? 20\d\d$/, '')); }   // "Jan 13", "13 Jan"
   function hotelLine(R, typed) {
     var F = R.map(function (x) { return x.found; }).filter(Boolean), f = F[0];
     if (!f) return 'We looked for <strong class="text-ink">' + esc(typed) + '</strong>.';
-    return 'We looked at <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. <a href="https://www.google.com/travel/search?q=' + esc(encodeURIComponent(f.name + (f.address ? ', ' + f.address : ''))) + '" target="_blank" rel="noopener" id="oc-google" class="underline">See it on Google</a>, with the same dates. Not your hotel? Add the town or the street and look again.';
+    return 'We looked at <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. See it on Google: ' + R.map(function (x, k) { return '<a href="' + esc(onGoogle(x.found || f, x)) + '" target="_blank" rel="noopener"' + (k ? '' : ' id="oc-google"') + ' class="oc-google underline">' + brief(x) + '</a>'; }).join(' or ') + '. Not your hotel? Add the town or the street and look again.';
   }
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
   // What Google gives guests on its page about the hotel: the address behind its Website button (found.site; for some small hotels it is a stranger's page), and the
@@ -362,7 +378,7 @@
       });
     }
     wire(f, typed, kind === 'error');
-    if ($('oc-google')) $('oc-google').addEventListener('click', function () { tell('google'); });
+    [].forEach.call(out.querySelectorAll('.oc-google'), function (g) { g.addEventListener('click', function () { tell('google'); }); });
     if ($('oc-trace')) $('oc-trace').addEventListener('click', function () { tell('trace'); });
     if ($('oc-box')) $('oc-box').addEventListener('click', function () { tell('box'); });
     [].forEach.call(out.querySelectorAll('.oc-more'), function (b) { b.addEventListener('click', function () {

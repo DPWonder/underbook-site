@@ -421,6 +421,14 @@
     var today = new Date(), d1 = new Date(); d1.setDate(d1.getDate() + 21); var d2 = new Date(d1); d2.setDate(d2.getDate() + 2);
     $('checkIn').value = ymd(d1); $('checkOut').value = ymd(d2); $('checkIn').min = ymd(today); $('checkOut').min = ymd(today);
     var q = new URLSearchParams(location.search);
+    // An address written by an assistant or by hand (2026-12-25): "checkin", "check_in", "check-out", "hotel_name" and "guests" mean
+    // what our own in, out, hotel and adults mean. Without this the page kept its sample dates and checked another stay.
+    // Our own names win where both stand.
+    (function () {
+      var A = { checkin: 'in', checkindate: 'in', arrival: 'in', arrivaldate: 'in', startdate: 'in', checkout: 'out', checkoutdate: 'out', departure: 'out',
+        departuredate: 'out', enddate: 'out', hotelname: 'hotel', name: 'hotel', guests: 'adults', currency: 'cur' };
+      Array.from(q.keys()).forEach(function (k) { var to = A[k.toLowerCase().replace(/[^a-z]/g, '')]; if (to && !q.get(to)) q.set(to, q.get(k)); });
+    })();
     // Click flag (2026-10-01, docs/CHECKER_CRAWLER_GUARD_2026-10-01.md): a person's click on one of our check forms or
     // links (app.js on our pages, and this page's own form below) leaves the time of the click in this tab's
     // sessionStorage under ub_ck. Read once and cleared at once, so it vouches for this load only, and only within two
@@ -2252,6 +2260,26 @@
       var see = function () { if (window.scrollY < 1) { try { $('stayMsg').scrollIntoView({ block: 'nearest' }); } catch (x) { /* ignore */ } } };
       if (document.readyState === 'complete') see(); else window.addEventListener('load', function () { setTimeout(see, 60); });
       wev('web_autorun_held');
+      startOnSign();
+    };
+    // 2026-12-25: ChatGPT gave out its first link with a hotel and dates in it, and whoever opens one had to press once more. The stay in the link now
+    // starts with the first sign of a person: the wheel, a finger that moves the page, a key, a pointer that moves. Whoever goes to the form first changes
+    // it in peace and presses. A program that only opens the page still searches nothing (it moves no pointer), and neither does an automated browser.
+    var startOnSign = function () {
+      if (isAuto) return;
+      var form = $('stay'), kinds = ['pointermove', 'touchstart', 'touchmove', 'wheel', 'keydown'], moves = 0, y0 = 0, over = false, t0 = Date.now();
+      var stop = function () { over = true; kinds.forEach(function (k) { window.removeEventListener(k, sign, true); }); };
+      var go = function () { if (over) return; stop(); if (!$('checkBtn').disabled) run(); };
+      var sign = function (e) {
+        if (over || !e.isTrusted) return;
+        var inForm = e.target && e.target.nodeType === 1 && form.contains(e.target);
+        if (e.type === 'touchstart') { y0 = window.scrollY; if (e.target.closest && e.target.closest('a, button, summary, input, select')) return; } // a tap that leads elsewhere
+        if (e.type === 'touchmove' ? inForm && Math.abs(window.scrollY - y0) < 12 : inForm && e.type !== 'wheel') return;
+        if (e.type === 'pointermove' && (e.pointerType !== 'mouse' || ++moves < 3)) return;
+        setTimeout(go, Math.max(0, 900 - (Date.now() - t0)));
+      };
+      form.addEventListener('submit', stop); form.addEventListener('input', stop);
+      kinds.forEach(function (k) { window.addEventListener(k, sign, { capture: true, passive: true }); });
     };
     // Watch your booking from a hotel or city page (2026-10-01, docs/WATCH_PROMOTION_2026-10-01.md). The page's form sends
     // its dates, which are the prefilled sample dates unless the visitor changed them, and a booking has dates of its own.

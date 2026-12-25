@@ -222,10 +222,23 @@
       'Ce que la liste de Google montrait le ' + dayFmt(ymd(new Date())) + ' à un client ' + IN + ', pour 2 adultes\u00a0:'].concat(gone.map(function (x) { return long(x) + '\u00a0: ' + x.n + ' sites de réservation affichaient un prix, notre propre site n\'y était pas.'; }),
       there.map(function (x) { return long(x) + '\u00a0: notre propre site y était.'; }), ['', 'Si vous n\'êtes pas connectés à Google, pouvez-vous nous indiquer avec lequel de ses partenaires vous travaillez\u00a0?', '', 'Bien cordialement,', '']).join('\n');
   }
+  function ts(a, b, cur) {
+    function v(n) { return n > 127 ? [n & 127 | 128].concat(v(n >> 7)) : [n]; }
+    function f(k, x) { return Array.isArray(x) ? v(k << 3 | 2).concat(v(x.length), x) : v(k << 3).concat(v(x)); }
+    function d(s) { var p = s.split('-'); return f(1, +p[0]).concat(f(2, +p[1]), f(3, +p[2])); }
+    var stay = f(2, f(1, d(a)).concat(f(2, d(b)), f(3, nightsOf(a, b)))).concat(f(6, f(2, 0))), one = f(1, f(1, 3)), money = cur.split('').map(function (c) { return c.charCodeAt(0); });
+    var all = f(1, 1).concat(f(2, one.concat(one, f(2, 0))), f(3, f(1, f(3, [])).concat(f(2, stay))), f(5, f(1, f(7, money))));
+    return btoa(String.fromCharCode.apply(null, all)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function onGoogle(f, x) {
+    var when = 'ts=' + ts(x.i, x.o, x.cur || CUR[gl] || 'USD') + '&hl=fr&gl=' + gl;
+    return 'https://www.google.com/travel/' + (f.id ? 'hotels/entity/' + encodeURIComponent(f.id) + '/prices?' + when : 'search?q=' + encodeURIComponent(f.name + (f.address ? ', ' + f.address : '')) + '&' + when);
+  }
+  function brief(s) { return esc(dayFmt(s.i).replace(/^\S+ /, '').replace(/,? 20\d\d$/, '')); }   // "Jan 13", "13 Jan"
   function hotelLine(R, typed) {
     var F = R.map(function (x) { return x.found; }).filter(Boolean), f = F[0];
     if (!f) return 'Hôtel recherché\u00a0: <strong class="text-ink">' + esc(typed) + '</strong>.';
-    return 'Hôtel vérifié\u00a0: <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. <a href="https://www.google.com/travel/search?q=' + esc(encodeURIComponent(f.name + (f.address ? ', ' + f.address : ''))) + '" target="_blank" rel="noopener" id="oc-google" class="underline">Voir sur Google</a>, aux mêmes dates. Ce n\'est pas votre hôtel\u00a0? Ajoutez la ville ou la rue, puis relancez la vérification.';
+    return 'Hôtel vérifié\u00a0: <strong class="text-ink">' + esc(f.name) + '</strong>' + (f.address ? ', ' + esc(f.address) : '') + (f.site ? ' (' + esc(f.site) + ')' : '') + '. Voir sur Google\u00a0: ' + R.map(function (x, k) { return '<a href="' + esc(onGoogle(x.found || f, x)) + '" target="_blank" rel="noopener"' + (k ? '' : ' id="oc-google"') + ' class="oc-google underline">' + brief(x) + '</a>'; }).join(' ou ') + '. Ce n\'est pas votre hôtel\u00a0? Ajoutez la ville ou la rue, puis relancez la vérification.';
   }
   var LINK = 'class="text-ink underline decoration-accent decoration-2 underline-offset-2"';
   function clock(t) { var m = /^(\d{1,2}):(\d\d) ([AP])M$/.exec(t || ''); return m ? +m[1] % 12 + (m[3] === 'P' ? 12 : 0) + m[2] / 60 : null; }
@@ -307,7 +320,7 @@
       });
     }
     wire(f, typed, kind === 'error');
-    if ($('oc-google')) $('oc-google').addEventListener('click', function () { tell('google'); });
+    [].forEach.call(out.querySelectorAll('.oc-google'), function (g) { g.addEventListener('click', function () { tell('google'); }); });
     if ($('oc-trace')) $('oc-trace').addEventListener('click', function () { tell('trace'); });
     if ($('oc-box')) $('oc-box').addEventListener('click', function () { tell('box'); });
     [].forEach.call(out.querySelectorAll('.oc-more'), function (b) { b.addEventListener('click', function () {

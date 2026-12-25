@@ -378,8 +378,8 @@
                Without this script the form still works: empty dates, and the checker uses its defaults. A person's submit
                lets the checker run by itself (app.js, ub_ck). -->
           <script>
-            (function () {
-              var f = document.getElementById('ub-home-check'); if (!f) return;
+            window.ubDates = function (f) { // used twice: this form, and the one computers get beside the headline (#ub-desk-check)
+              if (!f) return;
               var ci = f.elements['in'], co = f.elements['out'];
               var ymd = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
               var day = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
@@ -399,7 +399,8 @@
               ci.addEventListener('change', function () { if (!isDay(ci.value)) return; outMin(); follow(!outPicked); });
               co.addEventListener('change', function () { if (isDay(ci.value) && isDay(co.value)) { var n = Math.round((day(co.value) - day(ci.value)) / 864e5); if (n > 0) { nights = n; outPicked = true; } } });
               f.addEventListener('submit', follow);
-            })();
+            };
+            window.ubDates(document.getElementById('ub-home-check'));
           </script>
           <!-- "A hotel I am about to book" (2026-12-16, web-checks): on a phone the tap ended at a thank-you. Now it goes on to
                the price check right above: when a hotel is already typed, the check runs (the form's own submit, so src stays
@@ -450,6 +451,25 @@
         </div>
       </div>
 
+      <!-- X249 (2026-12-24, docs/EXPERIMENTS.md): the price check on the first screen of a computer, too. Until today a computer got three
+           install buttons there and one small link to the checker at its lower edge: 0 checks from 28 views, December 21 to 24. Visits
+           from an assistant keep the page as it was (about 1 in 10 of them installs): the script marks them before the form is drawn.
+           Same address, fields and date rules as the phone form (#ub-home-check); no src, so the phone's own count stays the phone's.
+           A browser in one of the 16 languages gets the checker's own words for it (app.js, X114). Undo: git revert of X249's commit. -->
+      <div class="ub-desk-only min-w-0">
+      <script>(function () { try { var r = document.referrer ? new URL(document.referrer).hostname : '', q = new URLSearchParams(location.search).get('utm_source') || ''; if (sessionStorage.getItem('ub_ls') === 'ai' || /(^|\.)(chatgpt|openai|perplexity|claude|gemini|copilot|deepseek)(\.|$)/i.test(q || r)) document.documentElement.setAttribute('data-ub-ai', ''); } catch (e) { /* the form stays */ } })();</script>
+      <form id="ub-desk-check" action="/hotel-price-checker" method="get" class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm mb-5">
+        <label for="ub-desk-hotel" class="block text-base font-semibold text-ink mb-2"><span data-w="q">Is your hotel cheaper on another site?</span> <span data-en class="font-normal text-sm text-slate-600">No install.</span></label>
+        <div class="flex gap-2">
+          <input id="ub-desk-hotel" name="hotel" type="text" required maxlength="120" autocomplete="off" placeholder="Hotel and town" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-stone-500 bg-white text-base focus:outline-none focus:border-ink" />
+          <button type="submit" data-w="go" class="shrink-0 bg-ink text-white text-base font-semibold px-4 py-2.5 rounded-xl hover:bg-stone-800 transition">Check prices</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <label class="flex items-center gap-2 min-w-0 text-sm text-slate-600"><span data-w="in" class="shrink-0">Check-in</span><input name="in" type="date" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-stone-500 bg-white text-sm text-ink focus:outline-none focus:border-ink" /></label>
+          <label class="flex items-center gap-2 min-w-0 text-sm text-slate-600"><span data-w="out" class="shrink-0">Check-out</span><input name="out" type="date" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-stone-500 bg-white text-sm text-ink focus:outline-none focus:border-ink" /></label>
+        </div>
+      </form>
+      <script>window.ubDates && window.ubDates(document.getElementById('ub-desk-check'));</script>
       <!-- right: the card, computers only. 2026-12-22 (0.5.92, the price list): drawn by the extension's own code (content-ota.js,
            banner.css) from the answer Google Hotels gave on 2026-12-21 for this stay, beside a drawn hotel page; the same hotel, card
            and prices as the first picture of the store listings. It took the place of a capture of the card before 0.5.92 (Sonesta
@@ -459,6 +479,7 @@
         <figcaption class="text-xs text-slate-500 mt-3 leading-relaxed">The extension's own card, with the prices Google Hotels listed on December 21, 2026 for The Lauderdale Boutique Hotel, Fort Lauderdale, Jan 29 to 31, 2027, 2 adults. The hotel page behind it is drawn.</figcaption>
         <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=home&amp;utm_campaign=card" target="_blank" rel="noopener" data-cta="preview" class="ub-install mt-4 block text-center w-full bg-ink text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-ink/90 transition">Add the Chrome extension, free</a>
       </figure>
+      </div>
     </div>
 
   </section>

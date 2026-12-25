@@ -197,3 +197,8 @@ footer .text-slate-400 {
 @media (pointer: coarse) {
   :where(nav li > a, footer li > a, ul > li > a:only-child, p > a:only-child):where(:not([class*="border"])) { padding-block: 0.375rem; }
 }
+
+/* X249 (2026-12-24): visits from an assistant keep the home page's first screen without the check form for computers */
+html[data-ub-ai] #ub-desk-check {
+  display: none;
+}

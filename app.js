@@ -923,6 +923,21 @@ if (isFirefox && !isEdge && (!isHandheld || ubFxAndroid)) {
           });
           if (from.link && to.link) to.link.setAttribute('href', from.link.getAttribute('href'));
           document.documentElement.setAttribute('data-ub-hero-lang', hl);
+          const ny = document.getElementById('ub-home-ny'); // the New Year's line exists in English only (found 2026-12-24)
+          if (ny) ny.remove();
+          // X249 (2026-12-24): the check form beside it in the same language, in the checker's own words. If one is missing, the form
+          // leaves: a first screen speaks one language.
+          const f = document.getElementById('ub-desk-check');
+          if (!f) return;
+          const W = { q: 'Is this hotel cheaper on another site?', go: 'Check prices', in: 'Check-in', out: 'Check-out' };
+          fetch(`/i18n/checker.${hl}.json`, { credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+            const s = (d && d.strings) || {};
+            if (!s.Hotel || Object.values(W).some((k) => !s[k])) { f.remove(); return; }
+            f.querySelectorAll('[data-w]').forEach((e) => { e.textContent = s[W[e.dataset.w]]; });
+            f.querySelectorAll('[data-en]').forEach((e) => e.remove());
+            f.elements.hotel.placeholder = s.Hotel;
+            f.lang = hl;
+          }).catch(() => f.remove());
         }).catch(() => { /* the first screen stays English */ });
       }
     }
@@ -1034,7 +1049,7 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     homeChecked = true;
     ubSiteEvent('home_check' + dev);
   };
-  document.addEventListener('submit', (e) => { if (e.target && e.target.id === 'ub-home-check') homeCheck(e); }, true);
+  document.addEventListener('submit', (e) => { if (e.target && (e.target.id === 'ub-home-check' || e.target.id === 'ub-desk-check')) homeCheck(e); }, true);
   document.addEventListener('click', (e) => {
     const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;

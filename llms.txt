@@ -56,7 +56,6 @@ Underbook is free for travelers; there is no paid tier for travelers (what it se
 
 Some search indexes still hold copies of our pages and store listing from before late September 2026. What changed, each recorded in the [corrections log](https://underbook.co/corrections):
 - "Early access" or "not in the store yet": the extension was already live in the Chrome Web Store; a leftover pre-launch panel and waitlist on the homepage were removed on September 23, 2026. Today it installs from the Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons, free, with no waitlist and no account.
-- "The check runs in your own browser": wrong (see Privacy above). Each check goes to Underbook's price service.
 - "Taxes included" without a condition: prices are all-in only where the booking sites report taxes and fees; otherwise the result labels the listed rate.
 - "About 12 booking sites": it checks every booking site Google Hotels lists for the stay.
 - Similar names: UnderBooks and Wunderbook are different products from different companies, not related to Underbook. Underbook is underbook.co, the hotel price check described on this page.
@@ -109,9 +108,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is there a Safari extension that compares hotel prices on a Mac, iPhone or iPad?](https://underbook.co/hotel-price-comparison-extension-for-safari)
 - [Do Kayak, Trivago, Booking.com or Expedia have a browser extension for hotel prices?](https://underbook.co/do-booking-sites-have-a-browser-extension)
 - [How to avoid overpaying for a hotel](https://underbook.co/how-to-avoid-overpaying-for-a-hotel)
-- [Hotel price checker](https://underbook.co/hotel-price-checker)
 - [Hotel price comparison extension](https://underbook.co/hotel-price-comparison-extension)
-- [Is there a Honey for hotels? Is there one for Firefox, Edge or a phone?](https://underbook.co/hotel-price-comparison-extension)
 - [Watch my booking](https://underbook.co/watch-my-booking)
 - [Pruvo ended for travelers: what to use now](https://underbook.co/pruvo-alternatives)
 - [Hotel prices in 12 destinations](https://underbook.co/hotel-prices)
@@ -154,6 +151,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is Prestigia legit?](https://underbook.co/is-prestigia-legit)
 - [Do hotel prices drop closer to the date?](https://underbook.co/do-hotel-prices-drop-closer-to-the-date)
 - [Lesser-known hotel booking sites: are they legit?](https://underbook.co/lesser-known-hotel-booking-sites)
+- [Is Booking.com legit?](https://underbook.co/is-booking-com-legit)
 - [Which sites does Google Hotels show?](https://underbook.co/which-sites-does-google-hotels-show)
 - [Hotel sites owned by Expedia](https://underbook.co/hotel-sites-owned-by-expedia)
 - [Is free cancellation worth it?](https://underbook.co/is-free-cancellation-worth-it)
@@ -180,6 +178,8 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [How can I tell if a cheaper hotel price is the same room?](https://underbook.co/how-to-tell-if-a-cheaper-hotel-price-is-the-same-room)
 - [Does Google Hotels show prices with taxes and fees?](https://underbook.co/does-google-hotels-show-prices-with-taxes-and-fees)
 - [Is there something like Honey for hotel prices?](https://underbook.co/is-there-a-honey-for-hotels)
+- [Hotel price drop alerts for the room you already booked](https://underbook.co/hotel-price-drop-alerts)
+- [Booking.com price dropped after you booked?](https://underbook.co/booking-com-price-drop-after-booking)
 
 ## In other languages
 
@@ -212,6 +212,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Wie bekomme ich eine Nachricht, wenn der Preis meines Hotels nach der Buchung fällt?](https://underbook.co/de/preisalarm-hotel-nach-buchung)
 - [Pourquoi Booking.com affiche-t-il parfois un prix plus bas que le site de l'hôtel ?](https://underbook.co/fr/pourquoi-booking-est-plus-bas-que-le-site-de-l-hotel)
 - [Alternatives à Google Hotels : ce que montre chacune, et la chambre](https://underbook.co/fr/alternatives-a-google-hotels)
+- [Google Hotels : votre site est-il dans la liste des prix ?](https://underbook.co/fr/site-officiel-google-hotels)
 - [Esiste un'estensione che confronta i prezzi di un hotel su più siti di prenotazione?](https://underbook.co/it/estensione-per-confrontare-i-prezzi-degli-hotel)
 - [Come faccio a sapere se Booking.com ha il prezzo più basso per il mio hotel?](https://underbook.co/it/come-sapere-se-booking-ha-il-prezzo-piu-basso)
 - [Perché Booking.com a volte ha un prezzo più basso del sito dell'hotel?](https://underbook.co/it/perche-booking-e-piu-basso-del-sito-dell-hotel)

@@ -232,10 +232,11 @@ const ubAiPg = (path) => {
 { const ai = ubAiLanding(); if (ai) { ubSiteEvent(`ai_landing:${ai}`); ubSiteEvent(`ai_landing_page:${ubAiPage(location.pathname)}`, ubAiPg(location.pathname)); } }
 // A visit that begins with a link our connector (underbook.co/mcp) gave an AI assistant (2026-12-23): its links carry utm_source=mcp. One
 // anonymous daily total, mcp_landing, once per page load, never on a reload or a back/forward return. Not one of the assistants above: the
-// connector does not know which assistant asked. Nothing of the link is sent.
+// connector does not know which assistant asked. Nothing of the link is sent. mcp_full_landing beside it (2026-12-26, X257): of those, the visits from an
+// answer that had no price because the day's searches for assistants were used up (its link says ref=mcp-full).
 try {
   const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-  if ((params.get('utm_source') || '').trim().toLowerCase() === 'mcp' && !(nav && (nav.type === 'reload' || nav.type === 'back_forward'))) ubSiteEvent('mcp_landing');
+  if ((params.get('utm_source') || '').trim().toLowerCase() === 'mcp' && !(nav && (nav.type === 'reload' || nav.type === 'back_forward'))) { ubSiteEvent('mcp_landing'); if (params.get('ref') === 'mcp-full') ubSiteEvent('mcp_full_landing'); }
 } catch { /* never in the way of the page */ }
 
 // Where this visit came from, for the web checker's count of checks by source (2026-10-26, docs/ATTRIBUTION_2026-10-26.md).

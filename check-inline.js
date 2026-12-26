@@ -662,6 +662,24 @@
       setTimeout(function () { c.abort(); }, 75000);
       return fetch(u, m);
     }
+    function ts(a, b, cur) {
+      function v(n) { return n > 127 ? [n & 127 | 128].concat(v(n >> 7)) : [n]; }
+      function f(k, x) { return Array.isArray(x) ? v(k << 3 | 2).concat(v(x.length), x) : v(k << 3).concat(v(x)); }
+      function d(s) { var p = s.split('-'); return f(1, +p[0]).concat(f(2, +p[1]), f(3, +p[2])); }
+      var stay = f(2, f(1, d(a)).concat(f(2, d(b)), f(3, nightsOf(a, b)))).concat(f(6, f(2, 0))), one = f(1, f(1, 3)), money = cur.split('').map(function (c) { return c.charCodeAt(0); });
+      var all = f(1, 1).concat(f(2, one.concat(one, f(2, 0))), f(3, f(1, f(3, [])).concat(f(2, stay))), f(5, f(1, f(7, money))));
+      return btoa(String.fromCharCode.apply(null, all)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function otherNights(n, st) {
+      var q = n.name ? n.name + (n.address ? ', ' + n.address : '') : st.hotel;
+      return 'https://www.google.com/travel/search?q=' + encodeURIComponent(q) + '&ts=' + ts(st.checkIn, st.checkOut, st.currency) + '&hl=en&gl=' + gl;
+    }
+    function noNights(a, st) {
+      var n = a.found || {};
+      return 'Google Hotels, where our prices come from, lists ' + (n.name ? esc(n.name) + (n.address ? ' (' + esc(n.address) + ')' : '') : 'this hotel') + ' but gives no price for these nights right now. That does not mean it is full: look at its page on Google, or try again in half an hour.' +
+        (st.adults > 2 ? ' A check with 2 adults can bring prices where one with ' + st.adults + ' does not.' : '') +
+        (a.opens ? '' : ' <a href="' + esc(otherNights(n, st)) + '" target="_blank" rel="noopener nofollow" class="inline-block mt-2 mr-2 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-ink font-semibold hover:border-ink">See other nights on Google</a>');
+    }
     function noAnswer() {
       var next = $('noneNext');
       $('stayMsg').textContent = next && next.isConnected
@@ -684,6 +702,7 @@
       stay = { hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: adults, currency: currency };
       try {
         var p = new URLSearchParams({ hotel: hotel, checkIn: checkIn, checkOut: checkOut, adults: String(adults), currency: currency, gl: gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1' });
+        if (!L10N) p.set('fh', '1'); // 2026-12-26: which hotel Google found (its name and address), for noNights()
         if (fromHotel) p.set('src', 'hotel');
         if (fromShare) p.set('src', 'share');
         if (fromHoliday) p.set('src', 'holiday');
@@ -753,7 +772,9 @@
             $('stayMsg').textContent = 'We couldn’t find a hotel by that name on Google Hotels, where our prices come from. If you typed a town, type the hotel’s name as your booking site shows it. Small guesthouses and holiday rentals are often not listed there.';
           } else if (a && !L10N && /^\d{4}-\d\d-\d\d$/.test(a.opens || '')) {
             $('stayMsg').textContent = 'Google Hotels, where our prices come from, lists prices up to about 330 days ahead. For this stay they begin around ' + dayFmt(a.opens) + '. Until then, look on the booking site itself.';
-          } else if (a && a.reason === 'zero_rates' && adults < 3) {
+          } else if (a && !L10N && a.reason === 'zero_rates') {
+            $('stayMsg').innerHTML = noNights(a, stay);
+          } else if (a && a.reason === 'zero_rates') {
             $('stayMsg').textContent = 'Google Hotels, where our prices come from, lists this hotel but shows no prices for these dates right now. Try again later.';
           } else {
             $('stayMsg').textContent = 'No booking site is publishing a price for that hotel and those dates. Try the hotel’s full name as a booking site shows it, or other dates.';
@@ -781,6 +802,7 @@
         }
         $('stayMsg').textContent = '';
         try { history.replaceState(null, '', shareUrl(stay, false)); } catch (e) { /* ignore */ }
+        delete a.found; // with prices nothing here reads it, and it carries Google's own id of the hotel
         render(a, a.currency || currency);
       } catch (err) {
         noAnswer(); // the last result goes too, for the same reason as at the daily limit above

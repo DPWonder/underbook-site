@@ -289,6 +289,9 @@
          not opened (637 of 664 in the add-on's week to 11/29). This box waits (data-ub-ask-wait) until a result shows a lower
          price, then sits at the foot of that result, under the list of sites; see "One line where a lower price is shown" in the script below. -->
     <div class="mt-4" data-ub-ask="checker-lower" data-ub-ask-wait data-q="If you would not book the lower price above, what is stopping you?" data-ph="What is stopping you" hidden></div>
+    <!-- 2026-12-26 (docs/USER_QUESTIONS.md "Back from a booking site"): whoever opened a site from the answer and comes back to this page has
+         just seen something. This box waits for that moment; the script below gives it the site's name and its place. -->
+    <div class="mt-4" style="scroll-margin-bottom:16px" translate="no" data-ub-ask="checker-back" data-ub-ask-wait data-q="What did you find there?" data-ph="Same price? Another room?" data-small="One line is plenty, no email needed. We keep your words and which site it was, and we read every one (" hidden></div>
     <script src="/ask.js?v=20261130a" defer></script>
 
     <!-- Travel advisors (traffic owner 2026-12-13, outside review 12/13 fix 3): words from "How the check works" below. -->
@@ -2072,6 +2075,88 @@
       };
     }
     // ---- end one line where a lower price is shown ----
+
+    // ---- One line when somebody comes back from a booking site (2026-12-26, docs/USER_QUESTIONS.md "Back from a booking site") ----
+    // The two questions above stand at the end of a long answer (on a phone three and a half screens under its headline), and one line came in 26 days. Who
+    // opens a site from the answer has something to say when they come back: the price was the same, or not; another room; they booked. So the
+    // question is asked then, by name of the site, right under what they pressed: after the row of the list, or after the last block that
+    // stands between the main button and the list (no other block moves for anybody who has not been away). It takes the place of the other two for that
+    // page view and comes onto the screen by the shortest way, what was pressed still in sight; under the phone's app card the page stays where it was. It never
+    // takes the focus, comes no more once this browser has answered, and stays away on translated pages and for automated browsers (ask.js's rules).
+    // Counted: web_back_ask_shown, once per page view, when it is really on the screen. The line is filed under "checker-back-<site>"; a hotel's own
+    // site is filed as "own-site", a name that is not plainly a booking site as "other-site", so that no hotel's name is kept.
+    (function () {
+      var host = document.querySelector('[data-ub-ask="checker-back"]'), end = document.querySelector('[data-ub-ask="hotel-price-checker"]'), low = document.querySelector('[data-ub-ask="checker-lower"]');
+      if (!host || !end || L10N) return;
+      var opened = null, left = 0, seen = false, eye = null;
+      var flat = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+      function siteOf(name) {
+        var s = flat(name), h = flat(stay && stay.hotel);
+        if (s.length > 5 && h.length > 5 && (h.indexOf(s) >= 0 || s.indexOf(h) >= 0)) return { say: 'the hotel\u2019s own site', id: 'own-site' };
+        var known = /\.[a-z]{2,6}$/i.test(name) || /^(agoda|expedia|priceline|kayak|orbitz|travelocity|hotwire|trivago|tripadvisor|skyscanner|hopper|hoteltonight)$/.test(s);
+        return { say: name.slice(0, 40), id: known ? name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 17).replace(/^-|-$/g, '') : 'other-site' };
+      }
+      function told() {
+        if (/[?&]ubask=test\b/.test(location.search)) return false;
+        try { return Object.keys(localStorage).some(function (k) { return k.indexOf('ub_ask_checker-back') === 0; }); } catch (x) { return false; }
+      }
+      function home() { // back to where the markup has it: a new answer writes the list anew, and the box must not go with it
+        var row = host.parentNode;
+        if (eye) { eye.disconnect(); eye = null; }
+        end.parentNode.insertBefore(host, end);
+        if (row && row.hasAttribute && row.hasAttribute('data-ub-back')) row.parentNode.removeChild(row);
+        host.hidden = true; host.textContent = '';
+      }
+      function place(a) {
+        var row = a.closest('#sites li'), v = $('verdict'), at = v;
+        if (row) {
+          var li = document.createElement('li');
+          li.setAttribute('data-ub-back', ''); li.className = 'py-3'; li.appendChild(host);
+          row.parentNode.insertBefore(li, row.nextSibling);
+        } else if (!a.closest('#noneNext')) { // under a no-price answer it stays where home() put it: right under that card
+          ['installCta', 'bkNear', 'phoneLink', 'watch'].forEach(function (id) {
+            var x = $(id);
+            if (x && x.parentNode === v.parentNode && x.getClientRects().length && (at.compareDocumentPosition(x) & 4) && (x.compareDocumentPosition($('sites')) & 4)) at = x;
+          });
+          at.parentNode.insertBefore(host, at.nextSibling);
+        }
+      }
+      function back() {
+        var o = opened, away = left ? Date.now() - left : 0, box = host.querySelector('input');
+        left = 0;
+        opened = null;
+        if (!o || away < 3000) return; // closed at once: nothing seen there
+        if (!document.documentElement.contains(o.a) || told()) return;
+        if (host.firstChild && (!host.querySelector('form') || (box && box.value.trim()))) return; // sent, or words in it that are not sent yet
+        var s = siteOf(o.site), id = 'checker-back-' + s.id;
+        home();
+        host.setAttribute('data-ub-ask', id);
+        host.setAttribute('data-q', 'What did you find on ' + s.say + '?');
+        if (!window.ubAsk || !window.ubAsk(id)) return;
+        place(o.a);
+        end.hidden = true; if (low) low.hidden = true;
+        var card = $('phoneLink'), stayPut = !o.a.closest('#sites li') && !!card && card.getClientRects().length > 0; // X233 (read January 6): where the app card is drawn the page does not move, so nobody is shown that card a second time
+        setTimeout(function () { try { if (!host.hidden && !stayPut) host.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' }); } catch (x) { /* it stands there all the same */ } }, 250);
+        if (seen) return;
+        var count = function () { if (!seen) { seen = true; wev('web_back_ask_shown'); } };
+        if (!window.IntersectionObserver) { count(); return; }
+        eye = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) { eye.disconnect(); eye = null; count(); } }, { threshold: 0.6 });
+        eye.observe(host);
+      }
+      var press = function (e) {
+        if (isAuto || e.isTrusted === false || (e.type === 'auxclick' && e.button !== 1) || !e.target.closest) return;
+        var a = e.target.closest('#result a[data-site], #noneBooking, #noneExpedia');
+        if (a && !a.closest('#watch')) opened = { a: a, site: a.getAttribute('data-site') || (a.id === 'noneBooking' ? 'Booking.com' : 'Expedia') };
+      };
+      var gone = function () { if (opened && !left) left = Date.now(); };
+      document.addEventListener('click', press);
+      document.addEventListener('auxclick', press);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') gone(); else back(); });
+      window.addEventListener('pagehide', gone); // an app's own browser opens the site in this very tab, and its Back brings the page as it was
+      window.addEventListener('pageshow', function (e) { if (e.persisted) back(); });
+      $('stay').addEventListener('submit', function () { opened = null; if (host.firstChild) { home(); end.hidden = !end.firstChild; } });
+    })();
+    // ---- end one line when somebody comes back ----
 
     // ---- The computer offer joins the answer (2026-12-10, the owner's brief, desk-offer helper) ----
     // 12/04 to 12/10: the offer was drawn 21 times to people and pressed 0 times (0 of 18 the week before), on a computer

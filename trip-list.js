@@ -533,12 +533,12 @@
   var priced = function (a) { return !!(a && !a.error && !a.none && a.consensus != null); };
   async function check(r) {
     var key = keyOf(r), was = S.seen[key];
-    r.s = 'run'; r.msg = ''; r.sugg = []; r.edit = false; draw(r);
+    r.s = 'run'; r.msg = ''; r.none = null; r.sugg = []; r.edit = false; draw(r);
     try {
       // A hotel the extension's card has just priced is asked for as the card did: its name, town and market apart. The price
       // service keeps an answer for 30 minutes, so the list fills at once and with the card's own prices.
       var as = r.as && r.as.d === r.h ? r.as : null;
-      var p = new URLSearchParams({ hotel: as ? as.h : r.h, checkIn: r.i, checkOut: r.o, adults: String(S.adults), currency: S.cur, gl: (as && as.g) || gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1', src: 'list', ref: refCat, ls: landNow() });
+      var p = new URLSearchParams({ hotel: as ? as.h : r.h, checkIn: r.i, checkOut: r.o, adults: String(S.adults), currency: S.cur, gl: (as && as.g) || gl, web: '1', rm: '2', oc: '1', nr: '1', sn: '1', ow: '1', fh: '1', src: 'list', ref: refCat, ls: landNow() });
       if (as && as.l) p.set('loc', as.l);
       if (S.card) p.set('via', 'ext');
       var got = await ask(p), a = got.a;
@@ -556,11 +556,15 @@
       } else {
         r.s = 'none'; r.a = null;
         r.sugg = a && Array.isArray(a.suggestions) ? a.suggestions.slice(0, 3) : [];
+        // The hotel is known, the nights have no price (2026-12-26; never "sold out": four of four such hotels had prices minutes later, 2026-09-14). An empty answer is kept for half an hour: what Google calls it, and its page there, where other nights can be seen. A watch on
+        // the list tells the server so, and the first price it finds brings an email. Google's link to the hotel's own site is not shown: for some small hotels it is a stranger's.
+        if (got.status < 400 && a && a.reason === 'zero_rates' && !r.sugg.length) r.none = { name: a.found && a.found.name || '', address: a.found && a.found.address || '', far: !!a.opens };
         r.msg = got.status >= 400 || !a ? 'We could not get prices for this one just now.'
           : a.reason === 'other_country' ? 'The booking sites only list prices for travelers in another country here.'
           : r.sugg.length ? 'We could not match that name exactly. Did you mean:'
           : a.reason === 'not_found' ? 'We could not find a hotel by that name on Google Hotels, where our prices come from. Type its name as your booking site shows it, with the town.'
           : /^\d{4}-\d\d-\d\d$/.test(a.opens || '') ? 'Google Hotels, where our prices come from, lists prices up to about 330 days ahead. For this stay they begin around ' + dayFmt(a.opens) + '.'
+          : r.none ? 'Google Hotels, where our prices come from, lists ' + (r.none.name ? r.none.name + (r.none.address ? ' (' + r.none.address + ')' : '') : 'this hotel') + ' but gives no price for these nights right now. That does not mean it is full: look at its page on Google, or try again in half an hour.' + (S.adults > 2 ? ' A check with 2 adults can bring prices where one with ' + S.adults + ' does not.' : '')
           : 'No booking site lists a price for this hotel and these dates right now.';
       }
     } catch (x) { r.s = 'none'; r.a = null; r.msg = 'We could not get prices for this one just now.'; }
@@ -634,6 +638,19 @@
       '<label>Check-out<input data-f="o" id="' + n + '-o" type="date" min="' + (r.i ? addDays(r.i, 1) : min) + '" value="' + esc(r.o) + '"></label>' +
       (S.rows.length > 1 ? '<button type="button" class="tl-x" data-act="del" aria-label="Remove this line">Remove</button>' : '') + '</div>';
   }
+  // Google's own way of writing two dates and a currency into a link to its hotel page, word for word as in own_check_app.js.
+  function ts(a, b, cur) {
+    function v(n) { return n > 127 ? [n & 127 | 128].concat(v(n >> 7)) : [n]; }
+    function f(k, x) { return Array.isArray(x) ? v(k << 3 | 2).concat(v(x.length), x) : v(k << 3).concat(v(x)); }
+    function d(s) { var p = s.split('-'); return f(1, +p[0]).concat(f(2, +p[1]), f(3, +p[2])); }
+    var stay = f(2, f(1, d(a)).concat(f(2, d(b)), f(3, nightsOf(a, b)))).concat(f(6, f(2, 0))), one = f(1, f(1, 3)), money = cur.split('').map(function (c) { return c.charCodeAt(0); });
+    var all = f(1, 1).concat(f(2, one.concat(one, f(2, 0))), f(3, f(1, f(3, [])).concat(f(2, stay))), f(5, f(1, f(7, money))));
+    return btoa(String.fromCharCode.apply(null, all)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function otherNights(r) {
+    var n = r.none, q = n.name ? n.name + (n.address ? ', ' + n.address : '') : r.h;
+    return 'https://www.google.com/travel/search?q=' + encodeURIComponent(q) + '&ts=' + ts(r.i, r.o, S.cur) + '&hl=en&gl=' + gl;
+  }
   function cardHtml(r) {
     if (r.edit) return editHtml(r) + (r.msg ? '<p class="tl-bad">' + r.msg + '</p>' : '');
     var h = '<div class="tl-head"><div><p class="tl-name">' + esc(r.h) + '</p><p class="tl-sub">' + (r.i && r.o ? span(r) : 'No dates yet') + '</p></div>' +
@@ -642,7 +659,7 @@
     if (r.s === 'wait') return h + '<p class="tl-sub">Waiting its turn.</p>';
     if (r.s === 'ok') return h + resultHtml(r);
     if (r.s === 'none') return h + '<p class="tl-sub">' + esc(r.msg) + '</p><div class="tl-btns">' + r.sugg.map(function (s, i) { return '<button type="button" class="tl-known" data-act="sugg" data-i="' + i + '">' + esc(s) + '</button>'; }).join('') +
-      '<button type="button" class="tl-known" data-act="again">Try again</button></div>';
+      (r.none && !r.none.far ? '<a class="tl-known" href="' + esc(otherNights(r)) + '" target="_blank" rel="noopener nofollow">See other nights on Google</a>' : '') + '<button type="button" class="tl-known" data-act="again">Try again</button></div>';
     var last = S.seen[keyOf(r)];
     if (r.i && r.i < ymd(new Date())) return h + '<p class="tl-sub">This check-in has passed. Press Change for new dates.</p>';
     return h + (last ? '<p class="tl-was">On ' + onDay(last.t) + ': ' + fmt(last.p, last.c || S.cur) + ' a night on ' + esc(last.s) + '. Check again for today&#39;s price.</p>' : '');
@@ -679,6 +696,7 @@
   // One address for the whole list (X228, 2026-12-24): offered after a run with two or more prices, never to somebody who came by the list's own email.
   function watchable() { return S.rows.filter(function (r) { return ready(r) && !long(r); }); }
   function listKey(R) { return R.map(same).sort().join('\n') + S.adults + S.cur; }
+  function unpriced(R) { return R.some(function (r) { return r.s === 'none' && r.none; }); }
   function watchBox() {
     var R = watchable(), on = !byMail && !running && R.length > 1 && S.rows.filter(function (r) { return r.s === 'ok'; }).length > 1;
     if (!running) $('tl-watch').hidden = !on;
@@ -686,6 +704,7 @@
     var set = watchSet === listKey(R);
     $('tl-watchrow').hidden = set; if (!set && watchSet) { $('tl-watchsaid').textContent = ''; watchSet = ''; }
     $('tl-watchgo').textContent = R.length === 2 ? 'Watch both hotels' : 'Watch all ' + R.length + ' hotels';
+    $('tl-watchfor').textContent = 'Get one email when any of these gets cheaper' + (unpriced(R) ? ', or gets its first price' : '');
     count('list_watch_shown');
   }
   function drawAll() {
@@ -848,14 +867,14 @@
     var mine = human(e), field = $('tl-email'), btn = $('tl-watchgo'), said = $('tl-watchsaid'), email = field.value.trim(), R = watchable(), a = null, ok = false;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { field.setAttribute('aria-invalid', 'true'); said.textContent = 'Enter a valid email.'; field.focus(); return; }
     field.removeAttribute('aria-invalid'); btn.disabled = true; said.textContent = 'Setting up your watch\u2026';
-    var body = { email: email, adults: S.adults, currency: S.cur, gl: (R[0].as && R[0].as.g) || gl, stays: R.map(function (r) { return { hotel: r.h, checkIn: r.i, checkOut: r.o }; }) };
+    var body = { email: email, adults: S.adults, currency: S.cur, gl: (R[0].as && R[0].as.g) || gl, stays: R.map(function (r) { var s = { hotel: r.h, checkIn: r.i, checkOut: r.o }; if (r.s === 'none' && r.none) s.none = 1; return s; }) };
     if (S.card) body.ext = 1;   // the extension sent this list here: its emails earn nothing
     try { var r = await fetch(API + '/watch-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); a = await r.json(); ok = r.ok && a && !a.error; } catch (x) { ok = false; }
     btn.disabled = false;
     if (!ok) { said.textContent = a && typeof a.error === 'string' && /\.$/.test(a.error) ? a.error : 'Could not set the watch. Try again.'; return; }
     watchSet = listKey(R); if (mine && a.added) count('list_watch_set');
     $('tl-watchrow').hidden = true;
-    said.innerHTML = '<strong>' + (a.already ? 'You already watch these hotels.' : a.added ? 'Watching ' + a.n + ' hotels.' : 'Your list is full.') + '</strong> ' + (a.left ? a.left + ' did not fit: one address can watch 30 hotels. ' : '') + (a.already ? '' : 'We write to ' + esc(email) + ' when one of them gets cheaper, at most once a day. ') +
+    said.innerHTML = '<strong>' + (a.already ? 'You already watch these hotels.' : a.added ? 'Watching ' + a.n + ' hotels.' : 'Your list is full.') + '</strong> ' + (a.left ? a.left + ' did not fit: one address can watch 30 hotels. ' : '') + (a.already ? '' : 'We write to ' + esc(email) + ' when one of them gets cheaper' + (unpriced(R) ? ' or gets its first price' : '') + ', at most once a day. ') +
       (a.confirmationSent ? 'A confirmation is on its way from alerts@underbook.co.' + junkStep(email) : 'Your confirmation came from alerts@underbook.co: every email from there has a link that stops the watch.');
     said.setAttribute('tabindex', '-1'); try { said.focus({ preventScroll: true }); } catch (x) { /* the words stand there */ }
   });

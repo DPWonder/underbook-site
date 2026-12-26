@@ -221,7 +221,8 @@
       var t = trustNote(a, c && c.source);
       if (!t) return '';
       return '<p id="ub-trust" class="text-sm text-slate-600 mt-3">' + (t.signIn ? T('This site may ask you to sign in to see this price.') : '') + (t.signIn && t.page ? ' ' : '') +
-        (t.page ? '<a id="ub-legit" href="' + esc('/' + t.page) + '" target="_blank" rel="noopener" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">' + T('Is {site} legit?', { site: esc(t.name) }) + '</a>' : '') + '</p>';
+        (t.page ? '<a id="ub-legit" href="' + esc('/' + t.page) + '" target="_blank" rel="noopener" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">' + T('Is {site} legit?', { site: esc(t.name) }) + '</a>' : '') + '</p>' +
+        (!L10N && t.page === 'is-super-com-legit' ? '<p id="ub-trial" translate="no" class="text-sm text-slate-600 mt-1">If Super.com shows you a second, lower price: that one starts a Super+ trial, 5 days free and then $15 a month until you cancel (read December 21).</p>' : '');
     }
     var legitSent = false;
     function noneHide() { $('noneNext').classList.add('hidden'); }

@@ -782,7 +782,10 @@
       if (!t) return '';
       // A translated page (docs/LOCALIZE_2026-10-10.md): both sentences through T(); the English output is unchanged.
       return '<p id="ub-trust" class="text-sm text-slate-600 mt-3">' + (t.signIn ? T('This site may ask you to sign in to see this price.') : '') + (t.signIn && t.page ? ' ' : '') +
-        (t.page ? '<a id="ub-legit" href="' + esc('/' + t.page) + '" target="_blank" rel="noopener" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">' + T('Is {site} legit?', { site: esc(t.name) }) + '</a>' : '') + '</p>';
+        (t.page ? '<a id="ub-legit" href="' + esc('/' + t.page) + '" target="_blank" rel="noopener" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-emerald-700">' + T('Is {site} legit?', { site: esc(t.name) }) + '</a>' : '') + '</p>' +
+        // Super.com can offer a second, lower price on its own page, and that one starts a paid trial (read there on December 21, 2026; /is-super-com-legit).
+        // People follow our button there, so the answer says it before they go, here and in the small box of the guides (since 2026-12-26). English pages, like that page.
+        (!L10N && t.page === 'is-super-com-legit' ? '<p id="ub-trial" translate="no" class="text-sm text-slate-600 mt-1">If Super.com shows you a second, lower price: that one starts a Super+ trial, 5 days free and then $15 a month until you cancel (read December 21).</p>' : '');
     }
     var legitSent = false;
     var legitClick = function (e) {
@@ -2168,12 +2171,6 @@
         try { f.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); f.focus({ preventScroll: true }); } catch (x) { f.focus(); }
       });
     }
-    // Super.com can offer a second, lower price on its own page, and that one starts a paid trial (read there on December 21, 2026;
-    // /is-super-com-legit). People follow our button there, so the answer says it before they go. English pages, like that page.
-    function trialNote() {
-      var l = $('ub-legit'), t = $('ub-trust');
-      if (!L10N && l && t && l.getAttribute('href') === '/is-super-com-legit') t.insertAdjacentHTML('afterend', '<p id="ub-trial" translate="no" class="text-sm text-slate-600 mt-1">If Super.com shows you a second, lower price: that one starts a Super+ trial, 5 days free and then $15 a month until you cancel (read December 21).</p>');
-    }
     function bookedPaid(a) {
       var f = $('paidForm'), v = f ? Number(f.value) : 0, cur = boxCur(), chosen = $('currency').value || 'USD';
       if (!(v > 0) || !watchStay) { paidPlace(false); bookedAsk(false); return; }
@@ -2181,11 +2178,11 @@
       if (cur !== chosen) { paidSay('<p>These prices came back in ' + esc(cur) + ', not in ' + esc(chosen) + '. Enter what you paid a night in ' + esc(cur) + ' below, and we compare it at once.</p>'); return; }
       $('paidNight').value = f.value; paidCheck(); paidAnswer();
       // A price typed in the form always gets a word, also when today's prices cannot be compared with it.
-      if (!paidRows.length) paidSay('<p>We cannot compare today&#39;s prices with the ' + fmt(v, cur) + ' a night you paid: ' + (a && Array.isArray(a.otherCountry) && a.otherCountry.length && !(a.sources || []).length ? 'they were listed for travelers in another country' : 'the sites did not say whether taxes and fees are included') + '. Leave your email below and we look again every day.</p>');
+      if (!paidRows.length) paidSay('<p>We cannot compare today&#39;s prices with the ' + fmt(v, cur) + ' a night you paid: ' + (a && Array.isArray(a.otherCountry) && a.otherCountry.length && !(a.sources || []).length ? 'they were listed for travelers in another country' : 'the sites did not say whether taxes and fees are included') + '. Leave your email below and we look again every day' + (a && a.feesUnverified ? ', but we can only write once a site states its taxes and fees. Until then, compare the total at the last step of booking with yours' : '') + '.</p>');
     }
     $('paidNight').addEventListener('input', function () { paidPlace(false); });
     var bookedRender = render;
-    render = function (a, cur) { bookedRender(a, cur); trialNote(); bookedPlace(); bookedPaid(a); };
+    render = function (a, cur) { bookedRender(a, cur); bookedPlace(); bookedPaid(a); };
     if (q.get('booked') === '1') bookedStart();
     else if (q.get('alert') === '1') { // 2026-12-24: "Watch a hotel price", "Set one before I book": the box stood under all the sites, five to six screens down
       alertMode = true;

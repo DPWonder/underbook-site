@@ -151,9 +151,9 @@ One page per destination: the median price a night with taxes and fees at the ho
 - [Is Expedia or Booking.com cheaper?](https://underbook.co/expedia-vs-booking-com): usually neither by much; on the same tax footing their lowest prices were within $2 a night at 59% of 3,056 hotels, and when one was more than 2% lower it was Expedia at 945 hotels and Booking.com at 268 (14 snapshots, September 25 to October 1, 2026)
 - [Is Hotels.com or Booking.com cheaper?](https://underbook.co/hotels-com-vs-booking-com): within $2 a night at 58% of 3,348 hotels on the same tax footing; when one was more than 2% lower, Hotels.com at 1,030 hotels and Booking.com at 317 (14 snapshots, September 25 to October 1, 2026)
 - [Hotel Ninja alternatives](https://underbook.co/hotel-ninja-alternatives)
-- [Directo alternatives](https://underbook.co/directo-alternatives): free hotel price extensions beside Directo, from each listing read November 8, 2026
+- [Directo alternatives](https://underbook.co/directo-alternatives): free hotel price extensions beside Directo, from each listing read December 26, 2026
 - [Plot alternatives](https://underbook.co/plot-travel-alternatives): a free hotel price-drop alert after you book, no account and no forwarded confirmation, beside Plot (Pro $59.99 a year)
-- [RatePunk alternatives](https://underbook.co/ratepunk-alternatives): free hotel price extensions beside RatePunk, from each listing read November 8, 2026
+- [RatePunk alternatives](https://underbook.co/ratepunk-alternatives): free hotel price extensions beside RatePunk, from each listing read December 26, 2026
 - [Same room, different price](https://underbook.co/same-room-different-price): is a lower price for the same hotel the same room? Often the listing does not say: at 2,505 of 4,181 hotels (59.9%) with a listing 5% or more below the going rate, no such listing named a room (14 snapshots, September 25 to October 1, 2026)
 - [Hotel price comparison](https://underbook.co/hotel-price-comparison): what a hotel price comparison should show (each booking site Google Hotels lists, all-in where sites report taxes and fees, and whether a lower listing names the same room) and how Underbook does it; the lowest listing named no room at 4,294 of 5,114 hotels with one 5% or more below the going rate
 - [Is Super.com legit?](https://underbook.co/is-super-com-legit)

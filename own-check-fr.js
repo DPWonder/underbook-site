@@ -362,7 +362,7 @@
     try {
       var R = await Promise.all(S.map(function (s) { return look(h, s, apart === true); }));
       if (R.some(function (x) { return x.k === 'limit'; })) {
-        out.innerHTML = '<p class="text-slate-600 leading-relaxed">Les vérifications gratuites du jour sont épuisées pour votre accès internet (40 séjours). Revenez demain. ' + MANUAL + '</p>' + asker('Pas envie d\'attendre\u00a0? Laissez-nous votre adresse e-mail.', true) + mark(); wire(null, h, true); end = 'Les vérifications gratuites du jour sont épuisées.'; tell('limit');
+        out.innerHTML = '<p class="text-slate-600 leading-relaxed">Les vérifications gratuites du jour sont épuisées pour votre accès internet (80 séjours). Revenez demain. ' + MANUAL + '</p>' + asker('Pas envie d\'attendre\u00a0? Laissez-nous votre adresse e-mail.', true) + mark(); wire(null, h, true); end = 'Les vérifications gratuites du jour sont épuisées.'; tell('limit');
       } else if (R.every(function (x) { return x.k === 'which' || x.k === 'error'; }) && R.some(function (x) { return x.k === 'which'; })) end = which(R, h);
       else { R.forEach(function (x) { if (x.k === 'which') x.k = 'error'; }); end = show(R, h); }
     } catch (x) {

@@ -422,7 +422,7 @@
     try {
       var R = await Promise.all(S.map(function (s) { return look(h, s, apart === true); }));
       if (R.some(function (x) { return x.k === 'limit'; })) {
-        out.innerHTML = '<p class="text-slate-600 leading-relaxed">This connection has used its free look-ups for today, 40 stays. Come back tomorrow. ' + MANUAL + '</p>' + asker('Rather not wait? Leave your email.', true) + mark(); wire(null, h, true); end = 'Today\u2019s free look-ups are used up.'; tell('limit');
+        out.innerHTML = '<p class="text-slate-600 leading-relaxed">This connection has used its free look-ups for today, 80 stays. Come back tomorrow. ' + MANUAL + '</p>' + asker('Rather not wait? Leave your email.', true) + mark(); wire(null, h, true); end = 'Today\u2019s free look-ups are used up.'; tell('limit');
       } else if (R.every(function (x) { return x.k === 'which' || x.k === 'error'; }) && R.some(function (x) { return x.k === 'which'; })) end = which(R, h);
       else { R.forEach(function (x) { if (x.k === 'which') x.k = 'error'; }); end = show(R, h); }
     } catch (x) {

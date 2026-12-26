@@ -583,7 +583,7 @@
     await Promise.all([next(), next()]);
     S.rows.forEach(function (r) { if (r.s === 'wait') r.s = ''; });
     running = false;
-    note = capped ? 'You have reached today&#39;s limit of 40 checks from this connection. Your list is kept here: open this page again tomorrow and check the rest.' : '';
+    note = capped ? 'You have reached today&#39;s limit of 80 checks from this connection. Your list is kept here: open this page again tomorrow and check the rest.' : '';
     if (!note && S.rows.some(function (r) { return r.edit && r.msg; })) note = 'One line or more still needs something: look for the note under it.';
     save(); drawAll();
     var ok = S.rows.filter(function (r) { return r.s === 'ok'; }).length;

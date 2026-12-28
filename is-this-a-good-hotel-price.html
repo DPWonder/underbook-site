@@ -742,6 +742,9 @@
       if (btn.textContent !== LABEL) btn.textContent = LABEL;
       open = false;
       found = read();
+      // The box's own heading measures against the going rate, the sentence above it against the reader's price: say which (2026-12-28, a reader took them for a contradiction).
+      var said2 = verdict.querySelector('h2');
+      if (said2 && /\ba night less$/.test(said2.textContent.trim())) said2.appendChild(document.createTextNode(' than the going rate'));
       // A press on a booking site names this page in the partner's report and in /stats aff.bySub (web__checker_open__x263).
       Array.prototype.forEach.call(result.querySelectorAll('a[href*="/go?"]'), function (a) { if (!/[?&]arm=/.test(a.href)) a.href += '&arm=x263'; });
       if (found.kind === 'which') { found = null; top.remove(); return; }   // "Did you mean": the reader picks a hotel first, and the box checks again

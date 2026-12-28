@@ -228,11 +228,130 @@
     } catch (x) { r.s = 'none'; r.a = null; r.msg = 'We could not get prices for this one just now.'; }
     draw(r);
   }
+  // ---- the words, from scripts/night_prices/en.json ----
+  var WORDS = {
+   "count": [
+    "no",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen"
+   ],
+   "stay": [
+    "for the night",
+    "for the two nights",
+    "for the three nights",
+    "for the four nights",
+    "for the five nights",
+    "for the six nights",
+    "for the seven nights"
+   ],
+   "gap": " ",
+   "comma": ", ",
+   "or": " or ",
+   "and": " and ",
+   "on_day": "{day}",
+   "what": "{nights}, {adults}. The lowest listed total for each start day, in {cur}.",
+   "night_1": "1 night",
+   "night_n": "{n} nights",
+   "adult_1": "1 adult",
+   "adult_n": "{n} adults",
+   "none_1": "No site gave a price for this day.",
+   "none_all": "No site gave a price for any of these {n} days.",
+   "none_some": "No site gave a price for any of the {n} days we could ask about.",
+   "none_try": "That does not mean the hotel is full. Try again in half an hour, or with other days.",
+   "none_try_2": "That does not mean the hotel is full. Try again in half an hour, or with other days or 2 adults.",
+   "only": "Only {day} has a price: <strong>{price}</strong> {stay}, on {site}.",
+   "only_none": "No site gave a price for the other days.",
+   "only_wait": "The other days have no price here yet.",
+   "less": "Starting {days} costs <strong>{less} less</strong> {stay} than {day}: {low} instead of {price}.",
+   "less_marked": "Starting on one of the {n} marked days costs <strong>{less} less</strong> {stay} than {day}: {low} instead of {price}.",
+   "same": "All {n} days ask the same: <strong>{price}</strong> {stay}.",
+   "same_some": "All {n} days with a price ask the same: <strong>{price}</strong> {stay}.",
+   "is_low": "{Day} is already the lowest of these days: <strong>{price}</strong> {stay}.",
+   "also_1": "One other day asks the same.",
+   "also_n": "{N} other days ask the same.",
+   "high": "The highest is {day}, {more} more.",
+   "apart": "The price for {day} cannot be compared with the others (see below).",
+   "none_day": "No site gave a price for {day}.",
+   "low_1": "The lowest is {day}: <strong>{low}</strong> {stay}, on {site}.",
+   "low_n": "The lowest are {days}: <strong>{low}</strong> {stay}.",
+   "low_marked": "The lowest are the {n} marked days: <strong>{low}</strong> {stay}.",
+   "room_same": "Both prices name the same room: {room}.",
+   "room_two": "Not the same room: {room} on {date}, {room_2} on {date_2}.",
+   "room_any": "The lowest price on one day can be for another room than on the next. Look at the room before you book.",
+   "own": "{site}, the hotel&#39;s own site",
+   "r_run": "Checking…",
+   "r_wait": "Waiting its turn",
+   "r_not": "Not checked",
+   "r_fail": "No answer just now",
+   "r_none": "No site gave a price",
+   "r_noroom": "no room named",
+   "r_free": "free cancellation",
+   "r_sign": "may ask you to sign in",
+   "r_low": "lowest",
+   "r_to": "to {day}",
+   "r_yours": "your day",
+   "r_night": "{price} a night",
+   "r_one": "one night",
+   "r_bare": "before taxes",
+   "r_all": "All sites",
+   "r_open": "Open",
+   "a_site": "Open {site}, {price} {stay}, {from} to {to}",
+   "a_all": "All sites, {from} to {to}",
+   "a_open": "Open this stay, {from} to {to}",
+   "busy": "Checking {i} of {n}…",
+   "first": "Checking {day} first…",
+   "first_said": "Checking {day} first.",
+   "first_got": "{Day}: <strong>{price}</strong> {stay}, on {site}.",
+   "first_wait": "This takes about 5 to 15 seconds. Then come the days around it.",
+   "next_wait": "Now the next days: {i} of {n} done. Each takes about 5 to 15 seconds.",
+   "around_wait": "Now the days around it: {i} of {n} done. Each takes about 5 to 15 seconds.",
+   "n_cap": "You have reached today&#39;s limit of 80 checks from this connection. The other days can be checked tomorrow.",
+   "n_pause": "Price checks are paused for the moment. Press the button again later: only the missing days are asked.",
+   "n_fail_1": "One day gave no answer. Press the button again: only the missing days are asked.",
+   "n_fail_n": "{N} days gave no answer. Press the button again: only the missing days are asked.",
+   "n_most": "This page asks {most} times and then stops. <a href=\"{url}\">Open it again</a> for the missing days.",
+   "n_none_1": "One day has no price. That does not mean the hotel is full: no site gave a price when we asked.",
+   "n_none_n": "{N} days have no price. That does not mean the hotel is full: no site gave a price when we asked.",
+   "n_tax_1": "One price is not compared: taxes or fees may be missing there.",
+   "n_tax_n": "{N} prices are not compared: taxes or fees may be missing there.",
+   "n_other_1": "One price is not compared: from another source or in another currency.",
+   "n_other_n": "{N} prices are not compared: from another source or in another currency.",
+   "n_tax_all": "Taxes or fees may be missing in these prices.",
+   "n_backup": "Some of these prices come from MakCorps, a backup price service, not from Google Hotels. It names no rooms.",
+   "n_abroad": "Some prices are listed for a visitor in another country. A site may show you a different one.",
+   "more_1": "1 more day: {from}",
+   "more_n": "{n} more days: {from} to {to}",
+   "go_on": "Go on from {date}",
+   "s_meant": "We could not match that name exactly. Did you mean:",
+   "s_lost": "We could not find a hotel by that name on Google Hotels, where our prices come from. Type its name as your booking site shows it, with the town.",
+   "s_far": "Google Hotels, where our prices come from, lists prices up to about 330 days ahead. For this stay they begin around {date}.",
+   "s_cap": "You have reached today&#39;s limit of 80 checks from this connection. Your hotel stays in the form: try again tomorrow.",
+   "s_pause": "Price checks are paused for the moment. Please try again later.",
+   "s_most": "This page asks {most} times and then stops. <a href=\"{url}\">Open it again</a> to go on.",
+   "s_fail": "We could not get prices just now. Please try again in a minute.",
+   "f_hotel": "Type the hotel and its town first.",
+   "f_day": "Pick a day first.",
+   "f_past": "This day has passed. Pick another one.",
+   "f_link": "The day in this link has passed, so we put in a later one. Pick yours."
+  };
   // ---- this page's own side (scripts/night_prices_app.js) ----
   // One hotel, one length of stay, seven start days. The asked day is checked first and alone: a name nobody knows, the day's limit or a pause
   // costs one search, not seven. How a stay is asked and read (askOnce, reading, check) is the list's own code, lifted by scripts/night_prices_page.py.
-  var MOST = 14, FRESH = 30 * 60 * 1000;
-  var NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
+  // Every word a visitor reads stands in scripts/night_prices/<language>.json. A page in another language carries its own (#nt-words); without them: WORDS, English.
+  var MOST = 14, FRESH = 30 * 60 * 1000, OPENS = '';
+  var OWN = $('nt-words') ? JSON.parse($('nt-words').textContent) : null, W = OWN ? OWN.words : WORDS, AS = OWN ? OWN.count : 'nights', GO = $('nt-go').textContent;
   var S = { adults: 2, cur: CUR[gl], seen: {}, card: false };   // the names check() reads
   var KEPT = {}, T = null, asked = 0, running = false, capped = false, paused = false, mine = false;
 
@@ -244,6 +363,7 @@
     asked++;
     var got = await askOnce(p);
     if (got.status === 503 && got.a && /paused/.test(got.a.error || '')) paused = true;
+    if (got.a && /^\d{4}-\d\d-\d\d$/.test(got.a.opens || '')) OPENS = got.a.opens;
     return got;
   }
   var failed = function (r) { return r.s === 'none' && /^We could not get prices/.test(r.msg); };
@@ -261,16 +381,30 @@
   try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); if (sessionStorage.getItem('ub_ours') === '1') isAuto = true; } catch (x) { /* storage blocked: a visitor like any other */ }
 
   // ---- words ----
-  var LANG = /^en(-|$)/i.test(navigator.language || 'en-US') ? (navigator.language || 'en-US') : 'en-GB';
-  function day(s, how) {
-    var o = how === 'long' ? { weekday: 'long', month: 'long', day: 'numeric' } : how === 'date' ? { month: 'long', day: 'numeric' } : how === 'year' ? { month: 'long', day: 'numeric', year: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric' };
-    try { return new Intl.DateTimeFormat(LANG, o).format(parseYmd(s)); } catch (x) { return s; }
+  // {x} is filled from v; {X} is the same word at the start of a sentence.
+  function Big(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function tx(k, v) { return W[k].replace(/\{(\w+)\}/g, function (all, x) { var low = x.charAt(0).toLowerCase() + x.slice(1), y = v && v[low]; return y == null ? all : x === low ? y : Big(String(y)); }); }
+  function join() { return Array.prototype.filter.call(arguments, Boolean).join(W.gap); }
+  // Dates as the page's language writes them; money as the visitor's own country does in that language (Canada's French, Mexico's Spanish).
+  var LANG = OWN ? OWN.locale : /^en(-|$)/i.test(navigator.language || 'en-US') ? (navigator.language || 'en-US') : 'en-GB';
+  if (OWN) {
+    var near = Array.prototype.filter.call(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''], function (x) { return String(x).slice(0, 2).toLowerCase() === LANG.slice(0, 2); })[0] || LANG;
+    fmt = function (n, cur) { try { return new Intl.NumberFormat(near, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch (x) { return cur + ' ' + Math.round(n); } };
+    dayFmt = function (s) { return day(s, 'year'); };
   }
-  var nightsWord = function () { return T.n === 1 ? 'the night' : 'the ' + NUM[T.n] + ' nights'; };
+  function day(s, how) {
+    var o = how === 'long' ? { weekday: 'long', month: 'long', day: 'numeric' } : how === 'date' ? { month: 'long', day: 'numeric' } : how === 'short' ? { month: 'short', day: 'numeric' } : how === 'year' ? { month: 'long', day: 'numeric', year: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric' };
+    try {
+      if (how === 'long' && OWN) return OWN.long.replace('{weekday}', new Intl.DateTimeFormat(LANG, { weekday: 'long' }).format(parseYmd(s))).replace('{date}', day(s, 'date'));
+      var t = new Intl.DateTimeFormat(LANG, o).format(parseYmd(s));
+      return OWN && OWN.one ? t.replace(/(^|\D)1(?=\s\D)/, '$1' + OWN.one) : t;   // French: 1er janvier
+    } catch (x) { return s; }
+  }
+  var on = function (s) { return tx('on_day', { day: day(s, 'long') }); };
+  var stayWord = function () { return W.stay[T.n - 1]; };
   var total = function (r) { return Math.round(r.a.p * T.n); };
   var money = function (r) { return fmt(total(r), r.a.cur); };
-  var site = function (r) { return esc(r.a.s) + (r.a.direct ? ', the hotel&#39;s own site' : ''); };
-  var many = function (n, a, b) { return n + ' ' + (n === 1 ? a : b); };
+  var site = function (r) { return r.a.direct ? tx('own', { site: esc(r.a.s) }) : esc(r.a.s); };
   // Only like is compared with like: one currency, taxes in or not, one source. Prices with taxes from Google Hotels come first; without two of them, the largest group.
   function compared() {
     var G = {};
@@ -281,50 +415,49 @@
   function lowest(G) { return Math.min.apply(null, G.map(total)); }
   // One day in full; two or three without the comma after the weekday; more are marked in the rows.
   function names(L, word) {
-    var N = L.map(function (r) { return day(r.i, 'long'); });
-    return N.length === 1 ? N[0] : N.map(function (x) { return x.replace(',', ''); }).slice(0, -1).join(', ') + ' ' + word + ' ' + N[N.length - 1].replace(',', '');
+    var N = L.map(function (r) { return on(r.i); });
+    return N.length === 1 ? N[0] : N.map(function (x) { return x.replace(',', ''); }).slice(0, -1).join(W.comma) + W[word] + N[N.length - 1].replace(',', '');
   }
-  function Big(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
   // Whether the two prices of the sentence are for one room. Said once.
   function short(x) { return esc(x.length > 40 ? x.slice(0, 38).replace(/\s+\S*$/, '') + '\u2026' : x); }   // the row and the full check have the whole name
   function rooms(a, b) {
     var x = a.a.room, y = b && b.a.room;
-    if (x && y) return x.toLowerCase() === y.toLowerCase() ? 'Both prices name the same room: ' + short(x) + '.' : 'Not the same room: ' + short(x) + ' on ' + day(a.i, 'date') + ', ' + short(y) + ' on ' + day(b.i, 'date') + '.';
-    return 'The lowest price on one day can be for another room than on the next. Look at the room before you book.';
+    if (x && y) return x.toLowerCase() === y.toLowerCase() ? tx('room_same', { room: short(x) }) : tx('room_two', { room: short(x), date: day(a.i, 'date'), room_2: short(y), date_2: day(b.i, 'date') });
+    return W.room_any;
   }
   // The answer: { line, sub, less }. less: another day costs less than the asked one.
   function answer() {
-    var G = compared(), P = T.rows.filter(priced1), none = T.rows.filter(function (r) { return r.s === 'none' && !failed(r); }).length, f = T.rows.filter(function (r) { return r.i === T.day; })[0], cost = ' for ' + nightsWord();
-    if (!P.length) return { line: 'No site gave a price for ' + (none === 1 ? 'this day.' : 'any of ' + (none === T.rows.length ? 'these' : 'the') + ' ' + NUM[none] + ' days' + (none === T.rows.length ? '.' : ' we could ask about.')), sub: 'That does not mean the hotel is full. Try again in half an hour, or with other days' + (S.adults > 2 ? ' or 2 adults' : '') + '.' };
-    if (P.length === 1) return { line: 'Only ' + day(P[0].i, 'long') + ' has a price: <strong>' + money(P[0]) + '</strong>' + cost + ', on ' + site(P[0]) + '.', sub: none === T.rows.length - 1 ? 'No site gave a price for the other days.' : 'The other days have no price here yet.' };
+    var G = compared(), P = T.rows.filter(priced1), none = T.rows.filter(function (r) { return r.s === 'none' && !failed(r); }).length, f = T.rows.filter(function (r) { return r.i === T.day; })[0], stay = stayWord();
+    if (!P.length) return { line: tx(none === 1 ? 'none_1' : none === T.rows.length ? 'none_all' : 'none_some', { n: W.count[none] }), sub: S.adults > 2 ? W.none_try_2 : W.none_try };
+    if (P.length === 1) return { line: tx('only', { day: on(P[0].i), price: money(P[0]), stay: stay, site: site(P[0]) }), sub: none === T.rows.length - 1 ? W.only_none : W.only_wait };
     var low = lowest(G), L = G.filter(function (r) { return total(r) === low; }), cur = L[0].a.cur, at = G.indexOf(f) >= 0, lots = L.length > 3;
     if (at && total(f) > low) return { less: true, sub: rooms(L[0], f),
-      line: 'Starting ' + (lots ? 'on one of the ' + NUM[L.length] + ' marked days' : names(L, 'or')) + ' costs <strong>' + fmt(total(f) - low, cur) + ' less</strong>' + cost + ' than ' + day(T.day, 'long') + ': ' + fmt(low, cur) + ' instead of ' + money(f) + '.' };
+      line: tx(lots ? 'less_marked' : 'less', { n: W.count[L.length], days: names(L, 'or'), less: fmt(total(f) - low, cur), stay: stay, day: on(T.day), low: fmt(low, cur), price: money(f) }) };
     if (at) {
       var top = G.reduce(function (x, r) { return total(r) > total(x) ? r : x; }), n = L.length - 1;
-      if (total(top) === low) return { line: 'All ' + NUM[G.length] + ' days' + (G.length < T.rows.length ? ' with a price' : '') + ' ask the same: <strong>' + money(f) + '</strong>' + cost + '.', sub: rooms(f) };
-      return { line: day(T.day, 'long') + ' is already the lowest of these days: <strong>' + money(f) + '</strong>' + cost + '.' + (n ? ' ' + Big(NUM[n]) + (n === 1 ? ' other day asks' : ' other days ask') + ' the same.' : ''),
-        sub: 'The highest is ' + day(top.i, 'long') + ', ' + fmt(total(top) - low, cur) + ' more. ' + rooms(f) };
+      if (total(top) === low) return { line: tx(G.length < T.rows.length ? 'same_some' : 'same', { n: W.count[G.length], price: money(f), stay: stay }), sub: rooms(f) };
+      return { line: join(tx('is_low', { day: on(T.day), price: money(f), stay: stay }), n && tx(n === 1 ? 'also_1' : 'also_n', { n: W.count[n] })),
+        sub: join(tx('high', { day: on(top.i), more: fmt(total(top) - low, cur) }), rooms(f)) };
     }
-    return { line: (priced1(f) ? 'The price for ' + day(T.day, 'long') + ' cannot be compared with the others (see below). ' : failed(f) || !f.s ? '' : 'No site gave a price for ' + day(T.day, 'long') + '. ') +
-      'The lowest ' + (L.length === 1 ? 'is ' + names(L) : lots ? 'are the ' + NUM[L.length] + ' marked days' : 'are ' + names(L, 'and')) + ': <strong>' + fmt(low, cur) + '</strong>' + cost + (L.length === 1 ? ', on ' + site(L[0]) : '') + '.', sub: rooms(L[0]) };
+    return { line: join(priced1(f) ? tx('apart', { day: on(T.day) }) : failed(f) || !f.s ? '' : tx('none_day', { day: on(T.day) }),
+      tx(L.length === 1 ? 'low_1' : lots ? 'low_marked' : 'low_n', { day: on(L[0].i), days: names(L, 'and'), n: W.count[L.length], low: fmt(low, cur), stay: stay, site: site(L[0]) })), sub: rooms(L[0]) };
   }
 
   // ---- drawing ----
-  function open(r) { return '/hotel-price-checker?hotel=' + encodeURIComponent(r.h).replace(/%20/g, '+') + '&in=' + r.i + '&out=' + r.o + '&adults=' + S.adults + '&cur=' + S.cur + '&src=nights'; }
+  function open(r) { return '/hotel-price-checker?hotel=' + encodeURIComponent(r.h).replace(/%20/g, '+') + '&in=' + r.i + '&out=' + r.o + '&adults=' + S.adults + '&cur=' + S.cur + (OWN ? '&lang=' + OWN.lang : '') + '&src=nights'; }
   // The site that asks a day's lowest total, opened for that stay: the price service's own link, as on the list of hotels (go() in trip_list_app.js).
   // src and arm say which page the press came from: /stats goWebNights, and web__checker_open__x264 in the partner's report. No link: the row stays text.
   function book(r) { var l = r.a.l; return l ? (l.indexOf(API + '/go?') === 0 ? l : API + '/go?u=' + encodeURIComponent(l) + '&s=' + encodeURIComponent(r.a.s || '')) + '&ch=web&src=nights&arm=x264' : ''; }
   function here(d) { return location.pathname + '?hotel=' + encodeURIComponent(T.h).replace(/%20/g, '+') + '&in=' + d + '&nights=' + T.n + '&adults=' + S.adults + (S.cur === CUR[gl] ? '' : '&cur=' + S.cur); }
-  var openName = function (r) { return 'Open ' + esc(r.a.s) + ', ' + money(r) + ' for ' + nightsWord() + ', ' + day(r.i) + ' to ' + day(r.o); };
   function rowHtml(r, low) {
-    var a = r.a, ok = priced1(r), who = r.s === 'run' ? 'Checking\u2026' : r.s === 'wait' ? 'Waiting its turn' : r.s === '' ? 'Not checked' : failed(r) ? 'No answer just now' : 'No site gave a price';
-    if (ok) who = '<b>' + site(r) + '</b> \u00b7 ' + (a.room ? esc(a.room) : 'no room named') + (a.free ? ' \u00b7 free cancellation' : '') + (a.signIn ? ' \u00b7 may ask you to sign in' : '');
+    var a = r.a, ok = priced1(r), who = r.s === 'run' ? W.r_run : r.s === 'wait' ? W.r_wait : r.s === '' ? W.r_not : failed(r) ? W.r_fail : W.r_none, span = { from: day(r.i), to: day(r.o) };
+    if (ok) who = '<b>' + site(r) + '</b> \u00b7 ' + (a.room ? esc(a.room) : W.r_noroom) + (a.free ? ' \u00b7 ' + W.r_free : '') + (a.signIn ? ' \u00b7 ' + W.r_sign : '');
     var to = ok ? book(r) : '';
-    return '<div class="nt-day"><strong>' + day(r.i) + '</strong>' + (low ? ' <span class="nt-tag">lowest</span>' : '') + '<small>to ' + day(r.o) + (r.i === T.day ? ' \u00b7 your day' : '') + '</small></div>' +
-      '<div class="nt-sum">' + (ok ? '<strong>' + money(r) + '</strong><small>' + (a.all ? (T.n > 1 ? fmt(a.p, a.cur) + ' a night' : 'one night') : 'before taxes') + '</small>' : '<strong>\u00a0</strong><small>\u00a0</small>') + '</div>' +
-      '<' + (to ? 'a href="' + esc(to) + '" target="_blank" rel="noopener sponsored" data-go="1" data-site="' + esc(a.s) + '" aria-label="' + openName(r) + '"' : 'div') + ' class="nt-who"' + (ok && a.room ? ' title="' + esc(a.room) + '"' : '') + '><span>' + who + '</span></' + (to ? 'a' : 'div') + '>' +
-      (ok || r.s === 'none' ? '<a class="nt-all" href="' + esc(open(r)) + '" target="_blank" rel="opener" data-go="1" aria-label="' + (ok ? 'All sites' : 'Open this stay') + ', ' + day(r.i) + ' to ' + day(r.o) + '">' + (ok ? 'All sites' : 'Open') + '</a>' : '<span class="nt-all" aria-hidden="true"></span>');
+    if (ok) { span.site = esc(a.s); span.price = money(r); span.stay = stayWord(); }
+    return '<div class="nt-day"><strong>' + day(r.i) + '</strong>' + (low ? ' <span class="nt-tag">' + W.r_low + '</span>' : '') + '<small>' + tx('r_to', { day: day(r.o, OWN && OWN.end) }) + (r.i === T.day ? '<span class="nt-yours"><span> \u00b7 </span>' + W.r_yours + '</span>' : '') + '</small></div>' +
+      '<div class="nt-sum">' + (ok ? '<strong>' + money(r) + '</strong><small>' + (a.all ? (T.n > 1 ? tx('r_night', { price: fmt(a.p, a.cur) }) : W.r_one) : W.r_bare) + '</small>' : '<strong>\u00a0</strong><small>\u00a0</small>') + '</div>' +
+      '<' + (to ? 'a href="' + esc(to) + '" target="_blank" rel="noopener sponsored" data-go="1" data-site="' + esc(a.s) + '" aria-label="' + tx('a_site', span) + '"' : 'div') + ' class="nt-who"' + (ok && a.room ? ' title="' + esc(a.room) + '"' : '') + '><span>' + who + '</span></' + (to ? 'a' : 'div') + '>' +
+      (ok || r.s === 'none' ? '<a class="nt-all" href="' + esc(open(r)) + '" target="_blank" rel="opener" data-go="1" aria-label="' + tx(ok ? 'a_all' : 'a_open', span) + '">' + (ok ? W.r_all : W.r_open) + '</a>' : '<span class="nt-all" aria-hidden="true"></span>');
   }
   function mark() { var G = compared(); if (running || G.length < 2) return function () { return false; }; var low = lowest(G), any = G.some(function (r) { return total(r) > low; }); return function (r) { return any && G.indexOf(r) >= 0 && total(r) === low; }; }
   function draw(r) { var el = $('nt-d-' + r.i); if (el) el.innerHTML = rowHtml(r, false); if (running) progress(); }
@@ -336,29 +469,29 @@
   function say(text) { var el = $('nt-said'); el.textContent = ''; setTimeout(function () { el.textContent = text; }, 120); }
   function progress() {
     var part = T.part, over = function (r) { return r.s === 'ok' || r.s === 'none'; }, done = part.filter(over).length, f = T.rows.filter(function (r) { return r.i === T.day; })[0];
-    $('nt-go').textContent = 'Checking ' + Math.min(done + 1, part.length) + ' of ' + part.length + '\u2026';
-    var line = !over(f) ? 'Checking ' + day(T.day, 'long') + ' first\u2026' : priced1(f) ? day(T.day, 'long') + ': <strong>' + money(f) + '</strong> for ' + nightsWord() + ', on ' + site(f) + '.' : 'No site gave a price for ' + day(T.day, 'long') + '.';
-    put(line, over(f) ? (part.indexOf(f) < 0 ? 'Now the next days: ' : 'Now the days around it: ') + done + ' of ' + part.length + ' done. Each takes about 5 to 15 seconds.' : 'This takes about 5 to 15 seconds. Then come the days around it.');
+    $('nt-go').textContent = tx('busy', { i: Math.min(done + 1, part.length), n: part.length });
+    var line = !over(f) ? tx('first', { day: on(T.day) }) : priced1(f) ? tx('first_got', { day: on(T.day), price: money(f), stay: stayWord(), site: site(f) }) : tx('none_day', { day: on(T.day) });
+    put(line, over(f) ? tx(part.indexOf(f) < 0 ? 'next_wait' : 'around_wait', { i: done, n: part.length }) : W.first_wait);
   }
   // What the rows cannot say themselves, each once, under them.
   function notes() {
     var R = T.rows, P = R.filter(priced1), G = compared(), N = [], none = R.filter(function (r) { return r.s === 'none' && !failed(r); }).length, bad = R.filter(failed).length, left = R.filter(function (r) { return r.s === ''; }).length, out = P.length - G.length;
-    if (capped) N.push('You have reached today&#39;s limit of 80 checks from this connection. The other days can be checked tomorrow.');
-    else if (paused) N.push('Price checks are paused for the moment. Press the button again later: only the missing days are asked.');
-    else if (bad) N.push(Big(NUM[bad]) + (bad === 1 ? ' day' : ' days') + ' gave no answer. Press the button again: only the missing days are asked.');
-    if (left && !capped && !paused) N.push('This page asks ' + MOST + ' times and then stops. <a href="' + esc(here(T.day)) + '">Open it again</a> for the missing days.');
-    if (none && P.length) N.push(Big(NUM[none]) + (none === 1 ? ' day has' : ' days have') + ' no price. That does not mean the hotel is full: no site gave a price when we asked.');
-    if (out) N.push(Big(NUM[out]) + (out === 1 ? ' price is' : ' prices are') + ' not compared: ' + (P.some(function (r) { return !r.a.all; }) ? 'taxes or fees may be missing there.' : 'from another source or in another currency.'));
-    else if (P.length && P.every(function (r) { return !r.a.all; })) N.push('Taxes or fees may be missing in these prices.');
-    if (P.some(function (r) { return r.a.backup; })) N.push('Some of these prices come from MakCorps, a backup price service, not from Google Hotels. It names no rooms.');
-    if (gl !== 'us' && P.some(function (r) { return r.a.pos && r.a.pos !== gl.toUpperCase(); })) N.push('Some prices are listed for a visitor in another country. A site may show you a different one.');
+    if (capped) N.push(W.n_cap);
+    else if (paused) N.push(W.n_pause);
+    else if (bad) N.push(tx(bad === 1 ? 'n_fail_1' : 'n_fail_n', { n: W.count[bad] }));
+    if (left && !capped && !paused) N.push(tx('n_most', { most: MOST, url: esc(here(T.day)) }));
+    if (none && P.length) N.push(tx(none === 1 ? 'n_none_1' : 'n_none_n', { n: W.count[none] }));
+    if (out) N.push(tx((P.some(function (r) { return !r.a.all; }) ? 'n_tax_' : 'n_other_') + (out === 1 ? '1' : 'n'), { n: W.count[out] }));
+    else if (P.length && P.every(function (r) { return !r.a.all; })) N.push(W.n_tax_all);
+    if (P.some(function (r) { return r.a.backup; })) N.push(W.n_backup);
+    if (gl !== 'us' && P.some(function (r) { return r.a.pos && r.a.pos !== gl.toUpperCase(); })) N.push(W.n_abroad);
     $('nt-notes').innerHTML = N.map(function (x) { return '<p>' + x + '</p>'; }).join('');
   }
   function more() {
-    var b = $('nt-more'), L = $('nt-on'), last = T.rows[T.rows.length - 1].i, n = Math.min(7, MOST - asked), on = !running && !capped && !paused && T.rows.some(priced1);
-    b.hidden = !(on && T.rows.length < MOST && n > 0); L.hidden = !(on && b.hidden);
-    if (!b.hidden) b.textContent = many(n, 'more day', 'more days') + ': ' + day(addDays(last, 1)) + (n > 1 ? ' to ' + day(addDays(last, n)) : '');
-    if (!L.hidden) { L.href = here(addDays(last, 4)); L.textContent = 'Go on from ' + day(addDays(last, 1), 'date'); }
+    var b = $('nt-more'), L = $('nt-on'), last = T.rows[T.rows.length - 1].i, n = Math.min(7, MOST - asked), ready = !running && !capped && !paused && T.rows.some(priced1);
+    b.hidden = !(ready && T.rows.length < MOST && n > 0); L.hidden = !(ready && b.hidden);
+    if (!b.hidden) b.textContent = tx(n === 1 ? 'more_1' : 'more_n', { n: n, from: day(addDays(last, 1)), to: day(addDays(last, n)) });
+    if (!L.hidden) { L.href = here(addDays(last, 4)); L.textContent = tx('go_on', { date: day(addDays(last, 1), 'date') }); }
   }
   // Nothing to compare: one sentence instead of the table, with the names Google offers.
   function stop(line, sugg) {
@@ -378,26 +511,26 @@
     $('nt-go').disabled = $('nt-more').disabled = true; $('nt-out').hidden = $('nt-table').hidden = false; $('nt-notes').innerHTML = '';
     drawRows(); more(); progress();
     var f = first && part.filter(function (r) { return r.i === T.day; })[0], halt = '';
-    if (first) { view(); say('Checking ' + day(T.day, 'long') + ' first.'); }
+    if (first) { view(); say(tx('first_said', { day: on(T.day) })); }
     if (f && f.s === 'wait') await one(f);
     if (f) halt = capped ? 'cap' : unknown(f) ? 'name' : tooFar(f) ? 'far' : paused ? 'pause' : failed(f) ? 'fail' : '';
     var queue = part.filter(function (r) { return r.s === 'wait'; });
     var next = async function () { while (queue.length && !halt && !capped && !paused && asked < MOST) await one(queue.shift()); };
     await Promise.all([next(), next()]);
     part.forEach(function (r) { if (r.s === 'wait') r.s = ''; });
-    running = false; $('nt-go').disabled = $('nt-more').disabled = false; $('nt-go').textContent = 'Compare 7 days';
-    if (halt === 'name') stop(f.msg, f.sugg);
-    else if (halt === 'far') stop(f.msg);
-    else if (halt === 'cap') stop('You have reached today&#39;s limit of 80 checks from this connection. Your hotel stays in the form: try again tomorrow.');
-    else if (halt === 'pause') stop('Price checks are paused for the moment. Please try again later.');
-    else if (halt === 'fail') stop(asked >= MOST ? 'This page asks ' + MOST + ' times and then stops. <a href="' + esc(here(T.day)) + '">Open it again</a> to go on.' : 'We could not get prices just now. Please try again in a minute.');
+    running = false; $('nt-go').disabled = $('nt-more').disabled = false; $('nt-go').textContent = GO;
+    if (halt === 'name') stop(f.sugg.length ? W.s_meant : W.s_lost, f.sugg);
+    else if (halt === 'far') stop(tx('s_far', { date: dayFmt(OPENS) }));
+    else if (halt === 'cap') stop(W.s_cap);
+    else if (halt === 'pause') stop(W.s_pause);
+    else if (halt === 'fail') stop(asked >= MOST ? tx('s_most', { most: MOST, url: esc(here(T.day)) }) : W.s_fail);
     else {
       var A = answer();
       drawRows(); put(A.line, A.sub); notes(); say($('nt-line').textContent);
-      if (mine && A.less) count('try_less:nights');
+      if (mine && A.less) count('try_less:' + AS);
     }
     more(); if (halt) $('nt-more').hidden = $('nt-on').hidden = true;
-    if (mine && !T.rows.some(priced1)) count('try_none:nights');
+    if (mine && !T.rows.some(priced1)) count('try_none:' + AS);
   }
   function wrong(id, text) {
     ['nt-hotel', 'nt-day'].forEach(function (x) { if (x === id) $(x).setAttribute('aria-invalid', 'true'); else $(x).removeAttribute('aria-invalid'); });
@@ -407,17 +540,17 @@
     e.preventDefault();
     if (running) return;
     var h = $('nt-hotel').value.replace(/\s+/g, ' ').trim().slice(0, 120), d = $('nt-day').value, now = ymd(new Date());
-    if (!h) return wrong('nt-hotel', 'Type the hotel and its town first.');
-    if (!/^20\d\d-\d\d-\d\d$/.test(d)) return wrong('nt-day', 'Pick a day first.');
-    if (d < now) return wrong('nt-day', 'This day has passed. Pick another one.');
+    if (!h) return wrong('nt-hotel', W.f_hotel);
+    if (!/^20\d\d-\d\d-\d\d$/.test(d)) return wrong('nt-day', W.f_day);
+    if (d < now) return wrong('nt-day', W.f_past);
     wrong('', '');
-    mine = human(e); if (mine) count('try_run:nights');
+    mine = human(e); if (mine) count('try_run:' + AS);
     S.adults = Number($('nt-adults').value) || 2;
     T = { h: h, n: Number($('nt-nights').value) || 2, day: d, rows: [] };
     var from = addDays(d, -3); if (from < now) from = now;
     for (var k = 0; k < 7; k++) T.rows.push(stay(h, addDays(from, k), T.n));
     $('nt-head').textContent = h;
-    $('nt-what').textContent = many(T.n, 'night', 'nights') + ', ' + many(S.adults, 'adult', 'adults') + '. The lowest listed total for each start day, in ' + S.cur + '.';
+    $('nt-what').textContent = tx('what', { nights: tx(T.n === 1 ? 'night_1' : 'night_n', { n: T.n }), adults: tx(S.adults === 1 ? 'adult_1' : 'adult_n', { n: S.adults }), cur: S.cur });
     run(T.rows.slice(), true);
   });
   $('nt-more').addEventListener('click', function (e) {
@@ -429,9 +562,9 @@
     run(part, false);
   });
   // The middle button opens a link in a new tab and sends auxclick, not click.
-  $('nt-out').addEventListener('auxclick', function (e) { if (e.button === 1 && e.target.closest('[data-go]') && human(e)) count('try_go:nights'); });
+  $('nt-out').addEventListener('auxclick', function (e) { if (e.button === 1 && e.target.closest('[data-go]') && human(e)) count('try_go:' + AS); });
   $('nt-out').addEventListener('click', function (e) {
-    if (e.target.closest('[data-go]')) { if (human(e)) count('try_go:nights'); return; }
+    if (e.target.closest('[data-go]')) { if (human(e)) count('try_go:' + AS); return; }
     var b = e.target.closest('[data-name]');
     if (b && !running) { $('nt-hotel').value = b.getAttribute('data-name'); if (form.requestSubmit) form.requestSubmit(); else $('nt-go').click(); }
   });
@@ -441,14 +574,15 @@
     var q = new URLSearchParams(location.search), get = function (L) { for (var k = 0; k < L.length; k++) if (q.get(L[k])) return q.get(L[k]).trim(); return ''; };
     var soon = new Date(); soon.setDate(soon.getDate() + 21);
     var h = get(['hotel', 'hotel_name', 'name']).slice(0, 120), town = get(['city', 'town']).slice(0, 60), d = get(['in', 'checkin', 'check_in', 'day', 'date']), n = get(['nights']), a = get(['adults', 'guests']), c = get(['cur', 'currency']).toUpperCase(), now = ymd(new Date());
-    if (h && town && h.toLowerCase().indexOf(town.toLowerCase()) < 0) h = (h + ', ' + town).slice(0, 120);
+    // A name in Japanese, Chinese or Korean letters stands alone: with a town behind it the price service does not know the hotel (its own name check, 12/28).
+    if (h && town && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(h) && h.toLowerCase().indexOf(town.toLowerCase()) < 0) h = (h + ', ' + town).slice(0, 120);
     if (h) $('nt-hotel').value = h;
     var good = /^20\d\d-\d\d-\d\d$/.test(d);
     $('nt-day').min = now; $('nt-day').value = good && d >= now ? d : ymd(soon);
-    if (good && d < now) $('nt-msg').textContent = 'The day in this link has passed, so we put in a later one. Pick yours.';
+    if (good && d < now) $('nt-msg').textContent = W.f_link;
     if (/^[1-7]$/.test(n)) $('nt-nights').value = n;
     if (/^[1-6]$/.test(a)) $('nt-adults').value = a;
     if (list.indexOf(c) >= 0) S.cur = c;
-    count('try_view:nights');
+    count('try_view:' + AS);
   })();
 })();

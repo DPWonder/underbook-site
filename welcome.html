@@ -325,8 +325,12 @@
       box.classList.remove('hidden');
       var p = new URLSearchParams({ hotel: 'Bellagio Las Vegas', checkIn: inS, checkOut: outS, adults: '2', currency: 'USD', gl: 'us', demo: 'welcome' });
       if (src === 'dev') p.set('dev', '1');
+      // An answer that never comes (2026-12-28, found by a reader's walk): after 45 seconds the box goes away, as it does after a failed check.
+      var late = setTimeout(function () { late = 0; box.classList.add('hidden'); }, 45000);
       (keep.demo ? Promise.resolve(keep.demo) : fetch('https://underbook-backend.underbook.workers.dev/compare?' + p.toString()).then(function (r) { return r.ok ? r.json() : null; })).then(function (a) {
         keep.demo = a;
+        if (!late) return; // the box is gone: nothing jumps in under a reader's hand
+        clearTimeout(late);
         if (!a || a.error || a.none || a.consensus == null) { box.classList.add('hidden'); return; }
         if (/^[A-Z]{3}$/.test(String(a.currency || ''))) CUR = a.currency;
         var c = a.cheapest || {};

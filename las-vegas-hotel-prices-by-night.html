@@ -307,7 +307,7 @@
 
 
   <!-- ───────── THE HOTELS (generated from the data file) ───────── -->
-  <section id="hotels" class="px-6 py-16 bg-white border-y border-stone-200 scroll-mt-16">
+  <section id="hotels" data-ces="2027-01-05|2027-01-09|CES nights, January 5 to 9" class="px-6 py-16 bg-white border-y border-stone-200 scroll-mt-16">
     <div class="max-w-4xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold mb-4 tracking-tight">15 hotels: lowest and highest night</h2>
     <p class="text-slate-600 leading-relaxed mb-4">Read December 28, 2026, as listed on Google Hotels, with taxes and fees as each site reported them. The hotel with the lowest night comes first. January 5, 6, 7 and 8 are the CES nights. <strong class="text-ink">Check your nights</strong> puts that hotel into the check at the top of this page: pick your dates there and see what each booking site asks.</p>
@@ -899,6 +899,7 @@
   <section id="down" class="px-6 pt-16 pb-8 max-w-3xl mx-auto scroll-mt-16">
     <h2 class="text-3xl md:text-4xl font-bold mb-4 tracking-tight">Are Las Vegas prices going down?</h2>
     <p class="text-slate-700 leading-relaxed mb-4"><strong class="text-ink">We can&#39;t say yet.</strong> This page holds one reading, from December 28, and one reading shows no direction. When we have read the same hotels and nights on another day, this paragraph names both days and what moved. What today&#39;s prices do show: inside the month the night matters far more than the hotel. The middle price goes from $992 on January 6 to $78 on January 14.</p>
+    <p class="text-slate-600 leading-relaxed mb-4">We read the nights of one more event the same way: <a href="/super-bowl-2027-hotel-prices-near-sofi-stadium" class="text-ink underline decoration-accent decoration-2 underline-offset-2">hotel prices near SoFi Stadium for each night of Super Bowl week</a>, February 2027.</p>
   </section>
 
   <section id="fees" class="px-6 pt-8 pb-8 max-w-3xl mx-auto scroll-mt-16">
@@ -1056,6 +1057,24 @@
         var y = box.getBoundingClientRect().top + window.pageYOffset - (lid ? lid.offsetHeight : 0) - 12;
         try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (x) { window.scrollTo(0, y); }   // at once: the table can be eight screens below the box
       });
+      // No typing: three hotels of the answer and the CES nights still ahead as presses inside the box. Nothing is asked before the button, and every field can be changed.
+      var chips = function (at, L) {
+        var line = document.createElement('div'); at.parentNode.insertBefore(line, at.nextSibling);
+        L.forEach(function (x) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = x[0];
+          b.className = 'inline-block mt-2 mr-2 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-ink text-sm font-semibold hover:border-ink';
+          b.addEventListener('click', x[1]); line.appendChild(b);
+        });
+      };
+      var names = Array.prototype.slice.call(document.querySelectorAll('main li a[data-ask]'), 0, 3), ces = (document.querySelector('[data-ces]') || box).getAttribute('data-ces');
+      if (names.length) chips(box.elements.hotel, names.map(function (a) { return [a.getAttribute('data-ask'), function (e) {
+        box.elements.hotel.value = new URLSearchParams(a.getAttribute('href').split('?')[1]).get('hotel');
+        if (!picked) box.elements['in'].value = box.elements.out.value = '';
+        if (e.isTrusted) count('try_go');
+      }]; }));
+      if (ces) chips(box.elements['in'].closest('.grid'), [[ces.split('|')[2], function () {
+        ['in', 'out'].forEach(function (n, k) { var f = box.elements[n]; f.value = ces.split('|')[k]; f.dispatchEvent(new Event('change', { bubbles: true })); });
+      }]]);
     }
     // The check box: its button is off while a check runs; when it is on again, the answer or the reason why there is none is on the page.
     var btn = document.getElementById('ub-page-btn'), result = document.getElementById('ub-page-result'), msg = document.getElementById('ub-page-msg'), ran = false;

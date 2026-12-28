@@ -216,7 +216,7 @@
     <section class="mb-10">
       <h2 class="text-2xl font-bold tracking-tight mb-4">Good to know</h2>
       <ul id="good-to-know" class="space-y-3 text-slate-700 list-disc pl-6">
-        <li>It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after "Don't show tips"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.</li>
+        <li id="know-quiet">It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after "Don't show tips again"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.</li>
         <li id="know-tap">If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.</li>
         <li>It never books anything and never sees payment details. <a href="/privacy" class="underline">Privacy policy.</a></li>
         <li>Questions: the <a href="/help" class="underline">help center</a> has short answers. Something looks wrong: <a href="mailto:hi@underbook.co" class="underline">hi@underbook.co</a>.</li>
@@ -290,6 +290,8 @@
     if (!keep.loads) ev(again ? 'welcome_again' : 'welcome_view');
     // Safari, the rest of the page (UB_SAF, above; i18n.js swaps these lines too): no pin, and on an iPhone no toolbar. Booking.com gives its app /hotel/ and /searchresults
     // (its apple-app-site-association file, read 2026-12-23), so this card's own buttons can open the app, where no extension runs: said beside them.
+    // Firefox's copy offers no watch after a booking since 0.5.93 (/help-price-alerts#confirmation-page): the sentence without it (2026-12-28).
+    if (/Firefox\//.test(navigator.userAgent)) document.getElementById('know-quiet').textContent = 'It stays quiet on pages that are not hotel pages, with one small exception: on a booking site\'s home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after "Don\'t show tips again").';
     if (window.UB_SAF) {
       var saf = UB_SAF === 'ios', tip = document.getElementById('toolbar-tip');
       if (saf) {

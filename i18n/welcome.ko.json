@@ -45,7 +45,8 @@
   "<strong>Whether it is the same room.</strong> A lower price often comes with a different room or different cancellation terms. Underbook says \"Room name matches\" only when the room names match, and \"May be for a different room\" when they do not. <a href=\"/hotel-price-dispersion-study\" class=\"underline\">Why that matters, measured on 7,044 hotel prices.</a>": "<strong>같은 객실인지 여부.</strong> 더 낮은 가격은 다른 객실이거나 취소 조건이 다른 경우가 많습니다. Underbook은 객실 이름이 일치할 때만 “객실명 일치” 문구를 표시하고, 일치하지 않으면 “다른 객실의 요금일 수 있음” 문구를 표시합니다. <a href=\"/hotel-price-dispersion-study\" class=\"underline\">이것이 왜 중요한지, 호텔 가격 7,044건으로 측정했습니다(영어).</a>",
   "<strong>When no site we checked is 5% or more below the site you are on</strong>, it says so, so you can book without opening ten tabs.": "<strong>확인한 사이트 중 지금 보고 있는 사이트보다 5% 이상 낮은 곳이 없으면</strong> 그렇다고 알려 드리므로, 탭을 열 개나 열지 않고도 예약할 수 있습니다.",
   "Good to know": "알아 두면 좋은 점",
-  "It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after \"Don't show tips\"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.": "호텔 페이지가 아닌 곳에서는 아무것도 표시하지 않으며, 작은 예외가 두 가지 있습니다. 예약 사이트의 홈페이지나 호텔 검색 결과에서는 짧은 팁을 하나 보여 줄 수 있고(하루 최대 한 번, 사이트별로 14일에 한 번까지이며, “Don't show tips”(팁 표시 안 함) 버튼을 누른 뒤에는 다시 표시하지 않습니다), Booking.com, Expedia, Hotels.com 또는 Agoda에서 예약한 직후에는 그 예약의 가격 추적을 한 번 제안합니다.",
+  "It stays quiet on pages that are not hotel pages, with two small exceptions: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after \"Don't show tips again\"), and right after you book on Booking.com, Expedia, Hotels.com or Agoda it offers, once, to watch that booking.": "호텔 페이지가 아닌 곳에서는 아무것도 표시하지 않으며, 작은 예외가 두 가지 있습니다. 예약 사이트의 홈페이지나 호텔 검색 결과에서는 짧은 팁을 하나 보여 줄 수 있고(하루 최대 한 번, 사이트별로 14일에 한 번까지이며, “팁 다시 보지 않기” 버튼을 누른 뒤에는 다시 표시하지 않습니다), Booking.com, Expedia, Hotels.com 또는 Agoda에서 예약한 직후에는 그 예약의 가격 추적을 한 번 제안합니다.",
+  "It stays quiet on pages that are not hotel pages, with one small exception: on a booking site's home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after \"Don't show tips again\").": "호텔 페이지가 아닌 곳에서는 아무것도 표시하지 않으며, 작은 예외가 한 가지 있습니다. 예약 사이트의 홈페이지나 호텔 검색 결과에서는 짧은 팁을 하나 보여 줄 수 있습니다(하루 최대 한 번, 사이트별로 14일에 한 번까지이며, “팁 다시 보지 않기” 버튼을 누른 뒤에는 다시 표시하지 않습니다).",
   "If it does not appear on a hotel you are looking at, click the Underbook icon in your toolbar to check that page. Pin it first: click the puzzle-piece icon next to the address bar, then the pin next to Underbook.": "보고 있는 호텔 페이지에 표시되지 않으면 도구 모음의 Underbook 아이콘을 클릭해 그 페이지를 확인하세요. 먼저 고정해 두세요. 주소창 옆의 퍼즐 조각 아이콘을 클릭한 다음 Underbook 옆의 고정 아이콘을 클릭하면 됩니다.",
   "It never books anything and never sees payment details. <a href=\"/privacy\" class=\"underline\">Privacy policy.</a>": "확장 프로그램은 아무것도 예약하지 않으며 결제 정보를 절대 보지 않습니다. <a href=\"/privacy\" class=\"underline\">개인정보 처리방침(영어).</a>",
   "Questions: the <a href=\"/help\" class=\"underline\">help center</a> has short answers. Something looks wrong: <a href=\"mailto:hi@underbook.co\" class=\"underline\">hi@underbook.co</a>.": "궁금한 점은 <a href=\"/help\" class=\"underline\">도움말 센터</a>(영어)에서 짧은 답변을 확인하세요. 잘못된 점이 보이면 <a href=\"mailto:hi@underbook.co\" class=\"underline\">hi@underbook.co</a>로 알려 주세요.",
@@ -167,7 +168,7 @@
    "where": "end",
    "tag": "span",
    "class": "w-full",
-   "html": "underbook.co의 다른 페이지는 영어로 제공됩니다."
+   "html": "underbook.co의 다른 페이지 대부분은 영어로 제공됩니다."
   }
  ]
 }

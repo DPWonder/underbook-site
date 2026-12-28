@@ -31,7 +31,7 @@
 
   <main class="max-w-3xl mx-auto px-6 pt-8 pb-12">
     <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Installed</p>
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-5">You're set. Underbook now checks hotel prices for you.</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-4">You're set. Underbook now checks hotel prices for you.</h1>
     <!-- Own hotel first (X9, built 2026-10-04, amended 2026-10-05 for 0.5.40; docs/WELCOME_OWN_HOTEL_2026-10-04.md,
          docs/EXPERIMENTS.md X9). Of 19 people who opened this page 9/26 to 10/03, about 14 left with no comparison; the
          "reload your hotel tab" step sat below the fold, under the live result. From 0.5.40 (all stores on 0.5.42 by
@@ -43,8 +43,8 @@
          opens the help page's site list): its effect is read from onb_shown, which the extension already sends. Every
          site named is one extension/src/content-ota.js reads (BOOKING_SITES); engine/welcome-e2e.mjs --local and
          scripts/ext-render-test.mjs TW9 check it. -->
-    <section id="own-step" aria-labelledby="own-h" class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl px-5 py-4 md:px-8 mb-4">
-      <h2 id="own-h" class="text-2xl font-bold tracking-tight mb-1">Hotel open in another tab? Underbook just checked&nbsp;it.</h2>
+    <section id="own-step" aria-labelledby="own-h" class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl px-4 py-3 sm:px-5 mb-4">
+      <h2 id="own-h" class="text-xl font-bold tracking-tight mb-1">Hotel open in another tab? Underbook just checked&nbsp;it.</h2>
       <p id="own-how" class="text-slate-700">Switch to that tab. Nothing there? Pick your dates or reload the tab (<kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">F5</kbd>, or <kbd class="px-1.5 py-0.5 rounded border border-stone-300 bg-white text-sm">⌘ R</kbd> on a Mac). In another browser? Open the hotel in this one.</p>
       <p id="own-sites" class="text-sm text-slate-600 mt-2">With your dates picked, it works on Booking.com, Expedia, Hotels.com, Agoda, Trip.com, Priceline, KAYAK, Marriott, Hilton, Hyatt, IHG, other chains and many hotels' own sites. <a href="/help-getting-started#which-sites" class="underline">All sites</a></p>
     </section>
@@ -155,6 +155,11 @@
       </div>
       <p id="toolbar-tip" class="text-sm text-slate-700 mt-2 pt-2 border-t border-stone-200">On other hotel pages, click the Underbook icon in your toolbar (under the puzzle piece until pinned).</p>
     </section>
+    <!-- X261 (2026-12-28, docs/EXPERIMENTS.md): of 40 people who installed December 15 to 27, 16 opened a hotel page on their first day and 2 later; of
+         41 who saw this page, 9 pressed anything on it. The headline and the green card took the first screen, and the box asked for three fields. Now the
+         dates are filled in (the example's, four weeks ahead, theirs to change), one field is enough, and the example's button stands on the first screen.
+         The list of sites moved from the green card to here; in Safari it stays in the card, which names the setting for those very sites. -->
+    <script>if (!window.UB_SAF) document.getElementById('live-step').insertAdjacentElement('afterend', document.getElementById('own-sites')).classList.replace('mt-2', 'mb-6');</script>
 
     <div id="demo" class="hidden rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 mb-10" aria-live="polite"></div>
 
@@ -462,7 +467,9 @@
     var tf = document.getElementById('trip'), tPlace = document.getElementById('trip-place');
     var tIn = document.getElementById('trip-in'), tOut = document.getElementById('trip-out'), tMsg = document.getElementById('trip-msg');
     var dayAfter = function (s) { var d = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); d.setDate(d.getDate() + 1); return ymd(d); };
-    tIn.min = ymd(new Date()); tOut.min = dayAfter(tIn.min);
+    tIn.min = ymd(new Date());
+    if (!tIn.value && !tOut.value) { tIn.value = inS; tOut.value = outS; } // X261: a browser that kept the dates somebody picked keeps them
+    tOut.min = dayAfter(ISO.test(tIn.value) ? tIn.value : tIn.min);
     // A check-in picked first: the check-out follows it (one night, as the booking sites do), unless it is already later.
     tIn.addEventListener('change', function () {
       if (!ISO.test(tIn.value)) return;

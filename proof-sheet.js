@@ -333,8 +333,8 @@
       if (!m) { r.why = 'none'; return r; }
       var u, raw = (m[1] || m[0]).trim().replace(/[)\].,;!'\u2019]+$/, '').replace(/&amp;/g, '&');
       try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch (e) { r.why = 'none'; return r; }
-      // It ends in the middle: behind = or &, inside a name (&group_adu) or inside a day (checkin=2027-02-1). Half a day is no day.
-      r.cut = /[-=&%]$/.test(raw) || /[?&;][^=&;?#]*=[^#]*[&;][a-z_]{2,}$/i.test(raw) || /=20\d\d(?:-\d{0,2}|-\d\d-\d?)$/.test(raw);
+      // It ends in the middle: behind =, inside a name (&group_adu) or inside a day (checkin=2027-02-1). Half a day is no day. A last & is no sign: Booking.com's own links out of a list end with one.
+      r.cut = /[-=%]$/.test(raw) || /[?&;][^=&;?#]*=[^#]*[&;][a-z_]{2,}$/i.test(raw) || /=20\d\d(?:-\d{0,2}|-\d\d-\d?)$/.test(raw);
       if (r.cut) raw = raw.replace(/=20\d\d(?:-\d{0,2}|-\d\d-\d?)$/, '=');
       // A link inside a link: a search result, a mail program's safety link, Facebook's way out.
       for (var k = 0; k < 3; k++) {
@@ -377,6 +377,8 @@
       }
       if (!r.kids) r.kids = /[,_]/.test(young) ? some(young).length : num(young) || +(/\/(\d)children/.exec(path) || /\/children\/(\d)(?:\/|$)/.exec(path) || [])[1] || 0;
       if (r.adults > 6) r.adults = 6;
+      // Nights and people read: a link that ends in some other name lost nothing we would check.
+      if (r.cut && r.in && r.out && r.people) { var end = (/[?&;]([a-z_]{2,})=?$/i.exec(raw) || [])[1] || ''; r.cut = !!end && ['group_adults', 'group_children', 'no_rooms', 'adults', 'children', 'rooms', 'rm1', 'rm2'].some(function (w) { return w.indexOf(end.toLowerCase()) === 0; }); }
 
       // ---- the hotel ----
       var town = '', slug = '', hit = function (re) { return (m = re.exec(path)); };

@@ -436,6 +436,81 @@ const ubEnglishPage = (() => {
   try { return /^en\b/i.test((window.UBI18N && window.UBI18N.lang) || document.documentElement.lang || 'en'); } catch { return true; }
 })();
 const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone, on a page app.js may add its (English) words to
+// A booking site's link in a hotel field (2026-12-29, docs/EXPERIMENTS.md, X275). ChatGPT sends people who hold a Booking.com link to the
+// homepage and to the checker, whose "Hotel" field took the link for a hotel's name and found nothing. On an English page such a link now opens
+// /paste-a-booking-com-link with the form filled: at once when it is pasted, dropped or stands in the address (?hotel=), and when the field is left
+// or the button pressed if it was typed. The nights and the adults go along when the visitor chose them; the sample dates of a form do not.
+// The link travels behind the # of the address, which no browser sends to a server; that page reads it and takes it out of the address
+// (scripts/paste_link_app.js). It is in no request, no count and no storage.
+// Left alone: a name; our own links; a link of any other site (the hotel's own: the page could not read a name there); a name with its chain's
+// address in brackets. The names in ubSiteLink are the sites scripts/paste_link_read.js knows (scripts/paste_link_page.py --check holds the two together).
+// One place for every field: this file is on every page of ours with a form for travelers; the pages for hotel owners do not load it.
+{
+  const PAGE = '/paste-a-booking-com-link', FIELD = 'input[name="hotel"], #nt-hotel', ADULTS = '[name="adults"], #adults, #nt-adults';
+  const ubSiteLink = /(?:^|[\s(\[<"'\u201c]|https?(?::|%3a)(?:\/|%2f){2})(?:[a-z0-9-]+\.)*(?:booking|expedia|hotels|agoda|trip|priceline|kayak|momondo|hotelscombined|trivago|tripadvisor|orbitz|travelocity|cheaptickets|hotwire|ebookers|wotif|google|marriott|hilton|hyatt|airbnb|vrbo|super|vio|ihg)\.(?:com?\.)?[a-z]{2,4}(?:\/|%2f)[^\s]/i;
+  const ours = /(?:^|[\s(\[<"'\u201c\/.])underbook\.co(?![\w.-])/i, chain = /[a-z\u00c0-\uffff]{3}[^()]*\((?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:marriott|hilton|hyatt|ihg)\.com\//i;
+  const isLink = (t) => ubSiteLink.test(t) && !ours.test(t) && !chain.test(t);
+  const isField = (el) => !!(ubEnglishPage && el && el.form && el.matches(FIELD) && /^en\b/i.test((el.closest('[lang]') || {}).lang || 'en')); // the homepage's form speaks German in a German browser
+  // A field cuts what is put into it at its maxlength: the last word of a cut link may be half a date.
+  const inField = (el) => (el.maxLength > 0 && el.value.length >= el.maxLength ? el.value.replace(/[?&;][^?&;]*$/, '') : el.value);
+  const chosen = new WeakSet();
+  let left = null; // the field we are leaving from, and what stood in it before the link
+  const stay = (form) => {
+    const [a, b] = form.querySelectorAll('input[type="date"]'), n = form.querySelector(ADULTS), out = {};
+    const day = (s, add) => { const d = new Date(`${s}T12:00:00`); d.setDate(d.getDate() + add); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    if (a && a.value) {
+      // /hotel-price-by-night asks for one day and a number of nights.
+      const nights = form.querySelector('#nt-nights'), to = b ? b.value : nights ? day(a.value, Number(nights.value) || 1) : '';
+      // A stay in the address was chosen on the page before, unless it is the sample stay every form starts with (21 and 23 days ahead).
+      const now = new Date(), today = day(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`, 0);
+      const came = params.get('in') === a.value && (!b || params.get('out') === to) && !(a.value === day(today, 21) && to === day(today, 23));
+      if (to && (came || [a, b, nights].some((x) => x && chosen.has(x)))) { out.in = a.value; out.out = to; }
+    }
+    if (n && n.value && (chosen.has(n) || params.get('adults') === n.value)) out.adults = n.value;
+    return out;
+  };
+  const leave = (el, text, before, instead) => {
+    left = [el, before];
+    const to = `${PAGE}#${new URLSearchParams({ link: text.trim().slice(0, 4000), ...stay(el.form) })}`;
+    setTimeout(() => { left = null; }, 8000); // stopped on the way: the field works again
+    if (instead) location.replace(to); else location.assign(to);
+  };
+  const put = (e) => {
+    const el = e.target, from = e.clipboardData || e.dataTransfer;
+    if (left || !isField(el)) return;
+    let t = '';
+    try { t = (from && (from.getData('text') || from.getData('text/uri-list'))) || ''; } catch { /* the field shows it next */ }
+    if (isLink(t || e.data || '')) leave(el, t || e.data, el.value);
+  };
+  if (!location.pathname.startsWith(PAGE)) {
+    ['paste', 'drop', 'beforeinput'].forEach((t) => window.addEventListener(t, put, true)); // beforeinput: a phone keyboard's own clipboard sends no paste
+    window.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.matches && el.matches(`input[type="date"], #nt-nights, ${ADULTS}`)) chosen.add(el);
+      else if (!left && isField(el) && !/^(insertText|insertComp|delete|history)/.test(e.inputType || '') && isLink(inField(el))) leave(el, inField(el), '');
+    }, true);
+    window.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.matches && el.matches(`input[type="date"], #nt-nights, ${ADULTS}`)) chosen.add(el);
+      else if (!left && isField(el) && isLink(inField(el))) leave(el, inField(el), '');
+    }, true);
+    window.addEventListener('submit', (e) => {
+      const el = e.target.querySelector ? e.target.querySelector(FIELD) : null;
+      if (!left && isField(el) && isLink(inField(el))) leave(el, inField(el), '');
+      if (left && left[0] === el) { e.preventDefault(); e.stopImmediatePropagation(); } // no price check for a link, and no count of one
+    }, true);
+    // Back: the field holds what stood there before the link, so nothing leads away again.
+    window.addEventListener('pagehide', () => { if (left) left[0].value = left[1]; });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) left = null; });
+    // A link that is there when the page opens: in the address, or pasted before this file had loaded. Never on a return or a reload.
+    const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, word = ['hotel', 'hotel_name', 'name', 'link'].map((k) => params.get(k) || '').find(isLink);
+    if (!(nav && /^(reload|back_forward)$/.test(nav.type))) {
+      const el = [...document.querySelectorAll(FIELD)].find((x) => isField(x) && (word || isLink(inField(x))));
+      if (el && word) { try { history.replaceState(null, '', location.pathname); } catch { /* the address then stays in the referrer, which goes to our own site only */ } }
+      if (el) leave(el, word || inField(el), '', !!word);
+    }
+  }
+}
 // App Store in the page's language (2026-11-13, branch appstore-l10n): the 16 languages of the language pages and of the
 // checker translated by i18n.js. The page's language is ubEnglishPage's source (i18n.js's, else <html lang>), lower case.
 // label: the page button (Apple's badge wording in that language); nav: the checker's nav button; iphone, ipad, mac: the

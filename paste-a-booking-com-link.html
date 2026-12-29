@@ -261,7 +261,7 @@
         if (state === 1) return;
         state = 1;
         var s = document.createElement('script');
-        s.src = '/check-inline.js?v=e4be6361c1';
+        s.src = '/check-inline.js?v=16d93919f8';
         s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
         s.onerror = function () { state = 3; flush(); };
         document.head.appendChild(s);
@@ -462,6 +462,7 @@
   // this script puts them into the page's check box (landing/public/check-inline.js, the same on every page and not changed for this one), where the visitor sees them and
   // can correct them. One press looks the stay up. Then this script says whether another site asks less than the site the link came from.
   // THE LINK NEVER LEAVES THE BROWSER: its field has no name (so no form can send it), it is not opened, and it is in no request, no count and no storage.
+  // From another page of ours, where it was pasted into the hotel field (landing/public/app.js), it comes behind the # of the address, which no browser sends.
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     var form = $('ub-page-check'), btn = $('ub-page-btn'), msg = $('ub-page-msg'), result = $('ub-page-result'), sites = $('ub-page-sites'), verdict = $('ub-page-verdict'), said = $('ub-page-said');
@@ -844,6 +845,7 @@
       w.warn.forEach(function (s) { add(top, 'p', 'text-sm text-amber-800 leading-relaxed mt-2', s); });
       if (asked !== stayKey()) add(top, 'p', 'text-sm text-amber-800 leading-relaxed mt-2', 'You changed the stay above. Press \u201c' + LABEL + '\u201d to check it.');
       if (f.stay) add(top, 'p', 'text-xs text-stone-500 mt-3', f.stay);
+      if ($('ub-priced') && !result.classList.contains('hidden')) add(top, 'p', 'text-xs text-stone-500 mt-1', $('ub-priced').textContent);   // which hotel was priced: a link mostly names no town
       if (w.m) add(top, 'p', 'text-xs text-stone-500 mt-1', 'The prices listed for these nights just now, a night, for one room.' + (f.out ? ' Not counted: ' + f.out + (f.out === 1 ? ' price' : ' prices') + ' for another country or without taxes.' : ''));
       if (result.classList.contains('hidden')) {
         top.className = 'max-w-2xl mt-4 bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm'; form.parentNode.insertBefore(top, form.nextSibling);
@@ -885,13 +887,18 @@
     }); });
 
     // ---- a finished address: ?link=<the hotel's link, encoded>, or ?hotel=...&in=...&out=...&adults=2, fills the form; the visitor presses ----
+    // #link=...&in=...&out=...&adults=...: pasted into a hotel field of another page. It leaves the address at once, and what the link says wins over the form it was pasted into.
     (function () {
-      var q = new URLSearchParams(location.search), get = function (k) { return String(q.get(k) || '').replace(/\s+/g, ' ').trim(); }, h = get('hotel').slice(0, 120), a = get('in'), b = get('out'), n = parseInt(get('adults'), 10);
+      var hash = /[#&]link=/.test(location.hash), q = new URLSearchParams(hash ? location.hash.slice(1) : location.search), get = function (k) { return String(q.get(k) || '').replace(/\s+/g, ' ').trim(); }, h = get('hotel').slice(0, 120), a = get('in'), b = get('out'), n = parseInt(get('adults'), 10);
       clearSample();
-      if (get('link')) { link.value = get('link').slice(0, 4000); take(false); }
+      if (hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (x) { /* it stays in this browser either way */ } }
+      else if (get('link')) { link.value = get('link').slice(0, 4000); take(false); }
       if (h) hotel.value = h;
       if (n >= 1 && n <= 6) adults.value = String(n);
       if (dayOf(a) === a && dayOf(b) === b && a && b > a && a >= today0()) setStay(a, b);
+      if (hash) { link.value = get('link').slice(0, 4000); take(false); }
+      // A link with a check-in alone: the box fills an empty check-out by itself once the page has loaded (two nights nobody chose), while the line under the link asks for it.
+      if (L && L.start && !co.value) window.addEventListener('pageshow', function () { if (co.value === laterBy(L.start, 2)) co.value = ''; }, { once: true });
     })();
     window.addEventListener('pageshow', clearSample);
     count('try_view');

@@ -302,6 +302,7 @@
     }
     function stayHead(sample) {
       return '<p class="text-sm text-stone-500">' + esc(stay.hotel) + ' · ' + (stay.adults > 1 ? T('{n} adults', { n: stay.adults }) : T('{n} adult', { n: stay.adults })) + '</p>' +
+        (stay.priced ? '<p id="ub-priced" class="text-xs text-stone-500 break-words">Priced: ' + esc(stay.priced) + '</p>' : '') +
         '<p class="text-sm mt-0.5 mb-2 leading-7"><span id="ub-stay" class="' + (sample ? 'text-amber-800' : 'text-stone-700') + '">' +
         (sample ? '<strong>' + datesLabel + '</strong> ' : '') + esc(stayText(stay)) + '</span> ' +
         '<button id="ub-dates" type="button" class="inline-block ml-1 text-sm font-semibold text-ink px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white hover:border-ink">' + (sample ? T('Enter your dates') : T('Change dates')) + '</button>' +
@@ -680,6 +681,10 @@
         (st.adults > 2 ? ' A check with 2 adults can bring prices where one with ' + st.adults + ' does not.' : '') +
         (a.opens ? '' : ' <a href="' + esc(otherNights(n, st)) + '" target="_blank" rel="noopener nofollow" class="inline-block mt-2 mr-2 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-ink font-semibold hover:border-ink">See other nights on Google</a>');
     }
+    function pricedHotel(a) {
+      var n = a.found || {}; delete a.found;
+      return !L10N && n.name && n.address ? n.name + ', ' + n.address : '';
+    }
     function noAnswer() {
       var next = $('noneNext');
       $('stayMsg').textContent = next && next.isConnected
@@ -738,6 +743,7 @@
         if (otherOnly) {
           $('stayMsg').textContent = '';
           try { history.replaceState(null, '', shareUrl(stay, false)); } catch (e) { /* ignore */ }
+          stay.priced = pricedHotel(a);
           renderOther(a, a.currency || currency);
           return;
         }
@@ -802,7 +808,7 @@
         }
         $('stayMsg').textContent = '';
         try { history.replaceState(null, '', shareUrl(stay, false)); } catch (e) { /* ignore */ }
-        delete a.found; // with prices nothing here reads it, and it carries Google's own id of the hotel
+        stay.priced = pricedHotel(a);
         render(a, a.currency || currency);
       } catch (err) {
         noAnswer(); // the last result goes too, for the same reason as at the daily limit above

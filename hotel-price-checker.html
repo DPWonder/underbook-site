@@ -2066,6 +2066,77 @@
     render = function (a, cur) { preRender(a, cur); preTax(a, cur); };
     // ---- end before taxes ----
 
+    // ---- X281: the price of the whole stay, and the button on a phone's first screen (2026-12-29, docs/EXPERIMENTS.md) ----
+    // Of a visitor's own checks about one in twelve ends with a press on a site. The answer gave every price a night and never the sum that is
+    // paid; and since October the lines added under the headline had pushed the Open button off a phone's first screen (375 x 667, a lower
+    // price: at 494px on October 2, below 667px on December 29). So one line under the headline says what the stay costs on the site the
+    // button opens: the price a night as the page shows it times the nights, hence "about". On a phone or tablet the lines nobody needs before they press
+    // (free cancellation elsewhere, the number before taxes, the going rate, the hotel's own site) stand under the button, smaller, in their
+    // order. Whatever warns (the room, another country's prices, signing in, Super.com's trial) stays
+    // above it. On a computer no line changes its place; they stand a little closer.
+    // Not where fees may be missing or a price has no figure with taxes: no sum is worked out there, and the answer is as it was. The site,
+    // the prices and their order are render()'s own. In a language whose dictionary lacks the sentence: as it was.
+    // Counted, names alone, the first five answers of a visit (one caller checks 25 hotels in a row): web_answer_shown (an answer with the
+    // button) and web_answer_open (a person opened a site from it), once per answer each; the same with _phone on a phone or tablet.
+    // Written apart from the pieces scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
+    var SUM = '<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.', sumOn = !L10N || T(SUM) !== SUM;
+    function staySum(a, cur) {
+      var open = $('ub-open'), v = $('verdict'), h2 = v.querySelector('h2'), n = nightsOf(stay.checkIn, stay.checkOut);
+      if (!sumOn || !open || !h2 || !a || a.feesUnverified || a.consensusAllIn == null || !(n >= 1)) return;
+      var site = open.getAttribute('data-site') || '', words = document.createElement('p');
+      var on = function (s) { // the listing the button names, found by the button's own words, in every language
+        if (!s || String(s.source || '') !== site) return false;
+        words.innerHTML = T('Open {site} at {price} a night', { site: esc(site), price: fmt(s.allIn != null ? s.allIn : s.nightly, cur) });
+        return words.textContent === open.textContent;
+      };
+      var hits = [a.cheapest, a.roomMatch && a.roomMatch.proof].concat(a.sources || [], a.more || []).filter(on);
+      if (!hits.length || hits.some(function (s) { return s.allIn == null; })) return;
+      var nights = n === 1 ? T('{n}\u00a0night', { n: n }) : T('{n}\u00a0nights', { n: n });
+      if (n > 1 || handheld) { // on a computer one night's sum is the button's own price
+        var line = document.createElement('p');
+        line.id = 'ub-sum'; line.className = 'text-sm text-slate-700 mt-1 ' + (handheld ? 'leading-tight' : 'leading-snug');
+        line.innerHTML = T(SUM, { total: fmt(Math.round(hits[0].allIn) * n, cur), nights: nights, site: esc(site) });
+        // Where the headline and the line under it are the answer together (the lowest price here, and a site most people know), after both.
+        words.innerHTML = T('{site} lists the lowest price here: {price} a night.', { site: esc(site), price: fmt(hits[0].allIn, cur) });
+        var after = words.textContent === h2.textContent && h2.nextElementSibling !== open ? h2.nextElementSibling : h2;
+        after.parentNode.insertBefore(line, after.nextSibling);
+      }
+      var tall = v.offsetHeight - ($('ub-sum') ? $('ub-sum').offsetHeight + 4 : 0); // the answer's height without the line (its margin is 4px)
+      var above = [].slice.call(v.children).filter(function (x) { return x.tagName === 'P' && x.id !== 'ub-sum' && (h2.compareDocumentPosition(x) & 4) && (x.compareDocumentPosition(open) & 4); }); // between the headline and the button
+      var closer = function (x) { ['mt-2', 'mt-3'].forEach(function (k) { x.classList.remove(k); }); x.classList.add('mt-1'); };
+      if ($('ub-sum')) { above.forEach(closer); open.classList.replace('mt-4', 'mt-2'); } // closer by the room the new line takes, so what follows (X29's offer, X233's and X237's card, the booked link) stays where it was
+      // The answer keeps the height it had: what the closer lines leave over stands above the button on a computer, above the smaller lines on a phone.
+      var keep = function (e) { var d = tall - v.offsetHeight; if (d > 0) e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) || 0) + d + 'px'; };
+      if (!handheld) { if ($('ub-sum')) keep(open); return; }
+      words.innerHTML = T('Going rate: <strong>{price}</strong> a night all in.', { price: fmt(a.consensusAllIn, cur) });
+      var rest = document.createElement('div');
+      rest.id = 'ub-rest';
+      above.forEach(function (x) {
+        if (!/^ub-(pretax|pretax-why|own)$/.test(x.id) && (x.id || !(x.classList.contains('text-emerald-800') || x.textContent === words.textContent))) return;
+        x.classList.remove('text-sm', 'mt-1'); x.classList.add('text-xs', 'mt-0.5');
+        rest.appendChild(x);
+      });
+      if (!rest.firstChild) return;
+      v.appendChild(rest);
+      keep(rest);
+    }
+    var sumRender = render, answerOpen = true;
+    render = function (a, cur) {
+      sumRender(a, cur);
+      staySum(a, cur);
+      answerOpen = isAuto || !$('ub-open') || offerReset.n > 5;
+      if (!answerOpen) { wev('web_answer_shown'); if (handheld) wev('web_answer_shown_phone'); }
+    };
+    ['click', 'auxclick'].forEach(function (kind) { // the middle button opens a site as well
+      $('result').addEventListener(kind, function (e) {
+        if (answerOpen || e.isTrusted === false || (kind === 'auxclick' && e.button !== 1) || !e.target.closest) return;
+        var link = e.target.closest('a[data-site]');
+        if (!link || link.closest('#watch')) return;
+        answerOpen = true; wev('web_answer_open'); if (handheld) wev('web_answer_open_phone');
+      });
+    });
+    // ---- end X281 ----
+
 
     // ---- One line where a lower price is shown (2026-11-30, the owner chat, on the operator's suggestion) ----
     // After a priced result that shows a lower price (X20's shared.lower, set by sharePush), /ask.js draws one question with

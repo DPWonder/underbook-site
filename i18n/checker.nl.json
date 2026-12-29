@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Controleer de kamer en het eindbedrag op {site} voordat je boekt.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Gangbare prijs: <strong>{price}</strong> per nacht (vermelde prijs; resortkosten of toeslagen van de accommodatie ontbreken mogelijk).",
   "Going rate: <strong>{price}</strong> a night all in.": "Gangbare prijs: <strong>{price}</strong> per nacht inclusief belastingen en toeslagen.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Ongeveer {total}</strong> voor {nights} op {site}, inclusief belastingen en toeslagen.",
   "lowest": "laagste",
   "same room name as on {site}": "dezelfde kamernaam als op {site}",
   "same room name": "dezelfde kamernaam",

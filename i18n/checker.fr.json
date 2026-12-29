@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Vérifiez la chambre et le total final sur {site} avant de réserver.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Prix courant\u00a0: <strong>{price}</strong> par nuit (prix affiché\u00a0; les frais de complexe hôtelier ou d'établissement peuvent ne pas être inclus).",
   "Going rate: <strong>{price}</strong> a night all in.": "Prix courant\u00a0: <strong>{price}</strong> par nuit, taxes et frais compris.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Environ {total}</strong> pour {nights} sur {site}, taxes et frais compris.",
   "lowest": "le plus bas",
   "same room name as on {site}": "même nom de chambre que sur {site}",
   "same room name": "même nom de chambre",

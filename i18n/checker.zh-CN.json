@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "预订前请在 {site} 上核对房型和最终总价。",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "通行价格：每晚 <strong>{price}</strong>（列出的价格；可能未含度假村费或住宿设施费）。",
   "Going rate: <strong>{price}</strong> a night all in.": "通行价格：每晚 <strong>{price}</strong>，含税费。",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "{site} 上{nights}<strong>约 {total}</strong>，含税费。",
   "lowest": "最低",
   "same room name as on {site}": "与 {site} 的房型名称相同",
   "same room name": "房型名称相同",

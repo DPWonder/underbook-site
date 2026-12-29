@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Rezervasyondan önce {site} sitesinde odayı ve nihai toplam tutarı kontrol edin.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Piyasa fiyatı: gecelik <strong>{price}</strong> (listelenen fiyat; resort veya tesis ücretleri dahil olmayabilir).",
   "Going rate: <strong>{price}</strong> a night all in.": "Piyasa fiyatı: gecelik <strong>{price}</strong>, vergiler ve ücretler dahil.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "{site} sitesinde {nights} için <strong>yaklaşık {total}</strong>, vergiler ve ücretler dahil.",
   "lowest": "en düşük",
   "same room name as on {site}": "{site} sitesindekiyle aynı oda adı",
   "same room name": "aynı oda adı",

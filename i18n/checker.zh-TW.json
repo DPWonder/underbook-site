@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "訂房前請在 {site} 上確認房間和最終總額。",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "行情價：每晚 <strong>{price}</strong>（網站列出的價格；可能未含度假村費或住宿設施費）。",
   "Going rate: <strong>{price}</strong> a night all in.": "行情價：每晚 <strong>{price}</strong>（含稅費）。",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "{site} 上{nights}<strong>約 {total}</strong>（含稅費）。",
   "lowest": "最低",
   "same room name as on {site}": "與 {site} 上的房型同名",
   "same room name": "同名房型",

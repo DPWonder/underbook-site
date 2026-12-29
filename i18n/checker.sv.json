@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Kontrollera rummet och slutsumman på {site} innan du bokar.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Gängse pris: <strong>{price}</strong> per natt (listat pris; resort- eller boendeavgifter kan saknas).",
   "Going rate: <strong>{price}</strong> a night all in.": "Gängse pris: <strong>{price}</strong> per natt inklusive skatter och avgifter.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Ungefär {total}</strong> för {nights} på {site}, inklusive skatter och avgifter.",
   "lowest": "lägsta pris",
   "same room name as on {site}": "samma rumsnamn som på {site}",
   "same room name": "samma rumsnamn",

@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "예약하기 전에 {site}에서 객실과 최종 총액을 확인하세요.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "일반 시세: 박당 <strong>{price}</strong> (게시 요금 기준, 리조트 이용료나 숙소 이용료가 빠져 있을 수 있음).",
   "Going rate: <strong>{price}</strong> a night all in.": "일반 시세: 박당 <strong>{price}</strong>, 세금 및 수수료 포함.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "{site}에서 {nights}에 <strong>약 {total}</strong>, 세금 및 수수료 포함.",
   "lowest": "가장 낮음",
   "same room name as on {site}": "{site}에서와 같은 객실 이름",
   "same room name": "같은 객실 이름",

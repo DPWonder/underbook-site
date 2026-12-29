@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Hãy kiểm tra phòng và tổng số tiền cuối cùng trên {site} trước khi đặt.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Giá thị trường: <strong>{price}</strong> mỗi đêm (giá niêm yết; có thể chưa gồm phí khu nghỉ dưỡng hoặc phí cơ sở lưu trú).",
   "Going rate: <strong>{price}</strong> a night all in.": "Giá thị trường: <strong>{price}</strong> mỗi đêm, đã gồm thuế và phí.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Khoảng {total}</strong> cho {nights} trên {site}, đã gồm thuế và phí.",
   "lowest": "thấp nhất",
   "same room name as on {site}": "cùng tên phòng như trên {site}",
   "same room name": "cùng tên phòng",

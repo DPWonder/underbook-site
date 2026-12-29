@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Periksa kamar dan total akhirnya di {site} sebelum memesan.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Harga pasaran: <strong>{price}</strong> per malam (harga tercantum; biaya resor atau properti mungkin tidak termasuk).",
   "Going rate: <strong>{price}</strong> a night all in.": "Harga pasaran: <strong>{price}</strong> per malam, termasuk pajak dan biaya.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Sekitar {total}</strong> untuk {nights} di {site}, termasuk pajak dan biaya.",
   "lowest": "terendah",
   "same room name as on {site}": "nama kamar sama seperti di {site}",
   "same room name": "nama kamar sama",

@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "Przed rezerwacją sprawdź pokój i ostateczną kwotę w serwisie {site}.",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "Cena rynkowa: <strong>{price}</strong> za noc (podana cena; może nie obejmować opłat resortowych ani opłat obiektu).",
   "Going rate: <strong>{price}</strong> a night all in.": "Cena rynkowa: <strong>{price}</strong> za noc z podatkami i opłatami.",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "<strong>Około {total}</strong> za cały pobyt ({nights}) w serwisie {site}, z podatkami i opłatami.",
   "lowest": "najniższa cena",
   "same room name as on {site}": "ta sama nazwa pokoju co w serwisie {site}",
   "same room name": "ta sama nazwa pokoju",

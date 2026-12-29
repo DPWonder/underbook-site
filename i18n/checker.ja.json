@@ -127,6 +127,7 @@
   "Check the room and the final total on {site} before you book.": "予約する前に、{site}で部屋と最終的な合計金額を確認してください。",
   "Going rate: <strong>{price}</strong> a night (listed rate; resort or property fees may be missing).": "相場：1泊あたり<strong>{price}</strong>（掲載料金。リゾート料金や施設利用料が含まれていない場合があります）。",
   "Going rate: <strong>{price}</strong> a night all in.": "相場：税金・手数料込みで1泊あたり<strong>{price}</strong>。",
+  "<strong>About {total}</strong> for {nights} on {site}, with taxes and fees.": "{site}では{nights}で<strong>約{total}</strong>（税金・手数料込み）。",
   "lowest": "最も低い価格",
   "same room name as on {site}": "{site}と同じ名前の部屋",
   "same room name": "同じ名前の部屋",

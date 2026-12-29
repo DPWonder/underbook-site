@@ -451,8 +451,12 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
   const ours = /(?:^|[\s(\[<"'\u201c\/.])underbook\.co(?![\w.-])/i, chain = /[a-z\u00c0-\uffff]{3}[^()]*\((?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:marriott|hilton|hyatt|ihg)\.com\//i;
   const isLink = (t) => ubSiteLink.test(t) && !ours.test(t) && !chain.test(t);
   const isField = (el) => !!(ubEnglishPage && el && el.form && el.matches(FIELD) && /^en\b/i.test((el.closest('[lang]') || {}).lang || 'en')); // the homepage's form speaks German in a German browser
-  // A field cuts what is put into it at its maxlength: the last word of a cut link may be half a date.
-  const inField = (el) => (el.maxLength > 0 && el.value.length >= el.maxLength ? el.value.replace(/[?&;][^?&;]*$/, '') : el.value);
+  // The limit of 120 letters is for names. A keyboard that puts a link in without a paste would lose its nights and people to it, so a field takes a link whole
+  // and a name is cut to the field's own limit as before.
+  const LIMIT = new WeakMap(), roomy = (el) => { if (isField(el) && el.maxLength > 0 && el.maxLength < 4000) { LIMIT.set(el, el.maxLength); el.maxLength = 4000; } };
+  // A link that came before this file had loaded was cut at the old limit: its last word may be half a date.
+  const inField = (el) => (el.value.length === LIMIT.get(el) || (el.maxLength > 0 && el.value.length >= el.maxLength) ? el.value.replace(/[?&;][^?&;]*$/, '') : el.value);
+  const trim = (el) => { const n = LIMIT.get(el); if (n && el.value.length > n && !isLink(el.value)) el.value = el.value.slice(0, n); };
   const chosen = new WeakSet();
   let left = null; // the field we are leaving from, and what stood in it before the link
   const stay = (form) => {
@@ -483,11 +487,13 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
     if (isLink(t || e.data || '')) leave(el, t || e.data, el.value);
   };
   if (!location.pathname.startsWith(PAGE)) {
+    document.querySelectorAll(FIELD).forEach(roomy);
     ['paste', 'drop', 'beforeinput'].forEach((t) => window.addEventListener(t, put, true)); // beforeinput: a phone keyboard's own clipboard sends no paste
     window.addEventListener('input', (e) => {
       const el = e.target;
       if (el.matches && el.matches(`input[type="date"], #nt-nights, ${ADULTS}`)) chosen.add(el);
-      else if (!left && isField(el) && !/^(insertText|insertComp|delete|history)/.test(e.inputType || '') && isLink(inField(el))) leave(el, inField(el), '');
+      else if (!left && isField(el) && (!/^(insertText|insertComp|delete|history)/.test(e.inputType || '') || (e.data || '').length > 12) && isLink(inField(el))) leave(el, inField(el), '');
+      else if (LIMIT.has(el)) trim(el);
     }, true);
     window.addEventListener('change', (e) => {
       const el = e.target;

@@ -218,6 +218,45 @@
     .tl-share textarea { width: 100%; min-height: 7rem; font-size: 0.85rem; }
     .tl-code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; line-height: 1.6; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.9rem; padding: 0.8rem 0.95rem; color: #292524; }
     @media (min-width: 640px) { .tl-form { padding: 1.25rem; } }
+    /* The empty page (X273): .tl-has stands on <html> when there is a list, and everything is as it was. */
+    .tl-has .tl-new { display: none; }
+    html:not(.tl-has) #tl-rows, html:not(.tl-has) .tl-add, html:not(.tl-has) #tl-put { display: none; }
+    html:not(.tl-has) .tl-form { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 1.1rem; }
+    html:not(.tl-has) .tl-form > .tl-top { order: 2; border-bottom: 0; padding: 0.9rem 0 0; }
+    html:not(.tl-has) #tl-go ~ * { order: 3; }
+    html:not(.tl-has) #tl-go ~ #tl-show { order: 1; }
+    @media (min-width: 768px) {
+      html:not(.tl-has) .tl-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; }
+      html:not(.tl-has) .tl-form > * { grid-column: 1; }
+      html:not(.tl-has) .tl-form > #tl-show { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
+      html:not(.tl-has) .tl-form > .tl-small { grid-column: 1 / -1; }
+    }
+    html:not(.tl-has) .tl-box { border: 0; background: none; padding: 0; margin-bottom: 0.8rem; }
+    html:not(.tl-has) .tl-two { margin-bottom: 0; }
+    html:not(.tl-has) #tl-text { min-height: 5.6rem; }
+    html:not(.tl-has) #tl-putmsg:not(:empty) { margin-top: 0.6rem; }
+    #tl-putmsg .tl-plain { display: inline; min-height: 0; border: 0; background: none; padding: 0.3rem 0; font-size: inherit; text-decoration: underline; }
+    #tl-putmsg.tl-sub { color: #065f46; font-weight: 600; }
+    .tl-show { margin-top: 0.8rem; border: 1px solid #a7f3d0; background: #ecfdf5; border-radius: 0.9rem; padding: 0.7rem 0.9rem 0.75rem; }
+    .tl-show table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.35; }
+    .tl-show caption { text-align: left; font-size: 0.8rem; line-height: 1.4; color: #44403c; padding-bottom: 0.3rem; }
+    .tl-show caption strong { color: #0a0a0a; }
+    .tl-show th, .tl-show td { text-align: left; font-weight: 400; padding: 0.22rem 0.5rem 0.22rem 0; border-top: 1px solid #d1fae5; vertical-align: baseline; }
+    .tl-show th:last-child, .tl-show td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+    .tl-show thead th { font-size: 0.75rem; color: #57534e; border-top: 0; padding-top: 0; }
+    .tl-show td strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tl-show button { margin-top: 0.4rem; min-height: 2.75rem; padding: 0.35rem 0.9rem; border-radius: 0.75rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: #0a0a0a; background: #fff; border: 1px solid #78716c; }
+    .tl-show button:hover { border-color: #0a0a0a; }
+    @media (max-width: 639px) {
+      html:not(.tl-has) #tl-intro { font-size: 1rem; line-height: 1.5; }
+      html:not(.tl-has) #tl-top { padding-top: 1rem; }
+      html:not(.tl-has) .tl-form { margin-top: 0.8rem; padding: 0.8rem 1rem 1rem; }
+      .tl-show { padding: 0.45rem 0.6rem 0.5rem; margin-top: 0.7rem; }
+      .tl-show table { font-size: 0.8125rem; }
+      .tl-show caption { font-size: 0.75rem; }
+      .tl-show thead, .tl-show td:last-child { display: none; }
+      .tl-show td { text-align: right; padding-right: 0; white-space: nowrap; }
+    }
     @media (min-width: 768px) {
       .tl-edit { grid-template-columns: minmax(0, 1fr) 10.25rem 10.25rem auto; }
       .tl-wide, .tl-x { grid-column: auto; }
@@ -244,8 +283,14 @@
   </nav>
 
   <main id="main">
+  <script>
+    (function (l, a) {
+      try { l = JSON.parse(localStorage.getItem('ub_list') || 'null') || l; } catch (x) { /* storage blocked: no list */ }
+      if (/[?&#]stay=|[?&]team=1/.test(a) || (l.rows && l.rows.length) || (l.old && l.old.length) || l.team) document.documentElement.classList.add('tl-has');
+    })({}, location.search + location.hash);
+  </script>
 
-  <section class="px-4 sm:px-6 pt-8 md:pt-12 pb-12 max-w-3xl mx-auto">
+  <section id="tl-top" class="px-4 sm:px-6 pt-8 md:pt-12 pb-12 max-w-3xl mx-auto">
     <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.1] mb-4" style="text-wrap:balance">Compare prices for several hotels at once</h1>
     <p id="tl-intro" class="text-lg text-slate-600 leading-relaxed">Yes, you can compare prices for several hotels at once: put up to 30 hotels in one list, each with its own dates, and one press checks every stay on the booking sites Google Hotels lists. For each hotel you see the lowest price, who has it, and what the sites you know charge.</p>
     <div id="tl-guest" class="tl-guest" hidden>
@@ -266,18 +311,31 @@
         <button type="button" id="tl-next">Add the next stop</button>
         <button type="button" id="tl-paste" aria-expanded="false" aria-controls="tl-box">Paste a list</button>
       </div>
-      <div id="tl-box" class="tl-box" hidden>
+      <div id="tl-box" class="tl-box tl-new">
         <p id="tl-boxteam" class="tl-sub" hidden>Copy the names from your tournament&#39;s hotel list and choose the nights. Then send the list: every family gets the same link.</p>
-        <label for="tl-text" id="tl-textword">One hotel on each line: name, town, check-in, check-out</label>
-        <textarea id="tl-text" rows="5" placeholder="Hotel Mundial, Lisbon, 2027-05-03, 2027-05-06&#10;Hotel Infante Sagres, Porto, 2027-05-06, 2027-05-09"></textarea>
+        <label for="tl-text" id="tl-textword" data-list="One hotel on each line: name, town, check-in, check-out">Paste your list of hotels, or type them here</label>
+        <textarea id="tl-text" rows="3" data-list="Hotel Mundial, Lisbon, 2027-05-03, 2027-05-06&#10;Hotel Infante Sagres, Porto, 2027-05-06, 2027-05-09" placeholder="Hotel Mundial, Lisbon&#10;Hotel Santa Justa, Lisbon&#10;or ChatGPT&#39;s whole answer"></textarea>
         <div class="tl-two">
-          <label><span id="tl-pinword">Lines without dates: check-in</span><input type="date" id="tl-pin" /></label>
+          <label><span id="tl-pinword" data-list="Lines without dates: check-in">Check-in</span><input type="date" id="tl-pin" /></label>
           <label>Check-out<input type="date" id="tl-pout" /></label>
         </div>
         <button type="button" id="tl-put">Put them in my list</button>
         <p id="tl-putmsg" class="tl-bad" role="status"></p>
       </div>
       <button id="tl-go" type="submit" class="w-full bg-ink text-white font-semibold py-3.5 rounded-xl text-base hover:bg-stone-800 transition">Check these hotels</button>
+      <div id="tl-show" class="tl-show tl-new">
+      <table>
+        <caption><strong>What comes out:</strong> Salt Lake City, January 15 to 18, 2027. A night, all in, 2 adults, read December 22, 2026</caption>
+        <thead><tr><th scope="col">Hotel</th><th scope="col">Lowest price, and who had it</th><th scope="col">Booking.com</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hilton Garden Inn Downtown</th><td><strong>$210</strong> Super.com</td><td>$239</td></tr>
+          <tr><th scope="row">Marriott University Park</th><td><strong>$222</strong> Booking.com</td><td>$222</td></tr>
+          <tr><th scope="row">AC Hotel Downtown</th><td><strong>$255</strong> its own site</td><td>$258</td></tr>
+        </tbody>
+      </table>
+      <button type="button" id="tl-use" data-hotels="Hilton Garden Inn Salt Lake City Downtown|Salt Lake City Marriott University Park|AC Hotel Salt Lake City Downtown" data-in="2027-01-15" data-out="2027-01-18">Try it with these three</button>
+      </div>
+      <p class="tl-sub tl-new"><button id="tl-each" type="button" class="tl-plain">Each hotel with its own dates</button></p>
       <p id="tl-note" class="tl-sub tl-warn" hidden></p>
       <p class="tl-sub"><button id="tl-stop" type="button" class="tl-plain" hidden>Stop after these</button></p>
       <p id="tl-said" class="sr-only" role="status" aria-live="polite"></p>
@@ -288,7 +346,7 @@
         <span id="tl-copied" role="status"></span>
         <textarea id="tl-byhand" readonly hidden aria-label="The list as text"></textarea>
       </div>
-      <p class="text-xs text-slate-500 mt-3 leading-relaxed">Free, nothing to install, no account. The list is kept in this browser only, unless you ask for the email. Each check sends one hotel, its dates, the number of adults, the currency and the market to our price service (<a href="/privacy" class="underline">what is sent</a>).</p>
+      <p class="tl-small text-xs text-slate-500 mt-3 leading-relaxed">Free, nothing to install, no account. The list is kept in this browser only, unless you ask for the email. Each check sends one hotel, its dates, the number of adults, the currency and the market to our price service (<a href="/privacy" class="underline">what is sent</a>).</p>
       <noscript><p class="tl-bad">This list needs JavaScript. The <a href="/hotel-price-checker" class="underline">one-hotel checker</a> does too.</p></noscript>
     </form>
     <!-- week-link:start --><p class="text-sm text-slate-600 mt-3">If your trip is to Las Vegas in January, look first at <a href="/las-vegas-hotel-prices-by-night" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2">what well-known Las Vegas hotels ask for each night of January 2027</a>, CES week included. For the Super Bowl in February, see <a href="/super-bowl-2027-hotel-prices-near-sofi-stadium" class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2">what hotels near SoFi Stadium ask for each night of that week</a>.</p><!-- week-link:end -->
@@ -304,13 +362,13 @@
       <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=list_result" target="_blank" rel="noopener" data-cta="list_result" class="ub-install inline-block mt-3 text-sm font-semibold bg-accent text-ink px-4 py-2.5 rounded-lg hover:bg-accent/90 transition">Add to Chrome, free</a>
     </div>
     <p class="text-xs text-slate-500 mt-4 leading-relaxed">How Underbook is free: only a Booking.com price can earn us a commission, through our partner Stay22 at no cost to you, never in the extension or the app and never in the EU, EEA, UK or Switzerland. Links to every other booking site earn us nothing, and none of it changes which prices we show or their order.</p>
-    <script src="/trip-list.js?v=5ea11ce8e8" defer></script>
+    <script src="/trip-list.js?v=1ac3ca2b93" defer></script>
   </section>
 
   <section class="px-6 py-14 bg-white border-y border-stone-200">
     <div class="max-w-3xl mx-auto">
       <h2 class="text-2xl md:text-3xl font-bold mb-5 tracking-tight">Let your assistant write the list</h2>
-      <p class="text-slate-700 leading-relaxed mb-4">Planning with ChatGPT, Claude, Gemini or another assistant? Ask it for your hotels in this form, one on each line, then press &quot;Paste a list&quot; above:</p>
+      <p class="text-slate-700 leading-relaxed mb-4">Planning with ChatGPT, Claude, Gemini or another assistant? Ask it for your hotels in this form, one on each line, then paste its answer into the list above:</p>
       <code class="tl-code">Hotel Mundial, Lisbon, 2027-05-03, 2027-05-06
 Hotel Infante Sagres, Porto, 2027-05-06, 2027-05-09</code>
       <p class="text-slate-700 leading-relaxed mt-5 mb-4">Or ask it for one link that opens this page with the whole trip filled in. Nothing is checked until you press the button:</p>
@@ -331,6 +389,16 @@ Hotel Infante Sagres, Porto, 2027-05-06, 2027-05-09</code>
       <li><strong class="text-ink">A text to send on.</strong> &quot;Copy the list with prices&quot; puts each hotel, its dates, the lowest price and its site in one message for a client, a partner or a friend, with the day you checked.</li>
     </ul>
     <p class="text-slate-600 leading-relaxed mt-6">Some hotels and dates come back without a price, and the list says so. Prices change, and the booking site shows the final total. One hotel only? The <a href="/hotel-price-checker" class="text-ink underline decoration-accent decoration-2 underline-offset-2">one-hotel checker</a> also says whether a lower price names the same room and can email you when a price drops.</p>
+  </section>
+
+  <section id="send-prices" class="scroll-mt-24 px-6 pb-14 max-w-3xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-bold mb-5 tracking-tight">Send today&#39;s prices for several hotels in one message</h2>
+    <p class="text-slate-700 leading-relaxed mb-5">Planning for a client, a partner or a group? Put the hotels in the list, check them, then press &quot;Copy the list with prices&quot;. You get one text to paste into an email or a chat: each hotel with its nights, its lowest listed price, the site that has it, and the day you checked. There is no form to fill in by hand. For example:</p>
+    <blockquote class="border-l-4 border-stone-300 pl-4 text-slate-700 leading-relaxed">Hotel prices checked with Underbook on Dec 22, a night for 2 adults, taxes and fees in unless a line says otherwise:<br>
+      1. Hilton Garden Inn Salt Lake City Downtown, Fri, Jan 15, 2027 to Mon, Jan 18, 2027, 3 nights: $210 on Super.com. Also Booking.com $239<br>
+      2. Salt Lake City Marriott University Park, Fri, Jan 15, 2027 to Mon, Jan 18, 2027, 3 nights: $222 on Booking.com<br>
+      3. AC Hotel Salt Lake City Downtown, Fri, Jan 15, 2027 to Mon, Jan 18, 2027, 3 nights: $255 on the hotel&#39;s own site. Also Booking.com $258</blockquote>
+    <p class="text-sm text-slate-600 leading-relaxed mt-5">These three were read on December 22, 2026, and have probably changed since. The text does not name the room, breakfast or cancellation terms: add them from the site you would book on.</p>
   </section>
 
   <section class="px-6 pb-14 max-w-3xl mx-auto">

@@ -229,7 +229,7 @@
     draw(r);
   }
   // ---- lifted from the price server ----
-  var VOTE = { min: 2, max: 8, words: 80, digits: 6, nights: 30, ahead: 500, newDay: 10, castDay: 60, devices: 60, keep: 30, body: 8000 };
+  var VOTE = { min: 2, max: 8, words: 80, digits: 6, nights: 30, ahead: 500, newDay: 10, castDay: 60, devices: 60, keep: 30, body: 8000, roomMs: 1500 };
   var VOTE_WEB = /:\s*\/|\bwww\b|@\S*\.\p{L}|[\p{L}\p{N}-]{2,}\.\p{L}{2,}|[\p{L}\p{N}]\.\p{L}{2,}\/|\d\.\d+\.\d|\s*(?:\.|\bdot\b)\s*(?:com|net|org|info|biz|xyz|shop|online|site)(?!\p{L})/iu;
   var VOTE_SHORT = /(^|[\s,(&-])(St|Ste|Sta|Sto|Mt|Ft|Dr|Bd|Nr|No)\.(?=\p{L})/giu;
   function voteWords(x) {
@@ -299,7 +299,8 @@
     $('gv-add').hidden = B.length >= VOTE.max;
   }
   function note(b, kids, bad) { var p = b.parentNode.querySelector('.gv-note'); put(p, kids || ''); p.className = 'gv-note' + (bad ? ' gv-bad' : ''); }
-  function free() { held = ''; if (!running) $('gv-go').textContent = MADE; }   // something was changed: what the last press said no longer holds
+  var lone = null;   // an address brought one hotel (X268, from an answer of the checker): the empty line under it, which says the next step until something is typed or pressed
+  function free() { if (lone) { note(lone); lone = null; } held = ''; if (!running) $('gv-go').textContent = MADE; }   // something was changed: what the last press said no longer holds
   function msg(text) { $('gv-msg').textContent = text || ''; }
   function wrong(el, text) { msg(text); el.setAttribute('aria-invalid', 'true'); el.focus(); return null; }
   function fill(L, at) {   // hotels into the lines from line `at` on; says how many did not fit
@@ -622,6 +623,7 @@
     if (list.indexOf(c) >= 0) S.cur = c;
     for (var k = 0; k < 3; k++) line();
     fill(q.getAll('hotel').slice(0, 30).map(function (h) { return h.replace(/\s+/g, ' ').trim(); }).filter(Boolean), 0);
+    var B = boxes(); if (B[0].value && !B[1].value) { lone = B[1]; note(lone, 'Add at least one more hotel.'); }
     count8(); count('try_view:vote');
   })();
 })();

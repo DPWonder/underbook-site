@@ -566,7 +566,12 @@
   }
   FIELDS.forEach(function (x) {
     x.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (/https?:\/\/[^\s\/]+\/\S/i.test(t) && link(x, t)) e.preventDefault(); });
-    x.addEventListener('input', function () { if (/https?:\/\/[^\s\/]+\/\S/i.test(x.value)) link(x, x.value); });
+    // The field has room for a whole link (some keyboards put one in without a paste); a name is still cut at 120 letters. A link typed letter by letter is read when the field is left.
+    x.addEventListener('input', function (e) {
+      if (/https?:\/\//i.test(x.value)) { if (/https?:\/\/[^\s\/]+\/\S/i.test(x.value) && (!/^(insertText|insertComp|delete|history)/.test(e.inputType || '') || (e.data || '').length > 12)) link(x, x.value); }
+      else if (x.value.length > 120) x.value = x.value.slice(0, 120);
+    });
+    x.addEventListener('change', function () { if (/https?:\/\/[^\s\/]+\/\S/i.test(x.value)) link(x, x.value); if (x.value.length > 120) x.value = x.value.slice(0, 120); });
   });
   $('ps-in').addEventListener('change', function () { var i = this.value; if (!/^20\d\d-/.test(i)) return; $('ps-out-day').min = addDays(i, 1); if ($('ps-out-day').value && $('ps-out-day').value <= i) $('ps-out-day').value = addDays(i, 1); });
   $('ps-booked').addEventListener('change', sheet);

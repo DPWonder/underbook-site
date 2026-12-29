@@ -180,6 +180,25 @@
     .tl-acts button, .tl-x, .tl-plain { font-size: 0.875rem; font-weight: 600; color: #44403c; text-decoration: underline; text-underline-offset: 3px; padding: 0.4rem 0.45rem; background: none; border: 0; cursor: pointer; }
     .tl-price { margin-top: 0.5rem; line-height: 1.4; }
     .tl-price strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .tl-stay { font-size: 0.95rem; line-height: 1.4; color: #0a0a0a; }
+    /* Every hotel in one look (X291): a row each, over the cards. On a phone the button stands beside the name and the price, the small print under them. While prices come in a row has the room of a filled one, so that nothing moves under a finger. */
+    .tl-side { margin: 0.8rem -0.6rem 0.4rem; padding: 0.7rem 0.6rem 0.6rem; border: 1px solid #a7f3d0; border-radius: 0.9rem; background: #f6fefa; }
+    .tl-shead { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+    .tl-sdate, .tl-sbits, .tl-sfoot { font-size: 0.8125rem; line-height: 1.4; color: #57534e; }
+    .tl-sdate { margin-top: 0.1rem; }
+    .tl-side ol + .tl-sdate { margin-top: 0.7rem; font-weight: 600; }
+    .tl-side ol { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+    .tl-side li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid #d1fae5; }
+    .tl-busy li { min-height: 8.75rem; }
+    .tl-side li > * { grid-column: 1; }
+    .tl-side li > .tl-sbits { grid-column: 1 / -1; margin-top: 0.15rem; }
+    .tl-side li > .tl-sname { align-self: end; justify-self: start; }
+    .tl-side li > .tl-open { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: center; text-align: center; max-width: 9.5rem; padding: 0.35rem 0.65rem; font-size: 0.875rem; line-height: 1.25; }
+    .tl-sname { font-weight: 700; font-size: 0.95rem; line-height: 1.35; text-align: left; color: #0a0a0a; background: none; border: 0; padding: 0; cursor: pointer; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: #a8a29e; text-underline-offset: 3px; }
+    .tl-sprice { font-size: 0.875rem; line-height: 1.35; }
+    .tl-sprice strong { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .tl-sbits { overflow-wrap: anywhere; }
+    .tl-sfoot { padding-top: 0.5rem; border-top: 1px solid #d1fae5; }
     .tl-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; color: #065f46; background: #ecfdf5; border-radius: 0.4rem; padding: 0.1rem 0.45rem; }
     .tl-link { color: #0a0a0a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .tl-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
@@ -259,6 +278,15 @@
       .tl-show td { text-align: right; padding-right: 0; white-space: nowrap; }
     }
     @media (min-width: 768px) {
+      .tl-side { margin: 0.9rem 0 0.5rem; padding: 0.8rem 0.9rem 0.7rem; }
+      .tl-side li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 10rem; column-gap: 0.9rem; }
+      .tl-busy li { min-height: 6.1rem; }
+      .tl-side li > .tl-sname { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+      .tl-side li > .tl-sprice, .tl-side li > .tl-sbits { grid-column: 2; margin-top: 0; }
+      .tl-side li > .tl-sprice { align-self: end; }
+      .tl-side li > .tl-open { grid-column: 3; max-width: none; }
+      .tl-sprice { font-size: 0.95rem; }
+      .tl-sprice strong { font-size: 1.15rem; }
       .tl-edit { grid-template-columns: minmax(0, 1fr) 10.25rem 10.25rem auto; }
       .tl-wide, .tl-x { grid-column: auto; }
       .tl-x { margin-bottom: 0.4rem; }
@@ -307,6 +335,7 @@
       <p id="tl-old" class="tl-sub" hidden><span id="tl-oldn"></span> <button type="button" id="tl-oldshow" class="tl-plain">Show it</button></p>
       <div id="tl-sum" class="tl-sum" hidden></div>
       <p id="tl-gone" class="tl-sub tl-warn" hidden></p>
+      <div id="tl-side" class="tl-side" hidden></div>
       <ol id="tl-rows"></ol>
       <div class="tl-add">
         <button type="button" id="tl-same">Add a hotel, same dates</button>
@@ -364,7 +393,7 @@
       <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=list_result" target="_blank" rel="noopener" data-cta="list_result" class="ub-install inline-block mt-3 text-sm font-semibold bg-accent text-ink px-4 py-2.5 rounded-lg hover:bg-accent/90 transition">Add to Chrome, free</a>
     </div>
     <p class="text-xs text-slate-500 mt-4 leading-relaxed">How Underbook is free: only a Booking.com price can earn us a commission, through our partner Stay22 at no cost to you, never in the extension or the app and never in the EU, EEA, UK or Switzerland. Links to every other booking site earn us nothing, and none of it changes which prices we show or their order.</p>
-    <script src="/trip-list.js?v=463f61eafe" defer></script>
+    <script src="/trip-list.js?v=0c78d929ec" defer></script>
   </section>
 
   <section class="px-6 py-14 bg-white border-y border-stone-200">

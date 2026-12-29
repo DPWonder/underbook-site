@@ -2063,7 +2063,7 @@
     queue.forEach(function (r) { r.s = 'wait'; r.edit = false; });
     drawAll(); say(total === 1 ? T('Checking 1 hotel. Each takes about 5 to 15 seconds.') : T('Checking {n} hotels. Each takes about 5 to 15 seconds.', { n: total }));
     // The button stands below the list: without this the first hotel's name and price end up behind the page's fixed header (2026-12-24, seen by a stranger's walk).
-    var first = queue[0] && (gone && queue[0] === S.rows[0] ? $('tl-gone') : $('tl-row-' + queue[0].id)), lid = document.querySelector('nav');
+    var first = queue[0] && (gone && queue[0] === S.rows[0] ? $('tl-gone') : total > 1 && !$('tl-side').hidden ? $('tl-side') : $('tl-row-' + queue[0].id)), lid = document.querySelector('nav');
     var above = first ? first.getBoundingClientRect().top - (lid ? lid.getBoundingClientRect().bottom : 0) - 8 : 0;
     if (above < 0) window.scrollBy(0, above);
     var next = async function () {
@@ -2092,11 +2092,13 @@
   function opener(a, s, p, l, cls, label) {
     return '<a class="' + cls + '" href="' + esc(go(l, s)) + '" target="_blank" rel="noopener sponsored" data-go="1" data-site="' + esc(s) + '" aria-label="' + T('Open {site}, {price} a night', { site: esc(s), price: fmt(p, a.cur) }) + '">' + label + '</a>';
   }
+  // What the stay costs, as the checker page says it (X281): the price a night as shown, times the nights, hence "about". None for one night, and none where taxes or fees may be missing.
+  function staySum(r) { var n = nightsOf(r.i, r.o); return r.a.all && n > 1 ? T('<strong>About {total}</strong> for {n}\u00a0nights', { total: fmt(Math.round(r.a.p) * n, r.a.cur), n: n }) : ''; }
   function resultHtml(r) {
     var a = r.a, P = peers(r), low = P.length > 1 && P.every(function (x) { return x === r || x.a.p > a.p; }) && P.every(function (x) { return x.a.all === a.all && x.a.cur === a.cur; });
     var v = { price: fmt(a.p, a.cur), site: esc(a.s) };
     var h = '<p class="tl-price">' + (a.direct ? (a.all ? T('<strong>{price}</strong> a night, all in, on {site}, the hotel\'s own site', v) : T('<strong>{price}</strong> a night on {site}, the hotel\'s own site', v))
-      : a.all ? T('<strong>{price}</strong> a night, all in, on {site}', v) : T('<strong>{price}</strong> a night on {site}', v)) + (low ? ' <span class="tl-tag">' + T('lowest of the {n} for these dates', { n: P.length }) + '</span>' : '') + '</p>';
+      : a.all ? T('<strong>{price}</strong> a night, all in, on {site}', v) : T('<strong>{price}</strong> a night on {site}', v)) + (low ? ' <span class="tl-tag">' + T('lowest of the {n} for these dates', { n: P.length }) + '</span>' : '') + '</p>' + (staySum(r) ? '<p class="tl-stay">' + staySum(r) + '</p>' : '');
     var bits = [a.same ? T('Same room name as on {same}: {room}.', { same: esc(a.same), room: esc(a.room) }) : a.room ? T('Room: {room}.', { room: esc(a.room) }) : T('No room named, so check the room before you book.')];
     if (a.free) bits.push(T('Free cancellation listed.'));
     else if (a.fc) bits.push(T('Lowest with free cancellation: {site}, {price}.', { site: esc(a.fc.s), price: fmt(a.fc.p, a.cur) }));
@@ -2154,7 +2156,37 @@
     if (r.i && r.i < ymd(new Date())) return h + '<p class="tl-sub">' + T('This check-in has passed. Press Change for new dates.') + '</p>';
     return h + (last ? '<p class="tl-was">' + T('On {date}: {price} a night on {site}. Check again for today\'s price.', { date: onDay(last.t), price: fmt(last.p, last.c || S.cur), site: esc(last.s) }) + '</p>' : '');
   }
-  function draw(r) { var el = $('tl-row-' + r.id); if (el) el.innerHTML = cardHtml(r); }
+  function draw(r) { var el = $('tl-row-' + r.id), side = $('tl-side-' + r.id); if (el) el.innerHTML = cardHtml(r); if (side) side.innerHTML = sideHtml(r); }
+  // ---- every hotel in one look (X291, 2026-12-29) ----
+  // Eight hotels were eight cards in the order they were typed, 3,660 pixels on a phone with one in sight: nobody could see which costs what without scrolling and remembering. From the press on, two or
+  // more hotels stand over their cards as one row each: what the stay costs, a night, whether a room is named, and the same link the card has (opener(), go(): the price server decides what a link earns).
+  // Each keeps its place while prices come in; when the last one is there they are put in order once: by dates, then price, low to high. A price that may lack taxes stands after those that hold them, a hotel without a price last.
+  var sideWas = [];
+  function sideHtml(r) {
+    var a = r.a, h = '<button type="button" class="tl-sname" data-act="see">' + esc(r.h) + '</button>', n = nightsOf(r.i, r.o);
+    if (r.s !== 'ok') {
+      return h + '<p class="tl-sbits">' + (r.s === 'run' ? T('Checking every booking site\u2026') : r.s === 'wait' ? T('Waiting its turn.') : r.none ? T('No price listed for these nights.')
+        : r.sugg.length ? T('Which hotel do you mean? Choose below.') : r.msg.length < 110 ? esc(r.msg) : T('No price: the reason stands with the hotel below.')) + '</p>';
+    }
+    var v = { price: fmt(a.p, a.cur) }, room = a.room.length > 60 ? a.room.slice(0, 58).trim() + '\u2026' : a.room;
+    var bits = [!a.all ? T('taxes or fees may be missing') : n > 1 ? T('{price} a night, all in', v) : T('all in'), room ? esc(room) : T('No room named'), a.gRoom && a.g != null && a.gAll === a.all ? T('going rate {price}, for another room name', { price: fmt(a.g, a.cur) }) : '', a.free ? T('free cancellation') : '',
+      a.signIn ? T('may ask you to sign in') : '', a.backup ? T('from a backup price service, without a link') : ''].filter(Boolean).join(' \u00b7 ');
+    return h + '<p class="tl-sprice">' + (staySum(r) || (a.all ? T('<strong>{price}</strong> for 1\u00a0night', v) : T('<strong>{price}</strong> a night', v))) + '</p><p class="tl-sbits">' + (a.l ? '' : esc(a.s) + ' \u00b7 ') + bits + '</p>' +
+      (a.l ? opener(a, a.s, a.p, a.l, 'tl-open', a.direct ? T('Open its own site') : T('Open {site}', { site: esc(a.s) })) : '');
+  }
+  function side() {
+    var all = S.rows.filter(function (r) { return !r.edit && ready(r); }), R = all.filter(function (r) { return r.s; }), on = R.length > 1, box = $('tl-side');
+    box.hidden = !on; box.classList.toggle('tl-busy', running); if (!on) { box.innerHTML = ''; sideWas = []; return; }
+    var kind = function (r) { return r.s !== 'ok' ? 3 : r.a.cur !== S.cur ? 2 : r.a.all ? 0 : 1; }, place = function (r) { var k = running ? sideWas.indexOf(r.id) : -1; return k < 0 ? 999 : k; }, at = function (r) { return S.rows.indexOf(r); };
+    R.sort(function (x, y) { return x.i !== y.i ? (x.i < y.i ? -1 : 1) : x.o !== y.o ? (x.o < y.o ? -1 : 1) : (running ? place(x) - place(y) : kind(x) - kind(y) || (x.s === 'ok' ? x.a.p - y.a.p : 0)) || at(x) - at(y); });
+    sideWas = R.map(function (r) { return r.id; });
+    var G = [], one = sameNights(R), v = { n: R.length };
+    R.forEach(function (r) { var g = G[G.length - 1]; if (g && g[0].i === r.i && g[0].o === r.o) g.push(r); else G.push([r]); });
+    var far = R.map(function (r) { return r.s === 'ok' && r.a.pos && r.a.pos !== gl.toUpperCase() && gl !== 'us' ? r.a.pos : ''; }).filter(function (c, k, L) { return c && L.indexOf(c) === k; });
+    box.innerHTML = '<p class="tl-shead">' + (running ? T('Your {n} hotels', v) : one ? T('Your {n} hotels, lowest price first', v) : G.length < R.length ? T('Your {n} hotels, by date, lowest price first', v) : T('Your {n} hotels, by date', v)) + '</p>' +
+      G.map(function (g) { return '<p class="tl-sdate">' + span(g[0]) + '</p><ol>' + g.map(function (r) { return '<li id="tl-side-' + r.id + '" data-id="' + r.id + '">' + sideHtml(r) + '</li>'; }).join('') + '</ol>'; }).join('') +
+      '<p class="tl-sfoot">' + (all.length > R.length ? T('Not checked yet: {n}.', { n: all.length - R.length }) + ' ' : '') + far.map(function (c) { return T('Listed for a visitor in {country}. A site may show you a different price.', { country: esc(cc(c)), in_country: L10N ? esc(L10N.inCountry(c)) : '' }) + ' '; }).join('') + T('Below, with each hotel: the room, free cancellation, the going rate and every other site.') + '</p>';
+  }
   // The nights added up, only when every priced stay is all in, in one currency, and no two of them share a night.
   function total() {
     var R = S.rows.filter(function (r) { return r.s === 'ok'; }).sort(function (x, y) { return x.i < y.i ? -1 : 1; });
@@ -2217,7 +2249,7 @@
     goWords();
     goBtn.disabled = running; $('tl-stop').hidden = !running; $('tl-adults').disabled = $('tl-cur').disabled = running;   // one party and one currency for the whole run
     ['tl-same', 'tl-next', 'tl-paste'].forEach(function (id) { $(id).disabled = running || S.rows.length >= MAX; });
-    $('tl-note').innerHTML = running ? '' : note; $('tl-note').hidden = running || !note; overList(); sums(); watchBox(); voteLine();
+    $('tl-note').innerHTML = running ? '' : note; $('tl-note').hidden = running || !note; overList(); sums(); side(); watchBox(); voteLine();
     $('tl-share').hidden = !full; $('tl-copy').hidden = !any; greet();
     $('tl-old').hidden = !(S.old && S.old.length);
     if (S.old && S.old.length) $('tl-oldn').textContent = S.old.length === 1 ? T('Your earlier list of 1 hotel is kept.') : T('Your earlier list of {n} hotels is kept.', { n: S.old.length });
@@ -2269,7 +2301,7 @@
     var f = el.getAttribute && el.getAttribute('data-f'), r = f && f !== 'h' && byEl(el);
     if (!r) return;
     if (/^00\d\d-/.test(el.value)) { el.value = '20' + el.value.slice(2); el.dispatchEvent(new Event('input', { bubbles: true })); }
-    else if (el.validity.badInput || (el.value && el.value < '2000')) { r[f] = ''; r.s = ''; r.a = null; save(); sums(); goWords(); }
+    else if (el.validity.badInput || (el.value && el.value < '2000')) { r[f] = ''; r.s = ''; r.a = null; save(); sums(); side(); goWords(); }
   }
   $('tl-rows').addEventListener('focusout', function (e) { settleField(e.target); });
   $('tl-rows').addEventListener('focusin', function (e) { var r = e.target.getAttribute && e.target.getAttribute('data-f') === 'i' && byEl(e.target); if (r) r.len = r.i && r.o ? nightsOf(r.i, r.o) : 0; });
@@ -2282,8 +2314,15 @@
     r[f] = e.target.value; r.s = ''; r.msg = ''; r.a = null; r.was = null; S.guest = false; gone = ''; overList();
     if (f === 'o') r.out = true;   // a check-out the visitor chose stays, unless the check-in passes it
     if (f === 'i' && r.i) { var out = $('tl-' + r.id + '-o'); if (!r.o || r.o <= r.i || (n > 0 && !r.out)) { r.o = addDays(r.i, (!r.out && n > 0 && n) || (r.len > 0 && r.len) || 2); out.value = r.o; } out.min = addDays(r.i, 1); }
-    save(); sums(); goWords();
+    save(); sums(); side(); goWords();
     if (priced1) S.rows.forEach(function (x) { if (x !== r && x.s === 'ok') draw(x); });   // "lowest of the 3 for these dates" may be another now
+  });
+  // The middle mouse button opens a site too, and sends no click (2026-12-29: it was never counted).
+  ['tl-rows', 'tl-side'].forEach(function (id) { $(id).addEventListener('auxclick', function (e) { if (e.button === 1 && e.target.closest('[data-go]') && human(e)) count('list_go'); }); });
+  $('tl-side').addEventListener('click', function (e) {
+    if (e.target.closest('[data-go]')) { if (human(e)) count('list_go'); return; }
+    var r = e.target.closest('[data-act="see"]') && byEl(e.target), el = r && $('tl-row-' + r.id), lid = document.querySelector('nav');
+    if (el) { window.scrollBy(0, el.getBoundingClientRect().top - (lid ? lid.getBoundingClientRect().bottom : 0) - 8); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
   });
   $('tl-rows').addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]');

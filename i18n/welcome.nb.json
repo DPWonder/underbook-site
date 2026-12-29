@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klikk på <strong>«Tillat alltid på alle nettsteder…»</strong>, så den virker på alle hotellsider.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari spør ikke om dette av seg selv. Har du allerede tillatt den? Da er du klar.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "På andre hotellsider klikker du på Underbook-knappen i verktøylinjen i Safari.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Hvis den ikke dukker opp på et hotell du ser på, klikker du på Underbook-knappen i verktøylinjen i Safari for å sjekke siden."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Hvis den ikke dukker opp på et hotell du ser på, klikker du på Underbook-knappen i verktøylinjen i Safari for å sjekke siden.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "På andre hotellsider klikker du på Underbook-knappen i verktøylinjen i Firefox.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Hvis den ikke dukker opp på et hotell du ser på, klikker du på Underbook-knappen i verktøylinjen i Firefox for å sjekke siden."
   },
   "@quotes": [
     "«",

@@ -550,13 +550,18 @@
     // The hotel goes into this page's check box and the reader looks at the nights there: nothing is asked before the button. The box starts with the nights
     // the page is about, not with three weeks from today; nights the reader has picked stay. The link itself opens the full checker for the same nights: for a
     // new tab, a browser without this script and whoever reads the page's links. The press is counted above (try_go), the check it leads to is try_run.
-    var box = document.getElementById('ub-page-check'), STAY = ['2027-02-12', '2027-02-15', 'February 12 to 15'], picked = false;
+    var box = document.getElementById('ub-page-check'), STAY = ['2027-02-12', '2027-02-15', 'February 12 to 15'], picked = false, own = false, outMine = false;
     if (box) {
       var f = box.elements, tell = function (i) { i.dispatchEvent(new Event('change', { bubbles: true })); }, d = new Date();
       var ymd = function (x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }, today = ymd(d);
       d.setDate(d.getDate() + 21);   // the box's own sample check-in; anything else was put there by the reader (a browser gives it back after Back)
       if (today <= STAY[0] && f['in'].value === ymd(d)) { f['in'].value = STAY[0]; tell(f['in']); f.out.value = STAY[1]; tell(f.out); }
-      ['input', 'change'].forEach(function (t) { box.addEventListener(t, function (e) { if (/^(in|out)$/.test(e.target.name)) picked = true; }); });
+      ['input', 'change'].forEach(function (t) { box.addEventListener(t, function (e) { if (/^(in|out)$/.test(e.target.name)) picked = true; if (e.target.name === 'out' && !own) outMine = true; }); });
+      // The nights go with a check-in that is moved to a day before the game's nights: check-out was put in by this page, not picked by the reader (until December 28 it stayed on February 15: 45 nights from January 1).
+      f['in'].addEventListener('change', function () {
+        var v = f['in'].value; if (outMine || !/^\d{4}-\d{2}-\d{2}$/.test(v) || v >= STAY[0]) return;
+        var o = new Date(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8) + 3); own = true; f.out.value = ymd(o); tell(f.out); own = false;
+      });
       var ask = function (a) { return new URLSearchParams(a.getAttribute('href').split('?')[1]).get('hotel'); };
       var fill = function (a, ours) {
         var said = document.getElementById('ub-page-msg');

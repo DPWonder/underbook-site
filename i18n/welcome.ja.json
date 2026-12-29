@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "<strong>「すべてのWebサイトで常に許可…」</strong>をクリックします。これで、どのホテルのサイトでも使えます。",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safariがこの設定を自動で案内することはありません。すでに許可していれば、準備完了です。",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "ほかのホテルのページでは、SafariのツールバーにあるUnderbookボタンをクリックしてください。",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "見ているホテルで表示されない場合は、SafariのツールバーにあるUnderbookボタンをクリックすると、そのページを確認できます。"
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "見ているホテルで表示されない場合は、SafariのツールバーにあるUnderbookボタンをクリックすると、そのページを確認できます。",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "ほかのホテルのページでは、FirefoxのツールバーにあるUnderbookボタンをクリックしてください。",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "見ているホテルで表示されない場合は、FirefoxのツールバーにあるUnderbookボタンをクリックすると、そのページを確認できます。"
  },
  "@quotes": [
   "「",

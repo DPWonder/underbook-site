@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Клацніть <strong>«Завжди дозволяти на кожному вебсайті…»</strong>, щоб розширення працювало на всіх сайтах готелів.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Сам Safari про це не запитає. Уже дозволили? Тоді все готово.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "На сторінках інших готелів клацніть кнопку Underbook на панелі інструментів Safari.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Якщо він не з’являється на сторінці готелю, який ви переглядаєте, клацніть кнопку Underbook на панелі інструментів Safari, щоб перевірити цю сторінку."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Якщо він не з’являється на сторінці готелю, який ви переглядаєте, клацніть кнопку Underbook на панелі інструментів Safari, щоб перевірити цю сторінку.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "На сторінках інших готелів клацніть кнопку Underbook на панелі інструментів Firefox.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Якщо він не з’являється на сторінці готелю, який ви переглядаєте, клацніть кнопку Underbook на панелі інструментів Firefox, щоб перевірити цю сторінку."
   },
   "@quotes": [
     "«",

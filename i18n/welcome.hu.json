@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Kattintson erre: <strong>„Engedélyezés mindig minden webhelyen…”</strong>, hogy minden szállodaoldalon működjön.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "A Safari ezt magától nem kéri. Már engedélyezte? Akkor minden kész.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Más szállodaoldalakon kattintson az Underbook gombra a Safari eszközsorában.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ha nem jelenik meg egy szállodánál, amelyet éppen néz, kattintson az Underbook gombra a Safari eszközsorában, és a bővítmény ellenőrzi az oldalt."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ha nem jelenik meg egy szállodánál, amelyet éppen néz, kattintson az Underbook gombra a Safari eszközsorában, és a bővítmény ellenőrzi az oldalt.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Más szállodaoldalakon kattintson az Underbook gombra a Firefox eszköztárán.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Ha nem jelenik meg egy szállodánál, amelyet éppen néz, kattintson az Underbook gombra a Firefox eszköztárán, és a bővítmény ellenőrzi az oldalt."
   },
   "@quotes": [
     "„",

@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Kliknite na <strong>„Vždy povoliť na všetkých webových stránkach…“</strong>, aby rozšírenie fungovalo na každej hotelovej stránke.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari sa na to samo neopýta. Už ste to povolili? Potom je všetko hotové.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Na stránkach iných hotelov kliknite na tlačidlo Underbook na paneli s nástrojmi Safari.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ak sa pri hoteli, ktorý si prezeráte, neobjaví, kliknite na tlačidlo Underbook na paneli s nástrojmi Safari a stránka sa skontroluje."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Ak sa pri hoteli, ktorý si prezeráte, neobjaví, kliknite na tlačidlo Underbook na paneli s nástrojmi Safari a stránka sa skontroluje.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Na stránkach iných hotelov kliknite na tlačidlo Underbook na paneli s nástrojmi Firefoxu.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Ak sa pri hoteli, ktorý si prezeráte, neobjaví, kliknite na tlačidlo Underbook na paneli s nástrojmi Firefoxu a stránka sa skontroluje."
   },
   "@quotes": [
     "„",

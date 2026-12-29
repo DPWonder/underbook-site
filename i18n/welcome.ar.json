@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "انقر على <strong>\"السماح دائمًا على كل موقع إلكتروني…\"</strong>، ليعمل على كل مواقع الفنادق.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "لا يطلب سفاري ذلك من تلقاء نفسه. هل سمحت به بالفعل؟ إذن كل شيء جاهز.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "في صفحات الفنادق الأخرى، انقر على زر Underbook في شريط أدوات سفاري.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "إذا لم يظهر في صفحة فندق تتصفحها، فانقر على زر Underbook في شريط أدوات سفاري للتحقق من تلك الصفحة."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "إذا لم يظهر في صفحة فندق تتصفحها، فانقر على زر Underbook في شريط أدوات سفاري للتحقق من تلك الصفحة.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "في صفحات الفنادق الأخرى، انقر على زر Underbook في شريط أدوات Firefox.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "إذا لم يظهر في صفحة فندق تتصفحها، فانقر على زر Underbook في شريط أدوات Firefox للتحقق من تلك الصفحة."
   },
   "@quotes": [
     "\"",

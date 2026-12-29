@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Bấm vào <strong>“Luôn luôn cho phép trên mọi trang web…”</strong> để phần mở rộng hoạt động trên mọi trang khách sạn.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari không tự động hỏi bạn điều này. Bạn đã cho phép rồi? Vậy là mọi thứ đã sẵn sàng.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Trên các trang khách sạn khác, hãy bấm vào nút Underbook trên thanh công cụ của Safari.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Nếu phần mở rộng không xuất hiện trên trang khách sạn bạn đang xem, hãy bấm vào nút Underbook trên thanh công cụ của Safari để kiểm tra trang đó."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Nếu phần mở rộng không xuất hiện trên trang khách sạn bạn đang xem, hãy bấm vào nút Underbook trên thanh công cụ của Safari để kiểm tra trang đó.",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Trên các trang khách sạn khác, hãy bấm vào nút Underbook trên thanh công cụ của Firefox.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Nếu phần mở rộng không xuất hiện trên trang khách sạn bạn đang xem, hãy bấm vào nút Underbook trên thanh công cụ của Firefox để kiểm tra trang đó."
  },
  "@quotes": [
   "“",

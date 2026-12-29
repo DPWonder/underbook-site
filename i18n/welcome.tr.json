@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "<strong>“Her Web Sitesinde Her Zaman İzin Ver…”</strong> düğmesini tıklayın; böylece her otel sitesinde çalışır.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari bunu kendiliğinden sormaz. Zaten izin verdiniz mi? O zaman her şey hazır.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Diğer otel sayfalarında Safari araç çubuğundaki Underbook düğmesini tıklayın.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Baktığınız otelin sayfasında görünmezse o sayfayı kontrol etmek için Safari araç çubuğundaki Underbook düğmesini tıklayın."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Baktığınız otelin sayfasında görünmezse o sayfayı kontrol etmek için Safari araç çubuğundaki Underbook düğmesini tıklayın.",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Diğer otel sayfalarında Firefox araç çubuğundaki Underbook düğmesini tıklayın.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Baktığınız otelin sayfasında görünmezse o sayfayı kontrol etmek için Firefox araç çubuğundaki Underbook düğmesini tıklayın."
  },
  "@quotes": [
   "“",

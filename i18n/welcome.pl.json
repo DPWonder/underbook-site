@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Kliknij <strong>„Zawsze pozwalaj w\u00a0każdej witrynie…”</strong>, aby rozszerzenie działało na każdej stronie hotelu.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari samo o\u00a0to nie zapyta. Masz to już ustawione? W\u00a0takim razie wszystko gotowe.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Na innych stronach hoteli kliknij przycisk Underbook na pasku narzędzi Safari.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jeśli nie pojawi się przy hotelu, który oglądasz, kliknij przycisk Underbook na pasku narzędzi Safari, aby sprawdzić tę stronę."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jeśli nie pojawi się przy hotelu, który oglądasz, kliknij przycisk Underbook na pasku narzędzi Safari, aby sprawdzić tę stronę.",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Na innych stronach hoteli kliknij przycisk Underbook na pasku narzędzi przeglądarki Firefox.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Jeśli nie pojawi się przy hotelu, który oglądasz, kliknij przycisk Underbook na pasku narzędzi przeglądarki Firefox, aby sprawdzić tę stronę."
  },
  "@quotes": [
   "„",

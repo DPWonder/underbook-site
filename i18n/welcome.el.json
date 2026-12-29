@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Κάντε κλικ στο <strong>«Να επιτρέπεται πάντα σε κάθε ιστότοπο…»</strong>, για να λειτουργεί σε κάθε ιστότοπο ξενοδοχείων.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Το Safari δεν το ζητά από μόνο του. Το έχετε ήδη επιτρέψει; Τότε όλα είναι έτοιμα.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Σε άλλες σελίδες ξενοδοχείων, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Safari.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Αν δεν εμφανίζεται σε ένα ξενοδοχείο που κοιτάτε, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Safari για να ελέγξει τη σελίδα."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Αν δεν εμφανίζεται σε ένα ξενοδοχείο που κοιτάτε, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Safari για να ελέγξει τη σελίδα.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Σε άλλες σελίδες ξενοδοχείων, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Firefox.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Αν δεν εμφανίζεται σε ένα ξενοδοχείο που κοιτάτε, κάντε κλικ στο κουμπί Underbook στη γραμμή εργαλείων του Firefox για να ελέγξει τη σελίδα."
   },
   "@quotes": [
     "«",

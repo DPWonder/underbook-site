@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klikkaa <strong>”Salli aina kaikilla sivustoilla…”</strong>, jotta laajennus toimii kaikilla hotellisivustoilla.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari ei kysy tätä itse. Oletko jo sallinut sen? Silloin kaikki on valmista.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Klikkaa muilla hotellisivuilla Underbook-painiketta Safarin työkalupalkissa.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jos se ei näy katsomasi hotellin sivulla, klikkaa Underbook-painiketta Safarin työkalupalkissa, niin se tarkistaa sivun."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jos se ei näy katsomasi hotellin sivulla, klikkaa Underbook-painiketta Safarin työkalupalkissa, niin se tarkistaa sivun.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Napsauta muilla hotellisivuilla Firefoxin työkalupalkin Underbook-painiketta.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Jos se ei näy katsomasi hotellin sivulla, napsauta Firefoxin työkalupalkin Underbook-painiketta, niin se tarkistaa sivun."
   },
   "@quotes": [
     "”",

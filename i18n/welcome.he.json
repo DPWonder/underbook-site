@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "לחצו על <strong>\"הרשאה קבועה בכל אתר…\"</strong>, כדי שההרחבה תעבוד בכל אתרי המלונות.",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari לא מבקש את זה מעצמו. כבר אישרתם? אז הכול מוכן.",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "בדפי מלונות אחרים, לחצו על הכפתור של Underbook בסרגל הכלים של Safari.",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "אם הוא לא מופיע במלון שאתם צופים בו, לחצו על הכפתור של Underbook בסרגל הכלים של Safari כדי לבדוק את הדף."
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "אם הוא לא מופיע במלון שאתם צופים בו, לחצו על הכפתור של Underbook בסרגל הכלים של Safari כדי לבדוק את הדף.",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "בדפי מלונות אחרים, לחצו על הכפתור של Underbook בסרגל הכלים של Firefox.",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "אם הוא לא מופיע במלון שאתם צופים בו, לחצו על הכפתור של Underbook בסרגל הכלים של Firefox כדי לבדוק את הדף."
   },
   "@quotes": [
     "\"",

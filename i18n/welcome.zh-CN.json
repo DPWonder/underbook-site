@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "点按<strong>“在每个网站上始终允许…”</strong>，这样它就能在所有酒店网站上使用。",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari 不会主动询问这一项。已经允许了？那就一切就绪。",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "在其他酒店页面上，请点按 Safari 工具栏中的 Underbook 按钮。",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "如果您正在查看的酒店页面上没有出现它，请点按 Safari 工具栏中的 Underbook 按钮来检查该页面。"
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "如果您正在查看的酒店页面上没有出现它，请点按 Safari 工具栏中的 Underbook 按钮来检查该页面。",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "在其他酒店页面上，请点击 Firefox 工具栏中的 Underbook 按钮。",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "如果您正在查看的酒店页面上没有出现它，请点击 Firefox 工具栏中的 Underbook 按钮来检查该页面。"
  },
  "@quotes": [
   "“",

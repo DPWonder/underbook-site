@@ -292,6 +292,19 @@
     // (its apple-app-site-association file, read 2026-12-23), so this card's own buttons can open the app, where no extension runs: said beside them.
     // Firefox's copy offers no watch after a booking since 0.5.93 (/help-price-alerts#confirmation-page): the sentence without it (2026-12-28).
     if (/Firefox\//.test(navigator.userAgent)) document.getElementById('know-quiet').textContent = 'It stays quiet on pages that are not hotel pages, with one small exception: on a booking site\'s home page or hotel search results it may show one short tip (at most one a day and once every 14 days per site, never again after "Don\'t show tips again").';
+    // Firefox on a computer (2026-12-28): our button is on its toolbar from the start (default_area in the package), so no puzzle piece and no pin. A language whose
+    // dictionary lacks one of the two sentences keeps its line of before, never an English one. In English the line of sites also says what Underbook is for, to somebody
+    // who had Honey, and names only sites where the store's 0.5.94 draws the card by itself. engine/welcome-e2e.mjs --local, part F.
+    if (/Firefox\//.test(navigator.userAgent) && !window.UB_DROID) {
+      [['toolbar-tip', 'On other hotel pages, click the Underbook button in Firefox\u2019s toolbar.'],
+        ['know-tap', 'If it does not appear on a hotel you are looking at, click the Underbook button in Firefox\u2019s toolbar to check that page.']].forEach(function (x) {
+        var el = document.getElementById(x[0]);
+        if (L10N && T(x[1]) === x[1]) return;
+        if (x[0] === 'toolbar-tip') el.style.minHeight = el.offsetHeight + 'px'; // two lines become one in most languages, and nothing below may move (X204)
+        el.textContent = T(x[1]);
+      });
+      if (!L10N) document.getElementById('own-sites').innerHTML = 'Hotel pages only, nothing at a checkout. With your dates picked, it works by itself on Booking.com, Expedia, Hotels.com, Agoda, KAYAK, Marriott, Hilton, Hyatt and many hotels\' own sites. <a href="/help-getting-started#which-sites" class="underline">All sites</a>';
+    }
     if (window.UB_SAF) {
       var saf = UB_SAF === 'ios', tip = document.getElementById('toolbar-tip');
       if (saf) {

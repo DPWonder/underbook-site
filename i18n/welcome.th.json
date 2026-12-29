@@ -105,7 +105,9 @@
     "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "คลิก <strong>“อนุญาตเสมอบนเว็บไซต์ทั้งหมด…”</strong> เพื่อให้ใช้ได้บนทุกเว็บไซต์โรงแรม",
     "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari จะไม่ถามเรื่องนี้เอง ถ้าอนุญาตไว้แล้ว ก็พร้อมใช้งาน",
     "On other hotel pages, click the Underbook button in Safari’s toolbar.": "ในหน้าโรงแรมอื่นๆ ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Safari",
-    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "หากไม่ปรากฏบนหน้าโรงแรมที่คุณกำลังดู ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Safari เพื่อตรวจสอบหน้านั้น"
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "หากไม่ปรากฏบนหน้าโรงแรมที่คุณกำลังดู ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Safari เพื่อตรวจสอบหน้านั้น",
+    "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "ในหน้าโรงแรมอื่นๆ ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Firefox",
+    "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "หากไม่ปรากฏบนหน้าโรงแรมที่คุณกำลังดู ให้คลิกปุ่ม Underbook บนแถบเครื่องมือของ Firefox เพื่อตรวจสอบหน้านั้น"
   },
   "@quotes": [
     "\"",

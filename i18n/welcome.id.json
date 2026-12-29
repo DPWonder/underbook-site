@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "Klik <strong>“Selalu Izinkan di Semua Situs Web…”</strong> agar ekstensi ini berfungsi di setiap situs hotel.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari tidak akan menanyakan ini sendiri. Sudah diizinkan? Berarti semuanya siap.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "Di halaman hotel lain, klik tombol Underbook di bar alat Safari.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jika ekstensi ini tidak muncul di halaman hotel yang sedang Anda lihat, klik tombol Underbook di bar alat Safari untuk memeriksa halaman itu."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "Jika ekstensi ini tidak muncul di halaman hotel yang sedang Anda lihat, klik tombol Underbook di bar alat Safari untuk memeriksa halaman itu.",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "Di halaman hotel lain, klik tombol Underbook di bilah alat Firefox.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "Jika ekstensi ini tidak muncul di halaman hotel yang sedang Anda lihat, klik tombol Underbook di bilah alat Firefox untuk memeriksa halaman itu."
  },
  "@quotes": [
   "“",

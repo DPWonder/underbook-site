@@ -105,7 +105,9 @@
   "Click <strong>“Always Allow on Every Website…”</strong>, so that it works on every hotel site.": "<strong>“모든 웹사이트에서 항상 허용…”</strong>을 클릭하면 모든 호텔 사이트에서 작동합니다.",
   "Safari does not ask for this by itself. Already allowed? Then you are set.": "Safari가 이 설정을 먼저 묻지는 않습니다. 이미 허용했나요? 그러면 준비가 끝났습니다.",
   "On other hotel pages, click the Underbook button in Safari’s toolbar.": "다른 호텔 페이지에서는 Safari 도구 막대의 Underbook 버튼을 클릭하세요.",
-  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "보고 있는 호텔 페이지에 표시되지 않으면 Safari 도구 막대의 Underbook 버튼을 클릭해 그 페이지를 확인하세요."
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Safari’s toolbar to check that page.": "보고 있는 호텔 페이지에 표시되지 않으면 Safari 도구 막대의 Underbook 버튼을 클릭해 그 페이지를 확인하세요.",
+  "On other hotel pages, click the Underbook button in Firefox’s toolbar.": "다른 호텔 페이지에서는 Firefox 도구 모음의 Underbook 버튼을 클릭하세요.",
+  "If it does not appear on a hotel you are looking at, click the Underbook button in Firefox’s toolbar to check that page.": "보고 있는 호텔 페이지에 표시되지 않으면 Firefox 도구 모음의 Underbook 버튼을 클릭해 그 페이지를 확인하세요."
  },
  "@quotes": [
   "“",

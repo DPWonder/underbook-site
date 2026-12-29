@@ -243,27 +243,44 @@
       co.addEventListener('change', function () { if (isDay(ci.value) && isDay(co.value)) { var n = Math.round((day(co.value) - day(ci.value)) / 864e5); if (n > 0) { nights = n; outPicked = true; } } });
       // The check runs in this box (check-inline.js, fetched once when the box is first touched). A person's submit only:
       // a scripted one, or a browser where the script cannot load, opens the checker with the stay, as the form always did.
-      var last = 0, state = 0, waiting = [];
-      var load = function (cb) {
-        if (cb) waiting.push(cb);
-        var flush = function () { var w = waiting; waiting = []; w.forEach(function (fn) { fn(state === 2); }); };
-        if (state >= 2) { flush(); return; }
-        if (state === 1) return;
+      // 2026-12-29: on a slow connection the script comes seconds after the press. The first press says so at once, in the words
+      // check-inline.js uses, and waits; further presses do nothing (each was a paid search of its own). Asked is the stay in the
+      // form when the script is there. aria-disabled, not disabled: disabled means "a check runs" to the scripts of some pages,
+      // and it would take the focus. No script after 20 seconds: the checker opens. press: 1 waits, 2 the checker is opening.
+      var last = 0, state = 0, press = 0, timer = 0, btn = document.getElementById('ub-page-btn'), msg = document.getElementById('ub-page-msg'), label = btn.textContent, takes = 'This takes about 5 to 15 seconds.';
+      var free = function () {
+        press = 0; clearTimeout(timer); btn.removeAttribute('aria-disabled');
+        if (!btn.disabled) { btn.textContent = label; if (msg.textContent === takes) msg.textContent = ''; }
+      };
+      var go = function () {
+        if (press !== 1) return;
+        clearTimeout(timer);
+        if (state === 2 && window.UBAnswerCheck.check()) { free(); return; }
+        press = 2; timer = setTimeout(free, 10000); f.submit();
+      };
+      var load = function () {
+        if (state) return;
         state = 1;
         var s = document.createElement('script');
         s.src = '/check-inline.js?v=16d93919f8';
-        s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; flush(); };
-        s.onerror = function () { state = 3; flush(); };
+        s.onload = function () { state = window.UBAnswerCheck ? 2 : 3; go(); };
+        s.onerror = function () { state = 3; go(); };
         document.head.appendChild(s);
       };
       ['pointerdown', 'touchstart', 'keydown', 'click', 'input'].forEach(function (t) { f.addEventListener(t, function (e) { if (e.isTrusted) { last = Date.now(); load(); } }, { capture: true, passive: true }); });
-      f.addEventListener('focusin', function () { load(); });
+      f.addEventListener('focusin', load);
       f.addEventListener('submit', function (e) {
         follow();
         if (e.isTrusted === false || Date.now() - last > 5000) return;
         e.preventDefault();
-        load(function (ready) { if (!(ready && window.UBAnswerCheck.check())) f.submit(); });
+        if (press) return;
+        if (state < 2 && (!f.elements.hotel.value.trim() || !isDay(ci.value))) { msg.textContent = 'Enter a hotel and both dates.'; return; }
+        press = 1; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Checking every site…'; msg.textContent = takes;
+        load();
+        if (state > 1) go(); else timer = setTimeout(go, 20000);
       });
+      // Back from the checker, the page out of the browser's memory: the button is itself again.
+      window.addEventListener('pageshow', function (e) { if (e.persisted && press) free(); });
       // The hero's "check a hotel's price" links (and the button app.js turns into one on a phone) come down to this box.
       var here = function (e) {
         e.preventDefault();

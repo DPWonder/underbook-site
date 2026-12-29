@@ -256,8 +256,17 @@
   }
   function plainName(x) {  // no time of day, no price, no party size, no label
     x = x.replace(/\s*\(?\b(?:(?:from|after|before|by|until|till|at)\s+)?(?:\d{1,2}(?::\d\d)?\s*(?:am|pm|a\.m\.|p\.m\.)(?![a-z])|\d{1,2}:\d\d(?!\d)|noon\b)(?:\s*(?:-|\u2013|to)\s*(?:\d{1,2}(?::\d\d)?\s*(?:am|pm)?|noon)(?![a-z\d]))?\)?/gi, ' ').replace(/\s*\([^)]*[$\u20ac\u00a3\u00a5]\s?\d[^)]*\)/g, '').replace(/[\s,;:\u2013\u2014-]*(?:~|about|approx\.?|from|for)?\s*[$\u20ac\u00a3\u00a5]\s?\d[\d,.]*(?:\s*(?:\/|per|a)\s*night)?.*$/i, '').replace(/[\s,;(]+\d{1,2}\s*(?:adults?|guests?|people|rooms?)\b.*$/i, '');
+    x = x.replace(FACE, '');   // "\u2705 Rosewood Baha Mar"
+    if (/^\s*\S*[A-Z\u00c0-\u00dd]/.test(x)) x = x.replace(/(\S)\s*\([a-z][a-z ,'\u2019-]*\)\s*$/, '$1');   // "(too expensive)", a remark; "(Lisbon)" is a town
     for (var k = 0; k < 2; k++) x = x.replace(LABEL, '');
-    return tidy(x);
+    return tidy(x.split(',').filter(function (y) { return !aside(y); }).join(','));
+  }
+  // Who travels, how many rooms, a limit, a thank you: beside the dates they are no hotel ("January 15 to 17, 2 adults" under a list, December 28).
+  var MANYX = '(?:\\d{1,2}|an?|one|two|three|four|five|six|seven|eight|nine|ten|our|the)', WHO = '(?:adults?|guests?|people|persons?|ppl|pax|travell?ers?|friends|couples?|kids?|child(?:ren)?|infants?|bab(?:y|ies)|toddlers?|teen(?:ager)?s?|rooms?|nights?|nts?|beds?|(?:queen|king|double|twin|single)s?(?:\\s+(?:size\\s+)?(?:beds?|rooms?))?)';
+  var ASIDE = new RegExp('^(?:(?:for|we are|we.re|there are|just|only|party of|family of|group of|a total of)\\s+)*(?:' + MANYX + '\\s+)?(?:' + WHO + ')(?:\\s+(?:total|each|per room|sharing|\\(?ages?\\b.*|aged\\b.*))?$|^(?:(?:for|we are|we.re|just|only|a)\\s+)*(?:party|family|group) of ' + MANYX + '$|^for ' + MANYX + '$|^(?:for\\s+)?(?:just\\s+|only\\s+)?(?:me|myself|us|both of us|the two of us|(?:my|our|the) family|(?:my (?:wife|husband|partner) and )?(?:me|i))$|^(?:for\\s+)?(?:all|both|each|the same|same (?:dates|nights) for (?:all|both|each))(?: of (?:them|these))?$|^(?:under|below|max(?:imum)?|up to|less than|no more than|budget)$|^(?:many )?(?:thanks|thank you|thx|ty|cheers|please|pls)(?: (?:so much|a lot|in advance))?$|^(?:dates )?(?:are |is )?(?:a (?:bit|little) )?flexible$|^(?:usd|eur|gbp|cad|aud)$', 'i');
+  function aside(y) {
+    y = y.replace(/[().!?]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return !!y && y.split(/\s*(?:&|\+|\/|\band\b|\bwith\b)\s*/i).filter(Boolean).every(function (z) { return ASIDE.test(z); });
   }
   // The hotel (and town) in what is left of the line once its dates are out; each place a date was cut from is a MARK.
   function nameOf(t, bold) {
@@ -349,12 +358,16 @@
     var x = line, d, k = 0, days = 0, all = readOne(line), names = [], odd = 0, town = '', last = null;
     x = x.replace(/\s*\([^)]*\)/g, function (y) { return nextDate(y) ? y : ''; }).replace(/(?:[\u2190-\u2bff\ufe0f\u200d\u20e3]|[\ud83c-\ud83e][\udc00-\udfff])+/g, '');
     while (k++ < 4 && (d = nextDate(x))) { days += d.days.length; x = x.slice(0, d.at) + ' , ' + x.slice(d.end); }
+    x = x.replace(/\s+(?:for|from|on|between)\s*(?=,|$)/gi, '');
     if (days > 2 || (all.found.length && !(all.i && all.o))) return null;
     var P = x.split(/\s*(?:[,;:()?]|\bvs?\b\.?|\bversus\b|\s\/\s|\bor\b|\band\b(?!\s+(?:suites|spa|casino|resort|residences?|towers?|conference|breakfast))|\.\s+(?=(?:which|what|where|who|how|can|could|please|i|we)\b))\s*/i);
     // "looking at the hoxton, mama shelter and hotel x in paris", "the ludlow / arlo soho / pod 51": here every part is a name, also one in small letters.
     var ASKS = /^\W*(?:hey|hi|hello)?[,\s]*(?:please\s+)?(?:comparing|(?:can|could|would) you (?:please )?(?:check|compare|price|look up)|(?:(?:i(?:'|\u2019)?m|i am|we(?:'|\u2019)?re|we are)\s+)?(?:looking at|choosing between|deciding between|considering|torn between|down to|thinking of)|compare|check|between)\s+/i;
     var slash = /\S\s+\/\s+\S.*\S\s+\/\s+\S/.test(x), every = slash || (ASKS.test(x) && P.filter(function (p) { return HOTELISH.test(p); }).length > 0 && P.length > 2);
     var vs = /\bvs?\b\.?|\bversus\b/i, of = P.filter(function (p) { return WORDS.test(p); }), towns = of.filter(function (p) { return HOTELISH.test(p); }).length >= of.length / 2;
+    // "Ritz Carlton Lake Tahoe, Hyatt Regency Lake Tahoe, Edgewood Tahoe": three or more that end in the same word, and most say hotel.
+    var ends = of.map(function (p) { p = tidy(p).toLowerCase().split(' '); return p.length > 1 ? p[p.length - 1] : ''; });
+    if (!every && towns && of.length > 2 && ends[0].length > 3 && ends.every(function (w) { return w === ends[0]; })) { every = true; towns = false; }
     // "is it Canaves Oia vs Grace Hotel vs Andronis?": what stands on both sides of the vs, nothing else of the line.
     if (new RegExp('\\S\\s+(?:' + vs.source + ')\\s+\\S', 'i').test(x)) { every = true; towns = false; P = x.split(/[,;:()?!]|\.\s/).filter(function (p) { return vs.test(p); })[0].split(new RegExp('\\s+(?:' + vs.source + ')\\s+', 'i')); }
     var intro = /^\s*([^,:;]{2,30}?)[\s(]*,[\s,]*(?:(?:to|until|till|through|-|\u2013)[\s,]*)?\)?\s*:\s*(.+)$|^\s*([^,:;]{2,30}):\s*(.+)$/.exec(x), lead1 = intro && tidy(intro[1] || intro[3]).replace(/^.*\b(?:for|in)\s+(?=[A-Z\u00c0-\u00dd])/, '');
@@ -367,7 +380,14 @@
       if (p.split(/\s+/).length > 1 && ((HOTELISH.test(p) && !/\b(?:hotels|hostels|resorts|motels|these|this|which|site|sites)\b/i.test(p) && !HARD.test(p)) || (/^The [A-Z]/.test(p) && isName(p, true)))) { last = { h: p }; names.push(last); }
       else if (last && !last.t && PLACE.test(p) && !HARD.test(p)) last.t = p; else odd++;
     });
-    if (names.length < 2 || (!slash && !vs.test(x) && !names.some(function (n) { return HOTELISH.test(n.h); })) || (names.length === 2 && !/\bvs?\b|\bversus\b|\bor\b|;/i.test(x) && !names[0].t) || (odd && names.length < 3 && !vs.test(x) && !/\bcompar|\bbetween\b/i.test(x))) return null;
+    // Two whole names with "and" between them, or with a comma when they also share their town: "Hyatt Place Nashville Downtown, Holiday Inn Nashville Vanderbilt".
+    var pair = names.length === 2 && (function () {
+      var A = names[0].h, B = names[1].h, low = x.toLowerCase(), k = low.indexOf(A.toLowerCase()), m = low.indexOf(B.toLowerCase(), k + A.length), wa = A.toLowerCase().split(/\s+/), wb = B.toLowerCase().split(/\s+/);
+      if (k < 0 || m < 0 || wa.length < 2 || wb.length < 2 || /^hilton head\b/i.test(B)) return false;
+      var same = wa.filter(function (w) { return w.length > 3 && wb.indexOf(w) >= 0 && !HOTELISH.test(w); }), both = HOTELISH.test(A) && HOTELISH.test(B);
+      return /\band\b/.test(low.slice(k + A.length, m)) ? both || (wa[wa.length - 1] === wb[wb.length - 1] && same.length > 0) : both && wa.length > 2 && wb.length > 2 && same.length > 0;
+    })();
+    if (names.length < 2 || (!pair && !slash && !vs.test(x) && !names.some(function (n) { return HOTELISH.test(n.h); })) || (!pair && names.length === 2 && !/\bvs?\b|\bversus\b|\bor\b|;/i.test(x) && !names[0].t) || (odd && !pair && names.length < 3 && !vs.test(x) && !/\bcompar|\bbetween\b/i.test(x))) return null;
     return names.map(function (n) { var t = n.t || town; return { raw: n.h, h: n.h + (t && !has(n.h, t) ? ', ' + t : ''), i: all.i, o: all.o, odd: false, found: all.found, some: true }; });
   }
 
@@ -426,6 +446,8 @@
   var CAPS = '[A-Z\\u00c0-\\u00dd][\\w\\u00c0-\\u024f\'\\u2019-]*', PLACES = '(' + CAPS + '(?: (?:(?:de|da|do|del|la|le|di|of) )?' + CAPS + '){0,2})';
   var IN = new RegExp('\\b(?:hotels?|stay(?:ing|s)?|nights?|trip|options?|places|visit|days?|weekend|week|break|holiday|vacation|picks?|travel(?:ing|ling)?)\\b[^.:;\\n]{0,30}?\\b(?:in|to|around)\\s+(?:central |downtown )?' + PLACES, 'g');
   var OFX = new RegExp('(?:^|[\\s(])' + PLACES + ' hotels?(?![\\w\'-])', 'g'), FORX = new RegExp('^\\W*(?:For|In) ' + PLACES + '\\s*[,:]');
+  // "options for your Nashville trip": the town stands before the word.
+  var TRIPX = new RegExp('\\b(?:your|our|my|the|this|a|an|for)\\s+(?:upcoming |next )?' + PLACES + ' (?:trip|stay|visit|getaway|weekend|vacation|holiday|honeymoon|itinerary)\\b', 'g'), TIMEOF = /^(?:christmas|xmas|new year|easter|thanksgiving|valentine|memorial|labou?r|independence|presidents|spring|summer|autumn|fall|winter|super bowl)/i;
   var NOPLACE = new RegExp('^(?:' + MONX + '\\b|(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\\b|the\\b|best|top|budget|mid|luxury|better|boutique|cheap|three|four|five|two|your|these|google|chrome|firefox|safari|compar\\w*|checks?\\b|tracks?\\b|offers?\\b|includes?\\b|adds?\\b|enter\\b|finds?\\b|shows?\\b|gets?\\b|try\\b|free\\b|embed\\w*|searches\\b|monitors?\\b|an?\\b|some\\b|most\\b|many\\b|other\\b|if\\b|when\\b|for\\b|is\\b|are\\b|use\\b|good\\b|great\\b|independent\\b|small\\b|specific\\b|usd|eur|gbp|ces\\b|q[1-4]\\b)', 'i');
   var SITES = /\b(?:[a-z]+\.(?:com|co|net|org|io|ai)\b|google|expedia|agoda|kayak|trivago|tripadvisor|hotels ?combined|priceline|momondo|skyscanner|hopper|airbnb|vrbo|orbitz|travelocity|hotwire|underbook|chatgpt)\b/i;
   // Words of headings, notes and sentences, never of a hotel's name.
@@ -448,7 +470,7 @@
   }
   function placeIn(s) {
     var L = [], m; s = s.replace(/\*\*|__/g, '');
-    [IN, OFX].forEach(function (re) { re.lastIndex = 0; while ((m = re.exec(s))) L.push(m[1]); });
+    [IN, OFX, TRIPX].forEach(function (re) { re.lastIndex = 0; while ((m = re.exec(s))) if (!TIMEOF.test(m[1])) L.push(m[1]); });
     if ((m = FORX.exec(s))) L.push(m[1]);
     return L.map(function (x) { return x.replace(new RegExp('\\s+' + MONX + '\\b.*$', 'i'), ''); }).filter(function (x) { return x && !NOPLACE.test(x) && !/^[A-Z]{3,}$/.test(x) && !HOTELISH.test(x) && !HARD.test(x); });
   }
@@ -726,6 +748,7 @@
   function asSent(text) {
     var L = String(text || '').split(/\r?\n/), stamp = /^\W?\[?(?:\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+)?\d{1,2}:\d\d(?::\d\d)?\s*(?:[ap]m)?\]?\s*(?:[-\u2013]\s*)?[^:\n]{1,25}:\s+/i, gap = function (x) { return x.trim().split(/ {2,}/).length > 2; };
     if (L.filter(function (x) { return stamp.test(x); }).length > 1) L = L.map(function (x) { return x.replace(stamp, ''); });   // "[10:15] Dev: Ahilya by the Sea"
+    if (/^\s*(?:[-*\u2022]\s*)?\u2705/m.test(text) && /^\s*(?:[-*\u2022]\s*)?\u274c/m.test(text)) L = L.filter(function (x) { return !/^\s*(?:[-*\u2022]\s*)?\u274c/.test(x); });   // the crossed ones are out
     if (L.filter(gap).length > 2) L = L.map(function (x) { return gap(x) ? x.trim().replace(/ {2,}/g, '\t') : x; });
     return L;
   }
@@ -1106,12 +1129,12 @@
   // ---- the empty page (X273, 2026-12-28) ----
   // Who came with a list checked it, who came to one empty line left. An empty page now shows a finished answer, and its box is the first
   // step itself: names typed or pasted, one pair of dates, the button. The text is cleaned in the box, where the visitor sees what we read.
-  var fresh = false, began = false, kept = null, before = '', text0 = '', chose = false, len0 = 2;
+  var fresh = false, began = false, kept = null, before = '', text0 = '', chose = false, len0 = 2, adultsWas = 0;
   function shownNames() { return $('tl-use').getAttribute('data-hotels').split('|'); }
   function shownOnly() { var N = shownNames(), R = S.rows.filter(function (r) { return r.h.trim(); }); return R.length > 0 && R.every(function (r) { return N.indexOf(r.h) >= 0; }); }
   function face(on) {
     var top = form.querySelector('.tl-top');
-    fresh = on; kept = null; before = ''; text0 = ''; chose = false; len0 = 2; boxDates = false;
+    fresh = on; kept = null; adultsWas = 0; before = ''; text0 = ''; chose = false; len0 = 2; boxDates = false;
     document.documentElement.classList.toggle('tl-has', !on);
     form.insertBefore(top, on ? $('tl-show').nextSibling : form.firstChild);
     $('tl-box').classList.remove('tl-new'); $('tl-box').hidden = !on; $('tl-paste').setAttribute('aria-expanded', 'false');
@@ -1125,7 +1148,7 @@
     if (back) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tl-plain'; b.textContent = 'Put my text back'; b.addEventListener('click', putBack); m.appendChild(document.createTextNode(' ')); m.appendChild(b); }
   }
   function tall() { var t = $('tl-text'); t.style.height = ''; if (fresh && t.value && t.scrollHeight > t.clientHeight) t.style.height = Math.min(t.scrollHeight + 2, 280) + 'px'; }   // what we read stands in sight, up to about ten lines
-  function putBack() { $('tl-text').value = before; tall(); pairShown(true); text0 = before; kept = null; before = ''; tell(''); $('tl-text').focus(); }
+  function putBack() { if (adultsWas) setParty(adultsWas); adultsWas = 0; $('tl-text').value = before; tall(); pairShown(true); text0 = before; kept = null; before = ''; tell(''); $('tl-text').focus(); }
   var fits = function (r) { return ready(r) && between(r.i, r.o) <= 30; };
   function readBox() {
     var v = $('tl-text').value, i = $('tl-pin').value, o = $('tl-pout').value;
@@ -1143,6 +1166,16 @@
   // The pair of dates stands there for lines without their own; when every line has its own there is nothing for it to say.
   function pairShown(on) { $('tl-pin').parentNode.parentNode.hidden = !on; }
   function allDated(v) { return v.split('\n').every(function (x) { var r1 = x.trim() && readLine(x); return !r1 || (r1.i && r1.o); }); }
+  // "January 15 to 17, 4 adults": a check for 2 would show the wrong price. Only when the text says one number of adults, or of guests in a line that names no hotel.
+  function party(text) {
+    var n = 0, two = false;
+    text.split('\n').forEach(function (l) {
+      var m = /(?:^|[^\d.,$\u20ac\u00a3-])([1-9]\d?|one|two|three|four|five|six)\s+adults?\b/i.exec(l) || (!readOne(l).h && /(?:^|[^\d.,$\u20ac\u00a3-])([1-9]\d?|one|two|three|four|five|six)\s+(?:guests?|people|persons?|ppl|pax|travell?ers?)\b/i.exec(l)), k = m && (+m[1] || NUM.indexOf(m[1].toLowerCase()) + 1);
+      if (k && n && k !== n) two = true; if (k) n = k;
+    });
+    return two || n > 6 ? 0 : n;
+  }
+  function setParty(n) { S.adults = n; $('tl-adults').value = String(n); }
   // Writes what was read back into the box, one hotel on a line. True: the box now shows something else than before, so the visitor looks first.
   function clean1(L) {
     var t = $('tl-text'), was = t.value, i = $('tl-pin').value, o = $('tl-pout').value, dated = L.some(function (x) { return x.i !== i || x.o !== o; });
@@ -1153,8 +1186,9 @@
     kept = { text: text, L: L.map(function (x) { return { h: x.h, i: x.i, o: x.o, on: x.i === i && x.o === o }; }) };
     if (flat(was) === text) { t.value = text0 = text; return false; }
     before = was; t.value = text0 = text; tall();
+    var n = party(was), all4 = n && n !== S.adults; if (all4) { adultsWas = S.adults; setParty(n); }
     var more = (L.left || []).length > 0;
-    tell(L.length + (L.length === 1 ? ' hotel' : ' hotels') + ' found' + (dated ? ', with the dates in your text' : '') + '. ' + (more ? 'The rest is left out. ' : '') + (dated ? (L.length === 1 ? 'Look it' : 'Look them') + ' over, then press the button.' : 'Choose your dates, then press the button.'), true, true);
+    tell(L.length + (L.length === 1 ? ' hotel' : ' hotels') + ' found' + (dated ? ', with the dates in your text' : '') + (all4 ? ', for ' + n + (n === 1 ? ' adult' : ' adults') : '') + '. ' + (more ? 'The rest is left out. ' : '') + (dated ? (L.length === 1 ? 'Look it' : 'Look them') + ' over, then press the button.' : 'Choose your dates, then press the button.'), true, true);
     return true;
   }
   // The button on the empty page. True: the list is made and can be checked.

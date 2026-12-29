@@ -105,6 +105,9 @@
            says there is no price to compare and names no lower site. "Did you mean" buttons, when there are any, stay
            above it. Shown with a no-price line only, counted once per such result as web_none_next_shown. -->
       <div id="noneNext" class="hidden border-t border-stone-200 pt-4">
+        <!-- X269 (2026-12-28, docs/EXPERIMENTS.md): Google lists the hotel and has no price for these nights: the same stay on the days around it.
+             English only; the script shows it for that answer alone. The line above the block has said the first half already. -->
+        <p id="nearNights" translate="no" class="hidden flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 text-sm text-slate-700"><span>Other nights may have a price.</span> <a id="nearLink" href="/hotel-price-by-night" class="inline-flex items-center text-sm font-semibold px-3.5 py-2.5 rounded-lg bg-ink text-white hover:bg-stone-800 transition">Compare nearby nights</a></p>
         <p class="text-sm text-slate-700"><strong class="text-ink">No price to compare for this stay.</strong> You can look the hotel up on a booking site yourself: these links search for the name you typed, with your dates and number of adults. We have no price from these sites, so we can&#39;t say which one is lower.</p>
         <div class="mt-3 flex flex-wrap gap-2">
           <a id="noneBooking" href="https://www.booking.com/" target="_blank" rel="noopener sponsored" class="inline-flex items-center text-sm font-semibold px-3.5 py-2 rounded-lg border border-stone-300 bg-white hover:border-ink transition">Search Booking.com</a>
@@ -2255,6 +2258,41 @@
         nn.appendChild(pl);
         if (pl.getAttribute('data-ub-ready') === '1' && !pl.hasAttribute('data-ub-skip')) pl.classList.remove('hidden');
       };
+    }
+
+    // X269 (2026-12-28, docs/EXPERIMENTS.md): Google knows the hotel and has no price for these nights (reason zero_rates, the one
+    // answer noNights() words). First in X5's block one button opens /hotel-price-by-night in this tab, filled in with this
+    // answer's stay, not with later edits of the form. Nothing runs there before a press: a press costs seven checks. A stay that page
+    // cannot take (past, over 7 nights, over 330 days ahead) gets no button, and neither does any other answer. English page only.
+    // Counted once per answer each, the names alone: web_near_shown (the button is shown), web_near_open (a person presses it).
+    // Written apart from the pieces scripts/answer_check_20261026.py lifts, so the guide pages' box is unchanged.
+    if (L10N) $('nearNights').remove(); else {
+      var nearStay = null, nearOpened = false, nearSays = noNights, nearNone = noneShow;
+      var nearUrl = function (st) {
+        var n = nightsOf(st.checkIn, st.checkOut), far = new Date(), ours = false;
+        far.setDate(far.getDate() + 330);
+        if (!(n >= 1 && n <= 7) || st.checkIn < ymd(new Date()) || st.checkIn > ymd(far)) return '';
+        try { ours = sessionStorage.getItem('ub_ours') === '1'; } catch (x) { ours = false; } // our own look (app.js UB_OURS) stays one there
+        var plus = function (s) { return encodeURIComponent(s).replace(/%20/g, '+').replace(/%2C/g, ','); };
+        // A hotel page hands over its town beside the name; the night page joins the two as "Name, Town". A typed town is in the name already.
+        return '/hotel-price-by-night?hotel=' + plus(st.hotel) + (arrivalCity && st.hotel === arrivalName ? '&city=' + plus(arrivalCity) : '') +
+          '&in=' + st.checkIn + '&nights=' + n + '&adults=' + st.adults + '&cur=' + encodeURIComponent(st.currency) + (ours ? '&utm_source=fleet-check' : '');
+      };
+      noNights = function (a, st) { nearStay = st; return nearSays(a, st); };
+      noneShow = function (st) { // before the block is shown, so that it comes into view at its full height
+        var to = st && st === nearStay ? nearUrl(st) : '';
+        if (to) $('nearLink').href = to;
+        $('nearNights').classList.toggle('hidden', !to);
+        nearNone(st);
+        nearOpened = !to;
+        if (to && !isAuto) wev('web_near_shown');
+      };
+      var nearPress = function (e) {
+        if (nearOpened || isAuto || e.isTrusted === false || (e.type === 'auxclick' && e.button !== 1)) return;
+        nearOpened = true; wev('web_near_open');
+      };
+      $('nearLink').addEventListener('click', nearPress);
+      $('nearLink').addEventListener('auxclick', nearPress); // the middle button opens it in a new tab
     }
 
     // X234 (2026-12-23, docs/EXPERIMENTS.md): the booked path says what it is, on the English page. Every link with ?booked=1

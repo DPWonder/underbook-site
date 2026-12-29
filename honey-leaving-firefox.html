@@ -454,6 +454,46 @@
       </div>
     </div>
   </footer>
+  <script>
+  // vegas_nights_app.js, the counting script the pages with prices by night share, under this page's name (scripts/nights_page.py app()).
+  // Daily totals by name only, each once per page load, never for an automated browser. No hotel, date or price leaves the page from here.
+  (function () {
+    var API = 'https://underbook-backend.underbook.workers.dev', KEY = ':honey', isAuto = false, sent = {};
+    var CRAWLER = /bot|crawl|spider|slurp|headless|lighthouse|phantom|puppeteer|playwright|selenium|preview|scan|monitor|python|curl|wget|httpclient|inspectiontool|\bYeti\/|\bDaum\/\d|\bDaumoa|\bia_archiver|facebookexternalhit|\bmeta-(webindexer|external)|^WhatsApp\/\d|\bEmbedly\b|\bIframely\/|\bGoogle-(InspectionTool|Read-Aloud|Site-Verification|CWS)\b|\bGoogleOther\b|\bPTST\/|\bFleetQA\b/i;   // the checker's own list, put in by the page script
+    try { isAuto = navigator.webdriver === true || CRAWLER.test(navigator.userAgent || ''); } catch (x) { isAuto = false; }
+    // Our own looks (app.js, UB_OURS) are not counted. app.js is a module and runs after this script, so its own switch came too late for the view.
+    try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); if (sessionStorage.getItem('ub_ours') === '1') isAuto = true; } catch (x) { /* storage blocked: a visitor like any other */ }
+    function count(name) {
+      if (isAuto || sent[name]) return;
+      sent[name] = 1;
+      var body = JSON.stringify({ ev: name + KEY });
+      try { if (navigator.sendBeacon && navigator.sendBeacon(API + '/event', body)) return; } catch (x) { /* fall through */ }
+      try { fetch(API + '/event', { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
+    }
+    count('try_view');
+    // A press on the line about hotels on the first screen, which leads to the check box.
+    var go = function (e) {
+      if (e.isTrusted === false || (e.type === 'auxclick' && e.button !== 1)) return;
+      var a = e.target.closest && e.target.closest('main a[href]'), h = a ? a.getAttribute('href') : '';
+      if (h === '#ub-page-check') count('try_go');
+    };
+    document.addEventListener('click', go, true);
+    document.addEventListener('auxclick', go, true);
+    // The check box: its button is off while a check runs; when it is on again, the answer or the reason why there is none is on the page.
+    var btn = document.getElementById('ub-page-btn'), result = document.getElementById('ub-page-result'), msg = document.getElementById('ub-page-msg'), ran = false;
+    if (!btn || !result || !msg) return;
+    new MutationObserver(function () {
+      if (btn.disabled) { ran = true; count('try_run'); return; }
+      if (!ran || msg.querySelector('button')) return;   // "Did you mean": the reader picks a hotel first
+      ran = false;
+      // A press on a booking site names this page in the partner's report and in /stats aff.bySub (web__checker_open__x270).
+      Array.prototype.forEach.call(result.querySelectorAll('a[href*="/go?"]'), function (a) { if (!/[?&]arm=/.test(a.href)) a.href += '&arm=x270'; });
+      var h = result.querySelector('#ub-page-verdict h2'), rows = result.querySelectorAll('#ub-page-sites li');
+      if (result.classList.contains('hidden') || document.getElementById('ub-other') || !rows.length) count('try_none');
+      else if (h && /cheaper on |lower price is listed|lists the lowest price here/.test(h.textContent)) count('try_less');
+    }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
+  })();
+  </script>
   <script type="module" src="/app.js?v=20260925"></script>
 </body>
 </html>

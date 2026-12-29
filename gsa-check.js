@@ -203,11 +203,12 @@
   var readLink = (function () {
     // ---- reading a pasted link (scripts/paste_link_read.js; its cases: scripts/paste-link-test.mjs) ----
     // The hotel's name, town, nights and adults, taken from the letters of the link itself. The link is not opened and not sent anywhere.
-    // readLink(text) gives { site, hotel, in, out, start, adults, people, rooms, kids, why, cut, more }. adults is for ONE room (the check looks up one room for 1 to 6 adults); people, rooms and kids
+    // readLink(text) gives { site, hotel, in, out, start, adults, people, rooms, kids, why, cut, more, mute }. adults is for ONE room (the check looks up one room for 1 to 6 adults); people, rooms and kids
     // are what the link says (0 when it does not). start is the check-in of a link that has no check-out. hotel is '' when the link does not name it; why says which kind of link that is:
     //   'none' no link in the text, 'short' a share link without a name, 'list' a page with many hotels, 'home' a holiday home site, 'noname' any other.
-    // cut: the link ends in the middle of a word. more: the other hotels of a text with several links, each read like the first.
+    // cut: the link ends in the middle of a word. more: the other hotels of a text with several links, each read like the first. mute: how many of its links to booking sites name no hotel.
     // readLink.has(t): a whole link stands in t, with https or without it. readLink.begun(t): one is being typed.
+    // readLink.same(x, y, address): x and y can be the same hotel. readLink.apart(L, o): what these links hold and the page does not check.
     var SITES = [['booking', 'Booking.com'], ['expedia', 'Expedia'], ['hotels', 'Hotels.com'], ['agoda', 'Agoda'], ['trip', 'Trip.com'], ['priceline', 'Priceline'], ['kayak', 'KAYAK'], ['momondo', 'momondo'], ['hotelscombined', 'HotelsCombined'],
       ['trivago', 'trivago'], ['tripadvisor', 'Tripadvisor'], ['orbitz', 'Orbitz'], ['travelocity', 'Travelocity'], ['cheaptickets', 'CheapTickets'], ['hotwire', 'Hotwire'], ['ebookers', 'ebookers'], ['wotif', 'Wotif'], ['google', 'Google'],
       ['marriott', 'Marriott'], ['hilton', 'Hilton'], ['hyatt', 'Hyatt'], ['airbnb', 'Airbnb'], ['vrbo', 'Vrbo'], ['super', 'Super.com'], ['vio', 'Vio.com'], ['ihg', 'IHG']];
@@ -240,44 +241,101 @@
       return a >= 1 && a <= 12 && d.getMonth() === a - 1 && d.getDate() === b ? y + '-' + pad(a) + '-' + pad(b) : '';
     }
     function laterBy(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-    // Mail and chat programs break a long link with a line or a space. What follows is joined again when it can only be the link's own rest.
-    function goesOn(l, x) {
-      if (/:\/\/|^www\./i.test(x)) return false;
-      if (/^[&?;#=]/.test(x)) return /[=&]/.test(x);
-      if (/[-_=&%]$/.test(l)) return /^[\w%][\w%.,:+-]*(?:$|[=&?#;])/.test(x) && (/^\d|[-=&_]|\.html?/i.test(x) || /[=%]$/.test(l));
-      if (/^-\w/.test(x)) return /[=&]|\.html?|-\w+-/i.test(x);
-      if (!/\.html?(?:[?#;]|$)|\.h\d+\.|\?/i.test(l) && /^[\w%.,-]*\.(?:html?|h\d+\.[\w-]+)(?:[?#;]|$)/i.test(x)) return true;
-      return /[?&;]/.test(l) && /^[\w%.,:+-]*=[\w%.,:+-]+(?:$|[&;#])/.test(x) && (x.indexOf('&') > 0 || /[a-z_]$/i.test(l));
+    // Mail and chat programs break a long link with a line or a space, often in the middle of a word. What follows is joined again when it can only be the link's own rest:
+    // it holds "&name=", is a long run of letters and digits no language writes, or is a piece of a path. l: the link so far, x: the next piece without a blank in it, line: it stands on a new line.
+    function goesOn(l, x, line) {
+      if (/:\/\/|^www\./i.test(x) || NAMED.test(x) || !/^[\w%&?;#=.,:+~\/-]+[)\].!'\u2019]*$/.test(x)) return false;
+      if (/^[&?;#=][\w%-]/.test(x)) return true;
+      if (/[&;][\w.%-]+=/.test(x)) return true;
+      if (/[-_=&%]$/.test(l) && /^[\w%][\w%.,:+-]*(?:$|[=&?#;])/.test(x) && (/^\d|[-=&_]|\.html?/i.test(x) || /[=%]$/.test(l))) return true;
+      if (/^-\w/.test(x) && /[=&]|\.html?|-\w+-/i.test(x)) return true;
+      if (!/\.html?(?:[?#;]|$)|\.h\d+\.|\?/i.test(l) && (/^[\w%.,-]*(?:\/[\w%.,-]+)*\.(?:html?|h\d+\.[\w-]+)(?:[?#;]|$)/i.test(x) || (line && !/\/share-/i.test(l) && /^[\w%,.]+(?:-[\w%,.]+){2,}(?:\/|$)/.test(x)))) return true;
+      if (x.length > 24 && /\d/.test(x) && /[A-Za-z]/.test(x) && !/[.,:]./.test(x)) return true;
+      if (/\/(?:adults|rooms|children|to|from)\/|^[\w-]*\/\d+adults?\b|\/20\d\d-\d\d-\d\d(?:\/|$)/i.test(x)) return true;
+      return /[?&;]/.test(l) && /[a-z_]$/i.test(l) && /^[\w%.,:+-]*=[\w%.,:+-]+$/.test(x);
+    }
+    // A program that breaks at a fixed width leaves lines of one length: all of them belong to the link, and so does the shorter one after them.
+    function unwrap(t) {
+      var A = t.split(/\r?\n/).map(function (x) { return x.replace(/\s+$/, ''); }), out = [], alone = function (x) { return x && !/\s|:\/\//.test(x) && !NAMED.test(x); };
+      for (var k = 0; k < A.length; k++) {
+        var x = A[k], w = x.length, n = 0;
+        if (w > 28 && readLink.begun(x.split(/\s/).pop())) {
+          while (alone(A[k + 1]) && A[k + 1].length === w) { x += A[++k]; n++; }
+          if (n && alone(A[k + 1]) && A[k + 1].length < w) x += A[++k];
+        }
+        out.push(x);
+      }
+      return out.join('\n');
     }
     function whole(t) {
-      for (var n = 0, m, end, x; n < 12; n++) {
+      for (var n = 0, m, end, x; n < 40; n++) {
         m = LINK.exec(t) || BARE.exec(t); if (!m) return t;
         end = m.index + m[0].length; x = /^\s+([^\s<>"\u201c\u201d]+)/.exec(t.slice(end));
-        if (!x || !goesOn(m[1] || m[0], x[1])) return t;
+        if (!x || !goesOn(m[1] || m[0], x[1], /^\s*[\r\n]/.test(t.slice(end)))) return t;
         t = t.slice(0, end) + t.slice(end).replace(/^\s+/, '');
       }
       return t;
     }
-    var LINK = /https?:\/\/[^\s<>"\u201c\u201d]+/i, BARE = /(?:^|\s)((?:[a-z0-9-]+\.)+[a-z]{2,6}\/[^\s<>"]+)/i;
-    var NAMED = new RegExp('(?:^|\\s)(?:www\\.[a-z0-9.-]+|(?:[a-z0-9-]+\\.)*(?:' + SITES.map(function (s) { return s[0]; }).join('|') + ')\\.[a-z]{2,6}(?:\\.[a-z]{2})?)\\/\\S', 'i');
+    // An address without https counts only with an ending that addresses have: "St.Regis/Boston" is a name.
+    var ENDS = '(?:com|net|org|info|biz|travel|hotels?|eu|co|de|fr|es|it|pt|nl|be|ch|at|uk|ie|us|ca|au|nz|jp|kr|in|sg|hk|th|br|mx|se|no|dk|fi|pl|cz|gr|tr|ae)';
+    var LINK = /https?:\/\/[^\s<>"\u201c\u201d]+/i, HOST = '(?:[a-z0-9-]+\\.)+' + ENDS + '\\/', BARE = new RegExp('(?:^|[^\\w\\/@.=%-])(' + HOST + '[^\\s<>"]+)', 'i');
+    var NAMED = new RegExp('(?:^|[^\\w\\/@.=%-])(?:www\\.[a-z0-9.-]+\\/|' + HOST + ')[^\\s]', 'i');
     readLink.has = function (t) { return /https?:\/\/[^\s\/]+\/\S/i.test(t) || NAMED.test(t); };
     readLink.begun = function (t) { return /https?:\/\//i.test(t) || NAMED.test(t); };
+    // Every link of a text, cut where the next one begins: also behind a comma, a bullet, "2." or with nothing between. A link inside a link stays where it is.
+    var START = new RegExp('(^|[^=\\/%])(?=https?:\\/\\/)|(^|[\\s,;|()<>\\[\\]"\u201c\u201d\u2022\u00b7*]|(?:^|\\s)\\d\\d?[.)])(?=(?:www\\.[a-z0-9.-]+\\/|(?:[a-z0-9-]+\\.)*(?:' + SITES.map(function (s) { return s[0]; }).join('|') + ')\\.[a-z]{2,6}(?:\\.[a-z]{2})?\\/)[^\\s])', 'gi');
+    function links(t) { return t.replace(START, '$1$2\u0001').split('\u0001').slice(1).map(function (x) { var m = (/^https?:/i.test(x) ? LINK : BARE).exec(whole(x)); return m ? (m[1] || m[0]).replace(/[)\].,;|*\u2022\u00b7]+$/, '') : ''; }).filter(Boolean); }
+    function bare(s) { return plainly(s).split(',')[0].replace(/\b(?:hotel|hotels|the|and|by)\b/g, ' ').replace(/[^a-z0-9\u0370-\uffff]+/g, ' ').trim(); }
     function readLink(text) {
-      var t = String(text || '').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').trim(), r = readOneLink(whole(t)), seen = {};
-      var L = t.split(/(?:^|[\s<>"\u201c\u201d(\[])(?=https?:\/\/)/i).filter(function (x) { return /^https?:/i.test(x); });
-      L = L.length > 1 ? L.map(function (x) { return readOneLink(LINK.exec(whole(x))[0]); }).filter(function (x) { return x.hotel; }) : [];
-      if (!r.hotel && L.length) r = L[0];   // the first link names nothing, a later one does
-      seen[plainly(r.hotel)] = 1;
-      r.more = L.filter(function (x) { var k = plainly(x.hotel); return seen[k] ? false : (seen[k] = 1); });
+      var t = String(text || '').replace(/[\u200b-\u200f\u2060\ufeff\u0001]/g, '').trim(), A, r, seen = {}, L, f;
+      t = unwrap(t); A = links(t);
+      if (A.length < 2) { r = readOneLink(whole(t)); r.more = []; r.mute = 0; return r; }
+      L = A.map(readOneLink); f = L[0]; r = L.filter(function (x) { return x.hotel; })[0] || f;
+      if (r === f && !r.hotel) r = readOneLink(t.slice(0, t.indexOf(A[0].slice(0, 12))) + A[0]);   // the words before a share link may name it
+      // A list for some nights, then one hotel out of it: the nights and the people of the list count for the hotel.
+      if (r !== f && !f.hotel) {
+        if (!r.in && !r.start) { r.in = f.in; r.out = f.out; r.start = f.start; }
+        if (!r.people) { r.adults = f.adults; r.people = f.people; r.rooms = f.rooms; r.kids = f.kids; }
+      }
+      seen[bare(r.hotel)] = 1;
+      r.more = L.filter(function (x) { if (!x.hotel) return false; var k = bare(x.hotel); return seen[k] ? false : (seen[k] = 1); });
+      r.mute = r.hotel ? L.filter(function (x) { return !x.hotel && /^(?:short|noname|home)$/.test(x.why) && SITES.some(function (s) { return s[1] === x.site; }); }).length : 0;
       return r;
     }
+    // Two names that can be the same hotel: the first word that carries a name (no town, no "Downtown") of one stands in the other. address: the found hotel's, its words are the town.
+    function carry(s, A) { var W = plainly(s).split(/[^a-z0-9\u0370-\uffff]+/).filter(function (w) { return w.length > 2 && !/^(?:hotels?|the|and|inn|resort|suites?|downtown|airport|cent(?:er|re)|city|north|south|east|west|beach|midtown|near|old|town)$/.test(w); }), L = W.filter(function (w) { return A.indexOf(w) < 0; }); return L.length ? L : W; }   // a hotel named after its street keeps its name
+    readLink.same = function (x, y, address) {
+      var A = plainly(address || '').split(/[^a-z0-9\u0370-\uffff]+/), X = carry(x, A), Y = carry(y, A);
+      if (!X.length || !Y.length || Y.indexOf(X[0]) >= 0 || X.indexOf(Y[0]) >= 0) return true;
+      var run = function (s) { return plainly(s).replace(/[^a-z0-9\u0370-\uffff]+/g, ''); };   // many links write the name in one word: novotelkoelncity
+      var inside = function (w, s) { return w.length > 3 && A.indexOf(w) < 0 && run(s).indexOf(w) >= 0; };
+      return inside(X[0], y) || inside(Y[0], x);
+    };
+    // What a link holds and the page does not check (more rooms, children, another party, other nights), each thing said once. o: { adults, in, out, page: 'This page checks', day: a date in words }.
+    readLink.apart = function (L, o) {
+      var some = function (n, one, more) { return n + ' ' + (n === 1 ? one : more || one + 's'); }, and = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; }, said = [], one = L.length === 1;
+      var the = function (R) { return R.length > 2 ? ' ' + R.length + ' of your links are' : R.length > 1 ? ' The links for ' + and(R.map(function (r) { return r.hotel || r.as || 'a hotel without a name'; })) + ' are' : ' The link ' + (!(R[0].hotel || R[0].as) || one && !o.name ? '' : 'for ' + (R[0].hotel || R[0].as) + ' ') + 'is'; };
+      var groups = function (key) { var G = []; L.forEach(function (r) { var k = key(r), g; if (!k) return; g = G.filter(function (x) { return x.k === k; })[0]; if (g) g.R.push(r); else G.push({ k: k, R: [r] }); }); return G; };
+      var P = groups(function (r) { return r.rooms > 1 || r.kids > 0 || r.people > 0 && r.people !== o.adults ? and([r.rooms > 1 ? some(r.rooms, 'room') : '', r.people ? some(r.people, 'adult') : '', r.kids ? some(r.kids, 'child', 'children') : ''].filter(Boolean)) : ''; });
+      P.forEach(function (g) { said.push(the(g.R) + ' for ' + g.k + '.'); });
+      var kids = Math.max.apply(null, [0].concat(L.map(function (r) { return r.kids || 0; })));
+      if (P.length) said.push(' ' + o.page + ' one room for ' + some(o.adults, 'adult') + (kids ? ', without the ' + (kids === 1 ? 'child' : 'children') : '') + '.');
+      var N = o.in && o.out ? groups(function (r) { return r.in && r.out && (r.in !== o.in || r.out !== o.out) ? o.day(r.in) + ' to ' + o.day(r.out) : ''; }) : [];
+      N.forEach(function (g) { said.push(the(g.R) + ' for other nights, ' + g.k + '.'); });
+      if (N.length) said.push(' ' + o.page + ' ' + o.day(o.in) + ' to ' + o.day(o.out) + '.');
+      return said.join('');
+    };
+    // Said for every link: cut off, and other links in the text that name no hotel.
+    readLink.also = function (r) { return (r.cut || r.more.some(function (x) { return x.cut; }) ? ' The link looks cut off, so check the nights and the people.' : '') + (r.mute ? ' ' + (r.mute === 1 ? 'One more link in your text names no hotel: type its' : r.mute + ' more links in your text name no hotel: type their') + ' name.' : ''); };
     function readOneLink(text) {
       var r = { site: '', hotel: '', in: '', out: '', start: '', adults: 0, people: 0, rooms: 0, kids: 0, why: '', cut: false, more: [] }, t = text;
       var m = LINK.exec(t) || BARE.exec(t);
       if (!m) { r.why = 'none'; return r; }
       var u, raw = (m[1] || m[0]).trim().replace(/[)\].,;!'\u2019]+$/, '').replace(/&amp;/g, '&');
       try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch (e) { r.why = 'none'; return r; }
-      r.cut = /[-=&%]$/.test(raw);
+      // It ends in the middle: behind = or &, inside a name (&group_adu) or inside a day (checkin=2027-02-1). Half a day is no day.
+      r.cut = /[-=&%]$/.test(raw) || /[?&;][^=&;?#]*=[^#]*[&;][a-z_]{2,}$/i.test(raw) || /=20\d\d(?:-\d{0,2}|-\d\d-\d?)$/.test(raw);
+      if (r.cut) raw = raw.replace(/=20\d\d(?:-\d{0,2}|-\d\d-\d?)$/, '=');
       // A link inside a link: a search result, a mail program's safety link, Facebook's way out.
       for (var k = 0; k < 3; k++) {
         var inner = ['url', 'q', 'u', 'pcurl', 'adurl', 'continue', 'link', 'target', 'murl'].map(function (p) { return u.searchParams.get(p) || ''; }).filter(function (x) { return /^https?:\/\/[^\/]+\/./i.test(x); })[0];
@@ -356,7 +414,7 @@
       if (!r.hotel) {
         // The words a phone's share button puts around a link that names nothing: "Check out Hotel Boss on Booking.com!"
         var around = t.replace(m0(t), ' ').replace(/\s+/g, ' ').trim(), w = /(?:check out|found|look at|see|stay at|book)\s+(?:this (?:hotel|place|property)[:,]?\s+)?(.{3,90}?)\s+(?:on|at|with|via|through)\s+(?:booking|expedia|hotels\.com|agoda|trip\.com|priceline|kayak|trivago|hopper)/i.exec(around);
-        if (w && !/^(?:this|a|an|the|my)\b(?!\s+[A-Z])/.test(w[1]) && !/^(?:[Ii]|[Ww]e|[Yy]ou|[Tt]hey|[Ss]?[Hh]e|[Ii]t|[Ww]hat|[Ww]hich|[Ww]here|[Ww]ho|[Hh]ow)(?:['\u2019]\w+)?(?:\s+[a-z]|$)/.test(w[1])) { r.hotel = w[1].replace(/^[\u201c"']|[\u201d"']$/g, '').trim(); r.why = ''; }
+        if (w && /^(?:[\u201c"'(]?[A-Z0-9\u00c0-\u00de\u0370-\uffff]|citizenM|the [A-Z])/.test(w[1]) && !/\b(?:found|saw|booked|sent|shared|liked|likes|wants?|has|is|was|more|it|this|that)$/.test(w[1]) && !/^(?:this|a|an|the|my)\b(?!\s+[A-Z])/.test(w[1]) && !/^(?:[Ii]|[Ww]e|[Yy]ou|[Tt]hey|[Ss]?[Hh]e|[Ii]t|[Ww]hat|[Ww]hich|[Ww]here|[Ww]ho|[Hh]ow)(?:['\u2019]\w+)?(?:\s+[a-z]|$)/.test(w[1])) { r.hotel = w[1].replace(/^[\u201c"']|[\u201d"']$/g, '').trim(); r.why = ''; }
       } else r.why = '';
       if (!r.hotel && !r.why) r.why = !get('hotelid', 'hotelids', 'propertyid', 'selected') && (/search|results|\/hotels?\/?$|city|region|destination/i.test(path) || /^\/(?:hotels|hoteles)\/[^\/]+-[cp]\d+\//i.test(path)) ? 'list' : 'noname';
       // A share button's link names nothing, but the words around it may: "Hyatt Place Nashville Downtown https://...". The visitor sees the name before pressing.
@@ -364,7 +422,7 @@
         var c = t.replace(m0(t), ' ').replace(/\s+/g, ' ').trim().replace(/^[^:]*\b(?:found|booked|check|look|see|saw|shar\w+|like|this|here|hotel)\b[^:]*:\s*/i, '')
           .replace(/[\s,(|\u2013-]*(?:\b(?:on|at|via|from)\s+)?(?:booking\.com|expedia(?:\.com)?|hotels\.com|agoda(?:\.com)?|trip\.com|priceline(?:\.com)?|kayak(?:\.com)?|trivago|hopper)\)?[!.:]?\s*$/i, '').replace(/^[\s"'\u201c\u2018]+|[\s"'\u201d\u2019:,.!|\u2013-]+$/g, '');
         if (/^[A-Z0-9\u00c0-\u00de]/.test(c) && /[A-Za-z\u00c0-\uffff]{3}/.test(c) && c.length < 90 && c.split(' ').length > 1 && c.split(' ').length < 11 && !/[?!:;]|https?/.test(c)
-          && !/^(?:this|that|these|check|look|see|i|i.m|we|we.re|you|hi|hey|hello|my|our|your|what|which|who|how|is|are|can|could|do|does|book|booked|found|here|it|it.s|please|share|shared|sent|open|click|tap|the (?:link|hotel|property|place|one)|a|an)\b/i.test(c)) { r.hotel = c; r.why = ''; }
+          && !/\b(?:at|on|is|was|for|with|and|or|to|of|from|found|saw|booked)$/.test(c) && !/^(?:also|then|or|and|maybe|another|compare|try|versus|vs|this|that|these|check|look|see|i|i.m|we|we.re|you|hi|hey|hello|my|our|your|what|which|who|how|is|are|can|could|do|does|book|booked|found|here|it|it.s|please|share|shared|sent|open|click|tap|the (?:link|hotel|property|place|one)|a|an)\b/i.test(c)) { r.hotel = c; r.why = ''; }
       }
       return r;
     }
@@ -514,7 +572,7 @@
   function say(text) { var el = $('gh-said'); el.textContent = ''; setTimeout(function () { el.textContent = text; }, 120); }
   var P = function (t) { return '<p>' + t + '</p>'; };
   // Which stay an answer is for: it stands in every answer about a hotel, because the form above may have moved on.
-  function forStay() { return '<p id="gh-stay">' + esc(dayFmt(T.i) + ' to ' + dayFmt(T.o) + ', ' + n2(T.n, 'night') + ', one room for ' + n2(S.adults, 'adult') + '.') + '</p>'; }
+  function forStay() { return '<p id="gh-stay">' + esc(dayFmt(T.i) + ' to ' + dayFmt(T.o) + ', ' + n2(T.n, 'night') + ', one room for ' + n2(S.adults, 'adult') + '.') + '</p>' + (T.held ? '<p id="gh-held">' + esc(T.held) + '</p>' : ''); }
   // Two areas for one ZIP code: said, and the reader picks.
   function choice(w) {
     if (!w.ids || w.ids.length < 2) return '';
@@ -579,7 +637,7 @@
     if (Math.round(low.fig) === lo && low.pre != null) notes.push('The lowest price equals the rate to the dollar. Sites show cents only on their last page: look there.');
     if (T.n > 1) notes.push('A site\u2019s price here is the average of your ' + T.n + ' nights. If your rule looks at each night alone, read the nights on the booking site.');
     if (v.kind === 'over' || v.kind === 'some' || v.kind === 'maybe') notes.push('Check another hotel for the same nights, or read <a href="#when-over" class="underline">what you can do when a hotel is over the rate</a>.');
-    if (r.a.name && !alikeName(r.h, r.a.name, r.a.address)) notes.unshift('For \u201c' + esc(r.h) + '\u201d Google Hotels has \u201c' + esc(r.a.name) + '\u201d. Is that your hotel?');
+    if (r.a.name && !readLink.same(r.h, r.a.name, r.a.address)) notes.unshift('For \u201c' + esc(r.h) + '\u201d Google Hotels has \u201c' + esc(r.a.name) + '\u201d. Is that your hotel?');
     put(line, forStay() + P('The lowest is ' + at + '. ' + esc(rate)) + (w.typed ? P('Measured at your work place, ZIP code ' + w.zip + ', not at the hotel.') : '') + choice(w));
     $('gh-body').innerHTML = (two ? nightTable(stay, low) : '') + siteTable(r, lo, two) + '<div class="gh-notes">' + notes.map(P).join('') + P('Public prices, read ' + esc(new Intl.DateTimeFormat(LANG, { hour: 'numeric', minute: '2-digit', month: 'long', day: 'numeric' }).format(new Date(r.a.at))) + ', from the booking sites Google Hotels lists. They are not the hotel\u2019s government rate, for which hotels ask an ID. \u201cBefore taxes\u201d leaves out fees too: ask who pays a resort fee.') + '</div>' + before();
     HAD = HAD.filter(function (h) { return h.r !== r; }).concat([{ r: r, i: T.i, o: T.o, adults: S.adults, zip: T.zip, rate: lo, low: low }]);
@@ -597,9 +655,6 @@
       y.map(function (m) { var yr = function (x) { return /^(October|November|December)$/.test(x) ? 2026 : 2027; }; return '<tr><th scope="row">' + (m.from === m.to ? m.from + ' ' + yr(m.from) : m.from + (yr(m.from) === yr(m.to) ? '' : ' ' + yr(m.from)) + ' to ' + m.to + ' ' + yr(m.to)) + '</th><td>' + usd(m.rate) + '</td></tr>'; }).join('') + '</tbody></table>';
     finish('rates');
   }
-  function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9\u0370-\uffff]+/).filter(function (w) { return w.length > 2 && !/^(?:hotel|hotels|the|and|inn|resort|suites?)$/.test(w); }); }
-  // The town is no sign that it is the same hotel: its words (those of the address found) do not count.
-  function alikeName(x, y, address) { var A = plain(address || ''), Y = plain(y), X = plain(x).filter(function (w) { return A.indexOf(w) < 0; }); return !X.length || !Y.length || X.some(function (w) { return Y.indexOf(w) >= 0; }); }
   function view() {   // the answer comes into sight once, when it is there
     var lid = document.querySelector('nav'), top = $('gh-out').getBoundingClientRect().top - (lid ? lid.getBoundingClientRect().bottom : 0) - 12;
     if (top < 0 || top > innerHeight * 0.45) window.scrollBy(0, top);
@@ -626,7 +681,12 @@
   var old = document.createElement('p'); old.id = 'gh-old'; old.className = 'gh-bad'; old.style.marginBottom = '12px'; old.hidden = true; $('gh-out').insertBefore(old, $('gh-out').firstChild);
   function formKey() { return JSON.stringify(['gh-hotel', 'gh-in', 'gh-out-day', 'gh-adults', 'gh-zip'].map(function (x) { return $(x).value.replace(/\s+/g, ' ').trim(); })); }
   function stale() { var was = !!T && !running && T.f !== formKey(); old.hidden = !was; old.textContent = was ? 'You changed the form. What stands below is for what you asked before: press \u201c' + GO + '\u201d for the new one.' : ''; }
-  ['input', 'change'].forEach(function (t) { form.addEventListener(t, function () { setTimeout(stale, 0); }); });
+  // What the link holds and this page does not check is said under the form, follows the form, and stands again beside the answer.
+  var base = '';   // what was said when the link came in
+  function behind() { var v = $('gh-hotel').value.replace(/\s+/g, ' ').trim(); if (!held || (v ? held.hotel && !readLink.same(held.hotel, v) : held.hotel)) return []; held.as = v; return [held]; }
+  function apart() { var L = behind(); return readLink.apart(L, { adults: Number($('gh-adults').value) || 1, in: $('gh-in').value, out: $('gh-out-day').value, page: 'This page checks', day: dayFmt, name: L.some(function (r) { return r.hotel && r.as && r.hotel !== r.as; }) }); }
+  function note() { if (!behind().length) base = ''; took((base + apart()).trim()); }
+  ['input', 'change'].forEach(function (t) { form.addEventListener(t, function () { setTimeout(function () { stale(); note(); }, 0); }); });
   var FIELDS = ['gh-hotel', 'gh-in', 'gh-out-day', 'gh-zip'].map($);
   function wrong(el, text) { FIELDS.forEach(function (x) { if (x === el) x.setAttribute('aria-invalid', 'true'); else x.removeAttribute('aria-invalid'); }); $('gh-msg').textContent = text; if (el) el.focus(); }
   function took(text) { $('gh-took').textContent = text; }
@@ -644,25 +704,17 @@
     }
     var mine = human(e), adults = Number($('gh-adults').value) || 1;
     var had = HAD.filter(function (x) { return h && x.r.h.toLowerCase() === h.toLowerCase() && x.i === i && x.o === o && x.adults === adults; })[0], same = T && T.r && T.r.s === 'ok' && T.r.h.toLowerCase() === h.toLowerCase() && T.i === i && T.o === o && S.adults === adults ? T.r : had && had.r;
-    if (h && !(same && Date.now() - same.at < FRESH) && spent() >= MOST) return wrong(null, 'That is ' + spent() + ' checks in ten minutes, and this page stops there. Wait a few minutes and press again.');
-    wrong(null, ''); took(h && held && (!held.hotel || alikeName(held.hotel, h)) ? unlike(held).trim() : '');
+    if (h && !(same && Date.now() - same.at < FRESH) && spent() >= MOST) return wrong(null, 'This page makes ' + MOST + ' checks in ten minutes, and they are used up. Wait a few minutes and press again.');
+    wrong(null, ''); base = ''; note();
     if (mine && h) count('try_run:gsa');
     S.adults = adults;
     // as: the hotel's name goes out as typed, asked in the US market (check() reads r.as.g)
-    T = { i: i, o: o, n: i && o ? between(i, o) : 0, zip: zip, area: '', kind: '', f: formKey(), r: !h ? null : same || { h: h, i: i, o: o, s: '', a: null, msg: '', sugg: [], none: null, at: 0 } };
+    T = { i: i, o: o, n: i && o ? between(i, o) : 0, zip: zip, area: '', kind: '', f: formKey(), held: h ? apart().trim() : '', r: !h ? null : same || { h: h, i: i, o: o, s: '', a: null, msg: '', sugg: [], none: null, at: 0 } };
     run(mine);
   });
   // A link of a hotel's page, pasted where the name goes: the name is read out of its letters, here in the browser. The link is not opened, sent or kept.
   var held = null, chosen = false, DEF = $('gh-adults').value, fromLink = '';   // the link behind the field; whether somebody has said for how many; the adults the last link set
-  $('gh-adults').addEventListener('change', function () { chosen = true; fromLink = ''; });
-  // What a link holds and this page does not check (more rooms, children, another party, other nights) is said, under the form and again beside the answer.
-  function unlike(r) {
-    var n = Number($('gh-adults').value) || 1, i = $('gh-in').value, o = $('gh-out-day').value, said = '';
-    var who = [r.rooms > 1 ? n2(r.rooms, 'room') : '', r.people ? n2(r.people, 'adult') : '', r.kids ? r.kids + (r.kids === 1 ? ' child' : ' children') : ''].filter(Boolean);
-    if (r.rooms > 1 || r.kids > 0 || (r.people > 0 && r.people !== n)) said += ' The link is for ' + (who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0]) + '. This page checks one room for ' + n2(n, 'adult') + (r.kids ? ', without the ' + (r.kids === 1 ? 'child' : 'children') : '') + '.';
-    if (r.in && r.out && i && o && (r.in !== i || r.out !== o)) said += ' The link is for other nights, ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) + '. This page checks ' + dayFmt(i) + ' to ' + dayFmt(o) + '.';
-    return said;
-  }
+  $('gh-adults').addEventListener('change', function () { chosen = true; fromLink = ''; base = base.replace(/ It does not say for how many[^.]*\./, ''); });
   function link(x, t) {
     var r = readLink(t), now = ymd(new Date()), back = '';
     if (r.why === 'none') return false;
@@ -673,9 +725,10 @@
     if (!chosen && r.adults) $('gh-adults').value = fromLink = String(Math.min(r.adults, 6));
     else if (!r.adults && fromLink && $('gh-adults').value === fromLink) { if (fromLink !== DEF) back = ' It does not say for how many, so this is for ' + n2(+DEF, 'adult') + '.'; $('gh-adults').value = DEF; fromLink = ''; }
     var nights = stay ? dayFmt(r.in) + ' to ' + dayFmt(r.out) : '';
-    took((r.hotel ? 'From your link: ' + r.hotel + (nights ? ', ' + nights : '') + '. Is that the hotel?' : 'This link does not name the hotel. Type its name.' + (nights ? ' Its nights are filled in: ' + nights + '.' : ''))
-      + (r.in && r.in < now ? ' Its nights are over, so pick yours.' : half ? ' It has a check-in, ' + dayFmt(r.start) + ', but no check-out: pick it.' : '') + (r.cut ? ' The link looks cut off, so check the nights and the people.' : '')
-      + (r.more.length ? ' Your text has ' + (r.more.length + 1) + ' hotels in it. This page checks one at a time, the first.' : '') + back + unlike(r));
+    base = (r.hotel ? 'From your link: ' + r.hotel + (nights ? ', ' + nights : '') + '. Is that the hotel?' : 'This link does not name the hotel. Type its name.' + (nights ? ' Its nights are filled in: ' + nights + '.' : ''))
+      + (r.in && r.in < now ? ' Its nights are over, so pick yours.' : half ? ' It has a check-in, ' + dayFmt(r.start) + ', but no check-out: pick it.' : '') + readLink.also(r)
+      + (r.more.length ? ' Your text has ' + (r.more.length + 1) + ' hotels in it. This page checks one at a time, the first.' : '') + back;
+    note(); stale();
     return true;
   }
   $('gh-hotel').addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (readLink.has(t) && link(this, t)) e.preventDefault(); });

@@ -21,7 +21,7 @@
 // Nothing leaves the browser for this: the dictionary is a static file of this site, and no count is sent from here.
 (function () {
   'use strict';
-  var VERSION = '20261117j';
+  var VERSION = '20261229a';
   var script = document.currentScript;
   var page = (script && script.getAttribute('data-page')) || '';
   var HAS = Object.prototype.hasOwnProperty;
@@ -57,7 +57,10 @@
   var nav = '';
   try { nav = navigator.language || ''; } catch (e) { nav = ''; }
   var lang = pick(forced || nav);
-  if (!page) lang = 'en';
+  // 2026-12-29: a page named here has dictionaries in these languages only; every other browser gets English at once (nothing fetched, nothing hidden).
+  // One more language for the list of hotels: its /i18n/list.<language>.json, its name here and in scripts/i18n_check.mjs (LIST_LANGS), and its words in scripts/trip_list_app.js (TONGUES).
+  var ONLY = { list: { fr: 1, es: 1 } };
+  if (!page || (HAS.call(ONLY, page) && !HAS.call(ONLY[page], lang))) lang = 'en';
   // Numbers and dates: the browser's own locale when it is this language (es-MX keeps Mexico's way, zh-HK Hong Kong's), else
   // the language ("in-ID" is written "id-ID" for Intl; a bare "pt", which Intl writes Brazil's way, is written "pt-PT").
   var locale = lang === 'en' ? (nav || 'en-US') : (pick(nav) === lang ? nav.replace(/^in(?=[-_]|$)/i, 'id').replace(/^pt$/i, 'pt-PT') : lang);
@@ -92,7 +95,7 @@
   var XHTML = 'http://www.w3.org/1999/xhtml';
   var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
   var escText = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/ /g, '&nbsp;'); };
-  var skipped = function (el) { return el.nodeType !== 1 || SKIP[el.tagName] || el.namespaceURI !== XHTML || el.getAttribute('translate') === 'no'; };
+  var skipped = function (el) { return el.nodeType !== 1 || SKIP[el.tagName] || el.namespaceURI !== XHTML || el.getAttribute('translate') === 'no' || el.hasAttribute('data-en-only'); };
   // A unit: some text of its own, and nothing but inline elements under it.
   function isUnit(el) {
     var text = false;
@@ -194,6 +197,12 @@
       } catch (e) { /* the link stays as it was */ }
     });
   }
+  // 2026-12-29: our own pages that exist in this language ("@links" of the dictionary: { "/is-trip-com-legit": "/fr/trip-com-avis" }). Their links on the page go there; every other link stays.
+  function pageLink(path) { var m = meta['@links'] || {}; return HAS.call(m, path) ? m[path] : ''; }
+  function ownLinks() {
+    if (!meta['@links']) return;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="/"]'), function (a) { var to = pageLink(a.getAttribute('href')); if (to) a.setAttribute('href', to); });
+  }
   function observe() {
     if (!window.MutationObserver) return;
     observer = new MutationObserver(function (recs) {
@@ -268,7 +277,7 @@
   // ---- start ------------------------------------------------------------------------------------------------------------
   var api = {
     lang: lang, locale: locale, page: page, version: VERSION,
-    t: t, date: date, range: range, inCountry: inCountry, countryName: countryName, quote: quote,
+    t: t, date: date, range: range, inCountry: inCountry, countryName: countryName, quote: quote, link: pageLink,
     ready: function (fn) { if (ready) fn(); else queue.push(fn); },
     collect: collect,
   };
@@ -289,7 +298,8 @@
   //  - Dutch, Polish, Swedish, Turkish, Indonesian, Vietnamese: a word longer than its line breaks at the edge, never past
   //    it; in Dutch, Polish and Swedish headings, a word of 14 letters or more may break with a hyphen, 6 on each side
   //    ("controleert" and "hotellpriser" never split; a 21-letter compound on a 320px phone does).
-  hide.textContent = 'html.ub-i18n-wait body{visibility:hidden}'
+  // 2026-12-29: data-en-only marks a block that only the English page shows (links to English guides): a translated page leaves it out, and has its own links in "@notes".
+  hide.textContent = 'html.ub-i18n-wait body{visibility:hidden}html.ub-i18n-on [data-en-only]{display:none}'
     + 'html:lang(ja) body,html:lang(zh) body{line-break:strict;overflow-wrap:break-word}'
     + 'html:lang(ja) body{word-break:auto-phrase}'
     + 'kbd{white-space:nowrap}'
@@ -320,8 +330,10 @@
         translate(document.body);
         notes();
         storeLang();
+        ownLinks();
       } finally { busy = false; }
       root.lang = lang;
+      root.classList.add('ub-i18n-on');
       if (lang === 'ar' || lang === 'he') root.dir = 'rtl';
       observe();
     } else {

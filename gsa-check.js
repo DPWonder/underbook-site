@@ -505,7 +505,7 @@
     far: ['GSA sets no rate for this ZIP code.', 'Rates for Alaska, Hawaii and the US territories come from the Defense Department (travel.dod.mil). GSA\u2019s table covers the other 48 states and Washington, DC.'],
     unknown: ['GSA\u2019s table does not list this ZIP code.', 'Check the five digits, or look the place up on gsa.gov.'],
     money: ['The prices came back in another currency.', 'GSA\u2019s rates are in US dollars, so this page does not compare them. Check the hotel on <a href="/hotel-price-checker" class="underline">the price checker</a>.'],
-    past: ['This page has no GSA rate for all of these nights.', 'It holds the rates from October 1, 2026 to September 30, 2027. Look older nights up on <a href="https://www.gsa.gov/travel/plan-book/per-diem-rates" target="_blank" rel="noopener" class="underline">gsa.gov</a>.'],
+    past: ['This page has no GSA rate for all of these nights.', 'It holds the rates from October 1, 2026 to September 30, 2027. Look older nights up on <a href="https://www.gsa.gov/travel/per-diem-rates" target="_blank" rel="noopener" class="underline">gsa.gov</a>.'],
     year: ['GSA has not set a rate for all of these nights yet.', 'This page knows the rates for nights up to September 30, 2027. GSA usually announces the next year\u2019s in mid-August.']
   };
 

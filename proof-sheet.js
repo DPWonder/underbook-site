@@ -531,7 +531,7 @@
     if (i < now) return wrong($('ps-in'), 'This check-in is over. Booking sites list no prices for past nights, so this sheet cannot be made afterwards.');
     if (!/^20\d\d-\d\d-\d\d$/.test(o) || o <= i) return wrong($('ps-out-day'), 'Pick a check-out after your check-in.');
     if (between(i, o) > 30) return wrong($('ps-out-day'), 'Booking sites list stays of up to 30 nights here. Pick an earlier check-out.');
-    wrong(null, ''); took('');
+    wrong(null, ''); took(unlike(FIELDS.map(function (x, k) { var r = held[k]; return r && x.value.toLowerCase().indexOf(r.hotel.toLowerCase()) === 0 ? r : null; })).trim());
     var mine = human(e), old = T && T.i === i && T.o === o && S.adults === +$('ps-adults').value ? T.rows : [];
     if (mine) count('try_run:proof');
     S.adults = Number($('ps-adults').value) || 1;
@@ -539,15 +539,30 @@
     run(mine);
   });
   // A link of a hotel's page, pasted where a name goes: the name is read out of its letters, here in the browser. The link is not opened, sent or kept.
+  var held = [], chosen = false;   // the link behind each field; whether somebody has said for how many
+  $('ps-adults').addEventListener('change', function () { chosen = true; });
   function link(x, t) {
     var r = readLink(t);
     if (r.why === 'none') return false;
     x.value = r.hotel || '';
     var stay = r.hotel && r.in >= ymd(new Date()) && !$('ps-in').value && !$('ps-out-day').value;
     if (stay) { $('ps-in').value = r.in; $('ps-out-day').min = addDays(r.in, 1); $('ps-out-day').value = r.out; }
-    if (stay && r.adults) $('ps-adults').value = String(r.adults);
-    took(r.hotel ? 'From your link: ' + r.hotel + (stay ? ', ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) : '') + '. Is that the hotel?' : 'This link does not name the hotel. Type its name.');
+    if (r.hotel && r.adults && !chosen) { $('ps-adults').value = String(Math.min(r.adults, 6)); chosen = true; }   // the first link says for how many, unless the visitor did
+    held[FIELDS.indexOf(x)] = r.hotel ? r : null;
+    took(r.hotel ? 'From your link: ' + r.hotel + (stay ? ', ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) : '') + '. Is that the hotel?' + unlike([r], true) : 'This link does not name the hotel. Type its name.');
     return true;
+  }
+  // What a link holds and this page does not compare (more rooms, children, another party, other nights) is said, under the form and again beside the sheet.
+  function unlike(L, alone) {
+    var n = Number($('ps-adults').value) || 1, i = $('ps-in').value, o = $('ps-out-day').value, said = [];
+    L.forEach(function (r) {
+      if (!r) return;
+      var the = ' The link ' + (alone ? '' : 'for ' + r.hotel + ' ') + 'is for ', who = [r.rooms > 1 ? n2(r.rooms, 'room') : '', r.people ? n2(r.people, 'adult') : '', r.kids ? r.kids + (r.kids === 1 ? ' child' : ' children') : ''].filter(Boolean);
+      var crowd = r.rooms > 1 || r.kids > 0 || (r.people > 0 && r.people !== n), nights = r.in && r.out && i && o && (r.in !== i || r.out !== o);
+      if (crowd) said.push(the + (who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0]) + '. This page compares one room for ' + n2(n, 'adult') + (r.kids ? ', without the ' + (r.kids === 1 ? 'child' : 'children') : '') + '.');
+      if (nights) said.push(the + 'other nights, ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) + '. This page compares ' + dayFmt(i) + ' to ' + dayFmt(o) + '.');
+    });
+    return said.join('');
   }
   FIELDS.forEach(function (x) {
     x.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (/https?:\/\/[^\s\/]+\/\S/i.test(t) && link(x, t)) e.preventDefault(); });
@@ -577,7 +592,7 @@
     q.getAll('hotel').concat(q.getAll('hotel2'), q.getAll('hotel3'), q.getAll('hotel4')).map(function (x) { return x.replace(/\s+/g, ' ').trim().slice(0, 120); }).filter(Boolean).slice(0, HOTELS).forEach(function (h, k) { FIELDS[k].value = h; });
     $('ps-in').min = now; $('ps-out-day').min = addDays(now, 1);
     if (good.test(i) && good.test(o) && i >= now && o > i) { $('ps-in').value = i; $('ps-out-day').value = o; $('ps-out-day').min = addDays(i, 1); }
-    if (/^[1-6]$/.test(get('adults'))) $('ps-adults').value = get('adults');
+    if (/^[1-6]$/.test(get('adults'))) { $('ps-adults').value = get('adults'); chosen = true; }
     count('try_view:proof');
   })();
 })();

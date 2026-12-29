@@ -203,9 +203,11 @@
   var readLink = (function () {
     // ---- reading a pasted link (scripts/paste_link_read.js; its cases: scripts/paste-link-test.mjs) ----
     // The hotel's name, town, nights and adults, taken from the letters of the link itself. The link is not opened and not sent anywhere.
-    // readLink(text) gives { site, hotel, in, out, start, adults, people, rooms, kids, why }. adults is for ONE room (the check looks up one room for 1 to 6 adults); people, rooms and kids
+    // readLink(text) gives { site, hotel, in, out, start, adults, people, rooms, kids, why, cut, more }. adults is for ONE room (the check looks up one room for 1 to 6 adults); people, rooms and kids
     // are what the link says (0 when it does not). start is the check-in of a link that has no check-out. hotel is '' when the link does not name it; why says which kind of link that is:
     //   'none' no link in the text, 'short' a share link without a name, 'list' a page with many hotels, 'home' a holiday home site, 'noname' any other.
+    // cut: the link ends in the middle of a word. more: the other hotels of a text with several links, each read like the first.
+    // readLink.has(t): a whole link stands in t, with https or without it. readLink.begun(t): one is being typed.
     var SITES = [['booking', 'Booking.com'], ['expedia', 'Expedia'], ['hotels', 'Hotels.com'], ['agoda', 'Agoda'], ['trip', 'Trip.com'], ['priceline', 'Priceline'], ['kayak', 'KAYAK'], ['momondo', 'momondo'], ['hotelscombined', 'HotelsCombined'],
       ['trivago', 'trivago'], ['tripadvisor', 'Tripadvisor'], ['orbitz', 'Orbitz'], ['travelocity', 'Travelocity'], ['cheaptickets', 'CheapTickets'], ['hotwire', 'Hotwire'], ['ebookers', 'ebookers'], ['wotif', 'Wotif'], ['google', 'Google'],
       ['marriott', 'Marriott'], ['hilton', 'Hilton'], ['hyatt', 'Hyatt'], ['airbnb', 'Airbnb'], ['vrbo', 'Vrbo'], ['super', 'Super.com'], ['vio', 'Vio.com'], ['ihg', 'IHG']];
@@ -238,12 +240,44 @@
       return a >= 1 && a <= 12 && d.getMonth() === a - 1 && d.getDate() === b ? y + '-' + pad(a) + '-' + pad(b) : '';
     }
     function laterBy(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    // Mail and chat programs break a long link with a line or a space. What follows is joined again when it can only be the link's own rest.
+    function goesOn(l, x) {
+      if (/:\/\/|^www\./i.test(x)) return false;
+      if (/^[&?;#=]/.test(x)) return /[=&]/.test(x);
+      if (/[-_=&%]$/.test(l)) return /^[\w%][\w%.,:+-]*(?:$|[=&?#;])/.test(x) && (/^\d|[-=&_]|\.html?/i.test(x) || /[=%]$/.test(l));
+      if (/^-\w/.test(x)) return /[=&]|\.html?|-\w+-/i.test(x);
+      if (!/\.html?(?:[?#;]|$)|\.h\d+\.|\?/i.test(l) && /^[\w%.,-]*\.(?:html?|h\d+\.[\w-]+)(?:[?#;]|$)/i.test(x)) return true;
+      return /[?&;]/.test(l) && /^[\w%.,:+-]*=[\w%.,:+-]+(?:$|[&;#])/.test(x) && (x.indexOf('&') > 0 || /[a-z_]$/i.test(l));
+    }
+    function whole(t) {
+      for (var n = 0, m, end, x; n < 12; n++) {
+        m = LINK.exec(t) || BARE.exec(t); if (!m) return t;
+        end = m.index + m[0].length; x = /^\s+([^\s<>"\u201c\u201d]+)/.exec(t.slice(end));
+        if (!x || !goesOn(m[1] || m[0], x[1])) return t;
+        t = t.slice(0, end) + t.slice(end).replace(/^\s+/, '');
+      }
+      return t;
+    }
+    var LINK = /https?:\/\/[^\s<>"\u201c\u201d]+/i, BARE = /(?:^|\s)((?:[a-z0-9-]+\.)+[a-z]{2,6}\/[^\s<>"]+)/i;
+    var NAMED = new RegExp('(?:^|\\s)(?:www\\.[a-z0-9.-]+|(?:[a-z0-9-]+\\.)*(?:' + SITES.map(function (s) { return s[0]; }).join('|') + ')\\.[a-z]{2,6}(?:\\.[a-z]{2})?)\\/\\S', 'i');
+    readLink.has = function (t) { return /https?:\/\/[^\s\/]+\/\S/i.test(t) || NAMED.test(t); };
+    readLink.begun = function (t) { return /https?:\/\//i.test(t) || NAMED.test(t); };
     function readLink(text) {
-      var r = { site: '', hotel: '', in: '', out: '', start: '', adults: 0, people: 0, rooms: 0, kids: 0, why: '' }, t = String(text || '').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').trim();
-      var m = /https?:\/\/[^\s<>"\u201c\u201d]+/i.exec(t) || /(?:^|\s)((?:[a-z0-9-]+\.)+[a-z]{2,6}\/[^\s<>"]+)/i.exec(t);
+      var t = String(text || '').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').trim(), r = readOneLink(whole(t)), seen = {};
+      var L = t.split(/(?:^|[\s<>"\u201c\u201d(\[])(?=https?:\/\/)/i).filter(function (x) { return /^https?:/i.test(x); });
+      L = L.length > 1 ? L.map(function (x) { return readOneLink(LINK.exec(whole(x))[0]); }).filter(function (x) { return x.hotel; }) : [];
+      if (!r.hotel && L.length) r = L[0];   // the first link names nothing, a later one does
+      seen[plainly(r.hotel)] = 1;
+      r.more = L.filter(function (x) { var k = plainly(x.hotel); return seen[k] ? false : (seen[k] = 1); });
+      return r;
+    }
+    function readOneLink(text) {
+      var r = { site: '', hotel: '', in: '', out: '', start: '', adults: 0, people: 0, rooms: 0, kids: 0, why: '', cut: false, more: [] }, t = text;
+      var m = LINK.exec(t) || BARE.exec(t);
       if (!m) { r.why = 'none'; return r; }
       var u, raw = (m[1] || m[0]).trim().replace(/[)\].,;!'\u2019]+$/, '').replace(/&amp;/g, '&');
       try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch (e) { r.why = 'none'; return r; }
+      r.cut = /[-=&%]$/.test(raw);
       // A link inside a link: a search result, a mail program's safety link, Facebook's way out.
       for (var k = 0; k < 3; k++) {
         var inner = ['url', 'q', 'u', 'pcurl', 'adurl', 'continue', 'link', 'target', 'murl'].map(function (p) { return u.searchParams.get(p) || ''; }).filter(function (x) { return /^https?:\/\/[^\/]+\/./i.test(x); })[0];
@@ -263,7 +297,7 @@
       r.in = dayOf(get('checkin', 'chkin', 'checkindate', 'arrival', 'arrivaldate', 'arrive', 'fromdate', 'startdate', 'datein', 'datefrom', 'from', 'ci'), us);
       r.out = dayOf(get('checkout', 'chkout', 'checkoutdate', 'departure', 'departuredate', 'depart', 'todate', 'enddate', 'dateout', 'dateto', 'to', 'co'), us);
       if (!r.in && q.checkinyear && q.checkinmonth && q.checkinmonthday) { r.in = dayOf(q.checkinyear + '-' + pad(q.checkinmonth) + '-' + pad(q.checkinmonthday)); r.out = dayOf(q.checkoutyear + '-' + pad(q.checkoutmonth) + '-' + pad(q.checkoutmonthday)); }
-      var span = /\/(20\d\d-\d\d-\d\d)\/(20\d\d-\d\d-\d\d)(?:\/(\d)adults?)?/.exec(path) || /\/from\/(20\d{6})\/to\/(20\d{6})(?:.*\/adults\/(\d))?/.exec(path) || /;dr-(20\d{6})-(20\d{6})(?:.*;rc-\d-(\d))?/.exec(u.search) || /(20\d\d_\d\d_\d\d)_(20\d\d_\d\d_\d\d)/.exec(get('staydates'));
+      var span = /\/(20\d\d-\d\d-\d\d)\/(20\d\d-\d\d-\d\d)(?:\/(\d\d?)adults?)?/.exec(path) || /\/from\/(20\d{6})\/to\/(20\d{6})(?:.*\/adults\/(\d\d?))?/.exec(path) || /;dr-(20\d{6})-(20\d{6})(?:.*;rc-\d-(\d\d?))?/.exec(u.search) || /(20\d\d_\d\d_\d\d)_(20\d\d_\d\d_\d\d)/.exec(get('staydates'));
       if (span) { r.in = dayOf(span[1]); r.out = dayOf(span[2]); r.adults = +span[3] || 0; }
       var los = parseInt(get('los', 'nights', 'numberofnights', 'lengthofstay'), 10);
       if (r.in && !r.out && los >= 1 && los <= 30) r.out = laterBy(r.in, los);
@@ -275,15 +309,15 @@
         if ((m = /^a(\d\d?)((?::c\d+)*)$/.exec(q['rm' + k] || ''))) { each.push(+m[1]); r.kids += m[2] ? m[2].split(':').length - 1 : 0; }
         else if (num(q['room' + k + 'numadults'] || '')) { each.push(num(q['room' + k + 'numadults'])); r.kids += num(q['room' + k + 'numchildren'] || ''); }
       }
-      var crowd = get('groupadults', 'adults', 'adult', 'numadults', 'numberofadults', 'noofadults', 'guests'), young = get('groupchildren', 'children', 'child', 'kids', 'numchildren', 'numberofchildren', 'noofchildren', 'childrencount');
+      var crowd = get('groupadults', 'adults', 'adult', 'numadults', 'numberofadults', 'noofadults', 'guests', 'qadlt'), young = get('groupchildren', 'children', 'qchld', 'child', 'kids', 'numchildren', 'numberofchildren', 'noofchildren', 'childrencount');
       if (!each.length && /,/.test(crowd)) each = some(crowd).map(Number);
       if (each.length) { r.rooms = each.length; r.people = each.reduce(function (a, b) { return a + b; }, 0); r.adults = each[0]; }
       else {
-        r.rooms = num(get('norooms', 'rooms', 'numrooms', 'numberofrooms', 'noofrooms', 'roomcount', 'crn')) || +(/\/(\d)rooms?(?:\/|$|\?)/.exec(path) || [])[1] || 0;
+        r.rooms = num(get('norooms', 'rooms', 'numrooms', 'numberofrooms', 'noofrooms', 'roomcount', 'crn', 'qrms')) || +(/\/(\d)rooms?(?:\/|$|\?)/.exec(path) || /\/rooms\/(\d\d?)(?:\/|$)/.exec(path) || /;rc-(\d)-\d/.exec(u.search) || [])[1] || 0;
         var per = num(get('numadultsperroom')); r.people = per ? per * (r.rooms || 1) : num(crowd) || r.adults;
         r.adults = per || Math.ceil(r.people / (r.rooms || 1));
       }
-      if (!r.kids) r.kids = /[,_]/.test(young) ? some(young).length : num(young) || +(/\/(\d)children/.exec(path) || [])[1] || 0;
+      if (!r.kids) r.kids = /[,_]/.test(young) ? some(young).length : num(young) || +(/\/(\d)children/.exec(path) || /\/children\/(\d)(?:\/|$)/.exec(path) || [])[1] || 0;
       if (r.adults > 6) r.adults = 6;
 
       // ---- the hotel ----
@@ -322,7 +356,7 @@
       if (!r.hotel) {
         // The words a phone's share button puts around a link that names nothing: "Check out Hotel Boss on Booking.com!"
         var around = t.replace(m0(t), ' ').replace(/\s+/g, ' ').trim(), w = /(?:check out|found|look at|see|stay at|book)\s+(?:this (?:hotel|place|property)[:,]?\s+)?(.{3,90}?)\s+(?:on|at|with|via|through)\s+(?:booking|expedia|hotels\.com|agoda|trip\.com|priceline|kayak|trivago|hopper)/i.exec(around);
-        if (w && !/^(?:this|a|an|the|my)\b(?!\s+[A-Z])/.test(w[1])) { r.hotel = w[1].replace(/^[\u201c"']|[\u201d"']$/g, '').trim(); r.why = ''; }
+        if (w && !/^(?:this|a|an|the|my)\b(?!\s+[A-Z])/.test(w[1]) && !/^(?:[Ii]|[Ww]e|[Yy]ou|[Tt]hey|[Ss]?[Hh]e|[Ii]t|[Ww]hat|[Ww]hich|[Ww]here|[Ww]ho|[Hh]ow)(?:['\u2019]\w+)?(?:\s+[a-z]|$)/.test(w[1])) { r.hotel = w[1].replace(/^[\u201c"']|[\u201d"']$/g, '').trim(); r.why = ''; }
       } else r.why = '';
       if (!r.hotel && !r.why) r.why = !get('hotelid', 'hotelids', 'propertyid', 'selected') && (/search|results|\/hotels?\/?$|city|region|destination/i.test(path) || /^\/(?:hotels|hoteles)\/[^\/]+-[cp]\d+\//i.test(path)) ? 'list' : 'noname';
       // A share button's link names nothing, but the words around it may: "Hyatt Place Nashville Downtown https://...". The visitor sees the name before pressing.
@@ -344,7 +378,7 @@
       }
       return slug;
     }
-    function m0(t) { var m = /https?:\/\/[^\s<>"\u201c\u201d]+/i.exec(t); return m ? m[0] : '\u0000'; }
+    function m0(t) { var m = LINK.exec(t); return m ? m[0] : '\u0000'; }
     function plainly(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
     return readLink;
   })();
@@ -353,10 +387,10 @@
   // scripts/proof_sheet_page.py; how an answer is read stands here (reading), because the sheet shows every site and not only the lowest.
   // The time on the sheet is the one the price service gives with each answer (checkedAt: when Google was searched), never this computer's clock.
   // Only the hotel, the nights, the adults, the currency and the market go to the price service. Which hotel is marked as booked, and the sheet itself, stay in this page.
-  var MOST = 12, FRESH = 30 * 60 * 1000, HOTELS = 4, GO = $('ps-go').textContent;
+  var MOST = 24, SPAN = 10 * 60 * 1000, FRESH = 30 * 60 * 1000, HOTELS = 4, GO = $('ps-go').textContent;
   var SHOWN = { 1: 20, 2: 10, 3: 6, 4: 4 };   // sites a hotel, by the number of hotels: one printed page (engine/proof-sheet-e2e.mjs counts the pages)
   var S = { adults: 1, cur: CUR[gl], seen: {}, card: false };   // the names check() reads
-  var T = null, asked = 0, running = false, capped = false, paused = false, opens = '';
+  var T = null, asked = [], running = false, capped = false, paused = false, opens = '';
   var FIELDS = []; for (var f0 = 1; f0 <= HOTELS; f0++) FIELDS.push($('ps-h' + f0));
   // Our own looks (app.js, UB_OURS) are not counted. app.js is a module and runs after this script, so its own switch came too late for the view.
   try { if (/[?&]utm_source=fleet-check\b/.test(location.search)) sessionStorage.setItem('ub_ours', '1'); if (sessionStorage.getItem('ub_ours') === '1') isAuto = true; } catch (x) { /* storage blocked: a visitor like any other */ }
@@ -364,14 +398,28 @@
   function keyOf(r) { return [r.h.toLowerCase().replace(/\s+/g, ' ').trim(), r.i, r.o, S.adults, S.cur].join('|'); }
   function save() { /* the list keeps itself in the browser; this page keeps nothing */ }
   function draw() { if (running) progress(); }
-  // Every question to the price service passes here: at most MOST on one page load, a second try counted too.
+  // Every question to the price service passes here: at most MOST in ten minutes, a second try counted too. It guards against a runaway page; a person who compares a lot goes on after it.
+  function spent() { var now = Date.now(); asked = asked.filter(function (t) { return now - t < SPAN; }); return asked.length; }
   async function ask(p) {
-    if (asked >= MOST || paused) return { status: 599, a: null };
-    asked++;
+    if (spent() >= MOST || paused) return { status: 599, a: null };
+    asked.push(Date.now());
     var got = await askOnce(p);
+    got.a = elsewhere(got.a);
     if (got.status === 503 && got.a && /paused/.test(got.a.error || '')) paused = true;
     if (got.a && /^\d{4}-\d\d-\d\d$/.test(got.a.opens || '')) opens = got.a.opens;
     return got;
+  }
+
+  // Outside the US the service often holds only the prices as another country's travelers see them, all of one country, and says so (labelledOf in the worker). They are public prices all the
+  // same: the sheet prints them and names that country (Market). An answer that mixes countries stays without a price.
+  function elsewhere(a) {
+    if (gl === 'us' || !a || !a.none || a.reason !== 'other_country' || !a.labelled || !a.pointOfSale || !Array.isArray(a.otherCountry)) return a;
+    var L = a.otherCountry.filter(function (s) { return s && s.country === a.pointOfSale; }), o = {};
+    if (!L.length) return a;
+    for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+    o.none = false; o.reason = ''; o.consensus = 0; o.more = []; o.otherCountry = [];
+    o.sources = L.map(function (s) { var c = {}; for (var k in s) if (k !== 'country' && Object.prototype.hasOwnProperty.call(s, k)) c[k] = s[k]; return c; });
+    return o;
   }
 
   // ---- one answer: every site with a price, lowest first; those without taxes after those with them ----
@@ -388,6 +436,7 @@
 
   // ---- words ----
   var LANG = /^en(-|$)/i.test(navigator.language || 'en-US') ? (navigator.language || 'en-US') : 'en-GB';
+  fmt = function (n, cur) { try { return new Intl.NumberFormat(LANG, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch (x) { return cur + ' ' + Math.round(n); } };   // an English sheet writes its money the English way, whatever the browser speaks
   var n2 = function (n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); };
   function day(s) { return new Intl.DateTimeFormat(LANG, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(parseYmd(s)); }
   function clock(t, zone) { return new Intl.DateTimeFormat(LANG, zone ? { hour: 'numeric', minute: '2-digit', timeZoneName: 'long' } : { hour: 'numeric', minute: '2-digit' }).format(new Date(t)); }
@@ -401,6 +450,7 @@
   }
   function curName(c) { try { var n = new Intl.DisplayNames(['en'], { type: 'currency' }).of(c); return n && n !== c ? n + ' (' + c + ')' : c; } catch (x) { return c; } }
   function place(c) { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (x) { return c; } }
+  function the(c) { return /^(?:United |Netherlands|Philippines|Bahamas|Maldives|Dominican|Czech Republic)/.test(c) ? 'the ' + c : c; }
   var TAX = { 'in': 'included', about: 'included, estimated', no: 'may be missing' };
   var site = function (x) { return x.own ? 'the hotel\u2019s own site' : x.s; };
   var room = function (x) { return (x.room || 'names no room') + (x.free ? ', free cancellation' : ''); };
@@ -415,6 +465,16 @@
 
   // ---- the booked one: chosen on the page, printed on the sheet, sent nowhere ----
   function booked() { var m = /^(\d)\|(\d+|x)$/.exec($('ps-booked').value); if (!m || !T) return null; var r = T.rows[+m[1]]; return r && priced1(r) ? { r: r, x: m[2] === 'x' ? null : r.a.L[+m[2]] } : null; }
+  // Pressed again (one hotel more, another night), the mark comes back when the same hotel, site, stay and price are there; else the page says that it is gone.
+  var mark = null, lost = '';
+  function keep() { var b = booked(); if (b) mark = { h: b.r.h, i: T.i, o: T.o, n: S.adults, s: b.x ? b.x.s : 'x', p: b.x ? Math.round(b.x.p) : 0, says: called(b.r) + (b.x ? ', on ' + site(b.x) : '') }; }
+  function remark() {
+    var m = mark; lost = ''; if (!m) return;
+    var k = T.rows.map(function (r) { return priced1(r) ? r.h : ''; }).indexOf(m.h), L = k < 0 ? [] : T.rows[k].a.L, x = L.map(function (y) { return y.s + '|' + Math.round(y.p); }).indexOf(m.s + '|' + m.p);
+    if (T.i === m.i && T.o === m.o && S.adults === m.n && k >= 0 && (m.s === 'x' || x >= 0)) $('ps-booked').value = k + '|' + (m.s === 'x' ? 'x' : x);
+    else lost = 'You had marked ' + m.says + ' as booked. The stay or its price is not the same any more, so mark your booking again below.';
+    mark = null;
+  }
   function choices(P) {
     $('ps-booked').innerHTML = '<option value="">Not marked</option>' + P.map(function (r) {
       var k = T.rows.indexOf(r);
@@ -434,9 +494,9 @@
     return { L: L, rest: !out.length ? '' : n2(out.length, 'more site') + (out.length === 1 ? ' lists ' : ' list ') + fmt(lo, r.a.cur) + (Math.round(lo) === Math.round(hi) ? '' : ' to ' + fmt(hi, r.a.cur)) + ' a night.' };
   }
   function facts(P) {
-    var F = [['Stay', day(T.i) + ' to ' + day(T.o) + ', ' + n2(T.n, 'night')], ['For', 'One room, ' + n2(S.adults, 'adult')], ['Prices read', when(P)], ['Currency', curName(P[0].a.cur) + ', rounded to whole amounts']];
-    var away = P.filter(function (r) { return r.a.abroad; })[0];
-    if (away && gl !== 'us') F.push(['Market', 'Prices as listed for travelers in ' + place(away.a.abroad)]);
+    var F = [['Stay', day(T.i) + ' to ' + day(T.o) + ', ' + n2(T.n, 'night')], ['For', 'One room, ' + n2(S.adults, 'adult')], ['Prices read', when(P)], ['Currency', P.map(function (r) { return r.a.cur; }).filter(function (c, k, C) { return C.indexOf(c) === k; }).map(curName).join(' and ') + ', rounded to whole amounts']];
+    var A = gl === 'us' ? [] : P.filter(function (r) { return r.a.abroad; }), C = A.map(function (r) { return r.a.abroad; }).filter(function (c, k, L) { return L.indexOf(c) === k; });
+    if (A.length) F.push(['Market', C.map(function (c) { var H = A.filter(function (r) { return r.a.abroad === c; }); return (H.length === P.length ? 'Prices' : H.map(called).join(' and ') + ': prices') + ' as listed for travelers in ' + the(place(c)); }).join('. ')]);
     return F;
   }
   function gone() {
@@ -489,18 +549,19 @@
     var notes = B.map(function (r) { return '<p>' + (T.rows.length > 1 ? '<b>' + esc(r.h) + '.</b> ' : '') + esc(r.msg || 'Not checked.') + '</p>' + names(r); }).join('') +
       (capped ? '<p>You have reached today\u2019s limit of checks from this connection. Tomorrow it starts again.</p>' : '') +
       (P.length === 1 && T.rows.length === 1 ? '<p>Travel rules mostly ask for other hotels nearby, not for one hotel alone. Add two or three above and press again.</p>' : '') +
-      P.filter(function (r) { return r.a.name && !alikeName(r.h, r.a.name); }).map(function (r) { return '<p>For \u201c' + esc(r.h) + '\u201d Google Hotels has \u201c' + esc(r.a.name) + '\u201d. Is that your hotel?</p>'; }).join('');
+      P.filter(function (r) { return r.a.name && !alikeName(r.h, r.a.name, r.a.address); }).map(function (r) { return '<p>For \u201c' + esc(r.h) + '\u201d Google Hotels has \u201c' + esc(r.a.name) + '\u201d. Is that your hotel?</p>'; }).join('');
     if (!P.length) { put(capped ? 'The check did not finish.' : paused || T.rows.every(failed) ? 'We could not get prices just now. Try again in a few minutes.' : 'No price came back, so there is nothing to print yet.', notes); say($('ps-line').textContent); return; }
-    choices(P); sheet(); put(answer(), notes); say($('ps-line').textContent);
+    choices(P); remark(); sheet(); put(answer(), notes + (lost ? '<p>' + esc(lost) + '</p>' : '')); say($('ps-line').textContent);
   }
   function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9\u0370-\uffff]+/).filter(function (w) { return w.length > 2 && !/^(?:hotel|hotels|the|and|inn|resort|suites?)$/.test(w); }); }
-  function alikeName(x, y) { var Y = plain(y), X = plain(x); return !X.length || !Y.length || X.some(function (w) { return Y.indexOf(w) >= 0; }); }
+  // The town is no sign that it is the same hotel: its words (those of the address found) do not count.
+  function alikeName(x, y, address) { var A = plain(address || ''), Y = plain(y), X = plain(x).filter(function (w) { return A.indexOf(w) < 0; }); return !X.length || !Y.length || X.some(function (w) { return Y.indexOf(w) >= 0; }); }
   function view() {   // the answer comes into sight once, when it is there
     var lid = document.querySelector('nav'), top = $('ps-out').getBoundingClientRect().top - (lid ? lid.getBoundingClientRect().bottom : 0) - 12;
     if (top < 0 || top > innerHeight * 0.45) window.scrollBy(0, top);
   }
   async function run(mine) {
-    running = true; capped = paused = false; $('ps-go').disabled = true;
+    running = true; capped = paused = false; $('ps-go').disabled = true; old.hidden = true;
     document.documentElement.classList.remove('ps-ready');
     $('ps-out').hidden = false; $('ps-tools').hidden = $('ps-sheet').hidden = true; $('ps-booked').innerHTML = '';
     put('Asking the booking sites. Each hotel takes about 5 to 15 seconds.'); progress(); view(); say($('ps-line').textContent);
@@ -512,66 +573,85 @@
     // Two names, one hotel: it stands on the sheet once.
     T.rows.filter(priced1).forEach(function (r, k, P) { var t = r.a.name && P.slice(0, k).filter(function (x) { return priced1(x) && x.a.name === r.a.name && x.a.address === r.a.address; })[0]; if (t) { r.s = 'none'; r.twin = true; r.msg = 'On Google Hotels this is the same hotel as ' + t.h + ', so the sheet shows it once.'; } });
     running = false; $('ps-go').disabled = false; $('ps-go').textContent = GO;
-    show();
+    show(); stale();
     var P = T.rows.filter(priced1), first = T.rows[0];
     if (mine && !P.length) count('try_none:proof');
     if (mine && priced1(first) && P.some(function (r) { return r !== first && alike(r, first) && Math.round(r.a.p) < Math.round(first.a.p); })) count('try_less:proof');   // another hotel on the sheet lists less than the first one
   }
 
   // ---- the form ----
+  var old = document.createElement('p'); old.id = 'ps-old'; old.className = 'ps-bad'; old.style.marginBottom = '12px'; old.hidden = true; $('ps-out').insertBefore(old, $('ps-out').firstChild);
+  function hotels() { var H = [], seen = {}; FIELDS.forEach(function (x, k) { var h = x.value.replace(/\s+/g, ' ').trim().slice(0, 120), low = h.toLowerCase(); if (h && !seen[low]) { seen[low] = 1; H.push([h, k]); } }); return H; }
+  function formKey() { return JSON.stringify([hotels().map(function (h) { return h[0]; }), $('ps-in').value, $('ps-out-day').value, +$('ps-adults').value]); }
+  function stale() { var was = !!T && !running && T.f !== formKey(); old.hidden = !was; old.textContent = was ? 'You changed the form. What stands below is for the stay you asked before: press \u201c' + GO + '\u201d for the new one.' : ''; }
+  ['input', 'change'].forEach(function (t) { form.addEventListener(t, function () { setTimeout(stale, 0); }); });
   function wrong(el, text) { FIELDS.concat([$('ps-in'), $('ps-out-day')]).forEach(function (x) { if (x === el) x.setAttribute('aria-invalid', 'true'); else x.removeAttribute('aria-invalid'); }); $('ps-msg').textContent = text; if (el) el.focus(); }
   function took(text) { $('ps-took').textContent = text; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (running) return;
-    var i = $('ps-in').value, o = $('ps-out-day').value, now = ymd(new Date()), H = [], seen = {};
-    FIELDS.forEach(function (x, k) { var h = x.value.replace(/\s+/g, ' ').trim().slice(0, 120), low = h.toLowerCase(); if (h && !seen[low]) { seen[low] = 1; H.push([h, k]); } });
+    var i = $('ps-in').value, o = $('ps-out-day').value, now = ymd(new Date()), H = hotels();
     if (!H.length) return wrong(FIELDS[0], 'Type the hotel first, with its town.');
     if (!/^20\d\d-\d\d-\d\d$/.test(i)) return wrong($('ps-in'), 'Pick your check-in.');
     if (i < now) return wrong($('ps-in'), 'This check-in is over. Booking sites list no prices for past nights, so this sheet cannot be made afterwards.');
     if (!/^20\d\d-\d\d-\d\d$/.test(o) || o <= i) return wrong($('ps-out-day'), 'Pick a check-out after your check-in.');
     if (between(i, o) > 30) return wrong($('ps-out-day'), 'Booking sites list stays of up to 30 nights here. Pick an earlier check-out.');
-    wrong(null, ''); took(unlike(FIELDS.map(function (x, k) { var r = held[k]; return r && x.value.toLowerCase().indexOf(r.hotel.toLowerCase()) === 0 ? r : null; })).trim());
-    var mine = human(e), old = T && T.i === i && T.o === o && S.adults === +$('ps-adults').value ? T.rows : [];
+    var mine = human(e), had = T && T.i === i && T.o === o && S.adults === +$('ps-adults').value ? T.rows : [];
+    var known = function (h) { return had.filter(function (r) { return priced1(r) && r.h === h && Date.now() - r.a.at < FRESH; }).length; };
+    if (spent() + H.filter(function (h) { return !known(h[0]); }).length > MOST) return wrong(null, 'That is ' + spent() + ' checks in ten minutes, and this page stops there. Wait a few minutes and press again.' + (ready() ? ' Your last sheet stays below.' : ''));
+    wrong(null, ''); took(unlike(FIELDS.map(function (x, k) { var r = held[k]; if (r) r.as = x.value.replace(/\s+/g, ' ').trim(); return r && r.as && (!r.hotel || alikeName(r.hotel, r.as)) ? r : null; })).trim());
     if (mine) count('try_run:proof');
+    keep();
     S.adults = Number($('ps-adults').value) || 1;
-    T = { i: i, o: o, n: between(i, o), rows: H.map(function (h) { var was = old.filter(function (r) { return priced1(r) && r.h === h[0]; })[0]; if (was) was.at0 = h[1]; return was || { h: h[0], i: i, o: o, s: '', a: null, msg: '', sugg: [], none: null, at: 0, at0: h[1] }; }) };
+    T = { i: i, o: o, n: between(i, o), f: formKey(), rows: H.map(function (h) { var was = had.filter(function (r) { return priced1(r) && r.h === h[0]; })[0]; if (was) was.at0 = h[1]; return was || { h: h[0], i: i, o: o, s: '', a: null, msg: '', sugg: [], none: null, at: 0, at0: h[1] }; }) };
     run(mine);
   });
   // A link of a hotel's page, pasted where a name goes: the name is read out of its letters, here in the browser. The link is not opened, sent or kept.
   var held = [], chosen = false;   // the link behind each field; whether somebody has said for how many
   $('ps-adults').addEventListener('change', function () { chosen = true; });
   function link(x, t) {
-    var r = readLink(t);
+    var r = readLink(t), k = FIELDS.indexOf(x), now = ymd(new Date()), got = [r], left = 0;
     if (r.why === 'none') return false;
-    x.value = r.hotel || '';
-    var stay = r.hotel && r.in >= ymd(new Date()) && !$('ps-in').value && !$('ps-out-day').value;
-    if (stay) { $('ps-in').value = r.in; $('ps-out-day').min = addDays(r.in, 1); $('ps-out-day').value = r.out; }
-    if (r.hotel && r.adults && !chosen) { $('ps-adults').value = String(Math.min(r.adults, 6)); chosen = true; }   // the first link says for how many, unless the visitor did
-    held[FIELDS.indexOf(x)] = r.hotel ? r : null;
-    took(r.hotel ? 'From your link: ' + r.hotel + (stay ? ', ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) : '') + '. Is that the hotel?' + unlike([r], true) : 'This link does not name the hotel. Type its name.');
+    x.value = r.hotel || ''; held[k] = r;
+    // A text with several links: each hotel takes the next empty field.
+    r.more.forEach(function (q) { var e = FIELDS.filter(function (y) { return y !== x && !y.value.trim(); })[0]; if (!e) { left++; return; } e.value = q.hotel; held[FIELDS.indexOf(e)] = q; got.push(q); });
+    var first = got.filter(function (q) { return q.in >= now; })[0], who = got.filter(function (q) { return q.adults; })[0], stay = first && !$('ps-in').value && !$('ps-out-day').value;
+    if (stay) { $('ps-in').value = first.in; $('ps-out-day').min = addDays(first.in, 1); $('ps-out-day').value = first.out; }
+    var half = !stay && !$('ps-in').value && r.start >= now;
+    if (half) { $('ps-in').value = r.start; $('ps-out-day').min = addDays(r.start, 1); }
+    if (who && !chosen) { $('ps-adults').value = String(Math.min(who.adults, 6)); chosen = true; }   // the first link says for how many, unless the visitor did
+    var all = got.map(function (q) { return q.hotel; }), nights = stay ? dayFmt(first.in) + ' to ' + dayFmt(first.out) : '';
+    took((!r.hotel ? 'This link does not name the hotel. Type its name.' + (nights ? ' Its nights are filled in: ' + nights + '.' : '')
+      : all.length > 1 ? 'From your links: ' + all.slice(0, -1).join('; ') + ' and ' + all[all.length - 1] + (nights ? ', ' + nights : '') + '. Are these the hotels?'
+      : 'From your link: ' + r.hotel + (nights ? ', ' + nights : '') + '. Is that the hotel?')
+      + (r.in && r.in < now ? ' Its nights are over, so pick yours.' : half ? ' It has a check-in, ' + dayFmt(r.start) + ', but no check-out: pick it.' : '') + (r.cut ? ' The link looks cut off, so check the nights and the people.' : '')
+      + (left ? ' ' + n2(left, 'more hotel') + ' did not fit: this page takes four.' : '') + unlike(got, got.length === 1));
     return true;
   }
   // What a link holds and this page does not compare (more rooms, children, another party, other nights) is said, under the form and again beside the sheet.
   function unlike(L, alone) {
-    var n = Number($('ps-adults').value) || 1, i = $('ps-in').value, o = $('ps-out-day').value, said = [];
+    var n = Number($('ps-adults').value) || 1, i = $('ps-in').value, o = $('ps-out-day').value, said = [], other = [];
     L.forEach(function (r) {
       if (!r) return;
-      var the = ' The link ' + (alone ? '' : 'for ' + r.hotel + ' ') + 'is for ', who = [r.rooms > 1 ? n2(r.rooms, 'room') : '', r.people ? n2(r.people, 'adult') : '', r.kids ? r.kids + (r.kids === 1 ? ' child' : ' children') : ''].filter(Boolean);
+      var the = ' The link ' + (alone || !(r.hotel || r.as) ? '' : 'for ' + (r.hotel || r.as) + ' ') + 'is for ', who = [r.rooms > 1 ? n2(r.rooms, 'room') : '', r.people ? n2(r.people, 'adult') : '', r.kids ? r.kids + (r.kids === 1 ? ' child' : ' children') : ''].filter(Boolean);
       var crowd = r.rooms > 1 || r.kids > 0 || (r.people > 0 && r.people !== n), nights = r.in && r.out && i && o && (r.in !== i || r.out !== o);
       if (crowd) said.push(the + (who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0]) + '. This page compares one room for ' + n2(n, 'adult') + (r.kids ? ', without the ' + (r.kids === 1 ? 'child' : 'children') : '') + '.');
-      if (nights) said.push(the + 'other nights, ' + dayFmt(r.in) + ' to ' + dayFmt(r.out) + '. This page compares ' + dayFmt(i) + ' to ' + dayFmt(o) + '.');
+      if (nights) other.push([the, r]);
     });
+    // Several links for other nights: said once, with the nights when they are the same in all.
+    var one = other[0], same = other.every(function (x) { return x[1].in === one[1].in && x[1].out === one[1].out; });
+    if (one) said.push((other.length > 1 ? ' ' + other.length + ' of your links are for ' : one[0]) + 'other nights' + (same ? ', ' + dayFmt(one[1].in) + ' to ' + dayFmt(one[1].out) : '') + '. This page compares ' + dayFmt(i) + ' to ' + dayFmt(o) + '.');
     return said.join('');
   }
   FIELDS.forEach(function (x) {
-    x.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (/https?:\/\/[^\s\/]+\/\S/i.test(t) && link(x, t)) e.preventDefault(); });
+    x.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (readLink.has(t) && link(x, t)) e.preventDefault(); });
     // The field has room for a whole link (some keyboards put one in without a paste); a name is still cut at 120 letters. A link typed letter by letter is read when the field is left.
     x.addEventListener('input', function (e) {
-      if (/https?:\/\//i.test(x.value)) { if (/https?:\/\/[^\s\/]+\/\S/i.test(x.value) && (!/^(insertText|insertComp|delete|history)/.test(e.inputType || '') || (e.data || '').length > 12)) link(x, x.value); }
+      if (!x.value.trim()) held[FIELDS.indexOf(x)] = null;   // an emptied field has no link behind it
+      if (readLink.begun(x.value)) { if (readLink.has(x.value) && (!/^(insertText|insertComp|delete|history)/.test(e.inputType || '') || (e.data || '').length > 12)) link(x, x.value); }
       else if (x.value.length > 120) x.value = x.value.slice(0, 120);
     });
-    x.addEventListener('change', function () { if (/https?:\/\/[^\s\/]+\/\S/i.test(x.value)) link(x, x.value); if (x.value.length > 120) x.value = x.value.slice(0, 120); });
+    x.addEventListener('change', function () { if (readLink.has(x.value)) link(x, x.value); if (x.value.length > 120) x.value = x.value.slice(0, 120); });
   });
   $('ps-in').addEventListener('change', function () { var i = this.value; if (!/^20\d\d-/.test(i)) return; $('ps-out-day').min = addDays(i, 1); if ($('ps-out-day').value && $('ps-out-day').value <= i) $('ps-out-day').value = addDays(i, 1); });
   $('ps-booked').addEventListener('change', sheet);
@@ -594,7 +674,9 @@
   // ---- open: the address fills the form (?hotel=A&hotel=B&in=2027-05-14&out=2027-05-16&adults=1), it starts nothing ----
   (function () {
     var q = new URLSearchParams(location.search), get = function (k) { return (q.get(k) || '').trim(); }, now = ymd(new Date()), good = /^20\d\d-\d\d-\d\d$/, i = get('in'), o = get('out');
-    q.getAll('hotel').concat(q.getAll('hotel2'), q.getAll('hotel3'), q.getAll('hotel4')).map(function (x) { return x.replace(/\s+/g, ' ').trim().slice(0, 120); }).filter(Boolean).slice(0, HOTELS).forEach(function (h, k) { FIELDS[k].value = h; });
+    var H = q.getAll('hotel').concat(q.getAll('hotel2'), q.getAll('hotel3'), q.getAll('hotel4')).map(function (x) { return x.replace(/\s+/g, ' ').trim().slice(0, 120); }).filter(Boolean);
+    H.slice(0, HOTELS).forEach(function (h, k) { FIELDS[k].value = h; });
+    if (H.length > HOTELS) took('This page compares four hotels at a time. Not filled in: ' + H.slice(HOTELS).join('; ') + '.');
     $('ps-in').min = now; $('ps-out-day').min = addDays(now, 1);
     if (good.test(i) && good.test(o) && i >= now && o > i) { $('ps-in').value = i; $('ps-out-day').value = o; $('ps-out-day').min = addDays(i, 1); }
     if (/^[1-6]$/.test(get('adults'))) { $('ps-adults').value = get('adults'); chosen = true; }

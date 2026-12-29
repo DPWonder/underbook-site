@@ -447,8 +447,8 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
 // One place for every field: this file is on every page of ours with a form for travelers; the pages for hotel owners do not load it.
 {
   const PAGE = '/paste-a-booking-com-link', FIELD = 'input[name="hotel"], #nt-hotel', ADULTS = '[name="adults"], #adults, #nt-adults';
-  const ubSiteLink = /(?:^|[\s(\[<"'\u201c]|https?(?::|%3a)(?:\/|%2f){2})(?:[a-z0-9-]+\.)*(?:booking|expedia|hotels|agoda|trip|priceline|kayak|momondo|hotelscombined|trivago|tripadvisor|orbitz|travelocity|cheaptickets|hotwire|ebookers|wotif|google|marriott|hilton|hyatt|airbnb|vrbo|super|vio|ihg)\.(?:com?\.)?[a-z]{2,4}(?:\/|%2f)[^\s]/i;
-  const ours = /(?:^|[\s(\[<"'\u201c\/.])underbook\.co(?![\w.-])/i, chain = /[a-z\u00c0-\uffff]{3}[^()]*\((?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:marriott|hilton|hyatt|ihg)\.com\//i;
+  const ubSiteLink = /(?:^|[\s(\[<"'\u201c]|https?(?::|%3a)(?:\/|%2f){2})(?:[a-z0-9-]+\.)*(?:booking|expedia|hotels|agoda|trip|priceline|kayak|momondo|hotelscombined|trivago|tripadvisor|orbitz|travelocity|cheaptickets|hotwire|ebookers|wotif|google|marriott|hilton|hyatt|airbnb|vrbo|super|vio|ihg|wyndhamhotels|bestwestern|choicehotels)\.(?:com?\.)?[a-z]{2,4}(?:\/|%2f)[^\s]/i;
+  const ours = /(?:^|[\s(\[<"'\u201c\/.])underbook\.co(?![\w.-])/i, chain = /[a-z\u00c0-\uffff]{3}[^()]*\((?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:marriott|hilton|hyatt|ihg|wyndhamhotels|bestwestern|choicehotels)\.com\//i;
   const isLink = (t) => ubSiteLink.test(t) && !ours.test(t) && !chain.test(t);
   const isField = (el) => !!(ubEnglishPage && el && el.form && el.matches(FIELD) && /^en\b/i.test((el.closest('[lang]') || {}).lang || 'en')); // the homepage's form speaks German in a German browser
   // The limit of 120 letters is for names. A keyboard that puts a link in without a paste would lose its nights and people to it, so a field takes a link whole

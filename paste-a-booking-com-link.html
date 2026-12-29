@@ -763,11 +763,18 @@
     link.addEventListener('change', function () { clearTimeout(timer); take(false); });
     link.addEventListener('paste', function () { setTimeout(function () { clearTimeout(timer); take(false); if (L && L.hotel && window.matchMedia && matchMedia('(pointer: coarse)').matches) link.blur(); }, 0); });   // the phone's keyboard makes room for what was read
     // A link pasted into the hotel's own field is still a link.
-    hotel.addEventListener('paste', function (e) {   // read from the paste itself: the field cuts what is put into it at 120 letters
+    hotel.addEventListener('paste', function (e) {   // read from the paste itself, so the link never stands in the hotel's field
       var t = e.clipboardData ? e.clipboardData.getData('text') : '';
       if (/https?:\/\/[^\s\/]+\/\S/i.test(t)) { e.preventDefault(); link.value = t.trim().slice(0, 4000); hotel.value = filled = ''; take(false); }
     });
-    hotel.addEventListener('input', function () { if (/https?:\/\/[^\s\/]+\/\S/i.test(hotel.value)) { link.value = hotel.value; hotel.value = filled = ''; take(false); } });
+    // Some keyboards put a link in without a paste: the field has room for a whole one, a name is still cut at 120 letters. A link typed letter by letter is read when the field is left.
+    hotel.maxLength = 4000;
+    var moved = function () { link.value = hotel.value; hotel.value = filled = ''; take(false); };
+    hotel.addEventListener('input', function (e) {
+      if (/https?:\/\//i.test(hotel.value)) { if (/https?:\/\/[^\s\/]+\/\S/i.test(hotel.value) && (!/^(insertText|insertComp|delete|history)/.test(e.inputType || '') || (e.data || '').length > 12)) moved(); }
+      else if (hotel.value.length > 120) hotel.value = hotel.value.slice(0, 120);
+    });
+    hotel.addEventListener('change', function () { if (/https?:\/\/[^\s\/]+\/\S/i.test(hotel.value)) moved(); if (hotel.value.length > 120) hotel.value = hotel.value.slice(0, 120); });
     if (paste && navigator.clipboard && navigator.clipboard.readText) {
       paste.hidden = false;
       paste.addEventListener('click', function () {

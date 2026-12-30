@@ -1,5 +1,5 @@
 // gsa-check.js: the check on /gsa-hotel-rates-per-diem-check. WRITTEN BY scripts/per_diem_page.py from landing/public/hotel-price-checker.html, scripts/trip_list_app.js and
-// scripts/paste_link_read.js (the lifted parts), scripts/per_diem_read.js and scripts/per_diem_app.js: edit those, never this file.
+// scripts/paste_link_read.js (the lifted parts), scripts/answer_offer_app.js, scripts/per_diem_read.js and scripts/per_diem_app.js: edit those, never this file.
 (function () {
   var form = document.getElementById('gh-form');
   if (!form || form.dataset.on) return;
@@ -464,6 +464,44 @@
     function plainly(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
     return readLink;
   })();
+  var BROWSER = (function () {
+    try {
+      var ua = navigator.userAgent || '', br = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+      if (br.some(function (x) { return /Microsoft Edge/i.test(x.brand); }) || /\bEdg\//.test(ua)) return 'Edge';
+      if (/\bFirefox\//.test(ua) && !/\bSeamonkey\//i.test(ua)) return 'Firefox';
+    } catch (x) { /* Chrome */ }
+    return 'Chrome';
+  })();
+  // ---- the extension's offer under an answer (scripts/answer_offer_app.js, X292) ----
+  // One piece for /paste-a-booking-com-link, /hotel-price-by-night, /gsa-hotel-rates-per-diem-check and /hotel-price-comparison-for-expense-report. The block itself stands in the page
+  // (scripts/answer_offer.py), so that landing/public/app.js gives its button the store of the visitor's browser; this brings it out with an answer and counts it.
+  // The checker's rules: computers only, "Not now" puts it away for this page view and nothing is stored. Nobody who came from the extension or its welcome page sees it.
+  // word: the page's word in the counts, <word>_install_shown and <word>_install_click, each once a visit; never by a program or our own looks (isAuto). A press counts where the offer was
+  // counted as shown, so the two can be divided.
+  // next: what a keyboard goes on with after "Not now", the first of these ids that is on the page (none: the shared check box sees to that itself).
+  function answerOffer(word, next) {
+    var MARK = /[?&](?:src=(?:welcome|ext)|via=ext)(?:&|#|$)/, el = $('ub-page-offer'), lead = $('ub-page-offer-lead'), had = {}, from = MARK.test(location.search);
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host === location.host && (MARK.test(r.search) || /^\/welcome(?:\.html)?\/?$/.test(r.pathname))) from = true; } catch (x) { /* no page before this one */ }
+    if (!el || !lead) return function () {};
+    if (handheld || from) { el.parentNode.removeChild(el); return function () {}; }
+    function tell(name) {
+      if (isAuto || had[name]) return;
+      had[name] = 1;
+      var body = JSON.stringify({ ev: word + name }), url = 'https://underbook-backend.underbook.workers.dev/event';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (x) { /* fall through */ }
+      try { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
+    }
+    // The sentence is written for Chrome and names the browser its button installs into. Safari: app.js does the same, with the App Store's button.
+    if (BROWSER !== 'Chrome') for (var w = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT), n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = n.nodeValue.replace(/\bChrome\b/g, BROWSER);
+    el.addEventListener('click', function (e) {
+      if (e.isTrusted !== false && had._install_shown && e.target.closest('a.ub-install')) tell('_install_click');
+      if (!next || !e.target.closest('#ub-page-offer-hide')) return;
+      var on = el.contains(document.activeElement), to = next.map($).filter(function (x) { return x && x.getClientRects().length; })[0];
+      el.parentNode.removeChild(el);
+      if (on && to) to.focus({ preventScroll: true });
+    });
+    return function (on) { el.hidden = !on; if (on && el.getClientRects().length) tell('_install_shown'); };
+  }
   // per_diem_read.js: the GSA lodging rate of a ZIP code and a night, and what a list of prices says against it. No page, no network: scripts/per_diem_page.py puts it into
   // landing/public/gsa-check.js, and scripts/per-diem-test.mjs and scripts/gsa_share.mjs read this same file. D is landing/public/data/gsa-lodging-2027.json.
   function gsaRates(D) {
@@ -633,6 +671,7 @@
     }).join('') + '</tbody></table>';
   }
 
+  var offer = answerOffer('gsa', ['gh-next']);   // the extension's offer under the prices, once there are any (scripts/answer_offer_app.js)
   function show() {
     var r = T.r, w = where(), days = nights(), out = '', ok = r.s === 'ok', names = r.sugg.map(function (s) { return '<button type="button" class="gh-btn" data-name="' + esc(s) + '">' + esc(s) + '</button>'; }).join('');
     var stay = w.id != null ? G.stay(w.id, days) : [];
@@ -649,7 +688,7 @@
     if (w.why) {
       put(NOT[w.why][0], forStay() + P(NOT[w.why][1]) + (w.why === 'money' ? '' : P('The lowest listed price is ' + usd(low.fig) + ' a night' + (low.pre != null ? ' before taxes' : '') + ', on ' + esc(site(low)) + '.')));
       $('gh-body').innerHTML = w.why === 'money' ? '' : siteTable(r, 0);
-      return finish('');
+      return finish('', w.why !== 'money');
     }
     var v = verdict(L, lo, hi), two = hi > lo, sites = n2(v.all, 'site'), at = usd(low.fig) + ' a night' + (T.n > 1 ? ' on average' : '') + (low.pre != null ? ' before taxes' : ', its only price') + ', on ' + esc(site(low));
     var rate = two ? 'The GSA lodging rate ' + place(w.id) + ' changes during your stay: ' + stay.map(function (g) { return usd(g.rate) + ' for ' + span(g); }).join(', ') + '.' : 'The GSA lodging rate ' + (G.own(w.id) ? 'for ' + G.name(w.id) : 'here is the standard rate,') + (G.own(w.id) ? ' is ' : ' ') + usd(lo) + ' a night for ' + (T.n === 1 ? 'this night' : 'these nights') + '.';
@@ -665,9 +704,9 @@
     put(line, forStay() + P('The lowest is ' + at + '. ' + esc(rate)) + (w.typed ? P('Measured at your work place, ZIP code ' + w.zip + ', not at the hotel.') : '') + choice(w));
     $('gh-body').innerHTML = (two ? nightTable(stay, low) : '') + siteTable(r, lo, two) + '<div class="gh-notes">' + notes.map(P).join('') + P('Public prices, read ' + esc(new Intl.DateTimeFormat(LANG, { hour: 'numeric', minute: '2-digit', month: 'long', day: 'numeric' }).format(new Date(r.a.at))) + ', from the booking sites Google Hotels lists. They are not the hotel\u2019s government rate, for which hotels ask an ID. \u201cBefore taxes\u201d leaves out fees too: ask who pays a resort fee.') + '</div>' + before();
     HAD = HAD.filter(function (h) { return h.r !== r; }).concat([{ r: r, i: T.i, o: T.o, adults: S.adults, zip: T.zip, rate: lo, low: low }]);
-    finish(v.kind);
+    finish(v.kind, true);
   }
-  function finish(kind) { T.kind = kind; $('gh-next').hidden = !T.r; say($('gh-line').textContent + ' ' + $('gh-sub').textContent); }
+  function finish(kind, prices) { T.kind = kind; offer(!!prices); $('gh-next').hidden = !T.r; say($('gh-line').textContent + ' ' + $('gh-sub').textContent); }
   // No hotel: GSA's table alone, nobody is asked.
   function only() {
     var w = where();
@@ -687,7 +726,7 @@
 
   async function run(mine) {
     running = true; capped = paused = open = false; old.hidden = true; $('gh-go').disabled = true; $('gh-go').textContent = T.r ? 'Checking\u2026' : 'Looking\u2026';
-    $('gh-out').hidden = false; $('gh-body').innerHTML = ''; $('gh-next').hidden = true;
+    $('gh-out').hidden = false; $('gh-body').innerHTML = ''; $('gh-next').hidden = true; offer(false);
     put(T.r ? 'Asking the booking sites. This takes about 5 to 15 seconds.' : 'Looking it up.'); view();
     if (!(await table())) { put('GSA\u2019s table did not load.', P('Try again in a moment.')); T = null; }
     else if (!T.r) only();

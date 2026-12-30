@@ -1,5 +1,5 @@
 // proof-sheet.js: the dated sheet on /hotel-price-comparison-for-expense-report. WRITTEN BY scripts/proof_sheet_page.py from landing/public/hotel-price-checker.html,
-// scripts/trip_list_app.js and scripts/paste_link_read.js (the lifted parts) and scripts/proof_sheet_app.js: edit those, never this file.
+// scripts/trip_list_app.js and scripts/paste_link_read.js (the lifted parts), scripts/answer_offer_app.js and scripts/proof_sheet_app.js: edit those, never this file.
 (function () {
   var form = document.getElementById('ps-form');
   if (!form || form.dataset.on) return;
@@ -464,6 +464,44 @@
     function plainly(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
     return readLink;
   })();
+  var BROWSER = (function () {
+    try {
+      var ua = navigator.userAgent || '', br = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+      if (br.some(function (x) { return /Microsoft Edge/i.test(x.brand); }) || /\bEdg\//.test(ua)) return 'Edge';
+      if (/\bFirefox\//.test(ua) && !/\bSeamonkey\//i.test(ua)) return 'Firefox';
+    } catch (x) { /* Chrome */ }
+    return 'Chrome';
+  })();
+  // ---- the extension's offer under an answer (scripts/answer_offer_app.js, X292) ----
+  // One piece for /paste-a-booking-com-link, /hotel-price-by-night, /gsa-hotel-rates-per-diem-check and /hotel-price-comparison-for-expense-report. The block itself stands in the page
+  // (scripts/answer_offer.py), so that landing/public/app.js gives its button the store of the visitor's browser; this brings it out with an answer and counts it.
+  // The checker's rules: computers only, "Not now" puts it away for this page view and nothing is stored. Nobody who came from the extension or its welcome page sees it.
+  // word: the page's word in the counts, <word>_install_shown and <word>_install_click, each once a visit; never by a program or our own looks (isAuto). A press counts where the offer was
+  // counted as shown, so the two can be divided.
+  // next: what a keyboard goes on with after "Not now", the first of these ids that is on the page (none: the shared check box sees to that itself).
+  function answerOffer(word, next) {
+    var MARK = /[?&](?:src=(?:welcome|ext)|via=ext)(?:&|#|$)/, el = $('ub-page-offer'), lead = $('ub-page-offer-lead'), had = {}, from = MARK.test(location.search);
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host === location.host && (MARK.test(r.search) || /^\/welcome(?:\.html)?\/?$/.test(r.pathname))) from = true; } catch (x) { /* no page before this one */ }
+    if (!el || !lead) return function () {};
+    if (handheld || from) { el.parentNode.removeChild(el); return function () {}; }
+    function tell(name) {
+      if (isAuto || had[name]) return;
+      had[name] = 1;
+      var body = JSON.stringify({ ev: word + name }), url = 'https://underbook-backend.underbook.workers.dev/event';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (x) { /* fall through */ }
+      try { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
+    }
+    // The sentence is written for Chrome and names the browser its button installs into. Safari: app.js does the same, with the App Store's button.
+    if (BROWSER !== 'Chrome') for (var w = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT), n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = n.nodeValue.replace(/\bChrome\b/g, BROWSER);
+    el.addEventListener('click', function (e) {
+      if (e.isTrusted !== false && had._install_shown && e.target.closest('a.ub-install')) tell('_install_click');
+      if (!next || !e.target.closest('#ub-page-offer-hide')) return;
+      var on = el.contains(document.activeElement), to = next.map($).filter(function (x) { return x && x.getClientRects().length; })[0];
+      el.parentNode.removeChild(el);
+      if (on && to) to.focus({ preventScroll: true });
+    });
+    return function (on) { el.hidden = !on; if (on && el.getClientRects().length) tell('_install_shown'); };
+  }
   // ---- this page's own side (scripts/proof_sheet_app.js) ----
   // Up to four hotels, the same nights, one press: a dated sheet for an expense report. How a stay is asked (askOnce, check) is the list's own code, lifted by
   // scripts/proof_sheet_page.py; how an answer is read stands here (reading), because the sheet shows every site and not only the lowest.
@@ -624,10 +662,11 @@
     var R = ranked(P); return 'Your sheet compares ' + P.length + ' hotels. The lowest listed price is ' + night(R[0], R[0].a.L[0]) + ' a night, at ' + called(R[0]) + '.';
   }
   function names(r) { return r.sugg.map(function (s) { return '<button type="button" class="ps-name" data-at="' + r.at0 + '" data-name="' + esc(s) + '">' + esc(s) + '</button>'; }).join(''); }
+  var offer = answerOffer('proof', ['ps-print']);   // the extension's offer under the sheet, never on paper and not in the copied text (scripts/answer_offer_app.js)
   function show() {
     var P = T.rows.filter(priced1), B = T.rows.filter(function (r) { return !priced1(r); });
     document.documentElement.classList.toggle('ps-ready', P.length > 0);
-    $('ps-tools').hidden = $('ps-sheet').hidden = !P.length;
+    $('ps-tools').hidden = $('ps-sheet').hidden = !P.length; offer(P.length > 0);
     var notes = B.map(function (r) { return '<p>' + (T.rows.length > 1 ? '<b>' + esc(r.h) + '.</b> ' : '') + esc(r.msg || 'Not checked.') + '</p>' + names(r); }).join('') +
       (capped ? '<p>You have reached today\u2019s limit of checks from this connection. Tomorrow it starts again.</p>' : '') +
       (P.length === 1 && T.rows.length === 1 ? '<p>Travel rules mostly ask for other hotels nearby, not for one hotel alone. Add two or three above and press again.</p>' : '') +
@@ -643,7 +682,7 @@
   async function run(mine) {
     running = true; capped = paused = false; $('ps-go').disabled = true; old.hidden = true;
     document.documentElement.classList.remove('ps-ready');
-    $('ps-out').hidden = false; $('ps-tools').hidden = $('ps-sheet').hidden = true; $('ps-booked').innerHTML = '';
+    $('ps-out').hidden = false; $('ps-tools').hidden = $('ps-sheet').hidden = true; $('ps-booked').innerHTML = ''; offer(false);
     put('Asking the booking sites. Each hotel takes about 5 to 15 seconds.'); progress(); view(); say($('ps-line').textContent);
     var Q = T.rows.filter(function (r) { return !(priced1(r) && Date.now() - r.a.at < FRESH); });
     Q.forEach(function (r) { r.s = 'wait'; r.a = null; });

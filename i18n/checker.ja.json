@@ -30,7 +30,7 @@
   "Check hotel prices on the hotel page itself.": "ホテルのページ上で、そのまま料金を比較。",
   "You have run {n} checks in this visit.": "今回のご利用で{n}回比較しました。",
   "The free Underbook extension for {browser} runs this check by itself when you open a hotel with your dates on Booking.com, Expedia, Hotels.com, Agoda or the hotel&#39;s own site.": "Booking.com、Expedia、Hotels.com、Agoda、またはホテルの公式サイトで日程を指定してホテルを開くと、{browser} 用の無料のUnderbook拡張機能がそのページで自動的に比較します。ブラウザの言語が日本語の場合、拡張機能のバナーは日本語で表示されます。",
-  "The free Underbook extension for {browser} checks prices by itself when you open a hotel with your dates on Booking.com, Expedia or Hotels.com, and can email you when a price appears or drops.": "Booking.com、Expedia、Hotels.comで日程を指定してホテルを開くと、{browser} 用の無料のUnderbook拡張機能が自動的に料金を確認します。料金が表示されたときや値下がりしたときに、メールでお知らせすることもできます。ブラウザの言語が日本語の場合、拡張機能のバナーは日本語で表示されます。",
+  "The free Underbook extension for {browser} checks prices by itself when you open a hotel with your dates on Booking.com, Expedia or Hotels.com, and can email you when a price appears or drops.": "Booking.com、Expedia、Hotels.comで日程を指定してホテルを開くと、{browser} 用の無料のUnderbook拡張機能が自動的に料金を確認します。料金が出たときや値下がりしたときに、メールでお知らせすることもできます。ブラウザの言語が日本語の場合、拡張機能のバナーは日本語で表示されます。",
   "+ Add to Chrome, free": "+ Chrome に追加（無料）",
   "Not now": "今はしない",
   "It sends the hotel name, its town, your dates and party size to our price service (<a href=\"/privacy\" target=\"_blank\" rel=\"noopener\" class=\"underline underline-offset-2 hover:text-ink\">privacy</a>).": "拡張機能は、ホテル名、所在地の市町村名、日程、人数を当社の料金サービスに送信します（<a href=\"/privacy\" target=\"_blank\" rel=\"noopener\" class=\"underline underline-offset-2 hover:text-ink\">プライバシー</a>、英語）。",

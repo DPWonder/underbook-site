@@ -1,5 +1,5 @@
 // night-prices.js: the seven days on /hotel-price-by-night. WRITTEN BY scripts/night_prices_page.py from landing/public/hotel-price-checker.html
-// and scripts/trip_list_app.js (the lifted parts) and scripts/night_prices_app.js: edit those, never this file.
+// and scripts/trip_list_app.js (the lifted parts), scripts/answer_offer_app.js and scripts/night_prices_app.js: edit those, never this file.
 (function () {
   var form = document.getElementById('nt-form');
   if (!form || form.dataset.on) return;
@@ -346,6 +346,44 @@
    "f_past": "This day has passed. Pick another one.",
    "f_link": "The day in this link has passed, so we put in a later one. Pick yours."
   };
+  var BROWSER = (function () {
+    try {
+      var ua = navigator.userAgent || '', br = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+      if (br.some(function (x) { return /Microsoft Edge/i.test(x.brand); }) || /\bEdg\//.test(ua)) return 'Edge';
+      if (/\bFirefox\//.test(ua) && !/\bSeamonkey\//i.test(ua)) return 'Firefox';
+    } catch (x) { /* Chrome */ }
+    return 'Chrome';
+  })();
+  // ---- the extension's offer under an answer (scripts/answer_offer_app.js, X292) ----
+  // One piece for /paste-a-booking-com-link, /hotel-price-by-night, /gsa-hotel-rates-per-diem-check and /hotel-price-comparison-for-expense-report. The block itself stands in the page
+  // (scripts/answer_offer.py), so that landing/public/app.js gives its button the store of the visitor's browser; this brings it out with an answer and counts it.
+  // The checker's rules: computers only, "Not now" puts it away for this page view and nothing is stored. Nobody who came from the extension or its welcome page sees it.
+  // word: the page's word in the counts, <word>_install_shown and <word>_install_click, each once a visit; never by a program or our own looks (isAuto). A press counts where the offer was
+  // counted as shown, so the two can be divided.
+  // next: what a keyboard goes on with after "Not now", the first of these ids that is on the page (none: the shared check box sees to that itself).
+  function answerOffer(word, next) {
+    var MARK = /[?&](?:src=(?:welcome|ext)|via=ext)(?:&|#|$)/, el = $('ub-page-offer'), lead = $('ub-page-offer-lead'), had = {}, from = MARK.test(location.search);
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host === location.host && (MARK.test(r.search) || /^\/welcome(?:\.html)?\/?$/.test(r.pathname))) from = true; } catch (x) { /* no page before this one */ }
+    if (!el || !lead) return function () {};
+    if (handheld || from) { el.parentNode.removeChild(el); return function () {}; }
+    function tell(name) {
+      if (isAuto || had[name]) return;
+      had[name] = 1;
+      var body = JSON.stringify({ ev: word + name }), url = 'https://underbook-backend.underbook.workers.dev/event';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (x) { /* fall through */ }
+      try { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
+    }
+    // The sentence is written for Chrome and names the browser its button installs into. Safari: app.js does the same, with the App Store's button.
+    if (BROWSER !== 'Chrome') for (var w = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT), n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = n.nodeValue.replace(/\bChrome\b/g, BROWSER);
+    el.addEventListener('click', function (e) {
+      if (e.isTrusted !== false && had._install_shown && e.target.closest('a.ub-install')) tell('_install_click');
+      if (!next || !e.target.closest('#ub-page-offer-hide')) return;
+      var on = el.contains(document.activeElement), to = next.map($).filter(function (x) { return x && x.getClientRects().length; })[0];
+      el.parentNode.removeChild(el);
+      if (on && to) to.focus({ preventScroll: true });
+    });
+    return function (on) { el.hidden = !on; if (on && el.getClientRects().length) tell('_install_shown'); };
+  }
   // ---- this page's own side (scripts/night_prices_app.js) ----
   // One hotel, one length of stay, seven start days. The asked day is checked first and alone: a name nobody knows, the day's limit or a pause
   // costs one search, not seven. How a stay is asked and read (askOnce, reading, check) is the list's own code, lifted by scripts/night_prices_page.py.
@@ -354,6 +392,8 @@
   var OWN = $('nt-words') ? JSON.parse($('nt-words').textContent) : null, W = OWN ? OWN.words : WORDS, AS = OWN ? OWN.count : 'nights', GO = $('nt-go').textContent;
   var S = { adults: 2, cur: CUR[gl], seen: {}, card: false };   // the names check() reads
   var KEPT = {}, T = null, asked = 0, running = false, capped = false, paused = false, mine = false;
+
+  var offer = answerOffer('nights', ['nt-more', 'nt-on', 'nt-go']);   // the extension's offer under the days, once there is a price (scripts/answer_offer_app.js)
 
   function keyOf(r) { return [r.h.toLowerCase().replace(/\s+/g, ' ').trim(), r.i, r.o, S.adults, S.cur].join('|'); }
   function save() { /* the list keeps itself in the browser; this page keeps nothing */ }
@@ -511,7 +551,7 @@
     $('nt-go').disabled = $('nt-more').disabled = true; $('nt-out').hidden = $('nt-table').hidden = false; $('nt-notes').innerHTML = '';
     drawRows(); more(); progress();
     var f = first && part.filter(function (r) { return r.i === T.day; })[0], halt = '';
-    if (first) { view(); say(tx('first_said', { day: on(T.day) })); }
+    if (first) { offer(false); view(); say(tx('first_said', { day: on(T.day) })); }
     if (f && f.s === 'wait') await one(f);
     if (f) halt = capped ? 'cap' : unknown(f) ? 'name' : tooFar(f) ? 'far' : paused ? 'pause' : failed(f) ? 'fail' : '';
     var queue = part.filter(function (r) { return r.s === 'wait'; });
@@ -526,7 +566,7 @@
     else if (halt === 'fail') stop(asked >= MOST ? tx('s_most', { most: MOST, url: esc(here(T.day)) }) : W.s_fail);
     else {
       var A = answer();
-      drawRows(); put(A.line, A.sub); notes(); say($('nt-line').textContent);
+      drawRows(); put(A.line, A.sub); notes(); say($('nt-line').textContent); offer(T.rows.some(priced1));
       if (mine && A.less) count('try_less:' + AS);
     }
     more(); if (halt) $('nt-more').hidden = $('nt-on').hidden = true;

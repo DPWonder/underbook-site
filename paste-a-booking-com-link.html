@@ -213,7 +213,7 @@
         <div class="min-w-0">
           <p id="ub-page-offer-lead" class="text-sm text-slate-700"></p>
           <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=answer_offer" target="_blank" rel="noopener" data-cta="answer-offer" class="ub-install inline-block bg-ink text-white font-semibold text-base px-5 py-3 rounded-lg hover:bg-stone-800 transition whitespace-nowrap">+ Add to Chrome, free</a>
+            <a href="https://chromewebstore.google.com/detail/bfkhcloifkimjimedcijpenafnkfibid?utm_source=underbook.co&amp;utm_medium=guide&amp;utm_campaign=link_offer" target="_blank" rel="noopener" data-cta="link_offer" class="ub-install inline-block bg-ink text-white font-semibold text-base px-5 py-3 rounded-lg hover:bg-stone-800 transition whitespace-nowrap">+ Add to Chrome, free</a>
             <button id="ub-page-offer-hide" type="button" class="text-sm text-stone-600 px-2 py-1 rounded underline underline-offset-4 hover:text-ink whitespace-nowrap">Not now</button>
           </div>
           <p class="text-xs text-stone-500 mt-2">It sends the hotel name, its town, your dates and party size to our price service (<a href="/privacy" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-ink">privacy</a>).</p>
@@ -1135,14 +1135,74 @@
       cut();
       return w;
     }
-    // For people who listen to the page: the box announces its own headline first; ours is the answer.
-    function speak() { setTimeout(function () { said.textContent = Array.prototype.map.call(top.querySelectorAll('h2, h2 ~ p.text-base'), function (x) { return x.textContent; }).join(' '); }, 260); }
+  var handheld = (function () {
+    try {
+      if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return true;
+      return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    } catch (x) { return false; }
+  })();
+  var BROWSER = (function () {
+    try {
+      var ua = navigator.userAgent || '', br = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+      if (br.some(function (x) { return /Microsoft Edge/i.test(x.brand); }) || /\bEdg\//.test(ua)) return 'Edge';
+      if (/\bFirefox\//.test(ua) && !/\bSeamonkey\//i.test(ua)) return 'Firefox';
+    } catch (x) { /* Chrome */ }
+    return 'Chrome';
+  })();
+  // ---- the extension's offer under an answer (scripts/answer_offer_app.js, X292) ----
+  // One piece for /paste-a-booking-com-link, /hotel-price-by-night, /gsa-hotel-rates-per-diem-check and /hotel-price-comparison-for-expense-report. The block itself stands in the page
+  // (scripts/answer_offer.py), so that landing/public/app.js gives its button the store of the visitor's browser; this brings it out with an answer and counts it.
+  // The checker's rules: computers only, "Not now" puts it away for this page view and nothing is stored. Nobody who came from the extension or its welcome page sees it.
+  // word: the page's word in the counts, <word>_install_shown and <word>_install_click, each once a visit; never by a program or our own looks (isAuto). A press counts where the offer was
+  // counted as shown, so the two can be divided.
+  // next: what a keyboard goes on with after "Not now", the first of these ids that is on the page (none: the shared check box sees to that itself).
+  function answerOffer(word, next) {
+    var MARK = /[?&](?:src=(?:welcome|ext)|via=ext)(?:&|#|$)/, el = $('ub-page-offer'), lead = $('ub-page-offer-lead'), had = {}, from = MARK.test(location.search);
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.host === location.host && (MARK.test(r.search) || /^\/welcome(?:\.html)?\/?$/.test(r.pathname))) from = true; } catch (x) { /* no page before this one */ }
+    if (!el || !lead) return function () {};
+    if (handheld || from) { el.parentNode.removeChild(el); return function () {}; }
+    function tell(name) {
+      if (isAuto || had[name]) return;
+      had[name] = 1;
+      var body = JSON.stringify({ ev: word + name }), url = 'https://underbook-backend.underbook.workers.dev/event';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (x) { /* fall through */ }
+      try { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (x) { /* ignore */ }
+    }
+    // The sentence is written for Chrome and names the browser its button installs into. Safari: app.js does the same, with the App Store's button.
+    if (BROWSER !== 'Chrome') for (var w = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT), n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = n.nodeValue.replace(/\bChrome\b/g, BROWSER);
+    el.addEventListener('click', function (e) {
+      if (e.isTrusted !== false && had._install_shown && e.target.closest('a.ub-install')) tell('_install_click');
+      if (!next || !e.target.closest('#ub-page-offer-hide')) return;
+      var on = el.contains(document.activeElement), to = next.map($).filter(function (x) { return x && x.getClientRects().length; })[0];
+      el.parentNode.removeChild(el);
+      if (on && to) to.focus({ preventScroll: true });
+    });
+    return function (on) { el.hidden = !on; if (on && el.getClientRects().length) tell('_install_shown'); };
+  }
+    // The extension's offer (X292). Its block, its place under the last booking button and "Not now" are the shared box's; here it gets this page's own heading over the box's sentence, and is counted.
+    var offer = answerOffer('link');
+    function offerLead() {
+      var lead = $('ub-page-offer-lead'), head = document.createElement('strong');
+      if (!lead) return;
+      head.className = 'block text-base text-ink'; head.textContent = T('Next time, skip the pasting.');
+      lead.innerHTML = ' ' + T('The free Underbook extension for {browser} runs this check by itself when you open a hotel with your dates on Booking.com, Expedia, Hotels.com, Agoda or the hotel&#39;s own site.', { browser: BROWSER });
+      lead.insertBefore(head, lead.firstChild);
+    }
+    // For people who listen to the page: one answer, ours. The box writes its own headline a moment later, measured against the going rate and not against the link's
+    // site ($125 a night heard, $147 seen, December 29), so what it writes is replaced at once, before it is read out.
+    var ours1 = '';
+    function speak() {
+      ours1 = Array.prototype.map.call(top.querySelectorAll('h2, h2 ~ p.text-base'), function (x) { return x.textContent; }).join(' ');
+      setTimeout(function () { if (ours1 && said.textContent !== ours1) said.textContent = ours1; }, 260);
+    }
+    new MutationObserver(function () { if (ours1 && said.textContent && said.textContent !== ours1) said.textContent = ours1; }).observe(said, { childList: true });
     [ci, co, hotel, adults].forEach(function (el) {
       ['input', 'change'].forEach(function (t) { el.addEventListener(t, function () { if (el === ci || el === co) picked = true; clearTimeout(timer); timer = setTimeout(draw, 250); }); });
     });
     // The check box's button is off while a check runs; when it is on again the answer, or the reason why there is none, is on the page.
     new MutationObserver(function () {
-      if (btn.disabled) { asked = stayKey(); askedL = ours() ? L : null; askedH = hotel.value.trim(); askedN = +adults.value; return; }
+      if (btn.disabled) { ours1 = ''; asked = stayKey(); askedL = ours() ? L : null; askedH = hotel.value.trim(); askedN = +adults.value; return; }
       if (btn.textContent !== LABEL) btn.textContent = LABEL;
       open = false;
       if (L10N) ownRow();
@@ -1156,6 +1216,7 @@
       var w = draw();
       speak();
       if (w.less) count('try_less');
+      if (found.kind === 'prices') { offerLead(); offer(true); }
       if (found.kind !== 'prices') { count('try_none'); try { top.scrollIntoView({ block: 'nearest' }); } catch (x) { /* ignore */ } }
     }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
     ['click', 'auxclick'].forEach(function (t) { result.addEventListener(t, function (e) {

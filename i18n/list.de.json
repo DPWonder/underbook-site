@@ -349,6 +349,7 @@
   "{hotel} has no dates in your text: it takes the check-in and check-out on this page.": "{hotel} hat in Ihrem Text keine Reisedaten: Für dieses Hotel nehmen wir die Anreise und Abreise, die auf dieser Seite gewählt sind.",
   "{n} hotels have no dates in your text: they take the check-in and check-out on this page.": "{n} Hotels haben in Ihrem Text keine Reisedaten: Für diese Hotels nehmen wir die Anreise und Abreise, die auf dieser Seite gewählt sind.",
   "We read {days} as one night. If you stay both nights, set the check-out one day later.": "{days} haben wir als eine Nacht gelesen. Bleiben Sie beide Nächte, setzen Sie die Abreise einen Tag später.",
+  "Is {name} one hotel? If it is two, put each on its own line.": "Ist {name} ein einziges Hotel? Wenn es zwei sind, schreiben Sie jedes in eine eigene Zeile.",
   "Your text also has {from} to {to}, and no hotel in the list has those nights: look over the dates.": "In Ihrem Text steht auch {from} bis {to}, aber kein Hotel auf der Liste hat diese Nächte: Sehen Sie sich die Reisedaten bitte noch einmal an.",
   "Nights in your text: {n}. The dates {from} to {to} do not match that: look them over.": "Nächte in Ihrem Text: {n}. Die Reisedaten {from} bis {to} passen nicht dazu: Sehen Sie sie sich bitte noch einmal an."
  },

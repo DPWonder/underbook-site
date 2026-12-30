@@ -5,7 +5,7 @@
   var form = document.getElementById('tl-form');
   if (!form || window.UBTripList) return;
   if (window.UBI18N && UBI18N.lang === 'de' && !window.UBListDe) {   // German lists: the same script with their reader, a file of its own; when it does not come, this one goes on
-    window.UBListDe = 1; var de = document.createElement('script'); de.src = '/trip-list-de.js?v=1016e408bb'; de.onerror = function () { wholeList(); }; document.head.appendChild(de); return;
+    window.UBListDe = 1; var de = document.createElement('script'); de.src = '/trip-list-de.js?v=3fbfe081e7'; de.onerror = function () { wholeList(); }; document.head.appendChild(de); return;
   }
   var $ = function (id) { return document.getElementById(id); };
   // ---- lifted from the checker ----
@@ -613,15 +613,16 @@
   }
 
   function cityTail(p) { var m = /^([A-Z\u00c0-\u00dd][^\s,]+)\s+([A-Z\u00c0-\u00dd][^,]*)$/.exec(tidy(p)); return !!m && !townOnly(p) && !!townOnly(m[2]) && !/^(?:north|south|east|west|old|new|upper|lower|greater|central|downtown|midtown|uptown|inner|outer|near|port|fort|saint|san|santa|st\.?|mount|lake|city|historic|northern|southern|eastern|western|metro)$/i.test(m[1]) && !SIGHT.test(m[1]); }
+  var NIGHTS1 = /\s+(?:for\s+)?(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+nights?(\s*(?:[,;.?!)]|$))/gi;
   function several(line) {
     if (/\*\*|\t|\|/.test(line)) return null;
     var x = line, d, k = 0, days = 0, all = readOne(line), names = [], odd = 0, town = '', last = null, who1 = 0;
     x = x.replace(/\s*\([^)]*\)/g, function (y) { return nextDate(y) ? y : ''; }).replace(/(?:[\u2190-\u2bff\ufe0f\u200d\u20e3]|[\ud83c-\ud83e][\udc00-\udfff])+/g, '');
     while (k++ < 4 && (d = nextDate(x))) { days += d.days.length; x = x.slice(0, d.at) + ' , ' + x.slice(d.end); }
     if (days === 2) x = x.replace(/( , )\s*(?:(?:to|until|till|through|thru)\b|[-\u2013\u2014~\u2192])\s*(?= , )/i, '$1');   // "Prague, 14 May to 16 May: Hotel A, ...": the "to" between the days is no hotel
-    x = x.replace(/\s+(?:for|from|on|between)\s*(?=,|$)/gi, '');
+    x = x.replace(/\s+(?:for|from|on|between)\s*(?=,|$)/gi, '').replace(NIGHTS1, '$1');
     if (days > 2 || (all.found.length && !(all.i && all.o))) return null;
-    var P = x.split(/\s*(?:[,;:()?]|\bvs?\b\.?|\bversus\b|\s\/\s|\bor\b|\band\b(?!\s+(?:suites|spa|casino|resort|residences?|towers?|conference|breakfast))|\.\s+(?=(?:which|what|where|who|how|can|could|please|i|we)\b))\s*/i);
+    var P = x.split(/\s*(?:[,;:()?]|\bvs?\b\.?|\bversus\b|\s\/\s|\bor\b|\band\b(?!\s+(?:suites|spa|casino|resort|residences?|towers?|conference|breakfast))|\.\s+(?=(?:which|what|where|who|how|can|could|please|i|we|also|maybe|perhaps|plus)\b))\s*/i), from1 = 0, places = [];
     var ASKS = /^\W*(?:hey|hi|hello)?[,\s]*(?:please\s+)?(?:comparing:?|(?:can|could|would) you (?:please )?(?:check|compare|price|look up)|(?:(?:i(?:'|\u2019)?m|i am|we(?:'|\u2019)?re|we are)\s+)?(?:looking at|choosing between|deciding between|considering|torn between|down to|thinking of)|compare|check|between)\s+/i;
     var slash = /\S\s+\/\s+\S.*\S\s+\/\s+\S/.test(x) || (/\S\s*;\s+[A-Z\u00c0-\u00dd].*\S\s*;\s+[A-Z\u00c0-\u00dd]/.test(x) && !/,.*;/.test(line)), every = slash || (ASKS.test(x) && P.filter(function (p) { return HOTELISH.test(p); }).length > 0 && P.length > 2);
     var vs = /\bvs?\b\.?|\bversus\b/i, of = P.filter(function (p) { return WORDS.test(p); }), towns = of.filter(function (p) { return HOTELISH.test(p); }).length >= of.length / 2;
@@ -634,13 +635,15 @@
     if (!every && intro && !HOTELISH.test(lead1) && (CITY.test(lead1) || PLACE.test(lead1)) && P.length > 3) { every = true; towns = false; town = lead1; P = P.filter(function (p) { p = tidy(p); return !new RegExp('(?:^|\\s)' + lead1.replace(/[^\w\s\u00c0-\u024f]/g, '.') + '$').test(p) || (p !== lead1 && HOTELISH.test(p.replace(/\b(?:hotels|hostels|resorts)\b/gi, ''))); }); }   // "Hotel Paris Prague" stays
     else if (every && intro && P.length > 2 && CITY.test(lead1) && has(P[0], lead1) && !HOTELISH.test(P[0].replace(/\b(?:hotels|hostels|resorts)\b/gi, ''))) P = P.slice(1);
     P.forEach(function (p) {
+      var at1 = x.indexOf(p, from1), joined = at1 > 0 && /\b(?:or|and)\s*$/i.test(x.slice(0, at1)); if (at1 >= 0) from1 = at1 + p.length;
       if (/^\W*(?:(?:it(?:'|\u2019)?s|there(?:'|\u2019)?s|we(?:'|\u2019)?re|we are|this is|just|only|for|the)\s+)*(?:\d|two|three|four|five|six)\s+(?:of\s+us|adults?|people|ppl|guests?|persons?)\b/i.test(p)) { who1++; return; }
-      var also1 = last && /^\W*(?:maybe|perhaps|possibly)\s+(?:the\s+)?[A-Z\u00c0-\u00dd]/.test(p);   // ", its for 2 of us"
+      var also1 = last && /^\W*(?:[Mm]aybe|[Pp]erhaps|[Pp]ossibly|[Aa]lso|[Pp]lus)\s+(?:also\s+)?(?:(?:looked|looking) at\s+)?(?:the\s+)?[A-Z\u00c0-\u00dd]/.test(p);   // ", its for 2 of us"
       if (/^\W*(?:hotels|hoteles|h\u00f4tels|options|opciones)\W*$/i.test(p)) return;
       if (last && /^\s*(?:A[LKZR]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\s*$/.test(p)) return;
-      p = tidy(p.trim().replace(ASKS, '').replace(/^(?:I|[a-z']+)(?:\s+[a-z']+)*\s+(?=[A-Z\u00c0-\u00dd])/, '').replace(/[.!\s]+$/, ''));
-      var m = /^(.*\S)\s+(?:in|for)\s+([A-Z\u00c0-\u00dd].{2,30})$/.exec(p) || (every && /^(.*\S)\s+in\s+([a-z\u00e0-\u00ff ]{3,20})$/.exec(p)); if (m) { p = m[1]; town = m[2]; }
+      p = tidy(p.trim().replace(ASKS, '').replace(/^(?:also|plus|maybe|perhaps)\s+(?:(?:we\s+|i\s+)?(?:looked|looking|considered|considering|thinking|thought|checked|checking|saw|liked?)\s+(?:at\s+|of\s+|about\s+)?)?(?=(?:the\s+)?[A-Z\u00c0-\u00dd])/i, '').replace(/^(?:I|[a-z']+)(?:\s+[a-z']+)*\s+(?=[A-Z\u00c0-\u00dd])/, '').replace(/[.!\s]+$/, ''));
+      var m = /^(.*\S)\s+(?:in|for)\s+([A-Z\u00c0-\u00dd].{2,30})$/.exec(p) || (every && /^(.*\S)\s+in\s+([a-z\u00e0-\u00ff ]{3,20})$/.exec(p)); if (m) { p = m[1]; town = m[2]; places.push({ k: names.length, t: m[2] }); }
       if (!WORDS.test(p)) return;
+      if (last && !every && isName(p, true) && !hard(p) && !/\b(?:hotels|hostels|resorts|motels)\b/i.test(p) && ((m && joined && townsIn('in ' + m[2]).length === 1) || (/^la quinta$/i.test(p) && townsIn(x.replace(/la quinta/ig, ' ')).length === 1))) { last = { h: (p.indexOf(' ') < 0 && /\bthe\s$/i.test(x.slice(0, x.indexOf(p, at1 < 0 ? 0 : at1))) ? 'The ' : '') + p }; names.push(last); return; }
       if (also1 && isName(p, true) && !townOnly(p) && !hard(p)) { last = { h: 'The ' + p }; if (/\bthe\s/i.test(x.slice(0, x.indexOf(p)).slice(-4))) names.push(last); else { last.h = p; names.push(last); } return; }
       if (every && p.split(/\s+/).length < 7 && !hard(p) && !/\b(?:hotels|which|these|is|are|my|our|we|i|there|it|you)\b/i.test(p) && !(towns && last && !last.t && !slash && PLACE.test(p) && !HOTELISH.test(p) && !/^the\s/i.test(p) && !cityTail(p))) { last = { h: p }; names.push(last); return; }
       if (p.split(/\s+/).length > 1 && ((house(p) && !/\b(?:hotels|hostels|resorts|motels|these|this|which|site|sites)\b/i.test(p) && !hard(p)) || (/^The [A-Z]/.test(p) && isName(p, true)))) { last = { h: p }; names.push(last); }
@@ -654,6 +657,10 @@
       return /\band\b/.test(low.slice(k + A.length, m)) ? both || (wa[wa.length - 1] === wb[wb.length - 1] && same.length > 0) : both && wa.length > 2 && wb.length > 2 && same.length > 0;
     })();
     if (names.length < 2 || (!pair && !slash && !vs.test(x) && !names.some(function (n) { return house(n.h); })) || (!pair && !(who1 && every) && names.length === 2 && !/\bvs?\b|\bversus\b|\bor\b|;/i.test(x) && !names[0].t) || (odd && !pair && names.length < 3 && !vs.test(x) && !/\bcompar|\bbetween\b/i.test(x))) return null;
+    if (places.length) names.forEach(function (n, j) {
+      var q = places.filter(function (q) { return q.k >= j; })[0], own1 = /^(.*\S)\s+([A-Z\u00c0-\u00dd]\S*(?:\s[A-Z\u00c0-\u00dd]\S*)?)$/.exec(n.h);
+      if (!n.t && q) n.t = q.k > j && own1 && /\b(?:marriott|hilton|hyatt|sheraton|westin|radisson|hampton|courtyard|fairmont|ritz|four seasons|intercontinental|wyndham|novotel|ibis|mercure|sofitel|holiday inn|best western|doubletree|embassy suites|w)\b/i.test(own1[1]) && townsIn('in ' + own1[2]).length === 1 ? own1[2] : q.t;
+    });
     return names.map(function (n) { var t = n.t || town; return { raw: n.h, h: n.h + (t && !has(n.h, t) ? ', ' + t : ''), i: all.i, o: all.o, odd: false, found: all.found, some: true }; });
   }
 
@@ -2634,7 +2641,7 @@
     if (C) { rows.links = x.links; rows.plain = C.t.replace(/[\ue000-\ue0ff]/g, ' '); }
     else if (TOLD.length || UNGREETED || wide) rows.plain = text;
     rows.days = !C && (text.split('\n').some(function (l) { return l.length < 2000 && readOne(l).found.length > 0; }) || (HOTELISH === HOTEL1 && DAYSAID.test(asWritten)));   // the text says days somewhere: a hotel that did not get them is named
-    rows.forEach(function (r) { r.h = own(r.h, true); if (HOTELISH === HOTEL1) r.h = r.h.replace(/, (?:para|pour) (?:el|la|los|las|le|les|l['\u2019]|un|une?a?|notre|nuestr[oa])\s?[^,]*(?=,|$)/i, ''); });   // "Para la Feria" is no town
+    rows.forEach(function (r) { r.h = own(r.h, true).replace(/(\S)\s+for\s+(?:a|one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+nights?$/i, '$1'); if (HOTELISH === HOTEL1) r.h = r.h.replace(/, (?:para|pour) (?:el|la|los|las|le|les|l['\u2019]|un|une?a?|notre|nuestr[oa])\s?[^,]*(?=,|$)/i, ''); });   // "Para la Feria" is no town
     rows.left = rows.left.map(quoted).filter(function (x) { return x && !foreign(x) && !(/^\W*(?:(?:guests|adults): \d+|\d+ adults?)\W*$/i.test(x) && asWritten.toLowerCase().indexOf(x.trim().toLowerCase()) < 0) && !/^(?:for|with|and|or|at|in|to|from|pour|para|avec|con)\s*(?:,|$)/i.test(x) && !((/20\d\d-\d\d-\d\d/.exec(x) || [''])[0] && asWritten.indexOf(/20\d\d-\d\d-\d\d/.exec(x)[0]) < 0); }); rows.lost = rows.lost.map(quoted).filter(Boolean);
     for (var z = rows.length - 1; z >= 0; z--) if (/^\d+\s+(?:people|persons?|adults?|guests?|travell?ers?|rooms?|child(?:ren)?|kids?)$/i.test(rows[z].h)) rows.splice(z, 1);   // "..., Hotel C for Oct 8-10? 4 people, 2 rooms"
     if (TOLD.length) for (var k = rows.length - 1; k >= 0; k--) if (!rows[k].link && foreign(rows[k].h)) {

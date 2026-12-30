@@ -21,7 +21,7 @@
 // Nothing leaves the browser for this: the dictionary is a static file of this site, and no count is sent from here.
 (function () {
   'use strict';
-  var VERSION = '20261229b';
+  var VERSION = '20261230a';
   var script = document.currentScript;
   var page = (script && script.getAttribute('data-page')) || '';
   var HAS = Object.prototype.hasOwnProperty;
@@ -59,7 +59,7 @@
   var lang = pick(forced || nav);
   // 2026-12-29: a page named here has dictionaries in these languages only; every other browser gets English at once (nothing fetched, nothing hidden).
   // One more language for the list of hotels: its /i18n/list.<language>.json, its name here and in scripts/i18n_check.mjs (LIST_LANGS), and its words in scripts/trip_list_app.js (TONGUES).
-  var ONLY = { list: { fr: 1, es: 1 }, link: { fr: 1, es: 1 } };
+  var ONLY = { list: { fr: 1, es: 1, de: 1 }, link: { fr: 1, es: 1 } };
   if (!page || (HAS.call(ONLY, page) && !HAS.call(ONLY[page], lang))) lang = 'en';
   // Numbers and dates: the browser's own locale when it is this language (es-MX keeps Mexico's way, zh-HK Hong Kong's), else
   // the language ("in-ID" is written "id-ID" for Intl; a bare "pt", which Intl writes Brazil's way, is written "pt-PT").

@@ -1,9 +1,12 @@
 // trip-list.js: the list on /compare-several-hotels-at-once. WRITTEN BY scripts/trip_list_page.py from landing/public/hotel-price-checker.html
 // (the lifted part), scripts/paste_link_read.js (word for word) and scripts/trip_list_app.js: edit those, never this file.
-// A French or Spanish page runs this once its words are in (UBI18N.ready, i18n.js); in English it runs at once, as before.
-(window.UBI18N ? UBI18N.ready : function (f) { f(); })(function () {
+// A French, Spanish or German page runs this once its words are in (UBI18N.ready, i18n.js); in English it runs at once, as before.
+(window.UBI18N ? UBI18N.ready : function (f) { f(); })(function wholeList() {
   var form = document.getElementById('tl-form');
   if (!form || window.UBTripList) return;
+  if (window.UBI18N && UBI18N.lang === 'de' && !window.UBListDe) {   // German lists: the same script with their reader, a file of its own; when it does not come, this one goes on
+    window.UBListDe = 1; var de = document.createElement('script'); de.src = '/trip-list-de.js?v=e850d9362b'; de.onerror = function () { wholeList(); }; document.head.appendChild(de); return;
+  }
   var $ = function (id) { return document.getElementById(id); };
   // ---- lifted from the checker ----
   var L10N = window.UBI18N && UBI18N.lang !== 'en' ? UBI18N : null;

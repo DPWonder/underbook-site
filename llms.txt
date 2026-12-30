@@ -180,7 +180,7 @@ https://underbook.co/hotel-price-checker?hotel=HOTEL+NAME+TOWN&in=YYYY-MM-DD&out
 - [Is there something like Honey for hotel prices?](https://underbook.co/is-there-a-honey-for-hotels)
 - [Hotel price drop alerts for the room you already booked](https://underbook.co/hotel-price-drop-alerts)
 - [Booking.com price dropped after you booked?](https://underbook.co/booking-com-price-drop-after-booking)
-- [Honey leaves Firefox on December 30: what stays, what to do](https://underbook.co/honey-leaving-firefox)
+- [Honey not working in Firefox? Its last update, explained](https://underbook.co/honey-leaving-firefox)
 - [Is this a good hotel price?](https://underbook.co/is-this-a-good-hotel-price)
 - [Group hotel poll: friends vote on hotels with their prices](https://underbook.co/group-hotel-poll)
 - [Paste a Booking.com link, see if another site is cheaper](https://underbook.co/paste-a-booking-com-link)

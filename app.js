@@ -452,7 +452,7 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
 // address in brackets. The names in ubSiteLink are the sites scripts/paste_link_read.js knows (scripts/paste_link_page.py --check holds the two together).
 // One place for every field: this file is on every page of ours with a form for travelers; the pages for hotel owners do not load it.
 // A whole list in that field (2026-12-30, X305): somebody put three hotels with their dates into the checker's one field, twice; it was cut at 120
-// letters and answered "not found". Two or more stays, each with its two dates written 2027-01-22, now open /compare-several-hotels-at-once with the
+// letters and answered "not found". Two or more stays, each with its two dates (2027-01-22, Jan 22, 22 January 2027, 1/22/2027, Jan 22-24), now open /compare-several-hotels-at-once with the
 // list filled in, the same way: behind the #, in no request. That page reads each stay itself (readLine). Anything else stays a name.
 {
   const PAGE = '/paste-a-booking-com-link', FIELD = 'input[name="hotel"], #nt-hotel', ADULTS = '[name="adults"], #adults, #nt-adults';
@@ -482,7 +482,10 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
     if (n && n.value && (chosen.has(n) || params.get('adults') === n.value)) out.adults = n.value;
     return out;
   };
-  const TWO = /^[\s\S]*?\b20\d\d-\d\d-\d\d\b[^\d\n]{0,25}\b20\d\d-\d\d-\d\d\b\)?/, named = (s) => /\p{L}{3}/u.test(s.replace(/check[\s-]?(?:in|out)|arriv\w*|depart\w*|until|dates?/gi, ''));
+  // Two dates next to each other, as people write them; the month by its own name only ("Mayfair 5" is no date).
+  const MON = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?', DAY = '\\d{1,2}(?:st|nd|rd|th)?', YEAR = '(?:,? 20\\d\\d)?';
+  const DATE = `(?:20\\d\\d-\\d\\d-\\d\\d|${MON} ${DAY}${YEAR}|${DAY} ${MON}${YEAR}|\\d{1,2}[/.]\\d{1,2}[/.](?:20)?\\d\\d)`, SPAN = '\\s?(?:-|\\u2013|to)\\s?';
+  const TWO = new RegExp(`^[\\s\\S]*?\\b(?:${DATE}\\b[^\\d\\n]{0,25}\\b${DATE}|${MON} ${DAY}${SPAN}${DAY}${YEAR}|${DAY}${SPAN}${DAY} ${MON}${YEAR})(?!\\w)\\)?`, 'i'), named = (s) => /\p{L}{3}/u.test(s.replace(new RegExp(`${DATE}|\\b${MON}(?!\\w)|check[\\s-]?(?:in|out)|arriv\\w*|depart\\w*|until|dates?|nights?|\\b(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\\b`, 'gi'), ''));
   const stays = (t) => {
     const out = []; let rest = String(t).slice(0, 8000).replace(/\r\n?/g, '\n'), m;
     while (out.length < 40 && (m = TWO.exec(rest))) {
@@ -491,7 +494,12 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
       out.push((named(last) ? last : [...lines.slice(-1), last].join(', ')).replace(/^[\s,;|.\u2022]+/, '').trim());
       rest = rest.slice(m[0].length);
     }
-    if (out.length < 2 || !out.every((x) => named(x))) return null;
+    if (out.length > 1 && !out.every((x) => named(x))) {
+      // The dates before the name: a stay on every line, or no list.
+      const L = String(t).slice(0, 8000).split(/[\r\n]+/).filter((x) => x.trim());
+      return L.length > 1 && L.length <= 40 && L.every((x) => TWO.test(x) && named(x)) ? L.map((x) => x.trim()) : null;
+    }
+    if (out.length < 2) return null;
     // A last hotel whose dates are missing goes along: the list asks for them, instead of losing it.
     rest = rest.replace(/^[\s,;|.]+/, '').trim();
     if (rest.length <= 120 && !rest.includes('\n') && named(rest) && !/^(?:for\s+)?\d*\s*(?:adults?|guests?|people|persons?|rooms?|nights?)\b/i.test(rest)) out.push(rest);

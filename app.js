@@ -451,6 +451,9 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
 // Left alone: a name; our own links; a link of any other site (the hotel's own: the page could not read a name there); a name with its chain's
 // address in brackets. The names in ubSiteLink are the sites scripts/paste_link_read.js knows (scripts/paste_link_page.py --check holds the two together).
 // One place for every field: this file is on every page of ours with a form for travelers; the pages for hotel owners do not load it.
+// A whole list in that field (2026-12-30, X305): somebody put three hotels with their dates into the checker's one field, twice; it was cut at 120
+// letters and answered "not found". Two or more stays, each with its two dates written 2027-01-22, now open /compare-several-hotels-at-once with the
+// list filled in, the same way: behind the #, in no request. That page reads each stay itself (readLine). Anything else stays a name.
 {
   const PAGE = '/paste-a-booking-com-link', FIELD = 'input[name="hotel"], #nt-hotel', ADULTS = '[name="adults"], #adults, #nt-adults';
   const ubSiteLink = /(?:^|[\s(\[<"'\u201c]|https?(?::|%3a)(?:\/|%2f){2})(?:[a-z0-9-]+\.)*(?:booking|expedia|hotels|agoda|trip|priceline|kayak|momondo|hotelscombined|trivago|tripadvisor|orbitz|travelocity|cheaptickets|hotwire|ebookers|wotif|google|marriott|hilton|hyatt|airbnb|vrbo|super|vio|ihg|wyndhamhotels|bestwestern|choicehotels)\.(?:com?\.)?[a-z]{2,4}(?:\/|%2f)[^\s]/i;
@@ -479,9 +482,32 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
     if (n && n.value && (chosen.has(n) || params.get('adults') === n.value)) out.adults = n.value;
     return out;
   };
-  const leave = (el, text, before, instead) => {
+  const TWO = /^[\s\S]*?\b20\d\d-\d\d-\d\d\b[^\d\n]{0,25}\b20\d\d-\d\d-\d\d\b\)?/, named = (s) => /\p{L}{3}/u.test(s.replace(/check[\s-]?(?:in|out)|arriv\w*|depart\w*|until|dates?/gi, ''));
+  const stays = (t) => {
+    const out = []; let rest = String(t).slice(0, 8000).replace(/\r\n?/g, '\n'), m;
+    while (out.length < 40 && (m = TWO.exec(rest))) {
+      // The line with the dates; with no name on it, the line above it as well.
+      const lines = m[0].split('\n').filter((x) => x.trim()), last = lines.pop();
+      out.push((named(last) ? last : [...lines.slice(-1), last].join(', ')).replace(/^[\s,;|.\u2022]+/, '').trim());
+      rest = rest.slice(m[0].length);
+    }
+    if (out.length < 2 || !out.every((x) => named(x))) return null;
+    // A last hotel whose dates are missing goes along: the list asks for them, instead of losing it.
+    rest = rest.replace(/^[\s,;|.]+/, '').trim();
+    if (rest.length <= 120 && !rest.includes('\n') && named(rest) && !/^(?:for\s+)?\d*\s*(?:adults?|guests?|people|persons?|rooms?|nights?)\b/i.test(rest)) out.push(rest);
+    return out;
+  };
+  const listOf = (text, form) => {
+    const L = stays(text); if (!L) return '';
+    const u = new URLSearchParams(L.map((x) => ['stay', x])), n = stay(form).adults, c = form.querySelector('[name="cur"], #currency');
+    if (n) u.set('adults', n);
+    if (c && c.value) u.set('cur', c.value);
+    u.set('src', 'checker');
+    return `/compare-several-hotels-at-once#${u}`;
+  };
+  const leave = (el, text, before, instead, list) => {
     left = [el, before];
-    const to = `${PAGE}#${new URLSearchParams({ link: text.trim().slice(0, 4000), ...stay(el.form) })}`;
+    const to = list || `${PAGE}#${new URLSearchParams({ link: text.trim().slice(0, 4000), ...stay(el.form) })}`;
     setTimeout(() => { left = null; }, 8000); // stopped on the way: the field works again
     if (instead) location.replace(to); else location.assign(to);
   };
@@ -490,7 +516,9 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
     if (left || !isField(el)) return;
     let t = '';
     try { t = (from && (from.getData('text') || from.getData('text/uri-list'))) || ''; } catch { /* the field shows it next */ }
-    if (isLink(t || e.data || '')) leave(el, t || e.data, el.value);
+    t = t || e.data || '';
+    const list = isLink(t) ? '' : listOf(t, el.form);
+    if (list || isLink(t)) leave(el, t, el.value, false, list);
   };
   if (!location.pathname.startsWith(PAGE)) {
     document.querySelectorAll(FIELD).forEach(roomy);
@@ -508,7 +536,7 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
     }, true);
     window.addEventListener('submit', (e) => {
       const el = e.target.querySelector ? e.target.querySelector(FIELD) : null;
-      if (!left && isField(el) && isLink(inField(el))) leave(el, inField(el), '');
+      if (!left && isField(el)) { const list = isLink(inField(el)) ? '' : listOf(el.value, el.form); if (list || isLink(inField(el))) leave(el, inField(el), '', false, list); }
       if (left && left[0] === el) { e.preventDefault(); e.stopImmediatePropagation(); } // no price check for a link, and no count of one
     }, true);
     // Back: the field holds what stood there before the link, so nothing leads away again.
@@ -520,6 +548,10 @@ const ubEdgePhonePage = ubEdgeAndroid && ubEnglishPage; // X239: Edge on a phone
       const el = [...document.querySelectorAll(FIELD)].find((x) => isField(x) && (word || isLink(inField(x))));
       if (el && word) { try { history.replaceState(null, '', location.pathname); } catch { /* the address then stays in the referrer, which goes to our own site only */ } }
       if (el) leave(el, word || inField(el), '', !!word);
+      else {
+        const f = [...document.querySelectorAll(FIELD)].find(isField), list = f && params.get('hotel') ? listOf(params.get('hotel'), f.form) : '';
+        if (list) leave(f, '', '', true, list);
+      }
     }
   }
 }

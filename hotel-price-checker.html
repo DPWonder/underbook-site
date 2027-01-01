@@ -2358,6 +2358,21 @@
         return '/hotel-price-by-night?hotel=' + plus(st.hotel) + (arrivalCity && st.hotel === arrivalName ? '&city=' + plus(arrivalCity) : '') +
           '&in=' + st.checkIn + '&nights=' + n + '&adults=' + st.adults + '&cur=' + encodeURIComponent(st.currency) + (ours ? '&utm_source=fleet-check' : '');
       };
+      // What stands in the form goes along to the two pages that ask for the same stay (2026-12-31): a test visitor with a hotel, two dates and a price of $189 pressed "whether it
+      // is a good one" and met an empty form. Both pages fill themselves from their address; this only writes it, at the press. The page's own sample dates are not the visitor's:
+      // the hotel then goes alone. An empty hotel field leaves the links as they are.
+      var carry = function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="/is-this-a-good-hotel-price"], a[href^="/hotel-price-by-night"]') : null;
+        if (!a || a.id === 'nearLink') return;
+        var st = { hotel: $('hotel').value.trim(), checkIn: $('checkIn').value, checkOut: $('checkOut').value, adults: Math.min(6, Math.max(1, parseInt($('adults').value, 10) || 2)), currency: $('currency').value };
+        var night = /^\/hotel-price-by-night/.test(a.getAttribute('href')), base = night ? '/hotel-price-by-night' : '/is-this-a-good-hotel-price';
+        var own = st.checkIn && st.checkOut > st.checkIn && !(st.checkIn === sampleIn && st.checkOut === sampleOut), p = new URLSearchParams({ hotel: st.hotel });
+        if (arrivalCity && st.hotel === arrivalName) p.set('city', arrivalCity);
+        if (own && !night) { p.set('in', st.checkIn); p.set('out', st.checkOut); }
+        p.set('adults', String(st.adults));
+        a.setAttribute('href', !st.hotel ? base : (night && own && nearUrl(st)) || base + '?' + p.toString());
+      };
+      ['pointerdown', 'focusin', 'click'].forEach(function (t) { document.addEventListener(t, carry, true); });
       noNights = function (a, st) { nearStay = st; return nearSays(a, st); };
       noneShow = function (st) { // before the block is shown, so that it comes into view at its full height
         var to = st && st === nearStay ? nearUrl(st) : '';

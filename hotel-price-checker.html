@@ -466,6 +466,12 @@
     var linkPast = q.get('src') !== 'share' && /^\d{4}-\d{2}-\d{2}$/.test(q.get('in') || '') && q.get('in') < ymd(today);
     if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('in') || '') && !linkPast) $('checkIn').value = q.get('in');
     if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('out') || '') && !linkPast) $('checkOut').value = q.get('out');
+    // Half a stay in the link (2027-01-01): a check-in alone kept the sample stay's check-out, so January 5 became a stay of 18 nights and a later day ended
+    // before it began. Two nights then, the length of the sample stay; the same when the link's check-out is not after its check-in.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('in') || '') && !linkPast && (!/^\d{4}-\d{2}-\d{2}$/.test(q.get('out') || '') || q.get('out') <= q.get('in'))) {
+      var halfIn = q.get('in').split('-'), halfOut = new Date(+halfIn[0], +halfIn[1] - 1, +halfIn[2] + 2);
+      $('checkOut').value = ymd(halfOut);
+    }
     if (q.get('adults')) $('adults').value = Math.min(6, Math.max(1, parseInt(q.get('adults'), 10) || 2));
     if (q.get('cur') && list.indexOf(q.get('cur')) >= 0) $('currency').value = q.get('cur');
     // Readable stay (2026-09-30 UX pass): "Wed, Oct 21 to Fri, Oct 23 · 2 nights" instead of ISO dates.

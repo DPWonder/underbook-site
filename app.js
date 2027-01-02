@@ -964,6 +964,31 @@ if (isFirefox && !isEdge && (!isHandheld || ubFxAndroid)) {
   });
 }
 
+// What the button adds, said beside it (X313, 2027-01-02). A guest in Chrome, sent to /is-there-a-honey-for-hotels, saw the button and typed the hotel into our
+// form instead: "nothing told me that with the helper I type nothing". 97 of the 106 English pages with the store line never said it near the button. True the
+// moment it is added: the extension also starts in tabs that are already open (background.js, injectOpenTabs). On a computer, in a browser the button installs
+// into; not in Safari (the app needs two settings first) and not on phones. Drawn here, so no page's own text changes for a search engine or an assistant.
+// On the Honey page it takes the place of the two lines written for people who used Honey in Firefox, for everyone who is not in Firefox.
+if (ubEnglishPage && !isHandheld && !ubSafariMac) {
+  const line = document.querySelector('main p[data-ub-stores]');
+  const honey = document.querySelector('p[data-ub-honey-firefox]');
+  if (line) {
+    const how = document.createElement('p');
+    how.dataset.ubHow = '';
+    how.className = 'text-base text-slate-700 mt-4 mb-0 leading-relaxed max-w-2xl';
+    how.textContent = 'The extension reads the booking page you already have open and shows what other sites list for the same stay. Nothing to type, no account.';
+    if (honey && !isFirefox) {
+      honey.replaceWith(how);
+      const tag = document.querySelector('p[data-ub-honey-tag]');
+      if (tag) tag.textContent = 'Free browser extensions for hotel prices';
+    } else if (line.classList.contains('-mt-3')) { // the help pages: their store line is drawn up to the button, so the sentence stands under both lines
+      how.className = 'text-base text-slate-700 -mt-3 mb-6 leading-relaxed max-w-2xl';
+      const next = line.nextElementSibling; // the App Store line, where there is one
+      (next && next.hasAttribute('data-ub-appstore-static') ? next : line).after(how);
+    } else line.before(how);
+  }
+}
+
 // The Chrome Web Store in the reader's own language from our English pages (2026-11-20, docs/owners/web-checks.md B18,
 // list line X107). ChatGPT asked in Spanish, Portuguese, French or Italian links our English homepage (8 of 12 answers,
 // docs/NONENGLISH_WALK_2026-11-17.md), so these readers land on English pages, whose Chrome links carry no hl=. The store

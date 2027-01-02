@@ -968,15 +968,26 @@ if (isFirefox && !isEdge && (!isHandheld || ubFxAndroid)) {
 // form instead: "nothing told me that with the helper I type nothing". 97 of the 106 English pages with the store line never said it near the button. True the
 // moment it is added: the extension also starts in tabs that are already open (background.js, injectOpenTabs). On a computer, in a browser the button installs
 // into; not in Safari (the app needs two settings first) and not on phones. Drawn here, so no page's own text changes for a search engine or an assistant.
+// The second line (the same evening): the next guest, signed in on the booking site with her card saved there, stopped at "reads the booking page": what else does it
+// read? The words are those of /hotel-price-comparison-extension and /privacy and match the code (background.js, compare: hotel, town, dates, adults, market,
+// currency, version). Change them only together with those pages and the code.
 // On the Honey page it takes the place of the two lines written for people who used Honey in Firefox, for everyone who is not in Firefox.
 if (ubEnglishPage && !isHandheld && !ubSafariMac) {
   const line = document.querySelector('main p[data-ub-stores]');
   const honey = document.querySelector('p[data-ub-honey-firefox]');
   if (line) {
-    const how = document.createElement('p');
+    const how = document.createElement('div');
     how.dataset.ubHow = '';
     how.className = 'text-base text-slate-700 mt-4 mb-0 leading-relaxed max-w-2xl';
-    how.textContent = 'The extension reads the booking page you already have open and shows what other sites list for the same stay. Nothing to type, no account.';
+    [['', 'The extension reads the booking page you already have open and shows what other sites list for the same stay. Nothing to type, no account.'],
+      ['A check never sends your identity, browsing history or payment details.', ' It sends the hotel\u2019s name and town, your dates, number of adults, market, currency and the extension\u2019s version. On a page that is not a hotel page it sends nothing about the page.'],
+    ].forEach(([first, rest], i) => {
+      const p = document.createElement('p');
+      if (i) p.className = 'mt-2';
+      if (first) { const s = document.createElement('strong'); s.className = 'text-ink'; s.textContent = first; p.append(s); }
+      p.append(rest);
+      how.append(p);
+    });
     if (honey && !isFirefox) {
       honey.replaceWith(how);
       const tag = document.querySelector('p[data-ub-honey-tag]');
@@ -987,6 +998,9 @@ if (ubEnglishPage && !isHandheld && !ubSafariMac) {
       (next && next.hasAttribute('data-ub-appstore-static') ? next : line).after(how);
     } else line.before(how);
   }
+  // The price checker's corner button: the word "extension" stood nowhere on that page before a result ("I did not know what I would add").
+  const corner = document.querySelector('a.ub-install[data-cta="checker-nav"]');
+  if (corner) corner.textContent = `Get the ${isEdge ? 'Edge' : isFirefox ? 'Firefox' : 'Chrome'} extension, free`;
 }
 
 // The Chrome Web Store in the reader's own language from our English pages (2026-11-20, docs/owners/web-checks.md B18,

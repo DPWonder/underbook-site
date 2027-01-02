@@ -998,9 +998,17 @@ if (ubEnglishPage && !isHandheld && !ubSafariMac) {
       (next && next.hasAttribute('data-ub-appstore-static') ? next : line).after(how);
     } else line.before(how);
   }
-  // The price checker's corner button: the word "extension" stood nowhere on that page before a result ("I did not know what I would add").
-  const corner = document.querySelector('a.ub-install[data-cta="checker-nav"]');
-  if (corner) corner.textContent = `Get the ${isEdge ? 'Edge' : isFirefox ? 'Firefox' : 'Chrome'} extension, free`;
+  // The corner button says what it adds: on the price checker the word "extension" stood nowhere before a result, and on a guide the third guest read
+  // "Add to Chrome, free" in the first second and thought it would read along in all her tabs. The homepage keeps its own words (X249 runs until January 8).
+  if (location.pathname !== '/' && location.pathname !== '/index.html') document.querySelectorAll('a.ub-install[data-cta="checker-nav"], nav a.ub-install[data-cta="nav"]').forEach((a) => {
+    a.textContent = `Get the ${isEdge ? 'Edge' : isFirefox ? 'Firefox' : 'Chrome'} extension, free`;
+  });
+}
+// X314 (2027-01-02): a guest whose question was the hotel's own price found nothing in the form that says it is in the answer; the sentence stood nine screens down.
+// The result says it either way: "The hotel's own site: $X a night", or that Google's list has none (check-inline.js, ownLine). Only where that is the page's question.
+if (/^\/(?:booking-com-vs-hotel-direct|why-is-booking-com-cheaper-than-the-hotel-website|how-to-find-out-if-the-hotel-website-is-cheaper|book-direct-study|marriott-hilton-hyatt-ihg-direct-vs-booking-com)(?:\.html)?$/.test(location.pathname)) {
+  const say = document.querySelector('#ub-page-check > p');
+  if (say) { const s = document.createElement('strong'); s.className = 'text-ink'; s.setAttribute('data-ub-own', ''); s.textContent = ' The hotel\u2019s own price is in the list too, when Google has one.'; say.append(s); }
 }
 
 // The Chrome Web Store in the reader's own language from our English pages (2026-11-20, docs/owners/web-checks.md B18,

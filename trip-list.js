@@ -5,7 +5,7 @@
   var form = document.getElementById('tl-form');
   if (!form || window.UBTripList) return;
   if (window.UBI18N && UBI18N.lang === 'de' && !window.UBListDe) {   // German lists: the same script with their reader, a file of its own; when it does not come, this one goes on
-    window.UBListDe = 1; var de = document.createElement('script'); de.src = '/trip-list-de.js?v=3fbfe081e7'; de.onerror = function () { wholeList(); }; document.head.appendChild(de); return;
+    window.UBListDe = 1; var de = document.createElement('script'); de.src = '/trip-list-de.js?v=c362a6d48c'; de.onerror = function () { wholeList(); }; document.head.appendChild(de); return;
   }
   var $ = function (id) { return document.getElementById(id); };
   // ---- lifted from the checker ----
@@ -3148,7 +3148,7 @@
     }
     var all = L.every(fits);
     if (all && !(kept && kept.text === t.value) && clean1(L)) return false;
-    putBox(L);
+    putBox(L, all);
     return all && $('tl-box').hidden;   // a line that needs something, or more than 30 hotels: the visitor looks first
   }
   function settlePair(id) {
@@ -3195,7 +3195,7 @@
     if (L.length) { putBox(L); return; }
     S.rows = [row('', i, o)]; face(false); drawAll(); focusRow(S.rows[0]);
   });
-  function putBox(read1) {
+  function putBox(read1, runs) {
     var text1 = $('tl-text').value, L = read1 || readList(text1, $('tl-pin').value, $('tl-pout').value, boxDates), had = {}, over = [], put = 0, looked = !!kept;
     if (!L.length) { tell(noHotels(L)); return false; }
     if (!read1) { L.took = takers(L); L.who = people(L.plain || text1); }
@@ -3221,7 +3221,7 @@
     else if (left.length) note += ' ' + (left.length > 3 ? T('Left out as no hotel: {lines} and {n} more lines.', { lines: left.slice(0, 3).map(short).join(', '), n: left.length - 3 }) : T('Left out as no hotel: {lines}.', { lines: left.map(short).join(', ') }));
     gone = goneText(L); note += (alsoSaid(L) && ' ' + esc(alsoSaid(L))) + esc(linkText(L, 'rest'));
     save(); drawAll(); say(put === 1 ? T('1 hotel added.') : T('{n} hotels added.', { n: put }));
-    var bad = S.rows.filter(function (r) { return r.edit; })[0]; if (bad) focusRow(bad); else $('tl-go').focus();
+    var bad = S.rows.filter(function (r) { return r.edit; })[0]; if (bad) focusRow(bad); else $('tl-go').focus({ preventScroll: !!runs && !over.length });   // the check follows at once: the button now stands below the new hotels, and Safari would scroll to it, past the answer (a visitor on an iPhone, 2027-01-02)
     return true;
   }
   $('tl-put').addEventListener('click', function () { putBox(); });
